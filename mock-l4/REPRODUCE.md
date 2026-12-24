@@ -91,7 +91,7 @@ An agent answers differently every time, so a second build gives other code, oth
 1. Say what "done" means, as conditions that can fail ([SPEC.md](SPEC.md), sections 1 and 2). Fix metrics and thresholds.
 2. Have the plan attacked by someone who did not write it. Then plan tasks with one owner per file.
 3. Have the formulas written twice by different authors who do not see each other's code.
-4. Write the safety work (Clauses 5 to 13), have it assessed, correct it until the assessor accepts it. It defines the scenarios, so it comes before the world.
+4. Write the safety work (stages 1 to 9), have it assessed, correct it until the assessor accepts it. It defines the scenarios, so it comes before the world.
 5. Build the world, compute the truth, check it by brute force, freeze it. From now on it is secret for the authors of the process.
 6. Write the process code. It may not read the truth; a test enforces that.
 7. In parallel and without contact: one agent writes the automatic checks, another writes the defects. Freeze the checks, then open the defects.
@@ -136,38 +136,38 @@ What blocks most comes first. Steps 1 to 3 run in parallel.
 5. What happens with an encounter that fits no scenario.
 6. Who accepts, in writing, each limit of the claim and each group of people above three times the average.
 
-### Clause by clause
-| Clause | Before you start this clause you need | RX-1 got it from | How you notice that it is missing |
+### Stage by stage
+| Stage | Before you start this stage you need | RX-1 got it from | How you notice that it is missing |
 |---|---|---|---|
-| 5 | function, driving policy and known gaps, per release | invention ([cl05](workproducts/cl05_specification.yaml)) | nobody can say which release closes which gap. The first version of RX-1 had seven gaps that its own specification had already closed (MA-01) |
-| 5 | limits of every sensor and learned part from its supplier; agreed interfaces to functional safety, security and AI safety | one invented limit per element; the AI argument is missing (IF-03) | an element without a limit, or a limit without a supplier |
-| 5 | an independent reference for each ODD limit, such as a road weather station | nothing; the ODD-exit tests are not executed | only the ODD monitor says that the ODD monitor is in time |
-| 6 | behaviours with a threshold and without situation; a rule that gives each encounter exactly one scenario | ten scenarios; everything else is absent by stipulation (AS-05) | run the rule over a log: the first encounter without a row breaks the argument |
-| 6 | signed limits, and the authority's view on them | invention, in the order of `kroger2025` | no signature, or a limit that changes after the first result |
-| 6 | the rate of each situation for a reference vehicle that drives with the traffic | invention | the rate comes from your own vehicle. A hesitating vehicle then gets a larger budget (MA-06) |
-| 6 | an injury curve for each partner and impact direction | curves for car fronts (`lubbe2022`) and occupants (`wang2022`); none for a cyclist who hits the side (DF-06) | ask for the curve for a side impact, a child, a lorry. Two published curves give 0.6 % and 5 % pedestrian deaths at 50 km/h (contradiction C23) |
-| 7 | logs with labels for each listed condition, also when the system missed it | the log marks presence and recognition | you cannot count encounters at night, on a wet road, with dark clothing. In R1.2 combinations with fewer than 30 encounters carry 33 % of the harm probability of LS-01 (limit 10 %). This alone made the outcome `conditional` |
-| 7 | two analyses by different people; misuse by passengers, others and operators | HAZOP and STPA by one author, one random search, eight misuse cases | the second method finds nothing new. In RX-1 each found points that the other missed |
-| 7 | detection performance per condition, in independent sequences: at least 3/ε to show an error share below ε at 95 % ([docs/12](../docs/12-literature-review.md)). Calculation: ε = 0.001 needs 3,000 sequences per condition | the drive | the evidence is counted in frames |
-| 8 | the recognition rate of the condition that starts a measure, where detection is worst | counted in the drive, assumed independent of detection (DF-05) | TEST-203 has no result. If recognition fails together with detection, R1.2 has 2.7 A instead of 0.67 A for serious harm to pedestrians |
-| 8 | the right to restrict speed, area and weather, and somebody who bears the lost trips | parameters | a measure has to wait for a software release |
-| 8 | side effects of each measure on all scenarios | all scenarios computed again | the field "side effects" is empty |
-| 9 | a frozen plan: budgets, conditions, estimators, exclusions, stop rule | `evidence/*/plan.json` | ask for the hash of the plan and the date of the first counted hour |
-| 9 | the trip plan of the later operation | 30 % night, 20 % wet road; districts and hours are not in the log | nobody can state the planned shares |
-| 9 | recordings of each scenario for distributions and their dependence | the drive; the pilot of 5,000 h was not driven, an invented prior stands for it | ask what could not be learned. RX-1 lists eight dependences for LS-02 |
-| 9 | the same cases on the track and in the simulator, split by lot | 240 pairs on an invented proving ground: 120 correct the twin, 120 test it | the runs that corrected the simulator also test it (CR-07) |
-| 10 | track with rain, fog, low friction and dummies; test bench with injected faults; test passengers and operators | nothing: 27 of 59 tests are not executed | tests without a result are missing in the report instead of listed |
-| 10 | tests that can fail, with enough cases | defined in [cl10](workproducts/cl10_tests.yaml) | ask which result would be a failure. Calculation at 95 %: 10 cases without failure show a share below 26 %, 300 cases below 1 % |
-| 10 | the tested function inside the simulator | the twin has no gap rule, no waiting, no ODD monitor | a requirement "passes" in a simulator that does not contain it (TEST-417 stays undecided) |
-| 11 | every encounter counted, also the harmless ones; raw data for the strangest and for rare combinations | counted by construction, 6.5 million per drive. Kept: a random sample, the 2,000 most extreme per scenario and measure, the first 100 of every combination | compare with 100 h of raw data, drawn at random and labelled without the system's output (DF-17) |
-| 11 | a simulator that predicts each single encounter | formulas | you cannot say how unusual one encounter was |
-| 11 | reviewers from outside development, and their time | assumption: a review finds 95 %. 878 and 931 surprises in the two drives | mix known anomalies into the data. RX-1: 200 per kind and scenario, lowest bound of the share found 0.76 |
-| 11 | a new drive after every change of software or list, and a rule for interventions of safety drivers | a new drive per release; nobody intervenes (DF-15) | old hours are in the count, or interventions have no replay |
-| 12 | a human assessor who wrote none of it and can reject | an AI agent: 11 of 15 work products not accepted at the first look; no human (OPEN-02) | the assessor owns a work product (MA-29) |
-| 12 | a decision maker for limits and named groups | nobody; these stay named conditions | "accepted limit" without name and date |
-| 13 | somebody on duty who can ground the fleet alone, and a channel to every vehicle | a computed rehearsal (TEST-902) | give an invented alarm on a Sunday and stop the time until the last vehicle confirms. Target of RX-1: 60 s after the decision |
-| 13 | a data source for each indicator, independent of the function that it judges | 8 of 15 indicators computed; the log lacks the data for 7 | an indicator shows zero because nobody measures it |
-| 13 | reviewers who grow with the fleet; contact and deadlines of the authorities | assumption: review within 7 days | fewer than 95 % of the surprises are reviewed in time (SPI-12) |
+| 1 | function, driving policy and known gaps, per release | invention ([stage 1](workproducts/s1_specification.yaml)) | nobody can say which release closes which gap. The first version of RX-1 had seven gaps that its own specification had already closed (MA-01) |
+| 1 | limits of every sensor and learned part from its supplier; agreed interfaces to functional safety, security and AI safety | one invented limit per element; the AI argument is missing (IF-03) | an element without a limit, or a limit without a supplier |
+| 1 | an independent reference for each ODD limit, such as a road weather station | nothing; the ODD-exit tests are not executed | only the ODD monitor says that the ODD monitor is in time |
+| 2 | behaviours with a threshold and without situation; a rule that gives each encounter exactly one scenario | ten scenarios; everything else is absent by stipulation (AS-05) | run the rule over a log: the first encounter without a row breaks the argument |
+| 2 | signed limits, and the authority's view on them | invention, in the order of `kroger2025` | no signature, or a limit that changes after the first result |
+| 2 | the rate of each situation for a reference vehicle that drives with the traffic | invention | the rate comes from your own vehicle. A hesitating vehicle then gets a larger budget (MA-06) |
+| 2 | an injury curve for each partner and impact direction | curves for car fronts (`lubbe2022`) and occupants (`wang2022`); none for a cyclist who hits the side (DF-06) | ask for the curve for a side impact, a child, a lorry. Two published curves give 0.6 % and 5 % pedestrian deaths at 50 km/h (contradiction C23) |
+| 3 | logs with labels for each listed condition, also when the system missed it | the log marks presence and recognition | you cannot count encounters at night, on a wet road, with dark clothing. In R1.2 combinations with fewer than 30 encounters carry 33 % of the harm probability of LS-01 (limit 10 %). This alone made the outcome `conditional` |
+| 3 | two analyses by different people; misuse by passengers, others and operators | HAZOP and STPA by one author, one random search, eight misuse cases | the second method finds nothing new. In RX-1 each found points that the other missed |
+| 3 | detection performance per condition, in independent sequences: at least 3/ε to show an error share below ε at 95 % ([docs/12](../docs/12-literature-review.md)). Calculation: ε = 0.001 needs 3,000 sequences per condition | the drive | the evidence is counted in frames |
+| 4 | the recognition rate of the condition that starts a measure, where detection is worst | counted in the drive, assumed independent of detection (DF-05) | TEST-203 has no result. If recognition fails together with detection, R1.2 has 2.7 A instead of 0.67 A for serious harm to pedestrians |
+| 4 | the right to restrict speed, area and weather, and somebody who bears the lost trips | parameters | a measure has to wait for a software release |
+| 4 | side effects of each measure on all scenarios | all scenarios computed again | the field "side effects" is empty |
+| 5 | a frozen plan: budgets, conditions, estimators, exclusions, stop rule | `evidence/*/plan.json` | ask for the hash of the plan and the date of the first counted hour |
+| 5 | the trip plan of the later operation | 30 % night, 20 % wet road; districts and hours are not in the log | nobody can state the planned shares |
+| 5 | recordings of each scenario for distributions and their dependence | the drive; the pilot of 5,000 h was not driven, an invented prior stands for it | ask what could not be learned. RX-1 lists eight dependences for LS-02 |
+| 5 | the same cases on the track and in the simulator, split by lot | 240 pairs on an invented proving ground: 120 correct the twin, 120 test it | the runs that corrected the simulator also test it (CR-07) |
+| 6 | track with rain, fog, low friction and dummies; test bench with injected faults; test passengers and operators | nothing: 27 of 59 tests are not executed | tests without a result are missing in the report instead of listed |
+| 6 | tests that can fail, with enough cases | defined in [stage 6](workproducts/s6_tests.yaml) | ask which result would be a failure. Calculation at 95 %: 10 cases without failure show a share below 26 %, 300 cases below 1 % |
+| 6 | the tested function inside the simulator | the twin has no gap rule, no waiting, no ODD monitor | a requirement "passes" in a simulator that does not contain it (TEST-417 stays undecided) |
+| 7 | every encounter counted, also the harmless ones; raw data for the strangest and for rare combinations | counted by construction, 6.5 million per drive. Kept: a random sample, the 2,000 most extreme per scenario and measure, the first 100 of every combination | compare with 100 h of raw data, drawn at random and labelled without the system's output (DF-17) |
+| 7 | a simulator that predicts each single encounter | formulas | you cannot say how unusual one encounter was |
+| 7 | reviewers from outside development, and their time | assumption: a review finds 95 %. 878 and 931 surprises in the two drives | mix known anomalies into the data. RX-1: 200 per kind and scenario, lowest bound of the share found 0.76 |
+| 7 | a new drive after every change of software or list, and a rule for interventions of safety drivers | a new drive per release; nobody intervenes (DF-15) | old hours are in the count, or interventions have no replay |
+| 8 | a human assessor who wrote none of it and can reject | an AI agent: 11 of 15 work products not accepted at the first look; no human (OPEN-02) | the assessor owns a work product (MA-29) |
+| 8 | a decision maker for limits and named groups | nobody; these stay named conditions | "accepted limit" without name and date |
+| 9 | somebody on duty who can ground the fleet alone, and a channel to every vehicle | a computed rehearsal (TEST-902) | give an invented alarm on a Sunday and stop the time until the last vehicle confirms. Target of RX-1: 60 s after the decision |
+| 9 | a data source for each indicator, independent of the function that it judges | 8 of 15 indicators computed; the log lacks the data for 7 | an indicator shows zero because nobody measures it |
+| 9 | reviewers who grow with the fleet; contact and deadlines of the authorities | assumption: review within 7 days | fewer than 95 % of the surprises are reviewed in time (SPI-12) |
 
 ### Assumptions that carry the verdict of R1.2
 Each one is a job in a real project.
@@ -202,7 +202,7 @@ The ids are in [knowledge/sources.yaml](../knowledge/sources.yaml). The reposito
 ### People and roles
 | Role | Must be able to | Must not |
 |---|---|---|
-| Safety lead (SOTIF) | Clauses 5 to 13, argument | assess the own work |
+| Safety lead (SOTIF) | Stages 1 to 9, argument | assess the own work |
 | Validation lead, statistician | plan, bounds, rare events, tails, clustered data | change the plan after the first counted hour |
 | Simulation engineer | model, comparison with the track | review surprises or estimate the power of the review |
 | Test and data engineers | track, drive, exposure, labels, one trip counted once | exclude data without a rule in the plan |

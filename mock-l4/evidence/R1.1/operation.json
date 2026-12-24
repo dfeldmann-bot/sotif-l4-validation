@@ -6,18 +6,18 @@
  "checks": {},
  "counts": {},
  "input_hashes": {
-  "credibility": "0ed906faf99c8f3a347c46b80f1ee992ea9bdf6e478005e66012d9671e584698",
-  "exposure": "1f74b508d4865becae84458f4f73a93d8af18addf8be27be56c4ea0ee9bec333",
-  "known": "de5c3d34757059a1ac3d551a188adacef3d5a86a1471e715a06eccd2307df471",
-  "plan": "874fb8fc90919d05b57d0edae0f782a654342ab2e01e6a401f1e8149bf6e6881",
-  "random": "f3e2810a8ff7a84daebfaf173f7a408f6b1ca760eb9eb19944abdaae750d255d",
-  "surprise": "3df30574cb029f93dfe8a8b4875a55e587d59164e0cb3bf133d27af62d0569e0",
-  "verdict": "a683a8178f1cb2198a255bacfe8cbd3378d928ac4eac002a9e102f033fefe4cf"
+  "credibility": "b5cfcfb2b7e06cb604dfc66a5497d5ae544abc74a6180081d9ef4b9b640206ec",
+  "exposure": "cf38a291149bcd4dce52faeaaddbb403b663200964004fa36fcfb548323e8123",
+  "known": "f906e31e9f6cc61374461ab44829b03bae93140351e1aee35011fe4efbb57ac8",
+  "plan": "656bec7eb525e126d1c6940a20b3eaed2c97e4389cd10b8d37197136bd6c6d1d",
+  "random": "c33e450c52784783605e2d09ac0e92250a6c9d0440a312668c82ec5e59f95a09",
+  "surprise": "83ac667c93f121ea1f02b5b25ae14cbc145c36bf5a7f6495f498cba217b2ee36",
+  "verdict": "90c1f615f7cc69d54b1dd012184fd6f19d3268a7ec876c0f28c22e819b54a088"
  },
  "labels": {
   "result": "derived; fleet and process times synthetic"
  },
- "plan_hash": "536e469447ae2d0e69bcc5b48b14452be3e373c45b9d5cb341f667904a9a241f",
+ "plan_hash": "73b05237fd73f2a234e3c212647314ccdc1faf956eadd16adabe8c22a05aab65",
  "release": "R1.1",
  "result": {
   "alarms_on_the_drive": [
@@ -30,7 +30,7 @@
     "what": "LS-03"
    },
    {
-    "action": "Restriction level 1 for the place or weather of the finding at once; Clause 7 and the template of cl08_measures",
+    "action": "Restriction level 1 for the place or weather of the finding at once; stage 3 and the template of s4_measures",
     "hour": 960.0,
     "kind": "single find",
     "spi": "SPI-01",
@@ -38,7 +38,7 @@
     "what": "bulky_object in LS-02"
    },
    {
-    "action": "Restriction level 1 for the place or weather of the finding at once; Clause 7 and the template of cl08_measures",
+    "action": "Restriction level 1 for the place or weather of the finding at once; stage 3 and the template of s4_measures",
     "hour": 3408.0,
     "kind": "single find",
     "spi": "SPI-01",
@@ -46,7 +46,7 @@
     "what": "bulky_object in LS-01"
    },
    {
-    "action": "Restriction level 1 for the place or weather of the finding at once; Clause 7 and the template of cl08_measures",
+    "action": "Restriction level 1 for the place or weather of the finding at once; stage 3 and the template of s4_measures",
     "hour": 4032.0,
     "kind": "single find",
     "spi": "SPI-01",
@@ -54,7 +54,7 @@
     "what": "glare_on_wet_road in LS-02"
    },
    {
-    "action": "Restriction level 1 for the place or weather of the finding at once; Clause 7 and the template of cl08_measures",
+    "action": "Restriction level 1 for the place or weather of the finding at once; stage 3 and the template of s4_measures",
     "hour": 4336.0,
     "kind": "single find",
     "spi": "SPI-01",
@@ -62,7 +62,7 @@
     "what": "glare_on_wet_road in LS-01"
    },
    {
-    "action": "Restriction level 1 for the place or weather of the finding at once; Clause 7 and the template of cl08_measures",
+    "action": "Restriction level 1 for the place or weather of the finding at once; stage 3 and the template of s4_measures",
     "hour": 4336.0,
     "kind": "statistical",
     "spi": "SPI-01",
@@ -107,7 +107,7 @@
    },
    "indicators": {
     "SPI-01": {
-     "action": "Restriction level 1 for the place or weather of the finding at once; Clause 7 and the template of cl08_measures",
+     "action": "Restriction level 1 for the place or weather of the finding at once; stage 3 and the template of s4_measures",
      "alpha": 0.0166667,
      "claims": [
       "C-1.6"
@@ -135,7 +135,7 @@
      "rule": "e-process on surprises per encounter against twice the frozen expectation"
     },
     "SPI-03": {
-     "action": "Restriction level 1 for the crossings concerned; Clause 7",
+     "action": "Restriction level 1 for the crossings concerned; stage 3",
      "alpha": 0.0125,
      "claims": [
       "C-1.5.3",

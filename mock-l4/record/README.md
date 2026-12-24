@@ -5,18 +5,18 @@ RX-1 is a fictional robotaxi, its numbers are invented and its rates are 100 tim
 
 | Condition | State | Why |
 |---|---|---|
-| S1 Complete argument | not met | one activity of Clause 13 was only rehearsed by calculation (J-246) |
+| S1 Complete argument | not met | one activity of stage 9 was only rehearsed by calculation (J-246) |
 | S2 True verdicts | not met | the safe release is refused (J-221); three tail models alone do not cover the truth (J-226) |
 | S3 Mistakes are caught | met | exactly at the threshold; three of the five missed ones turn a stop into a release (J-205) |
 | S4 Limits are numbers | not met | the blind spot is predicted, but too few releases follow (J-256) |
 
 R1.2 is `conditional` because of one open named condition, thin combinations (TEST-101, J-221); no check failed. Two doubts stand beside its bound of 0.81 of the limit and did not cause the outcome: 1.03 if the cap on unknown harm is wrong (AS-02), 3.5 if recognition and detection fail together (DF-05, J-268). RX-1 tests one kind of unknown scenario only, unlisted conditions in known scenario types, and world and simulator share the same equations (J-269). What might help: J-223, J-224, J-233. Independent reviews by AI agents changed two marks, several numbers and the headline (J-238, J-267). Entries whose first version was wrong say so: "first written as ..., corrected after review".
 
-- [journal.yaml](journal.yaml): 282 entries in the order of time. `question`, `answer`, `why`, what it would have cost (`cost_if_missed`), what to take care of (`in_a_real_project`). `found_by: nobody until later` means that no planned check saw it.
+- [journal.yaml](journal.yaml): 284 entries in the order of time. `question`, `answer`, `why`, what it would have cost (`cost_if_missed`), what to take care of (`in_a_real_project`). `found_by: nobody until later` means that no planned check saw it.
 - [archive/](archive/): the briefs, reports and reviews as they were written; some passages are shortened, and `<work>/` stands for the folder of the build machine. `T8c-first.md` is the report on planted mistakes before its review; T8b exists only in the version after it. [commits.tsv](commits.tsv) names every commit that an entry cites; they belong to the working history of the build, not to this repository.
-- [REPRODUCE.md](../REPRODUCE.md): how to repeat the calculation exactly, and what a real project needs before each clause. Entries that say what a real project needs name it as a source.
+- [REPRODUCE.md](../REPRODUCE.md): how to repeat the calculation exactly, and what a real project needs before each stage. Entries that say what a real project needs name it as a source.
 
-**Reading.** Filter by `clause` (5 to 13, Annex C, `method` for statistics, `workflow` for how the work was run) and `kind`; follow `links` to see a mistake come back. A source is a path from the repository root or a commit; after `#` stand the ids to look for in that file. Times are commit times or the last change of a report, so a finding can be a little older. `R-07` is a ruling in the [ledger](../LEDGER.md), `COR-1` a correction in [corrections.yaml](../../knowledge/corrections.yaml).
+**Reading.** Filter by `stage` (1 design, 2 hazards, 3 triggers, 4 measures, 5 strategy, 6 known scenarios, 7 unknown scenarios, 8 release, 9 field, `model` for the simulator, `method` for statistics, `workflow` for how the work was run) and `kind`; follow `links` to see a mistake come back. A source is a path from the repository root or a commit; after `#` stand the ids to look for in that file. Times are commit times or the last change of a report, so a finding can be a little older. `R-07` is a ruling in the [ledger](../LEDGER.md), `COR-1` a correction in [corrections.yaml](../../knowledge/corrections.yaml).
 
 **Terms.** Criterion or A: tolerable rate of harm per hour for one group of road users. Known risk: from conditions on the list. Unlisted condition: a triggering condition that nobody had listed; the truth contains three. Find: an unlisted condition met in the drive. Twin: the simulator of the team. Truth: the computed real risk of the invented world, which the process never sees. R1.0, R1.1, R1.2: the three releases. LS-01, LS-02: pedestrian at a crossing in clear view, and hidden. Drive: 800,000 h on the road of the mock. Programme: one complete pass from the plan to the verdict. Verdict: accept, conditional (no limit is shown to be broken, but a bound or a named condition is open) or reject. Power: the share of safe systems that are accepted. Thin combination: listed conditions that occur together in fewer than 30 stored encounters. Parameter factor: the margin for simulator numbers that are estimated from a limited drive.
 
@@ -40,7 +40,7 @@ R1.2 is `conditional` because of one open named condition, thin combinations (TE
 | T9 knowledge | research reports | 113 sources, 57 routes, 23 contradictions | 4 errors in our own documents | independent reader, author |
 | T1, T2 simulator | formulas of the specification | two kernels from two authors | 1 critical, 4 major, 8 minor; left-turn rule | independent reader, author of T2 |
 | T4 statistics | list of bounds | tested module | 3 planted errors (tests found 1), 6 major, 5 minor | independent reader |
-| T6 work products | specification | 12 files for Clauses 5 to 13 | 11 critical, 32 major, 18 minor; then 1, 5, 5; then 3 leftovers | independent reader, a third checker |
+| T6 work products | specification | 12 files for stages 1 to 9 | 11 critical, 32 major, 18 minor; then 1, 5, 5; then 3 leftovers | independent reader, a third checker |
 | T11 clean-up | corrections, public documents | corrected documents | wrong reference values, a withdrawn rule | author, overseer |
 | T3a, T3b world | scenario file, requirements | frozen world, truth, brute-force check | truth wrong by 3.5; one requirement impossible | author |
 | T5 rare events | 9 methods, 10 problems | benchmark | no provable bound beats plain simulation | author |

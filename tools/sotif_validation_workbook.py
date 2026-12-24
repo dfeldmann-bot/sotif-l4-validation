@@ -6,35 +6,36 @@ SOTIF validation workbook: one hazardous event, from acceptance criterion to rel
 What this file does
 -------------------
 It takes one hazardous event (HE) from the hazard analysis of an automated driving system and
-computes the quantitative SOTIF validation chain of ISO 21448:2022 in the form used in the course
-worked example "Robotaxi crosswalk" (course doc 14). The steps follow the clauses of the standard:
-each step names its clause and produces, or records, the related work product. Any number K of
-logical scenarios, any confidence level and any observed failure counts are allowed.
+computes the quantitative validation chain for ISO 21448 (SOTIF) in the form used in the course
+worked example "Robotaxi crosswalk" (course doc 14). The steps follow the nine stages of this
+repository: 1 design, 2 hazards, 3 triggers, 4 measures, 5 strategy, 6 known scenarios, 7 unknown
+scenarios, 8 release, 9 field. Any number K of logical scenarios, any confidence level and any
+observed failure counts are allowed.
 
-    clause          step                                        main formula or content
+    stage           step                                        main formula or content
     --------------  ------------------------------------------  --------------------------------------------
-    Cl. 5 / 6.3     function and hazard identification (record) HB and HE tables, harm-class shares
-    Cl. 6.4         risk evaluation of the selected HE          P(E|HB), P(notC|E), P(S|notC); optional per LS
-    Cl. 6.5         acceptance criterion                        h = events / hours;  A_H = share x margin x h
-    Annex C.2.1     tolerable behaviour rate                    R_HB = A_H / (P_E P_C P_S)
-    Annex C.3       naive validation target (for scale)         tau = ln(1/(1-C)) / R_HB
-    Cl. 7.3         logical scenarios, triggering conditions    TC = region inside one or more LS
-    Cl. 9.3 (a)     joint confidence                            C_b = 1 - (1-C)/m;  L = ln(1/(1-C_b))
-    Cl. 9.3 (b)     exposure per logical scenario (pilot)       lambda_k^U = chi2_{C_b}(2N_k+2) / (2 tau_pilot)
-    Cl. 9.3 (c)     reserve for unknown scenarios (Cl. 11)      b_unk = f R_HB;  B = R_HB - b_unk
-    Cl. 9.3 (d)     budget per logical scenario (safety rule)   default b_k = B lambda_k^U / sum_j lambda_j^U
-    Cl. 9.3 (e)     allowed failure probability, runs           p_k* = b_k / lambda_k^U;  n_k = L w_k / p_k*
-    Cl. 9.3 (f)     simulator credibility (Annex C.1)           delta = mu + k sigma (tolerance bound);  Phi(-z)
-    Cl. 9.4         validation targets (work product)           runs, targeted cases, driving hours
-    Cl. 10          evaluation of known scenarios               every targeted case passes
-    Cl. 11          evaluation of unknown scenarios             upper bound on every term
-    Cl. 12          achievement of the SOTIF, release           sum of bounds <= R_HB, Cl. 10 passed, caps met
+    Stages 1-2a     function and hazard identification (record) HB and HE tables, harm-class shares
+    Stage 2b        risk evaluation of the selected HE          P(E|HB), P(notC|E), P(S|notC); optional per LS
+    Stage 2c        acceptance criterion                        h = events / hours;  A_H = share x margin x h
+    Stage 2d        tolerable behaviour rate                    R_HB = A_H / (P_E P_C P_S)
+    Stage 2e        naive validation target (for scale)         tau = ln(1/(1-C)) / R_HB
+    Stage 3         logical scenarios, triggering conditions    TC = region inside one or more LS
+    Stage 5a        joint confidence                            C_b = 1 - (1-C)/m;  L = ln(1/(1-C_b))
+    Stage 5b        exposure per logical scenario (pilot)       lambda_k^U = chi2_{C_b}(2N_k+2) / (2 tau_pilot)
+    Stage 5c        reserve for unknown scenarios (Stage 7)     b_unk = f R_HB;  B = R_HB - b_unk
+    Stage 5d        budget per logical scenario (safety rule)   default b_k = B lambda_k^U / sum_j lambda_j^U
+    Stage 5e        allowed failure probability, runs           p_k* = b_k / lambda_k^U;  n_k = L w_k / p_k*
+    Stage 5f        simulator credibility                       delta = mu + k sigma (tolerance bound);  Phi(-z)
+    Stage 5g        validation targets (work product)           runs, targeted cases, driving hours
+    Stage 6         known scenarios                             every targeted case passes
+    Stage 7         unknown scenarios                           upper bound on every term
+    Stage 8         release                                     sum of bounds <= R_HB, Stage 6 passed, caps met
     sensitivity     planning aid                                what if LS k had j failures
-    Cl. 13          operation phase                             field count that shows a violation; e-process
-    work products   map to 6.6, 7.5, 9.4, 10.8, 11.4, 12.5, 13.5
+    Stage 9         field                                       field count that shows a violation; e-process
+    results         map to the stages 2, 3, 5, 6, 7, 8 and 9
 
-(a)-(f) are sub-steps of this workbook, not numbered subclauses of the standard. Every step is one
-function (``cl6_3_...``, ``annexC2_1_...``, ``cl9_3d_...``, ...) whose docstring gives what it
+The letters are sub-steps of this workbook. Every step is one
+function (``s2a_...``, ``s2d_...``, ``s5d_...``, ...) whose docstring gives what it
 computes, the formula, parameters with units, returns, assumptions, and sources with a status label
 (see below).
 
@@ -44,8 +45,8 @@ Two design decisions
    operational situation of the hazardous event is the functional scenario; logical scenarios
    describe it with parameter ranges (ego speed, pedestrian speed, light, occlusion, ...); concrete
    scenarios are single parameter values (one simulation run, one targeted case). Triggering
-   conditions (Cl. 7.3) are regions of the parameter space inside the logical scenarios. They steer
-   the targeted cases of Clause 10 and the importance sampling of the simulation runs. They do not
+   conditions (Stage 3) are regions of the parameter space inside the logical scenarios. They steer
+   the targeted cases of Stage 6 and the importance sampling of the simulation runs. They do not
    hold a budget of their own, so an encounter in which several triggering conditions are present
    (a child, at night, on a wet road) is counted once, in its logical scenario.
 2. Test cost is not an input. The budget split decides how much of the tolerable rate each logical
@@ -64,7 +65,7 @@ How to run
     python sotif_validation_workbook.py --inputs my_inputs.json --out-dir results
     python sotif_validation_workbook.py --check              # self-test, exit code 1 on failure
 
-A run prints a clause-by-clause report (formula in words, numbers, sources, notes) and writes
+A run prints a stage-by-stage report (formula in words, numbers, sources, notes) and writes
 ``results_<case_name>.csv`` (one row per quantity: name, symbol, value, unit, step, source) to
 ``--out-dir`` (default: current directory). If pandas and openpyxl are installed, it also writes
 ``results_<case_name>.xlsx`` (sheets "results", "per_logical_scenario", "rule_comparison",
@@ -110,10 +111,9 @@ Each formula's source carries exactly one of these labels:
     checked                 location confirmed in the course verification log
     location not checked    the source is right, but page/section not verified
     derived in this course  a construction of the course, not a published formula
-Input values carry the label "input" and the source text given in the input file. Clause titles of
-ISO 21448:2022 are taken from its table of contents; a claim about the content of a clause whose
-pages are not in the verification log (6.3, 6.4, 7.3, 7.4, 8.3.3, 9.3, 12.4, 13.4 and the
-work-product subclauses) is labelled "location not checked".
+    cited as a whole        a standard, named without a place
+Input values carry the label "input" and the source text given in the input file. ISO 21448 is
+cited as a whole, without places; its label is "cited as a whole".
 
 Notation
 --------
@@ -175,7 +175,7 @@ Notation
 Conventions and limits
 ----------------------
 Rates are per hour of driving in the ODD; probabilities are per encounter. All evidence is assumed
-to come from one frozen software release. By default one harm chain (Cl. 6.4) is used for the whole
+to come from one frozen software release. By default one harm chain (Stage 2b) is used for the whole
 hazardous event, i.e. for all its logical scenarios; optional per-LS chains move the budget and the
 release claim to harm units, and with one common chain the two forms are identical. The workbook
 checks arithmetic and input ranges; it does not check whether the modelling assumptions hold. Each
@@ -183,33 +183,33 @@ step's docstring and markdown cell names the assumption to defend.
 
 Literature map (which source feeds which step)
 ----------------------------------------------
-    source (status)                                          used for                        step
-    Littlewood & Wright 1997 (checked)                       Formula (C.7), zero-failure     Annex C.3, 9.3 (e)
-    Kalra & Paddock 2016, RAND RR-1478 (checked)             naive driving target            Annex C.3
-    Putze et al. 2023, arXiv:2304.10170, IV-B(b) (checked)   full conditioning per LS; sum   6.4, 9.3 (d), 11, 12
+    source (status)                                          used for                        stage
+    Littlewood & Wright 1997 (checked)                       zero-failure formula            2e, 5e
+    Kalra & Paddock 2016, RAND RR-1478 (checked)             naive driving target            2e
+    Putze et al. 2023, arXiv:2304.10170, IV-B(b) (checked)   full conditioning per LS; sum   2b, 5d, 7, 8
                                                              of upper bounds
-    Wang 2022, NHTSA DOT HS 813 219, Table 1-1               P_S from a logistic injury-     6.4 (optional curve)
+    Wang 2022, NHTSA DOT HS 813 219, Table 1-1               P_S from a logistic injury-     2b (optional curve)
       (location not checked)                                 risk curve
-    Kroeger 2025, Next Research 2:100238                     plausibility of the criterion   6.5 (note)
+    Kroeger 2025, Next Research 2:100238                     plausibility of the criterion   2c (note)
       (location not checked)
-    Menzel et al. 2018, arXiv:1801.08598                     functional / logical /          7.3
+    Menzel et al. 2018, arXiv:1801.08598                     functional / logical /          3
       (location not checked)                                 concrete scenarios
-    de Gelder & Op den Camp 2024 (location not checked)      scenario parameterisation       7.3, 9.3 (b)
-    Warg et al. 2020, QRN, Sec. III-B (location not checked) budgets add up                  6.3, 9.3 (c)-(d)
-    Werling et al. 2025, arXiv:2503.20544, Sec. 3.3,         budgets frozen before the       9.3 (d)
+    de Gelder & Op den Camp 2024 (location not checked)      scenario parameterisation       3, 5b
+    Warg et al. 2020, QRN, Sec. III-B (location not checked) budgets add up                  2a, 5c-5d
+    Werling et al. 2025, arXiv:2503.20544, Sec. 3.3,         budgets frozen before the       5d
       Remark 3.7 (location not checked)                      confirmatory campaign
-    Owen 2013, Ch. 9 (checked); Zhao et al. 2017, IEEE       importance sampling             9.3 (e), 11
+    Owen 2013, Ch. 9 (checked); Zhao et al. 2017, IEEE       importance sampling             5e, 7
       T-ITS 18(3) (checked)
-    Feng et al. 2023, Nature 615:620-627; Moss et al. 2023   scenario exploration (search    7.3, 11 (note)
+    Feng et al. 2023, Nature 615:620-627; Moss et al. 2023   scenario exploration (search    3, 7 (note)
       (both checked at abstract level)                       for failures and new scenarios)
-    Patel & Jung 2026, arXiv:2610.35092, Sec. 3.5            independent evidence units;     10, 11
+    Patel & Jung 2026, arXiv:2610.35092, Sec. 3.5            independent evidence units;     6, 7
       (location not checked)                                 evidence per triggering condition
-    Betschinske et al. 2025, arXiv:2506.10363, Sec. VII      no efficiency method fully      11 (note)
+    Betschinske et al. 2025, arXiv:2506.10363, Sec. VII      no efficiency method fully      7 (note)
       (checked)                                              replaces field testing
-    Good 1953 (location not checked); Berend & Kontorovich   missing mass of unseen          11
+    Good 1953 (location not checked); Berend & Kontorovich   missing mass of unseen          7
       2013, Theorem 1 (checked)                              scenarios
-    Garwood 1936, Sec. 4 p. 441 (checked); Porter 2025 (checked) Poisson upper and lower limits  9.3 (b), 11, 13
-    Ramdas, Gruenwald, Vovk & Shafer 2023, Statistical       anytime-valid monitoring,       13
+    Garwood 1936, Sec. 4 p. 441 (checked); Porter 2025 (checked) Poisson upper and lower limits  5b, 7, 9
+    Ramdas, Gruenwald, Vovk & Shafer 2023, Statistical       anytime-valid monitoring,       9
       Science 38(4), arXiv:2210.01948 (checked at abstract   e-process and Ville's
       level); Wald 1945, SPRT (location not checked)         inequality
 
@@ -246,7 +246,7 @@ from scipy.stats import beta, chi2, nct, norm, poisson
 # %% [markdown]
 # ## Mock inputs: robotaxi crosswalk example
 #
-# Hazard analysis (Cl. 6.3): six hazardous behaviours of an urban robotaxi at vehicle level (no
+# Hazard analysis (Stage 2a): six hazardous behaviours of an urban robotaxi at vehicle level (no
 # situation named), and four hazardous events of HB-1 "does not yield", each with its own harm class.
 # The chain follows HE-1.1, a pedestrian about to cross at a zebra crossing (harm class "pedestrian
 # injury"). Three logical scenarios are derived from that event (clear view, emerging from behind a
@@ -271,7 +271,7 @@ MOCK_INPUTS_ROBOTAXI: dict[str, Any] = {
     "function": "Urban robotaxi (SAE Level 4), roads up to 50 km/h, day and night, dry and wet.",
     "hazardous_behaviours": [
         {
-            "_note": "Cl. 6.3. Vehicle level: no situation named. ISO 21448 6.5 sets acceptance criteria "
+            "_note": "Stage 2a. Vehicle level: no situation named. ISO 21448 sets acceptance criteria "
                      "per hazardous behaviour.",
             "id": "HB-1",
             "description": "Does not yield: no or too little deceleration although another road user has "
@@ -286,7 +286,7 @@ MOCK_INPUTS_ROBOTAXI: dict[str, Any] = {
     "hazardous_events": [
         {
             "_units": (
-                "Cl. 6.3. One hazardous behaviour (hb_id) in one operational situation. severity and "
+                "Stage 2a. One hazardous behaviour (hb_id) in one operational situation. severity and "
                 "controllability: rating text from the HARA. share_of_harm_class_budget: fraction of the "
                 "harm-class budget given to this event [-]; per harm class the shares of all hazardous "
                 "events (of all hazardous behaviours) must sum to at most 1."
@@ -330,7 +330,7 @@ MOCK_INPUTS_ROBOTAXI: dict[str, Any] = {
     "selected_hazardous_event": "HE-1.1",
     "benchmark": {
         "_units": (
-            "Cl. 6.5. harm_class: must equal the harm class of the selected hazardous event; events: human "
+            "Stage 2c. harm_class: must equal the harm class of the selected hazardous event; events: human "
             "harm events over the benchmark exposure [count]; exposure_hours: human driving hours in a "
             "comparable ODD [h]. Alternative to exposure_hours (give exactly one of the two): miles [mi] "
             "with average_speed_mph [mi/h], then exposure = miles / speed. source_note: where the data come "
@@ -348,7 +348,7 @@ MOCK_INPUTS_ROBOTAXI: dict[str, Any] = {
     },
     "criterion": {
         "_units": (
-            "Cl. 6.5. margin_factor: robotaxi harm rate / human harm rate [-] (0.1 = ten times better); "
+            "Stage 2c. margin_factor: robotaxi harm rate / human harm rate [-] (0.1 = ten times better); "
             "round_A_H_to: round A_H to the nearest multiple of this [1/h], null = no rounding. The share "
             "of the harm-class budget comes from the selected hazardous event."
         ),
@@ -357,7 +357,7 @@ MOCK_INPUTS_ROBOTAXI: dict[str, Any] = {
     },
     "chain": {
         "_units": (
-            "Cl. 6.4, for the selected hazardous event. P_E = P(E | HB), P_C = P(not C | E), "
+            "Stage 2b, for the selected hazardous event. P_E = P(E | HB), P_C = P(not C | E), "
             "P_S = P(S | not C); all [-], in (0, 1]"
         ),
         "P_E": 0.5,
@@ -387,7 +387,7 @@ MOCK_INPUTS_ROBOTAXI: dict[str, Any] = {
     },
     "budget": {
         "_units": (
-            "reserve_fraction: share of R_HB kept for unknown scenarios (Cl. 11) [-], in [0, 1); "
+            "reserve_fraction: share of R_HB kept for unknown scenarios (Stage 7) [-], in [0, 1); "
             "allocation_rule: 'equal_protection' (default: same allowed failure probability per encounter "
             "in every logical scenario), 'proportional_to_human' (needs human_share), 'equal_split' "
             "(for comparison only) or 'fixed' (needs fixed_share)"
@@ -405,7 +405,7 @@ MOCK_INPUTS_ROBOTAXI: dict[str, Any] = {
         ),
         "p_new": 1e-4,
         "p_new_rationale": (
-            "Functional restriction (Cl. 8.3.3): any unclassified object within 3 m of a crosswalk caps the "
+            "Functional restriction (Stage 4): any unclassified object within 3 m of a crosswalk caps the "
             "speed at 10 km/h; the fallback is tested on its own."
         ),
         "G_unknown": None,
@@ -420,9 +420,9 @@ MOCK_INPUTS_ROBOTAXI: dict[str, Any] = {
     "triggering_conditions": [
         {
             "_units": (
-                "Cl. 7.3. A triggering condition is a region of the parameter space inside one or more "
+                "Stage 3. A triggering condition is a region of the parameter space inside one or more "
                 "logical scenarios: logical_scenarios = list of LS ids, or \"all\". It holds no budget; it "
-                "steers the targeted cases (Cl. 10) and the importance sampling (Annex C.5)."
+                "steers the targeted cases (Stage 6) and the importance sampling."
             ),
             "id": "TC-1",
             "description": "Occlusion by a stationary vehicle (parked car, van, bus)",
@@ -466,7 +466,7 @@ MOCK_INPUTS_ROBOTAXI: dict[str, Any] = {
                 "exists (default: none, no credit for importance sampling); "
                 "human_share s_k: share of this harm that human drivers cause in this LS [-], all LS sum to 1, null = not known; human_cap_behaviour_rate h_k: human-level "
                 "rate of the behaviour in this LS [1/h], null = no cap; targeted_cases, targeted_failures: "
-                "Clause 10 cases built from the triggering conditions and how many failed [count]; "
+                "Stage 6 cases built from the triggering conditions and how many failed [count]; "
                 "failures j_k: failures in the confirmatory simulation runs [count]; runs_executed: runs "
                 "actually executed, null = the planned n_k; fixed_share: only for allocation_rule 'fixed', "
                 "all LS sum to 1. Optional per-LS harm chain (Putze et al. 2023): P_E, P_C, P_S [-] in (0, 1], "
@@ -561,7 +561,7 @@ MOCK_INPUTS_ROBOTAXI: dict[str, Any] = {
     ],
     "simulator": {
         "_units": (
-            "Annex C.1. m_pairs: paired sim/real runs [count]; mu_hat, sigma_hat: mean and standard "
+            "Stage 5f. m_pairs: paired sim/real runs [count]; mu_hat, sigma_hat: mean and standard "
             "deviation of e = y_sim - y_real [m], where y is the distance between robotaxi and pedestrian "
             "when the pedestrian reaches the conflict zone; z_mode: 'fixed' or 'auto'; z_fixed [-]; "
             "z_auto_fraction f [-]: auto mode picks z with Phi(-z) = f * min_k p_k*"
@@ -575,7 +575,7 @@ MOCK_INPUTS_ROBOTAXI: dict[str, Any] = {
     },
     "operation": {
         "_units": (
-            "Cl. 13. fleet_hours_per_year: planned fleet driving per year of operation [h/yr] "
+            "Stage 9. fleet_hours_per_year: planned fleet driving per year of operation [h/yr] "
             "(100 cars x 20 h x 365 days); alt_factor a [-], > 1: the e-process tests R_HB against the "
             "alternative a x R_HB, null = 2; hb_detection_rule: how a hazardous behaviour is counted in the "
             "field (text)"
@@ -584,7 +584,7 @@ MOCK_INPUTS_ROBOTAXI: dict[str, Any] = {
         "alt_factor": 2,
         "hb_detection_rule": (
             "HB-1 is counted when the robotaxi enters the conflict zone of a crossing above 10 km/h while a "
-            "pedestrian with right of way is less than 2 s from it (on-board monitoring, Cl. 13.3)."
+            "pedestrian with right of way is less than 2 s from it (on-board monitoring, Stage 9)."
         ),
     },
 }
@@ -616,7 +616,7 @@ COST_NOT_AN_INPUT = (
 # Keys of the previous version of the workbook and what replaced them (used in error messages).
 _RENAMED_KEYS: dict[str, str] = {
     "situation_types": "was renamed to 'logical_scenarios' (the budget is allocated per logical scenario)",
-    "hazardous_behaviour": "was replaced by the list 'hazardous_behaviours' (Cl. 6.3 record)",
+    "hazardous_behaviour": "was replaced by the list 'hazardous_behaviours' (Stage 2a record)",
     "operational_situation": "is now a field of each entry of 'hazardous_events'",
     "hazardous_event": "was replaced by the list 'hazardous_events' and 'selected_hazardous_event'",
     "share_of_harm_budget": "moved to hazardous_events[].share_of_harm_class_budget",
@@ -626,7 +626,7 @@ _RENAMED_KEYS: dict[str, str] = {
     "speed_source": "was replaced by 'source_note' (give exposure_hours directly, or miles with average_speed_mph)",
 }
 
-# Plausibility reference for Cl. 6.5: Kroeger (2025), "How safe should automated vehicles be?", Next Research
+# Plausibility reference for Stage 2c: Kroeger (2025), "How safe should automated vehicles be?", Next Research
 # 2:100238, proposes about these vehicle-level targets for automated vehicles [location not checked].
 KROEGER_FATALITIES_PER_H = 3e-9
 KROEGER_FATAL_OR_SERIOUS_PER_H = 4e-8
@@ -714,7 +714,7 @@ class Unknown:
     p_new: float                       # failure probability per unknown-scenario encounter [-], argued
     N1: int                            # scenario kinds seen exactly once in discovery data [count]
     N_discovery: Optional[int] = None  # encounters classified in discovery data [count]; None = unknown
-    p_new_rationale: str = ""          # the design rule that argues p_new (e.g. a Cl. 8.3.3 restriction)
+    p_new_rationale: str = ""          # the design rule that argues p_new (e.g. a Stage 4 restriction)
     G_unknown: Optional[float] = None  # harm chain for unknown scenarios [-]; None = the HE's common chain
 
 
@@ -747,7 +747,7 @@ class LogicalScenario:
     N_pilot: int                                       # encounters counted in pilot driving [count]
     N_conf: int                                        # encounters counted in confirmatory driving [count]
     importance_factor: float                           # w_k: weight limit used in the run count [-]
-    targeted_cases: int                                # Clause 10 cases from the triggering conditions [count]
+    targeted_cases: int                                # Stage 6 cases from the triggering conditions [count]
     targeted_failures: int = 0                         # targeted cases that failed [count]
     defensive_share: float = 1.0                       # share of the real density in the sampling density [-]
     importance_factor_argument: Optional[str] = None   # why w_k < 1 holds in every failure region
@@ -988,7 +988,7 @@ def inputs_from_dict(raw: Mapping[str, Any]) -> WorkbookInputs:
                       "driving", "budget", "unknown", "triggering_conditions", "logical_scenarios",
                       "simulator", "operation"}, "inputs")
 
-    # Cl. 5 / 6.3: function, hazardous behaviours, hazardous events
+    # Stages 1-2a: function, hazardous behaviours, hazardous events
     function = _str(raw, "function", "inputs")
     hbs: list[HazardousBehaviour] = []
     for i, d in enumerate(_list(raw, "hazardous_behaviours")):
@@ -1032,7 +1032,7 @@ def inputs_from_dict(raw: Mapping[str, Any]) -> WorkbookInputs:
         raise InputError(f"hazardous event {sel.id}: share_of_harm_class_budget = 0, so the selected event has "
                          "no budget; select another event or give it a share")
 
-    # Cl. 6.5: benchmark and criterion
+    # Stage 2c: benchmark and criterion
     b = _section(raw, "benchmark")
     _check_keys(b, {"harm_class", "events", "exposure_hours", "miles", "average_speed_mph", "source_note",
                     "synthetic"}, "benchmark")
@@ -1062,7 +1062,7 @@ def inputs_from_dict(raw: Mapping[str, Any]) -> WorkbookInputs:
         round_A_H_to=_num(c, "round_A_H_to", "criterion", lo=0, lo_open=True, optional=True),
     )
 
-    # Cl. 6.4: harm chain
+    # Stage 2b: harm chain
     ch = _section(raw, "chain")
     _check_keys(ch, {"P_E", "P_C", "P_S"}, "chain")
     chain = HarmChain(
@@ -1178,7 +1178,7 @@ def inputs_from_dict(raw: Mapping[str, Any]) -> WorkbookInputs:
         raise InputError("budget.allocation_rule = 'fixed' needs logical_scenarios[].fixed_share")
     ls_ids = [s.id for s in scen]
 
-    # Cl. 7.3: triggering conditions, regions inside the logical scenarios
+    # Stage 3: triggering conditions, regions inside the logical scenarios
     tcs: list[TriggeringCondition] = []
     for i, d in enumerate(_list(raw, "triggering_conditions", allow_empty=True)):
         where = f"triggering_conditions[{i}]"
@@ -1256,10 +1256,10 @@ def write_mock_inputs(path: str | Path) -> Path:
 # N events in tau hours is chi2_{C_b}(2N + 2) / (2 tau) (Garwood 1936). The same quantile, halved, is
 # the j-failure factor F(j) = chi2_{C_b}(2j + 2) / 2, which for j = 0 equals L = ln(1/(1 - C_b)), the
 # "rule of three" generalised to confidence C_b. Both are one-sided upper bounds, so each is wrong with
-# probability at most 1 - C_b. The operation phase (Cl. 13) also needs the matching one-sided lower
+# probability at most 1 - C_b. The operation phase (Stage 9) also needs the matching one-sided lower
 # bound chi2_{1-C}(2k) / (2T), which shows that a rate is above a limit, and a Poisson likelihood-ratio
 # e-process, which does the same while allowing the data to be looked at continuously. The logistic
-# injury-risk curve is an optional way to set P_S per logical scenario (Cl. 6.4).
+# injury-risk curve is an optional way to set P_S per logical scenario (Stage 2b).
 
 # %%
 def poisson_upper_rate(N: int | np.ndarray, tau: float, conf: float) -> float | np.ndarray:
@@ -1323,18 +1323,18 @@ def failure_factor(j: int | np.ndarray, conf: float) -> float | np.ndarray:
     F(j)/n is the Poisson upper bound on a per-trial failure probability after j failures in n
     trials. It is at least as large as the exact binomial (Clopper-Pearson) bound, so it is
     conservative; the self-test checks this numerically.
-    Source  ISO 21448:2022 C.3, Formula (C.7), p. 137 for j = 0 [checked]; Garwood 1936 for
+    Source  zero failures: ISO 21448; Garwood 1936 for
             j > 0 [location not checked].
     """
     return chi2.ppf(conf, 2 * np.asarray(j) + 2) / 2.0
 
 # %% [markdown]
-# ## Cl. 5 / 6.3 · Function and hazard identification (record)
+# ## Stages 1-2a · Function and hazard identification (record)
 #
-# The chain starts from the hazard analysis. Clause 5 specifies the intended functionality and the
-# ODD; 6.3 identifies the hazardous behaviours at vehicle level (no situation named) and combines each
+# The chain starts from the hazard analysis. Stage 1 says what the function does and in
+# which ODD; stage 2 names the hazardous behaviours at vehicle level (no situation named) and combines each
 # with operational situations into hazardous events, each with a harm class and severity and
-# controllability ratings. ISO 21448 6.5 sets acceptance criteria per hazardous behaviour, and several
+# controllability ratings. Every hazardous behaviour has its own acceptance criterion, and several
 # hazardous events (of several behaviours) lead to the same harm class, so each hazardous event receives
 # a share of its harm-class budget. This step records the tables and checks that, per harm class, the
 # listed shares do not exceed 1. A sum below 1 is a warning, not an error: the rest of the budget belongs
@@ -1352,8 +1352,8 @@ class HazardIdentificationResult:
     warnings: list[str]
 
 
-def cl6_3_hazard_identification(inputs: WorkbookInputs) -> HazardIdentificationResult:
-    """Cl. 5 / 6.3: record the function, the hazardous behaviours and the hazardous events.
+def s2a_hazard_identification(inputs: WorkbookInputs) -> HazardIdentificationResult:
+    """Stages 1-2a: record the function, the hazardous behaviours and the hazardous events.
 
     Computes   No new number; records and checks the hazard analysis the chain starts from.
     Formula    S_c = sum of share_of_harm_class_budget over the listed hazardous events of harm class c.
@@ -1367,9 +1367,7 @@ def cl6_3_hazard_identification(inputs: WorkbookInputs) -> HazardIdentificationR
     Assumptions Hazardous behaviours are described at vehicle level without a situation; each hazardous
                event is one behaviour in one operational situation; hazardous events of other behaviours
                leading to the same harm class (analysed elsewhere) together use at most 1 - S_c.
-    Sources    ISO 21448:2022 5.2 (specification of the functionality) [location not checked];
-               6.3 (hazard identification) [location not checked]; acceptance criteria per hazardous
-               behaviour: 6.5, pp. 30-31 [checked] and C.2.1, p. 126 [checked]; budgets must add up:
+    Sources    ISO 21448 (function, hazards, criteria per behaviour); budgets must add up:
                Warg et al. 2020, Quantitative Risk Norm, Sec. III-B [location not checked].
     """
     sums = harm_class_share_sums(inputs.hazardous_events)
@@ -1386,21 +1384,21 @@ def cl6_3_hazard_identification(inputs: WorkbookInputs) -> HazardIdentificationR
     return HazardIdentificationResult(inputs.selected_he, inputs.selected_hb, sums, count, without, warnings)
 
 # %% [markdown]
-# ## Cl. 6.4 · Risk evaluation: the harm chain of the selected hazardous event
+# ## Stage 2b · Risk evaluation: the harm chain of the selected hazardous event
 #
 # Whether one occurrence of the behaviour turns into harm depends on the world: a pedestrian must be in
 # the path (exposure), must fail to avoid the collision (controllability) and the collision must injure
 # (severity). In the hazard analysis these are ratings (S2-S3, controllability "low"); for the
 # quantitative chain they become three probabilities. Assumption to defend: the probabilities are
 # consistent with the ratings, and the product treats the links as independent of how the behaviour
-# happened (ISO 21448 C.2.1 Note 5); strictly each factor is conditional on everything before it.
+# happened (ISO 21448); strictly each factor is conditional on everything before it.
 #
 # Option (full conditioning, Putze et al. 2023, Sec. IV-B(b)): a logical scenario may override P_E, P_C
 # or P_S, e.g. a robotaxi turning in at 10-30 km/h injures less often than one approaching at 50 km/h.
 # P_S may also come from a logistic injury-risk curve at a representative impact speed (Wang 2022). The
 # curve must fit the harm class: Wang 2022 gives occupant curves by delta-V, so a pedestrian harm class
 # needs a pedestrian impact-speed curve. With overrides, each logical scenario has its own G_k =
-# P_E,k P_C,k P_S,k, and the budget (9.3 (d)) and the release claim (Cl. 12) are kept in harm units.
+# P_E,k P_C,k P_S,k, and the budget (5d) and the release claim (Stage 8) are kept in harm units.
 # Unknown scenarios use the common chain unless G_unknown is given. Default: no overrides, G_k = G.
 
 # %%
@@ -1419,9 +1417,9 @@ class RiskEvaluationResult:
     per_ls: bool            # True if any LS chain differs from the common chain
 
 
-def cl6_4_risk_evaluation(chain: HarmChain, scenarios: Sequence[LogicalScenario] = (),
+def s2b_risk_evaluation(chain: HarmChain, scenarios: Sequence[LogicalScenario] = (),
                           G_unknown: Optional[float] = None) -> RiskEvaluationResult:
-    """Cl. 6.4: the harm chain of the selected hazardous event, and optionally of each logical scenario.
+    """Stage 2b: the harm chain of the selected hazardous event, and optionally of each logical scenario.
 
     Computes   G = P_chain, the probability that one occurrence of the HB in this hazardous event leads to the
                harm of its harm class; G_k per logical scenario; G_unk for unknown scenarios.
@@ -1436,9 +1434,7 @@ def cl6_4_risk_evaluation(chain: HarmChain, scenarios: Sequence[LogicalScenario]
                and must be consistent with them; each factor is conditioned on the whole history (HB, E,
                not C). Without overrides one chain holds for all logical scenarios of the event. Unknown
                scenarios: the common chain by default; the largest G_k is the conservative choice.
-    Sources    ISO 21448:2022 6.4 (risk evaluation) [location not checked]; C.2.1, Formulas (C.1)-(C.2)
-               and the meaning of P_C|E and P_S|C, pp. 126-127 [checked]; C.2.1 Notes 4-5, p. 127
-               (consistency with the ISO 26262 HARA; independence simplification) [checked];
+    Sources    ISO 21448 (the chain from behaviour to harm);
                full conditioning: Putze et al. 2023, arXiv:2304.10170, Sec. IV-B(b) [checked]; injury-risk
                curves: Wang 2022, NHTSA DOT HS 813 219, Table 1-1 [location not checked].
     """
@@ -1455,7 +1451,7 @@ def cl6_4_risk_evaluation(chain: HarmChain, scenarios: Sequence[LogicalScenario]
     return RiskEvaluationResult(chain.P_E, chain.P_C, chain.P_S, G, pe, pc, ps, ps_from, G_k, G_unk, per_ls)
 
 # %% [markdown]
-# ## Cl. 6.5 · Acceptance criterion
+# ## Stage 2c · Acceptance criterion
 #
 # Positive risk balance: the system should cause this harm less often than human drivers in the same
 # ODD, by a margin factor. The human benchmark is a plain input: harm events of the harm class of the
@@ -1481,8 +1477,8 @@ class CriterionResult:
     rounding_increased: bool  # True if rounding made A_H larger (less strict)
 
 
-def cl6_5_acceptance_criterion(bench: Benchmark, crit: Criterion, share: float) -> CriterionResult:
-    """Cl. 6.5: human benchmark rate and acceptable harm rate attributed to the selected hazardous event.
+def s2c_acceptance_criterion(bench: Benchmark, crit: Criterion, share: float) -> CriterionResult:
+    """Stage 2c: human benchmark rate and acceptable harm rate attributed to the selected hazardous event.
 
     Computes   h, the rate at which human drivers cause this harm class in the ODD per hour, and A_H.
     Formula    h = events / exposure_hours   (or events / miles * v_avg if the benchmark is in miles)
@@ -1495,9 +1491,7 @@ def cl6_5_acceptance_criterion(bench: Benchmark, crit: Criterion, share: float) 
                rounding_increased).
     Assumptions Benchmark matched to the ODD and to the harm class; shares of all HEs of this harm class sum
                to <= 1; the margin is justified. In the mock the benchmark is synthetic.
-    Sources    Acceptance criterion: ISO 21448:2022 3.1, p. 2 [checked]; acceptance criteria per hazardous
-               behaviour with positive risk balance among the rationales: 6.5, pp. 30-31 [checked];
-               A_H derived with a safety margin: C.2.1, p. 126 [checked]. Benchmark: input (synthetic in
+    Sources    Acceptance criterion: ISO 21448. Benchmark: input (synthetic in
                the mock). Plausibility: Kroeger 2025, Next Research 2:100238 [location not checked].
     Raises     InputError if rounding gives A_H = 0.
     """
@@ -1513,9 +1507,9 @@ def cl6_5_acceptance_criterion(bench: Benchmark, crit: Criterion, share: float) 
     return CriterionResult(h_per_mile, h, share, crit.margin_factor, raw, a_h, a_h > raw * (1 + 1e-12))
 
 # %% [markdown]
-# ## Annex C.2.1 · Tolerable behaviour rate
+# ## Stage 2d · Tolerable behaviour rate
 #
-# The software only controls whether the behaviour happens; the harm chain of Cl. 6.4 decides how often
+# The software only controls whether the behaviour happens; the harm chain of Stage 2b decides how often
 # it turns into harm. Dividing A_H by the chain probability gives R_HB, the rate at which the behaviour
 # itself may occur in this hazardous event. R_HB is the quantity all validation targets are derived from.
 
@@ -1526,27 +1520,27 @@ class ToleranceResult:
     R_HB: float     # tolerable rate of the hazardous behaviour in this HE [1/h]
 
 
-def annexC2_1_tolerable_rate(A_H: float, P_chain: float) -> ToleranceResult:
-    """Annex C.2.1: tolerable rate of the hazardous behaviour.
+def s2d_tolerable_rate(A_H: float, P_chain: float) -> ToleranceResult:
+    """Stage 2d: tolerable rate of the hazardous behaviour.
 
     Computes   R_HB, the rate at which the HB may occur so that its harm in this HE stays below A_H.
     Formula    R_HB = A_H / (P(E|HB) * P(not C|E) * P(S|not C)) = A_H / P_chain
-    Parameters A_H [1/h] (Cl. 6.5); P_chain [-] (Cl. 6.4).
+    Parameters A_H [1/h] (Stage 2c); P_chain [-] (Stage 2b).
     Returns    ToleranceResult(P_chain [-], R_HB [1/h]).
-    Assumptions As Cl. 6.4: each factor conditioned on the whole history; one chain for the whole HE.
-    Sources    ISO 21448:2022 C.2.1, Formulas (C.1)-(C.2), pp. 126-127 [checked];
+    Assumptions As Stage 2b: each factor conditioned on the whole history; one chain for the whole HE.
+    Sources    ISO 21448;
                conditioning caveat: Putze et al. 2023, arXiv:2304.10170, Sec. IV-B(b) [checked].
     """
     return ToleranceResult(P_chain=P_chain, R_HB=A_H / P_chain)
 
 # %% [markdown]
-# ## Annex C.3 · Naive validation target (for scale)
+# ## Stage 2e · Naive validation target (for scale)
 #
 # The simplest validation target is to drive until the behaviour has not been seen for long enough.
 # With zero events in tau hours, the rate is below R_HB at confidence C if tau = ln(1/(1-C)) / R_HB.
 # Converted to fleet time, this shows why validation by driving alone is impractical: one event resets
 # the clock and every software release needs new evidence. Assumption: events form a homogeneous
-# Poisson process on one frozen release. The result is for scale only; Clause 12 does not use it.
+# Poisson process on one frozen release. The result is for scale only; Stage 8 does not use it.
 
 # %%
 @dataclass(frozen=True)
@@ -1560,9 +1554,9 @@ class NaiveTargetResult:
     conf_fleet_days: float
 
 
-def annexC3_naive_target(R_HB: float, C: float, fleet: Fleet, driving: Driving,
+def s2e_naive_target(R_HB: float, C: float, fleet: Fleet, driving: Driving,
                          days_per_year: float = 365.25) -> NaiveTargetResult:
-    """Annex C.3: zero-failure driving target for the behaviour as a whole.
+    """Stage 2e: zero-failure driving target for the behaviour as a whole.
 
     Computes   Hours of driving with zero HB needed to show rate <= R_HB at confidence C.
     Formula    tau_naive = ln(1/(1 - C)) / R_HB;  days = tau_naive / (cars * hours_per_day_per_car);
@@ -1572,7 +1566,7 @@ def annexC3_naive_target(R_HB: float, C: float, fleet: Fleet, driving: Driving,
     Returns    NaiveTargetResult with tau [h], fleet days and years; for comparison also the planned
                pilot and confirmatory driving in fleet days.
     Assumptions Homogeneous Poisson process, one release, zero events observed.
-    Sources    ISO 21448:2022 C.3, Formula (C.7), p. 137 [checked], taken from Littlewood & Wright
+    Sources    ISO 21448, taken from Littlewood & Wright
                1997, IEEE TSE 23(11):673-683 [checked]; Kalra & Paddock 2016, RAND RR-1478, Eq. 2 [checked].
     """
     L1 = math.log(1.0 / (1.0 - C))
@@ -1583,17 +1577,17 @@ def annexC3_naive_target(R_HB: float, C: float, fleet: Fleet, driving: Driving,
                              driving.pilot_hours / per_day, driving.confirmatory_hours / per_day)
 
 # %% [markdown]
-# ## Cl. 7.3 · Logical scenarios and triggering conditions (record)
+# ## Stage 3 · Logical scenarios and triggering conditions (record)
 #
 # The operational situation of the selected hazardous event is the functional scenario. Logical
 # scenarios describe it with parameter ranges (Menzel et al. 2018); concrete scenarios are single
 # parameter values. The logical scenarios must be mutually exclusive and collectively exhaustive (MECE)
 # for the encounters of the hazardous event: each encounter belongs to exactly one of them. Triggering
-# conditions (7.3) are regions of the parameter space inside one or more logical scenarios, e.g. "low
+# conditions are regions of the parameter space inside one or more logical scenarios, e.g. "low
 # light" inside all three, "occlusion by a stationary vehicle" defining LS-2. They are used for targeted
-# cases (Clause 10) and to bias the importance sampling of the simulation runs (Annex C.5); they are not
-# budget holders. 7.4 (acceptability of the system's response to the triggering conditions) is estimated
-# by the Clause 10 targeted cases and, statistically, by the failure bounds of Clause 11.
+# cases (stage 6) and to bias the importance sampling of the simulation runs; they are not budget
+# holders. Whether the system copes with a condition is judged by the targeted cases of stage 6 and,
+# statistically, by the failure bounds of stage 7.
 
 # %%
 @dataclass(frozen=True)
@@ -1603,8 +1597,8 @@ class TriggeringConditionResult:
     ls_without_tc: list[str]      # LS ids that contain no triggering condition
 
 
-def cl7_3_triggering_conditions(inputs: WorkbookInputs) -> TriggeringConditionResult:
-    """Cl. 7.3: record the triggering conditions as regions inside the logical scenarios.
+def s3_triggering_conditions(inputs: WorkbookInputs) -> TriggeringConditionResult:
+    """Stage 3: record the triggering conditions as regions inside the logical scenarios.
 
     Computes   The TC x LS incidence matrix and the TCs of each LS.
     Formula    M[i, k] = True if triggering condition i is a region inside logical scenario k.
@@ -1612,12 +1606,10 @@ def cl7_3_triggering_conditions(inputs: WorkbookInputs) -> TriggeringConditionRe
                inputs.logical_scenarios (id, name, parameter ranges).
     Returns    TriggeringConditionResult.
     Assumptions The logical scenarios are MECE for the encounters of the hazardous event; the triggering
-               conditions known so far are listed (unknown ones are the subject of Clause 11).
-    Sources    ISO 21448:2022 7.3 (analysis of potential functional insufficiencies and triggering
-               conditions) [location not checked]; 7.4 (acceptability of the response) [location not
-               checked]; functional, logical and concrete scenarios: Menzel, Bagschik & Maurer 2018, IEEE IV,
+               conditions known so far are listed (unknown ones are the subject of Stage 7).
+    Sources    ISO 21448 (triggering conditions); functional, logical and concrete scenarios: Menzel, Bagschik & Maurer 2018, IEEE IV,
                arXiv:1801.08598 [location not checked]; parameter distributions and importance sampling:
-               ISO 21448:2022 C.5, pp. 146-151 [checked].
+               ISO 21448.
     """
     ids = inputs.ls_ids
     tcs = inputs.triggering_conditions
@@ -1630,10 +1622,10 @@ def cl7_3_triggering_conditions(inputs: WorkbookInputs) -> TriggeringConditionRe
     return TriggeringConditionResult(M, per_ls, without)
 
 # %% [markdown]
-# ## Cl. 9.3 (a) · Joint confidence for m simultaneous bounds
+# ## Stage 5a · Joint confidence for m simultaneous bounds
 #
-# Clause 9 defines the verification and validation strategy, including the validation targets. The
-# release claim of Clause 12 adds up m upper bounds: by default K exposure bounds, K failure bounds, one
+# Stage 5 defines the verification and validation strategy, including the validation targets. The
+# release claim of Stage 8 adds up m upper bounds: by default K exposure bounds, K failure bounds, one
 # bound for unknown scenarios and one for the simulator spread (m = 2K + 2). Each bound can be wrong with
 # a small probability; by the Bonferroni (union) bound, all m hold together with probability at least C if
 # each is computed at C_b = 1 - (1 - C)/m. This needs no independence between the bounds. The price is
@@ -1651,10 +1643,10 @@ class JointConfidenceResult:
     F_table: list[tuple[int, float]]              # (j, F(j)) at C_b
 
 
-def cl9_3a_joint_confidence(C: float, K: int, m_override: Optional[int] = None,
+def s5a_joint_confidence(C: float, K: int, m_override: Optional[int] = None,
                             m_grid: Sequence[int] = (1, 2, 4, 6, 8, 10, 16, 20, 32, 64),
                             j_grid: Sequence[int] = (0, 1, 2, 3, 5)) -> JointConfidenceResult:
-    """Cl. 9.3 (a): per-bound confidence and zero-failure factor.
+    """Stage 5a: per-bound confidence and zero-failure factor.
 
     Computes   m, C_b and L; a table of L for several m; a table of the j-failure factor F(j).
     Formula    m = 2K + 2 (or override);  C_b = 1 - (1 - C)/m;  L = ln(1/(1 - C_b));
@@ -1663,11 +1655,9 @@ def cl9_3a_joint_confidence(C: float, K: int, m_override: Optional[int] = None,
     Returns    JointConfidenceResult.
     Assumptions m includes every bound in the final sum. An override smaller than 2K + 2 breaks the
                joint-confidence claim unless some bounds are not used; the report warns.
-    Sources    V&V strategy includes validation targets: ISO 21448:2022 9.1 a)-b), p. 42 [checked];
-               9.3 (specification of integration and testing) [location not checked]. Joint confidence via
-               Bonferroni: ISO 21448:2022 C.6.3.2 Example 1, p. 156 [checked]; Dunn 1961, JASA 56:52-64
-               [location not checked]. L as zero-failure factor: ISO 21448:2022 C.3, Formula (C.7),
-               p. 137 [checked].
+    Sources    V&V strategy includes validation targets: ISO 21448. Joint confidence via
+               Bonferroni: ISO 21448; Dunn 1961, JASA 56:52-64
+               [location not checked]. L as zero-failure factor: ISO 21448.
     """
     m_default = 2 * K + 2
     m = m_default if m_override is None else int(m_override)
@@ -1679,7 +1669,7 @@ def cl9_3a_joint_confidence(C: float, K: int, m_override: Optional[int] = None,
     return JointConfidenceResult(m, m_default, C_b, L, L_table, F_table)
 
 # %% [markdown]
-# ## Cl. 9.3 (b) · Exposure per logical scenario (pilot driving)
+# ## Stage 5b · Exposure per logical scenario (pilot driving)
 #
 # The behaviour rate of the hazardous event is a sum over logical scenarios, R = sum_k lambda_k p_k: how
 # often the vehicle meets LS k per hour (a property of the world) times the probability that it fails in
@@ -1698,8 +1688,8 @@ class ExposureResult:
     lambda_U: np.ndarray  # upper bound at C_b [1/h]
 
 
-def cl9_3b_exposure_bounds(N: Sequence[int], tau: float, C_b: float) -> ExposureResult:
-    """Cl. 9.3 (b): upper bounds on the encounter rate of each logical scenario.
+def s5b_exposure_bounds(N: Sequence[int], tau: float, C_b: float) -> ExposureResult:
+    """Stage 5b: upper bounds on the encounter rate of each logical scenario.
 
     Computes   lambda_k^U for k = 1..K from counted encounters.
     Formula    lambda_k^U = chi2_{C_b}(2 N_k + 2) / (2 tau)
@@ -1707,20 +1697,20 @@ def cl9_3b_exposure_bounds(N: Sequence[int], tau: float, C_b: float) -> Exposure
     Returns    ExposureResult(N, tau, point estimate N/tau [1/h], lambda_U [1/h]).
     Assumptions Encounters of each LS form a homogeneous Poisson process; MECE logical scenarios; driving
                representative of the ODD. Pilot bounds are for planning only and are not among the m
-               bounds of the release claim; computing them at C_b keeps the plan consistent with Cl. 11.
+               bounds of the release claim; computing them at C_b keeps the plan consistent with Stage 7.
     Sources    Garwood 1936, Biometrika 28:437-442, Sec. 4, p. 441 [checked]; stated explicitly in Porter 2025, arXiv:2509.02852, Sec. 5 Eq. 34 and Sec. 6.1 Eq. 38 [checked]; per-bound confidence:
-               ISO 21448:2022 C.6.3.2 Example 1, p. 156 [checked].
+               ISO 21448.
     """
     N_arr = np.asarray(N, dtype=int)
     return ExposureResult(N_arr, tau, N_arr / tau, np.asarray(poisson_upper_rate(N_arr, tau, C_b), float))
 
 # %% [markdown]
-# ## Cl. 9.3 (c) · Reserve for unknown scenarios, and the budget for the logical scenarios
+# ## Stage 5c · Reserve for unknown scenarios, and the budget for the logical scenarios
 #
 # Scenarios missing from the list of logical scenarios can still cause the behaviour (the unknown
-# hazardous scenarios of ISO 21448 4.2.2, evaluated in Clause 11), so part of R_HB is kept as a reserve
+# hazardous scenarios of ISO 21448, evaluated in Stage 7), so part of R_HB is kept as a reserve
 # before the rest is split. The budgets must add up: sum_k b_k + b_unk = R_HB. The 10 % reserve is a
-# choice; Clause 11 checks it against the discovery evidence. Assumption to defend: the reserve is large
+# choice; Stage 7 checks it against the discovery evidence. Assumption to defend: the reserve is large
 # enough for what the discovery data allow.
 
 # %%
@@ -1732,16 +1722,15 @@ class ReserveResult:
     A_prime: float       # harm budget for the K logical scenarios, (1 - f) * A_H [1/h]
 
 
-def cl9_3c_reserve_for_unknown(R_HB: float, A_H: float, reserve_fraction: float) -> ReserveResult:
-    """Cl. 9.3 (c): reserve for unknown scenarios (Cl. 11) and budget for the logical scenarios.
+def s5c_reserve_for_unknown(R_HB: float, A_H: float, reserve_fraction: float) -> ReserveResult:
+    """Stage 5c: reserve for unknown scenarios (Stage 7) and budget for the logical scenarios.
 
     Computes   b_unk and B in behaviour units, and the same split in harm units.
     Formula    b_unk = f * R_HB;  B = R_HB - b_unk;  reserve_harm = f * A_H;  A' = (1 - f) * A_H (= G * B)
     Parameters R_HB [1/h]; A_H [1/h]; reserve_fraction f [-] in [0, 1).
     Returns    ReserveResult(b_unk, B, reserve_harm, A_prime) [1/h].
     Assumptions The reserve covers unknown scenarios; budgets add up to R_HB.
-    Sources    Known/unknown scenario areas: ISO 21448:2022 4.2.2, pp. 12-14 [checked]; residual risk of
-               unknown scenarios with sufficient confidence: 11.1, p. 50 [checked]; budgets must add up:
+    Sources    Known and unknown scenarios: ISO 21448; budgets must add up:
                Warg et al. 2020, Quantitative Risk Norm, Sec. III-B [location not checked]; the 10 % value
                is a choice [derived in this course].
     """
@@ -1750,7 +1739,7 @@ def cl9_3c_reserve_for_unknown(R_HB: float, A_H: float, reserve_fraction: float)
                          A_prime=(1.0 - reserve_fraction) * A_H)
 
 # %% [markdown]
-# ## Cl. 9.3 (d) · Budget per logical scenario by a safety rule
+# ## Stage 5d · Budget per logical scenario by a safety rule
 #
 # The harm budget A' = (1 - f) A_H is split into harm budgets a_k, one per logical scenario, and each is
 # turned into a behaviour budget b_k = a_k / G_k. With one common chain G this is simply a split of B:
@@ -1882,7 +1871,7 @@ def allocate_with_caps(B: float, weights: np.ndarray, caps: np.ndarray, max_iter
 def apply_budget_rule(rule: str, A_prime: float, L: float, lambda_U: np.ndarray,
                       scenarios: Sequence[LogicalScenario], caps: np.ndarray, G_k: np.ndarray,
                       G: float) -> Optional[RuleOutcome]:
-    """One budget rule in harm units, the human-cap step and the Cl. 9.3 (e) targets; None if not applicable."""
+    """One budget rule in harm units, the human-cap step and the Stage 5e targets; None if not applicable."""
     v = rule_weights(rule, lambda_U, scenarios)
     if v is None:
         return None
@@ -1894,13 +1883,13 @@ def apply_budget_rule(rule: str, A_prime: float, L: float, lambda_U: np.ndarray,
     if abs(ua) <= 1e-12 * A_prime:
         ua = 0.0  # rounding noise, not unallocated budget
     return RuleOutcome(rule, v, a, b, a / A_prime, clamped, passes, ua, ua / G,
-                       cl9_3e_failure_targets(b, lambda_U, w, L, G_k))
+                       s5e_failure_targets(b, lambda_U, w, L, G_k))
 
 
-def cl9_3d_budget_per_logical_scenario(A_prime: float, B: float, L: float, lambda_U: np.ndarray,
+def s5d_budget_per_logical_scenario(A_prime: float, B: float, L: float, lambda_U: np.ndarray,
                                        scenarios: Sequence[LogicalScenario], rule: str, G_k: np.ndarray,
                                        G: float) -> AllocationResult:
-    """Cl. 9.3 (d): budget per logical scenario by a safety rule, with human caps; all rules compared.
+    """Stage 5d: budget per logical scenario by a safety rule, with human caps; all rules compared.
 
     Computes   Harm budgets a_k and behaviour budgets b_k for the chosen rule, then the human-cap step; the
                same for every applicable rule, for the comparison table.
@@ -1911,9 +1900,9 @@ def cl9_3d_budget_per_logical_scenario(A_prime: float, B: float, L: float, lambd
                fixed:                 a_k = A' * fixed_share_k
                cap step:              a_k = min(h_k G_k, theta * v_k), sum_k a_k = A'  (see allocate_with_caps)
                With one common chain G: A' = G B and b_k = B * v_k / sum_j v_j, the R_HB formulation.
-    Parameters A_prime [1/h]; B [1/h]; L [-]; lambda_U [1/h] (pilot bounds, 9.3 (b)); scenarios (human_share
+    Parameters A_prime [1/h]; B [1/h]; L [-]; lambda_U [1/h] (pilot bounds, 5b); scenarios (human_share
                s_k [-], human_cap_behaviour_rate h_k [1/h], fixed_share [-], importance_factor w_k [-]);
-               rule; G_k [-] and G [-] (Cl. 6.4).
+               rule; G_k [-] and G [-] (Stage 2b).
     Returns    AllocationResult (rule used, caps, outcome, comparison of all rules).
     Assumptions The rule is chosen and the split frozen before confirmatory data exist; shares move only
                between campaigns, with fresh evidence. Test cost plays no part: the split decides how much
@@ -1922,7 +1911,7 @@ def cl9_3d_budget_per_logical_scenario(A_prime: float, B: float, L: float, lambd
                arXiv:2304.10170, Sec. IV-B(b) [checked]; budgets add up: Warg et al. 2020, QRN, Sec. III-B [location not checked]; budgets frozen
                before the confirmatory campaign: Werling et al. 2025, arXiv:2503.20544, Sec. 3.3, Remark 3.7
                [location not checked]; more than one validation target can be needed for one acceptance
-               criterion: ISO 21448:2022 3.33 Note 3, p. 10 [checked]. Proportional-to-human rule, equal
+               criterion: ISO 21448. Proportional-to-human rule, equal
                split and caps [derived in this course].
     """
     caps = np.array([np.inf if s.human_cap_behaviour_rate is None else s.human_cap_behaviour_rate
@@ -1935,7 +1924,7 @@ def cl9_3d_budget_per_logical_scenario(A_prime: float, B: float, L: float, lambd
     return AllocationResult(rule, B, A_prime, caps, G_k, used, comparison)
 
 # %% [markdown]
-# ## Cl. 9.3 (e) · Allowed failure probability and simulation runs per logical scenario
+# ## Stage 5e · Allowed failure probability and simulation runs per logical scenario
 #
 # A budget b_k fixes the allowed failure probability per encounter, p_k* = b_k / lambda_k^U, and with it
 # the number of simulation runs that must pass with zero failures, n_k = L w_k / p_k*. The runs sample the
@@ -1944,32 +1933,32 @@ def cl9_3d_budget_per_logical_scenario(A_prime: float, B: float, L: float, lambd
 # bound the failure probability under q, and p/q <= 1/a everywhere, so w_k = 1/a: importance sampling gets
 # no credit, and with a < 1 it needs more runs than plain Monte Carlo (a = 1, w_k = 1). A lower limit is
 # accepted only with a written argument that p/q <= w_k in every failure region, including regions that no
-# pilot run found. Each run must be an independent concrete scenario (see Cl. 11).
+# pilot run found. Each run must be an independent concrete scenario (see Stage 7).
 #
 # Corrected 2026-12-22 (COR-4): earlier versions took w_k < 1 from a pilot and named a defensive mixture as
 # the way to ensure it. A pilot cannot show this, and a defensive share a only gives w <= 1/a. The example
 # therefore needs 10x to 100x more runs than before (171 million instead of 9.1 million).
 
 # %%
-def cl9_3e_failure_targets(b: np.ndarray, lambda_U: np.ndarray, w: np.ndarray, L: float,
+def s5e_failure_targets(b: np.ndarray, lambda_U: np.ndarray, w: np.ndarray, L: float,
                            G_k: np.ndarray) -> TargetsResult:
-    """Cl. 9.3 (e): allowed failure probability per encounter and zero-failure simulation runs per LS.
+    """Stage 5e: allowed failure probability per encounter and zero-failure simulation runs per LS.
 
     Computes   p_k*, 1/p_k*, the harm probability per encounter p_k* G_k, n_k (exact and rounded up), their
                total, and the protection ratio.
     Formula    p_k* = b_k / lambda_k^U
                n_k  = L * w_k / p_k* = L * w_k * lambda_k^U / b_k
                protection ratio = max_k (p_k* G_k) / min_k (p_k* G_k)   (= max p* / min p* with one chain)
-    Parameters b [1/h] (9.3 (d)); lambda_U [1/h] (9.3 (b)); w = importance factors w_k [-]; L [-] (9.3 (a));
-               G_k [-] (Cl. 6.4).
+    Parameters b [1/h] (5d); lambda_U [1/h] (5b); w = importance factors w_k [-]; L [-] (5a);
+               G_k [-] (Stage 2b).
     Returns    TargetsResult.
     Assumptions Zero failures are planned. p_k = E_q[f w] <= w_k P_q(f = 1) needs w = p/q <= w_k
                everywhere in the failure region of LS k: w_k = 1/a for a defensive share a, lower only with
                a separate argument. Run counts are planning values;
-               Clause 11 uses them exactly unless runs_executed is given.
+               Stage 7 uses them exactly unless runs_executed is given.
     Sources    Allowed failure probability p* = b / lambda^U [derived in this course]. Zero-failure bound:
-               ISO 21448:2022 C.3, Formula (C.7), p. 137 [checked]. Importance sampling over parameter
-               distributions: ISO 21448:2022 C.5, pp. 146-151 [checked]; Owen 2013, Monte Carlo theory,
+               ISO 21448. Importance sampling over parameter
+               distributions: ISO 21448; Owen 2013, Monte Carlo theory,
                methods and examples, Ch. 9 [checked]; Zhao et al. 2017, IEEE T-ITS 18(3):595-607 [checked];
                using a weight limit inside the zero-failure bound [derived in this course].
     """
@@ -1981,14 +1970,14 @@ def cl9_3e_failure_targets(b: np.ndarray, lambda_U: np.ndarray, w: np.ndarray, L
                          n_total=float(n.sum()), protection_ratio=float(harm.max() / harm.min()))
 
 # %% [markdown]
-# ## Cl. 9.3 (f) / Annex C.1 · Simulator credibility
+# ## Stage 5f · Simulator credibility
 #
-# ISO 21448 C.1 makes simulation accuracy part of the safety argument. A simulated pass is only evidence
+# ISO 21448 makes simulation accuracy part of the safety argument. A simulated pass is only evidence
 # if the simulator is close enough to reality. Paired runs (same scenario on the proving ground and in
 # simulation) give the error e = y_sim - y_real. A simulated run counts as a pass only if it clears the
 # critical value by delta = mu_hat + k sigma_hat, the one-sided tolerance bound for a Gaussian error: with
 # confidence C_b, P(e > delta) <= Phi(-z). A real failure can hide behind a simulated pass only if e
-# exceeds delta, so Phi(-z) is added to every failure bound in Clause 11. Choose z so that Phi(-z) is small
+# exceeds delta, so Phi(-z) is added to every failure bound in Stage 7. Choose z so that Phi(-z) is small
 # against the smallest p_k* (auto mode: Phi(-z) = f min_k p_k*). Assumption to defend: this is the weakest
 # link, since nobody can check a Gaussian tail at 6 sigma with 180 pairs; place pairs near the pass/fail
 # boundary and check the error per logical scenario.
@@ -2014,8 +2003,8 @@ class SimulatorResult:
     p_miss_over_min_p_star: float  # Phi(-z) / min_k p_k* for the z used [-]
 
 
-def annexC1_simulator_credibility(sim: Simulator, C_b: float, p_star: np.ndarray) -> SimulatorResult:
-    """Cl. 9.3 (f) / Annex C.1: pass margin for the simulator error and miss probability.
+def s5f_simulator_credibility(sim: Simulator, C_b: float, p_star: np.ndarray) -> SimulatorResult:
+    """Stage 5f: pass margin for the simulator error and miss probability.
 
     Computes   z (fixed or automatic), the tolerance factor k, delta and Phi(-z); both z options are reported.
     Formula    k       = nct.ppf(C_b, m - 1, z sqrt(m)) / sqrt(m)      (noncentral t, m = m_pairs)
@@ -2023,13 +2012,13 @@ def annexC1_simulator_credibility(sim: Simulator, C_b: float, p_star: np.ndarray
                Phi(-z) = norm.sf(z)
                auto:   z = norm.isf(f * min_k p_k*), i.e. Phi(-z) = f * min_k p_k*
     Parameters sim.m_pairs [count]; sim.mu_hat [m]; sim.sigma_hat [m]; sim.z_mode; sim.z_fixed [-];
-               sim.z_auto_fraction f [-]; C_b [-]; p_star [-] from 9.3 (e).
+               sim.z_auto_fraction f [-]; C_b [-]; p_star [-] from 5e.
     Returns    SimulatorResult.
     Assumptions Errors e are independent, Gaussian, with the same mu and sigma in every logical scenario
                and near the pass/fail boundary. mu and sigma are both estimated from the pairs; the
                tolerance factor covers both. A negative mu_hat (pessimistic simulator) reduces delta and
                should be checked for plausibility.
-    Sources    Simulation accuracy is part of the safety argument: ISO 21448:2022 C.1, p. 125 [checked].
+    Sources    Simulation accuracy is part of the safety argument: ISO 21448.
                One-sided normal tolerance bound via the noncentral t distribution and adding Phi(-z) to the
                failure bound [derived in this course].
     """
@@ -2051,10 +2040,10 @@ def annexC1_simulator_credibility(sim: Simulator, C_b: float, p_star: np.ndarray
     )
 
 # %% [markdown]
-# ## Cl. 9.4 · Validation targets (work product)
+# ## Stage 5g · Validation targets (work product)
 #
-# ISO 21448 3.33 Note 3 allows, and here requires, more than one validation target for one acceptance
-# criterion. The work product of Clause 9 lists them all: the tolerable rate R_HB the release claim is
+# ISO 21448 allows, and here requires, more than one validation target for one acceptance
+# criterion. The work product of Stage 5 lists them all: the tolerable rate R_HB the release claim is
 # judged against, the zero-failure simulation runs per logical scenario, the targeted cases per logical
 # scenario, the confirmatory and discovery driving hours, and the simulator evidence (paired runs and the
 # pass margin delta).
@@ -2066,51 +2055,49 @@ class ValidationTarget:
     what: str      # what has to be shown
     value: float
     unit: str
-    evaluated_in: str  # clause that evaluates it
+    evaluated_in: str  # stage that evaluates it
 
 
-def cl9_4_validation_targets(inputs: WorkbookInputs, R_HB: float, targets: TargetsResult, sim: SimulatorResult,
+def s5g_validation_targets(inputs: WorkbookInputs, R_HB: float, targets: TargetsResult, sim: SimulatorResult,
                              fleet_hours_per_day: float) -> list[ValidationTarget]:
-    """Cl. 9.4: the list of validation targets that together argue the acceptance criterion.
+    """Stage 5g: the list of validation targets that together argue the acceptance criterion.
 
-    Computes   Nothing new; collects the targets of 9.3 (a)-(f) into one work product.
-    Returns    list of ValidationTarget (id, what, value, unit, clause that evaluates it).
-    Sources    Validation target, more than one can be needed: ISO 21448:2022 3.33 Note 3, p. 10 [checked];
-               V&V strategy includes validation targets: 9.1 a)-b), p. 42 [checked]; 9.4 (work products)
-               [location not checked]; one validation target per logical scenario [choice of this course].
+    Computes   Nothing new; collects the targets of 5a-5f into one work product.
+    Returns    list of ValidationTarget (id, what, value, unit, stage that evaluates it).
+    Sources    Validation target, more than one can be needed: ISO 21448; one validation target per logical scenario [choice of this course].
     """
     he = inputs.selected_he
     out = [ValidationTarget("VT-R", f"sum of upper bounds on the rate of {he.hb_id} in {he.id} stays below R_HB "
-                            "(with per-LS chains: harm below A_H)", R_HB, "1/h", "Cl. 12")]
+                            "(with per-LS chains: harm below A_H)", R_HB, "1/h", "Stage 8")]
     for k, s in enumerate(inputs.logical_scenarios):
         out.append(ValidationTarget(
             f"VT-runs-{s.id}", f"simulation runs in {s.id} without failure (weight limit "
             f"w = {s.importance_factor:g}; p* = 1 in {targets.one_in[k]:,.0f})", float(targets.n_ceil[k]), "runs",
-            "Cl. 11"))
+            "Stage 7"))
     for s in inputs.logical_scenarios:
         out.append(ValidationTarget(f"VT-cases-{s.id}", f"targeted cases in {s.id} from the triggering "
-                                    "conditions, all must pass", float(s.targeted_cases), "cases", "Cl. 10"))
+                                    "conditions, all must pass", float(s.targeted_cases), "cases", "Stage 6"))
     d = inputs.driving
     out.append(ValidationTarget("VT-conf", "confirmatory driving on the frozen release (exposure bounds; "
                                 f"{d.confirmatory_hours / fleet_hours_per_day:.3g} fleet days)",
-                                d.confirmatory_hours, "h", "Cl. 11"))
+                                d.confirmatory_hours, "h", "Stage 7"))
     out.append(ValidationTarget("VT-disc", "discovery driving searched for scenarios outside the logical "
                                 f"scenarios ({d.discovery_hours / fleet_hours_per_day:.3g} fleet days)",
-                                d.discovery_hours, "h", "Cl. 11"))
+                                d.discovery_hours, "h", "Stage 7"))
     out.append(ValidationTarget("VT-pairs", "paired simulation/real runs for the simulator error model",
-                                float(inputs.simulator.m_pairs), "pairs", "Annex C.1"))
+                                float(inputs.simulator.m_pairs), "pairs", "Stage 5f"))
     out.append(ValidationTarget("VT-delta", f"pass margin: a simulated run passes only if it clears the critical "
-                                f"value by delta (z = {sim.z:.4g})", sim.delta, "m", "Annex C.1"))
+                                f"value by delta (z = {sim.z:.4g})", sim.delta, "m", "Stage 5f"))
     return out
 
 # %% [markdown]
-# ## Cl. 10 · Evaluation of known scenarios
+# ## Stage 6 · Known scenarios
 #
 # Each triggering condition is infused into the logical scenarios it lies in, at the boundary of its
 # region, as a set of targeted cases fixed before testing (for example light x road x pedestrian size x
 # approach speed). The known-scenario evaluation passes only if every targeted case passes. This is
 # verification: it shows that the known triggering conditions are handled, but it gives no failure rate,
-# so it does not enter the sum of Clause 11 and 12. A logical scenario that contains a triggering
+# so it does not enter the sum of stages 7 and 8. A logical scenario that contains a triggering
 # condition but has no targeted case leaves the evaluation incomplete, which counts as not passed.
 #
 # Evidence units (Patel & Jung 2026, Sec. 3.5): a targeted case counts only as an independent concrete
@@ -2130,21 +2117,19 @@ class KnownScenarioResult:
     passed: bool
 
 
-def cl10_known_scenarios(inputs: WorkbookInputs, tcs: TriggeringConditionResult) -> KnownScenarioResult:
-    """Cl. 10: evaluation of known scenarios by targeted cases.
+def s6_known_scenarios(inputs: WorkbookInputs, tcs: TriggeringConditionResult) -> KnownScenarioResult:
+    """Stage 6: known scenarios by targeted cases.
 
     Computes   Per LS: targeted cases run and failed, pass/fail; overall pass/fail.
     Formula    pass_k = (targeted_failures_k == 0) and (targeted_cases_k > 0 if LS k contains a TC)
                pass   = all_k pass_k
-    Parameters inputs.logical_scenarios (targeted_cases, targeted_failures [count]); tcs (Cl. 7.3).
+    Parameters inputs.logical_scenarios (targeted_cases, targeted_failures [count]); tcs (Stage 3).
     Returns    KnownScenarioResult.
     Assumptions The targeted cases are built from the triggering conditions and fixed before testing; each
                case is an independent concrete scenario, and each triggering condition is tested itself
                rather than inferred from another. Verification only: passing gives no failure rate and does
-               not enter the Clause 12 sum.
-    Sources    ISO 21448:2022 10.7, pp. 49-50 (evaluation of the residual risk due to known hazardous
-               scenarios) [checked]; 7.4 (acceptability of the response to the triggering conditions)
-               [location not checked]; behavioural pass/fail criteria next to the statistical ones
+               not enter the Stage 8 sum.
+    Sources    ISO 21448 (known scenarios); behavioural pass/fail criteria next to the statistical ones
                [derived in this course]; independent evidence units and
                evidence per triggering condition: Patel & Jung 2026, arXiv:2610.35092, Sec. 3.5
                [location not checked].
@@ -2159,14 +2144,13 @@ def cl10_known_scenarios(inputs: WorkbookInputs, tcs: TriggeringConditionResult)
                                bool(passed_k.all()))
 
 # %% [markdown]
-# ## Cl. 11 · Evaluation of unknown scenarios
+# ## Stage 7 · Unknown scenarios
 #
 # Failures inside the logical scenarios that no triggering condition predicted, and scenarios outside
-# the logical scenarios, are the unknown hazardous scenarios of ISO 21448 4.2.2. Clause 11 evaluates them
+# the logical scenarios, are the unknown hazardous scenarios of ISO 21448. Stage 7 evaluates them
 # statistically with fresh data on the frozen release: exposure bounds from the confirmatory driving,
 # failure bounds from the simulation runs sampled over each logical scenario (with j_k observed failures),
-# and a term for scenarios outside the logical scenarios from the discovery driving (11.3 Table 11 lists
-# fleet tests and random scenario simulation among the methods). Every term is an upper bound at C_b; with
+# and a term for scenarios outside the logical scenarios from the discovery driving. Every term is an upper bound at C_b; with
 # per-LS chains each term is also multiplied by its G_k to give a harm term.
 #
 # Three points from the literature apply here. The runs count only as independent concrete scenarios
@@ -2192,9 +2176,9 @@ class UnknownScenarioResult:
     bk_epsilon: Optional[float]    # (1+sqrt 2) sqrt(ln(2/(1-C_b)) / N), information only
 
 
-def cl11_unknown_scenarios(inputs: WorkbookInputs, C_b: float, n_planned: np.ndarray, p_miss: float,
+def s7_unknown_scenarios(inputs: WorkbookInputs, C_b: float, n_planned: np.ndarray, p_miss: float,
                            G_k: np.ndarray, G_unk: float) -> UnknownScenarioResult:
-    """Cl. 11: upper bounds on every term of the behaviour rate from fresh data on the frozen release.
+    """Stage 7: upper bounds on every term of the behaviour rate from fresh data on the frozen release.
 
     Computes   Confirmatory exposure bounds, failure bounds per LS, the unknown-scenario term, and the same
                terms in harm units.
@@ -2208,8 +2192,8 @@ def cl11_unknown_scenarios(inputs: WorkbookInputs, C_b: float, n_planned: np.nda
                McDiarmid for N1 / N itself), are reported for information only. Corrected 2026-12-22 (COR-1):
                eps was sqrt(ln(1/(1 - C_b)) / N), which leaves out the variation of N1 / N.
     Parameters inputs (N_conf, j_k, w_k, runs_executed, tau_conf, tau_disc, N1, N_discovery, p_new);
-               C_b [-]; n_planned [runs] (9.3 (e), exact, not rounded); p_miss = Phi(-z) [-] (Annex C.1);
-               G_k [-], G_unk [-] (Cl. 6.4).
+               C_b [-]; n_planned [runs] (5e, exact, not rounded); p_miss = Phi(-z) [-] (Stage 5f);
+               G_k [-], G_unk [-] (Stage 2b).
     Returns    UnknownScenarioResult.
     Assumptions n_k is the planned, unrounded run count unless runs_executed is given; each run is an
                independent concrete scenario. F(j)/n is the Poisson upper bound on the failure probability
@@ -2217,17 +2201,15 @@ def cl11_unknown_scenarios(inputs: WorkbookInputs, C_b: float, n_planned: np.nda
                scenario appeared: the bound then treats the N1 singletons as encounters with unknown
                scenarios (its point value N1/tau equals the Good-Turing missing mass N1/N times the
                encounter rate N/tau); the proper response is to add a logical scenario and re-plan, and the
-               report says so. p_new is argued from a design rule (e.g. a Cl. 8.3.3 functional
-               restriction), not tested statistically. Unknown scenarios use the chain G_unk (default: the
+               report says so. p_new is argued from a design rule (e.g. a functional
+               restriction, stage 4), not tested statistically. Unknown scenarios use the chain G_unk (default: the
                common chain of the hazardous event).
-    Sources    Unknown scenarios: ISO 21448:2022 11.1, p. 50 [checked]; methods incl. fleet test and random
-               scenario simulation: 11.3, Table 11, p. 51 [checked]. Exposure: Garwood 1936 [location not
-               checked]. Failure bound: Owen 2013 Ch. 9 [checked]; ISO 21448:2022 C.3, Formula (C.7),
-               p. 137 [checked]; w_max inside the bound and adding Phi(-z) [derived in this course].
+    Sources    Unknown scenarios: ISO 21448. Exposure: Garwood 1936 [location not
+               checked]. Failure bound: Owen 2013 Ch. 9 [checked]; ISO 21448;
+               w_max inside the bound and adding Phi(-z) [derived in this course].
                Unknown-scenario term: zero-failure bound as above [checked]; Good 1953, Biometrika
                40:237-264 [location not checked]; Berend & Kontorovich 2013, arXiv:1210.3248, Theorem 1
-               [checked]; the N1 > 0 extension [derived in this course]. 8.3.3 (functional restrictions)
-               [location not checked]. Independent units: Patel & Jung 2026, arXiv:2610.35092, Sec. 3.5
+               [checked]; the N1 > 0 extension [derived in this course]. Independent units: Patel & Jung 2026, arXiv:2610.35092, Sec. 3.5
                [location not checked]. Field testing not replaced: Betschinske et al. 2025,
                arXiv:2506.10363, Sec. VII [checked]. Harm terms per LS: Putze et al. 2023, Sec. IV-B(b)
                [checked].
@@ -2252,17 +2234,16 @@ def cl11_unknown_scenarios(inputs: WorkbookInputs, C_b: float, n_planned: np.nda
                                  unknown_term, unknown_term * G_unk, gt, eps)
 
 # %% [markdown]
-# ## Cl. 12 · Evaluation of the achievement of the SOTIF and recommendation for release
+# ## Stage 8 · Release
 #
 # The release claim is that the sum of all upper bounds on the harm rate is at most A_H:
 # sum_k lambda_k^U p_k^U G_k + lambda_new^U p_new G_unk <= A_H. With one common chain G this is the same
 # as the sum of the behaviour bounds being at most R_HB = A_H / G, the form used in the course. By
-# Cl. 9.3 (a) the claim holds at joint confidence C. Release is recommended (12.4) only if, in addition,
-# every Clause 10 targeted case passed and no term is above its human cap, so a good total cannot hide a
+# Stage 5a the claim holds at joint confidence C. Release is recommended only if, in addition,
+# every Stage 6 targeted case passed and no term is above its human cap, so a good total cannot hide a
 # logical scenario that is worse than human drivers. Each term is also shown against its budget b_k: the
 # total decides, the per-budget view shows where the margin sits. If release is not recommended, the way
-# back is Clause 8 (functional modifications, e.g. 8.3.3 functional restrictions such as a lower speed
-# near crossings) and a new frozen campaign on the new release. Assumption to defend: the plan was frozen
+# back is stage 4 (measures, e.g. a lower speed near crossings) and a new frozen campaign on the new release. Assumption to defend: the plan was frozen
 # before the data, all evidence is from one release, runs are independent concrete scenarios, and p_new
 # is argued by a tested design rule.
 
@@ -2280,33 +2261,32 @@ class AchievementResult:
     unknown_over_reserve: float     # unknown harm / reserve harm [-] (inf if no reserve)
     caps_met: np.ndarray            # term_k <= h_k (True where no cap)
     caps_all_met: bool
-    known_passed: bool              # Clause 10
+    known_passed: bool              # Stage 6
     recommended: bool               # all three conditions
     reasons: list[str]
 
 
-def cl12_achievement(unk: UnknownScenarioResult, known: KnownScenarioResult, alloc: AllocationResult,
+def s8_achievement(unk: UnknownScenarioResult, known: KnownScenarioResult, alloc: AllocationResult,
                      reserve: ReserveResult, R_HB: float, A_H: float, ls_ids: Sequence[str],
                      per_ls_chain: bool = False) -> AchievementResult:
-    """Cl. 12: evaluation of the achievement of the SOTIF and the recommendation for release.
+    """Stage 8: is the criterion met, and is release recommended?.
 
     Computes   Totals of the upper bounds (behaviour and harm units), the criterion ratio, each term against
                its budget and human cap, and the recommendation with its reasons.
     Formula    total      = sum_k lambda_k^U,conf p_k^U + lambda_new^U p_new
                harm total = sum_k lambda_k^U,conf p_k^U G_k + lambda_new^U p_new G_unk
                criterion met iff harm total <= A_H  (with one common chain: iff total <= R_HB)
-               recommended  iff  criterion met  and  every Clause 10 targeted case passed
+               recommended  iff  criterion met  and  every Stage 6 targeted case passed
                                  and  term_k <= h_k for every k
-    Parameters unk (Cl. 11); known (Cl. 10); alloc (budgets b_k, caps h_k); reserve (b_unk, reserve_harm);
+    Parameters unk (Stage 7); known (Stage 6); alloc (budgets b_k, caps h_k); reserve (b_unk, reserve_harm);
                R_HB [1/h]; A_H [1/h]; ls_ids; per_ls_chain (True if the LS chains differ).
     Returns    AchievementResult.
-    Assumptions As Cl. 11; the joint confidence C holds for the sum (m bounds at C_b each; the G_k are fixed
+    Assumptions As Stage 7; the joint confidence C holds for the sum (m bounds at C_b each; the G_k are fixed
                numbers, not estimated bounds).
-    Sources    Coverage of known scenarios and argument for unknown ones: ISO 21448:2022 12.3 c), p. 54
-               [checked]; 12.4 (recommendation for SOTIF release) [location not checked]; residual risk
-               with sufficient confidence: 11.1, p. 50 [checked]; sum of upper bounds and full conditioning:
+    Sources    Coverage of known scenarios and argument for unknown ones: ISO 21448;
+               sum of upper bounds and full conditioning:
                Putze et al. 2023, arXiv:2304.10170, Sec. IV-B(b), Eq. (2) [checked]; joint confidence:
-               C.6.3.2 Example 1, p. 156 [checked]; human caps [derived in this course].
+               ISO 21448; human caps [derived in this course].
     """
     total = float(unk.terms.sum()) + unk.unknown_term
     harm_total = float(unk.harm_terms.sum()) + unk.unknown_harm
@@ -2327,7 +2307,7 @@ def cl12_achievement(unk: UnknownScenarioResult, known: KnownScenarioResult, all
                  f"{harm_total:.4e} /h vs A_H = {A_H:.4e} /h)")
     reasons = [
         first,
-        f"{'met' if known.passed else 'NOT met'}: Clause 10, {known.total_cases - known.total_failures} of "
+        f"{'met' if known.passed else 'NOT met'}: Stage 6, {known.total_cases - known.total_failures} of "
         f"{known.total_cases} targeted cases passed"
         + (f"; no targeted cases for {', '.join(known.missing_cases)} although triggering conditions lie there"
            if known.missing_cases else ""),
@@ -2343,10 +2323,10 @@ def cl12_achievement(unk: UnknownScenarioResult, known: KnownScenarioResult, all
 # The plan assumes zero failures in the simulation runs. With j failures in LS k, its failure bound grows
 # by F(j)/L (1.41 for j = 1 at C_b = 0.99375), with everything else frozen. The table shows, per logical
 # scenario, the total with one failure and the smallest j that would fail the statistical part of
-# Clause 12 (harm total > A_H, i.e. total > R_HB with one chain, or a term above its cap). Use it while
+# Stage 8 (harm total > A_H, i.e. total > R_HB with one chain, or a term above its cap). Use it while
 # planning, to see where the margin is thin. After the campaign it must not be used to add runs until the
 # bound fits: the stopping rule would then depend on the result. A real failure means analyse, fix
-# (Clause 8), and run a new frozen campaign on the new release.
+# (Stage 4), and run a new frozen campaign on the new release.
 
 # %%
 @dataclass(frozen=True)
@@ -2359,17 +2339,17 @@ class SensitivityRow:
     smallest_failing_j: Optional[int]  # None if not reached within j_max
 
 # %% [markdown]
-# ## Cl. 13 · Operation phase
+# ## Stage 9 · Field
 #
-# ISO 21448 13.1 asks for the field monitoring process to be defined before release. In operation the
+# ISO 21448 asks for the field monitoring process to be defined before release. In operation the
 # fleet drives T hours per year; at the limit R_HB it would show R_HB x T hazardous behaviours per year
 # (0.365 in the mock). One year of driving cannot confirm the criterion (its zero-event upper bound is
 # about eight times R_HB), but it can show that the criterion is violated: if the one-sided lower
 # confidence bound lambda_L = chi2_{1-C}(2k) / (2T) for k observed behaviours exceeds R_HB, the data are
-# unlikely under any rate at or below R_HB, and the SOTIF issue process of 13.4 is triggered. The step
+# unlikely under any rate at or below R_HB, and the issue process is triggered. The step
 # reports the smallest such k per year, its false-alarm probability at R_HB and the detection
 # probability at higher true rates. Any field hazardous behaviour that cannot be attributed to a listed
-# triggering condition counts against the reserve for unknown scenarios and triggers 13.4 by itself.
+# triggering condition counts against the reserve for unknown scenarios and triggers the issue process by itself.
 #
 # The fixed one-year rule is valid for one look at the end of the year. Field data are watched
 # continuously, and looking repeatedly with a fixed-sample rule inflates the false-alarm probability.
@@ -2388,7 +2368,7 @@ class OperationResult:
     T: float                                        # fleet hours per year [h/yr]
     C: float                                        # confidence of the monitoring test [-]
     expected_at_limit: float                        # R_HB * T [1/yr]
-    expected_at_bound: float                        # Clause 12 total * T [1/yr]
+    expected_at_bound: float                        # Stage 8 total * T [1/yr]
     k_min: int                                      # smallest yearly count with lambda_L > R_HB
     lambda_L_k_min: float                           # [1/h]
     false_alarm_k_min: float                        # P(X >= k_min | R_HB T) [-]
@@ -2418,12 +2398,12 @@ def eprocess_alarm_count(R_HB: float, hours: float, a: float, C: float) -> int:
     return k
 
 
-def cl13_operation_monitoring(R_HB: float, total: float, C: float, T: float, alt_factor: float = 2.0,
+def s9_operation_monitoring(R_HB: float, total: float, C: float, T: float, alt_factor: float = 2.0,
                               multiples: Sequence[float] = (1, 2, 5, 10),
                               years: Sequence[float] = (0.5, 1, 2, 5)) -> OperationResult:
-    """Cl. 13: field monitoring thresholds, fixed one-year rule and anytime-valid e-process.
+    """Stage 9: field monitoring thresholds, fixed one-year rule and anytime-valid e-process.
 
-    Computes   Expected hazardous behaviours per year at R_HB and at the Clause 12 bound; the smallest yearly
+    Computes   Expected hazardous behaviours per year at R_HB and at the Stage 8 bound; the smallest yearly
                count k_min whose lower confidence bound exceeds R_HB; false-alarm and detection probabilities;
                the zero-event upper bound after one year; the e-process alarm count after several periods.
     Formula    E[X] = R * T
@@ -2432,16 +2412,14 @@ def cl13_operation_monitoring(R_HB: float, total: float, C: float, T: float, alt
                detection probability at true rate r: P(X >= k_min | r T)
                zero-event upper bound: ln(1/(1 - C)) / T
                e-process: E(t) = a^k(t) exp(-(a - 1) R_HB t);  alarm when E(t) >= 1/(1 - C)
-    Parameters R_HB [1/h]; total [1/h] (Cl. 12); C [-] (the monitoring tests are not among the m bounds of the
+    Parameters R_HB [1/h]; total [1/h] (Stage 8); C [-] (the monitoring tests are not among the m bounds of the
                release claim); T = operation.fleet_hours_per_year [h/yr]; alt_factor a [-] > 1; multiples of
                R_HB for the detection table; years for the e-process table.
     Returns    OperationResult.
     Assumptions Field hazardous behaviours are counted by a defined detection rule (on-board monitoring) and
                form a Poisson process; the software release does not change during the monitoring period (a
                new release restarts the count and the e-process).
-    Sources    Field monitoring process defined before release: ISO 21448:2022 13.1, p. 55 [checked];
-               topics for observation incl. on-board monitoring and near-triggering events: 13.3,
-               pp. 56-57 [checked]; SOTIF issue evaluation and resolution: 13.4 [location not checked];
+    Sources    Field monitoring process defined before release: ISO 21448;
                lower Poisson limit: Garwood 1936 [location not checked]; the k_min rule and the reserve rule
                [derived in this course]; e-process and Ville's inequality: Ramdas, Gruenwald, Vovk & Shafer
                2023, Statistical Science 38(4), arXiv:2210.01948 [checked] (at abstract level); sequential
@@ -2472,8 +2450,8 @@ def cl13_operation_monitoring(R_HB: float, total: float, C: float, T: float, alt
 # %% [markdown]
 # ## Run the whole chain
 #
-# `run_chain` calls the steps in clause order and returns all results in one `ChainResults` object.
-# `what_if_failures` and `sensitivity_failures` re-run Clauses 11 and 12 with changed failure counts.
+# `run_chain` calls the steps in stage order and returns all results in one `ChainResults` object.
+# `what_if_failures` and `sensitivity_failures` re-run stages 7 and 8 with changed failure counts.
 
 # %%
 @dataclass(frozen=True)
@@ -2499,12 +2477,12 @@ class ChainResults:
 
 
 def what_if_failures(inputs: WorkbookInputs, res: ChainResults, ls_id: str, j: int) -> AchievementResult:
-    """Clause 12 result if logical scenario `ls_id` had j failures, with the frozen plan unchanged.
+    """Stage 8 result if logical scenario `ls_id` had j failures, with the frozen plan unchanged.
 
-    Formula    p_k^U = F(j) w_k / n_k + Phi(-z) for that LS; all other terms as in Cl. 11.
-    Parameters inputs; res (planning results: n_k, b_k, z, Clause 10); ls_id; j [count] >= 0.
+    Formula    p_k^U = F(j) w_k / n_k + Phi(-z) for that LS; all other terms as in Stage 7.
+    Parameters inputs; res (planning results: n_k, b_k, z, Stage 6); ls_id; j [count] >= 0.
     Returns    AchievementResult for the modified input.
-    Source     As Cl. 11 and 12 [see there].
+    Source     As stages 7 and 8 [see there].
     """
     if j < 0:
         raise ValueError("j must be >= 0")
@@ -2512,8 +2490,8 @@ def what_if_failures(inputs: WorkbookInputs, res: ChainResults, ls_id: str, j: i
         raise KeyError(f"unknown logical scenario {ls_id!r}; known: {inputs.ls_ids}")
     new = tuple(replace(s, failures=int(j)) if s.id == ls_id else s for s in inputs.logical_scenarios)
     mod = replace(inputs, logical_scenarios=new)
-    unk = cl11_unknown_scenarios(mod, res.joint.C_b, res.targets.n, res.sim.p_miss, res.risk.G_k, res.risk.G_unk)
-    return cl12_achievement(unk, res.known, res.alloc, res.reserve, res.tol.R_HB, res.crit.A_H, inputs.ls_ids,
+    unk = s7_unknown_scenarios(mod, res.joint.C_b, res.targets.n, res.sim.p_miss, res.risk.G_k, res.risk.G_unk)
+    return s8_achievement(unk, res.known, res.alloc, res.reserve, res.tol.R_HB, res.crit.A_H, inputs.ls_ids,
                             res.risk.per_ls)
 
 
@@ -2521,12 +2499,12 @@ def sensitivity_failures(inputs: WorkbookInputs, res: ChainResults, j_max: int =
     """Sensitivity (planning aid): one-failure what-if and the smallest failing j, per logical scenario.
 
     Computes   For each LS k (others unchanged): total with j_k = 1, and the smallest j for which the
-               statistical part of Clause 12 fails (harm total > A_H, i.e. total > R_HB with one chain, or a
+               statistical part of Stage 8 fails (harm total > A_H, i.e. total > R_HB with one chain, or a
                term above its cap), up to j_max.
     Formula    see `what_if_failures`; factor = F(1) / F(j_k) with j_k the observed count.
     Returns    list of SensitivityRow.
     Assumptions Planning aid only; must not drive post-hoc changes to the frozen campaign.
-    Sources    As Cl. 11; the j-failure factor via Garwood 1936 [location not checked].
+    Sources    As Stage 7; the j-failure factor via Garwood 1936 [location not checked].
     """
     rows: list[SensitivityRow] = []
     for k, s in enumerate(inputs.logical_scenarios):
@@ -2545,28 +2523,28 @@ def sensitivity_failures(inputs: WorkbookInputs, res: ChainResults, j_max: int =
 
 
 def run_chain(inputs: WorkbookInputs) -> ChainResults:
-    """Run every step in clause order for one set of inputs and return all intermediate results."""
+    """Run every step in stage order for one set of inputs and return all intermediate results."""
     he = inputs.selected_he
     scen = inputs.logical_scenarios
-    hazards = cl6_3_hazard_identification(inputs)
-    risk = cl6_4_risk_evaluation(inputs.chain, scen, inputs.unknown.G_unknown)
-    crit = cl6_5_acceptance_criterion(inputs.benchmark, inputs.criterion, he.share_of_harm_class_budget)
-    tol = annexC2_1_tolerable_rate(crit.A_H, risk.P_chain)
-    naive = annexC3_naive_target(tol.R_HB, inputs.confidence.C, inputs.fleet, inputs.driving)
-    tcs = cl7_3_triggering_conditions(inputs)
-    joint = cl9_3a_joint_confidence(inputs.confidence.C, inputs.K, inputs.confidence.m_bounds)
-    expo = cl9_3b_exposure_bounds([s.N_pilot for s in scen], inputs.driving.pilot_hours, joint.C_b)
-    reserve = cl9_3c_reserve_for_unknown(tol.R_HB, crit.A_H, inputs.budget.reserve_fraction)
-    alloc = cl9_3d_budget_per_logical_scenario(reserve.A_prime, reserve.B, joint.L, expo.lambda_U, scen,
+    hazards = s2a_hazard_identification(inputs)
+    risk = s2b_risk_evaluation(inputs.chain, scen, inputs.unknown.G_unknown)
+    crit = s2c_acceptance_criterion(inputs.benchmark, inputs.criterion, he.share_of_harm_class_budget)
+    tol = s2d_tolerable_rate(crit.A_H, risk.P_chain)
+    naive = s2e_naive_target(tol.R_HB, inputs.confidence.C, inputs.fleet, inputs.driving)
+    tcs = s3_triggering_conditions(inputs)
+    joint = s5a_joint_confidence(inputs.confidence.C, inputs.K, inputs.confidence.m_bounds)
+    expo = s5b_exposure_bounds([s.N_pilot for s in scen], inputs.driving.pilot_hours, joint.C_b)
+    reserve = s5c_reserve_for_unknown(tol.R_HB, crit.A_H, inputs.budget.reserve_fraction)
+    alloc = s5d_budget_per_logical_scenario(reserve.A_prime, reserve.B, joint.L, expo.lambda_U, scen,
                                                inputs.budget.allocation_rule, risk.G_k, risk.P_chain)
     w = np.array([s.importance_factor for s in scen], float)
-    targets = cl9_3e_failure_targets(alloc.used.b, expo.lambda_U, w, joint.L, risk.G_k)
-    sim = annexC1_simulator_credibility(inputs.simulator, joint.C_b, targets.p_star)
-    vts = cl9_4_validation_targets(inputs, tol.R_HB, targets, sim, naive.fleet_hours_per_day)
-    known = cl10_known_scenarios(inputs, tcs)
-    unknown = cl11_unknown_scenarios(inputs, joint.C_b, targets.n, sim.p_miss, risk.G_k, risk.G_unk)
-    ach = cl12_achievement(unknown, known, alloc, reserve, tol.R_HB, crit.A_H, inputs.ls_ids, risk.per_ls)
-    op = cl13_operation_monitoring(tol.R_HB, ach.total, inputs.confidence.C, inputs.operation.fleet_hours_per_year,
+    targets = s5e_failure_targets(alloc.used.b, expo.lambda_U, w, joint.L, risk.G_k)
+    sim = s5f_simulator_credibility(inputs.simulator, joint.C_b, targets.p_star)
+    vts = s5g_validation_targets(inputs, tol.R_HB, targets, sim, naive.fleet_hours_per_day)
+    known = s6_known_scenarios(inputs, tcs)
+    unknown = s7_unknown_scenarios(inputs, joint.C_b, targets.n, sim.p_miss, risk.G_k, risk.G_unk)
+    ach = s8_achievement(unknown, known, alloc, reserve, tol.R_HB, crit.A_H, inputs.ls_ids, risk.per_ls)
+    op = s9_operation_monitoring(tol.R_HB, ach.total, inputs.confidence.C, inputs.operation.fleet_hours_per_year,
                                    inputs.operation.alt_factor)
     res = ChainResults(hazards, risk, crit, tol, naive, tcs, joint, expo, reserve, alloc, targets, sim, vts,
                        known, unknown, ach, op)
@@ -2575,44 +2553,41 @@ def run_chain(inputs: WorkbookInputs) -> ChainResults:
 # %% [markdown]
 # ## Work-product map
 #
-# The last part of the report maps the workbook outputs to the work-product subclauses of ISO 21448:
-# 6.6, 7.5, 9.4, 10.8, 11.4, 12.5 and 13.5. The clause numbers come from the table of contents; what each
-# subclause lists as work products was not checked page by page.
+# The last part of the report maps the workbook outputs to the stages they belong to.
 
 # %%
 def work_product_map(inputs: WorkbookInputs, res: ChainResults) -> list[tuple[str, str]]:
-    """Map the workbook outputs to the ISO 21448 work-product subclauses (one line each).
+    """Map the workbook outputs to the stages (one line each).
 
-    Returns    list of (subclause, outputs that belong to it).
-    Source     ISO 21448:2022 6.6, 7.5, 9.4, 10.8, 11.4, 12.5, 13.5 (work products) [location not checked].
+    Returns    list of (stage, outputs that belong to it).
     """
     he, ach, op = res.hazards.selected, res.achievement, res.operation
     ls = ", ".join(inputs.ls_ids)
     tc = ", ".join(t.id for t in inputs.triggering_conditions) or "none"
     return [
-        ("6.6", f"function and ODD (Cl. 5); {len(inputs.hazardous_behaviours)} hazardous behaviours; "
+        ("stage 2", f"function and ODD (Stage 1); {len(inputs.hazardous_behaviours)} hazardous behaviours; "
                 f"{len(inputs.hazardous_events)} hazardous events with harm class, S, C and share; selected "
-                f"{he.id}; harm chain P_E, P_C, P_S (6.4); h = {res.crit.h:.4e} /h and A_H = {res.crit.A_H:.4e} /h "
-                f"(6.5); R_HB = {res.tol.R_HB:.4e} /h (C.2.1)"),
-        ("7.5", f"logical scenarios {ls} with parameter ranges; triggering conditions {tc} with parameter "
-                "regions; TC x LS matrix; acceptability of the response (7.4) -> targeted cases of Cl. 10"),
-        ("9.4", f"{len(res.validation_targets)} validation targets (VT-R, runs and targeted cases per LS, "
+                f"{he.id}; harm chain P_E, P_C, P_S; h = {res.crit.h:.4e} /h and A_H = {res.crit.A_H:.4e} /h; "
+                f"R_HB = {res.tol.R_HB:.4e} /h"),
+        ("stage 3", f"logical scenarios {ls} with parameter ranges; triggering conditions {tc} with parameter "
+                "regions; TC x LS matrix; judged by the targeted cases of stage 6"),
+        ("stage 5", f"{len(res.validation_targets)} validation targets (VT-R, runs and targeted cases per LS, "
                 f"confirmatory and discovery driving, paired runs, delta); budget rule {res.alloc.rule} with b_k "
                 f"and p_k*; joint confidence m = {res.joint.m}, C_b = {res.joint.C_b:.5g}; reserve b_unk; naive "
-                "target for scale (C.3)"),
-        ("10.8", f"targeted-case results per LS: {res.known.total_cases - res.known.total_failures} of "
+                "target for scale"),
+        ("stage 6", f"targeted-case results per LS: {res.known.total_cases - res.known.total_failures} of "
                  f"{res.known.total_cases} passed"),
-        ("11.4", "confirmatory exposure bounds, failure bounds p_k^U, unknown-scenario term, discovery evidence "
+        ("stage 7", "confirmatory exposure bounds, failure bounds p_k^U, unknown-scenario term, discovery evidence "
                  "(N1, N, Good-Turing, Berend-Kontorovich)"),
-        ("12.5", f"sum of upper bounds {100 * ach.ratio:.1f} % of the criterion (R_HB, or A_H in harm units); "
-                 f"terms against budgets and human caps; sensitivity table; recommendation for SOTIF release "
-                 f"(12.4): {'recommended' if ach.recommended else 'not recommended'}"),
-        ("13.5", f"monitoring plan: expected {op.expected_at_limit:.3g} HB per year at R_HB; {op.k_min} or more "
+        ("stage 8", f"sum of upper bounds {100 * ach.ratio:.1f} % of the criterion (R_HB, or A_H in harm units); "
+                 f"terms against budgets and human caps; sensitivity table; recommendation for release: "
+                 f"{'recommended' if ach.recommended else 'not recommended'}"),
+        ("stage 9", f"monitoring plan: expected {op.expected_at_limit:.3g} HB per year at R_HB; {op.k_min} or more "
                  f"HB in one year ({op.T:,.0f} h) show a violation at C = {op.C:g} (one look per year); "
                  f"anytime-valid e-process (a = {op.alt_factor:g}) alarms at "
                  + ", ".join(f"{r[3]} after {r[0]:g} yr" for r in op.e_rows)
-                 + "; both trigger 13.4; field HB not attributable to a listed triggering condition count against "
-                   "the reserve and trigger 13.4"),
+                 + "; both trigger the issue process; field HB not attributable to a listed triggering condition count against "
+                   "the reserve and trigger the issue process"),
     ]
 
 # %% [markdown]
@@ -2647,48 +2622,44 @@ class Section:
 
 
 def _src(text: str, status: str) -> str:
-    allowed = ("checked", "location not checked", "derived in this course")
+    allowed = ("checked", "location not checked", "derived in this course", "cited as a whole")
     if status not in allowed:
         raise ValueError(f"source status must be one of {allowed}, got {status!r}")
     return f"{text} [{status}]"
 
 
 def _source_catalogue() -> dict[str, str]:
-    ok, nc, dc = "checked", "location not checked", "derived in this course"
+    ok, nc, dc, wh = "checked", "location not checked", "derived in this course", "cited as a whole"
     iso = "ISO 21448:2022"
     return {
-        "iso31": _src(f"{iso} 3.1, p. 2 (acceptance criterion)", ok),
-        "iso333": _src(f"{iso} 3.33 and Note 3, p. 10 (validation target; more than one can be needed)", ok),
-        "iso422": _src(f"{iso} 4.2.2, pp. 12-14 (known/unknown, hazardous/non-hazardous scenario areas)", ok),
-        "iso52": _src(f"{iso} 5.2 (specification of the functionality)", nc),
-        "iso63": _src(f"{iso} 6.3 (hazard identification)", nc),
-        "iso64": _src(f"{iso} 6.4 (risk evaluation)", nc),
-        "iso65": _src(f"{iso} 6.5, pp. 30-31 (acceptance criteria per hazardous behaviour; positive risk "
-                      "balance among the rationales)", ok),
-        "iso_c21_hb": _src(f"{iso} C.2.1, p. 126 (each HB linked to its own criterion; A_H with a safety margin)", ok),
-        "iso_c21": _src(f"{iso} C.2.1, Formulas (C.1)-(C.2), pp. 126-127", ok),
-        "iso_c21_notes": _src(f"{iso} C.2.1 Notes 4-5, p. 127 (consistency with the ISO 26262 HARA; independence "
-                              "simplification)", ok),
+        "iso_criterion": _src(f"{iso} (acceptance criterion)", wh),
+        "iso_target": _src(f"{iso} (validation target; more than one can be needed)", wh),
+        "iso_known_unknown": _src(f"{iso} (known and unknown scenarios)", wh),
+        "iso_function": _src(f"{iso} (what the function does)", wh),
+        "iso_hazards": _src(f"{iso} (hazards)", wh),
+        "iso_risk": _src(f"{iso} (risk of a hazardous event)", wh),
+        "iso_per_behaviour": _src(f"{iso} (one criterion per hazardous behaviour; positive risk balance as a rationale)", wh),
+        "iso_own_criterion": _src(f"{iso} (each hazardous behaviour linked to its own criterion)", wh),
+        "iso_chain": _src(f"{iso} (the chain from behaviour to harm)", wh),
+        "iso_chain_hara": _src(f"{iso} (the chain and the HARA of ISO 26262 have to fit)", wh),
         "putze_cond": _src("Putze et al. 2023, arXiv:2304.10170, Sec. IV-B(b) (conditioning caveat)", ok),
-        "iso_c3": _src(f"{iso} C.3, Formula (C.7), p. 137", ok),
+        "iso_zero_events": _src(f"{iso} (driving without an event)", wh),
         "lw97": _src("Littlewood & Wright 1997, IEEE TSE 23(11):673-683", ok),
         "kp16": _src("Kalra & Paddock 2016, RAND RR-1478, Eq. 2", ok),
         "menzel": _src("Menzel, Bagschik & Maurer 2018, IEEE IV, arXiv:1801.08598 (functional, logical, concrete "
                        "scenarios)", nc),
-        "iso73": _src(f"{iso} 7.3 (analysis of potential functional insufficiencies and triggering conditions)", nc),
-        "iso74": _src(f"{iso} 7.4 (acceptability of the system's response to the triggering conditions)", nc),
-        "iso_c5": _src(f"{iso} C.5, pp. 146-151 (parameter distributions; importance sampling biased to riskier "
-                       "areas)", ok),
-        "iso91": _src(f"{iso} 9.1 a)-b), p. 42 (V&V strategy includes validation targets)", ok),
-        "iso93": _src(f"{iso} 9.3 (specification of integration and testing)", nc),
-        "iso94": _src(f"{iso} 9.4 (work products of Clause 9)", nc),
-        "iso_c632": _src(f"{iso} C.6.3.2 Example 1, p. 156 (joint confidence)", ok),
+        "iso_triggers": _src(f"{iso} (triggering conditions)", wh),
+        "iso_response": _src(f"{iso} (judging the response to a condition)", wh),
+        "iso_sampling": _src(f"{iso} (importance sampling)", wh),
+        "iso_strategy": _src(f"{iso} (the strategy sets validation targets)", wh),
+        "iso_integration": _src(f"{iso} (integration and testing)", wh),
+        "iso_results": _src(f"{iso} (results of the strategy)", wh),
+        "iso_joint": _src(f"{iso} (joint confidence of two tests)", wh),
         "dunn": _src("Dunn 1961, JASA 56:52-64 (Bonferroni)", nc),
         "garwood": _src("Garwood 1936, Biometrika 28:437-442, Sec. 4, p. 441 (Poisson limits via chi-square); Porter 2025, arXiv:2509.02852, Sec. 5 Eq. 34, Sec. 6.1 Eq. 38", ok),
-        "iso111": _src(f"{iso} 11.1, p. 50 (unknown scenarios: what remains has to stay within the criteria, "
-                       "shown with enough confidence)", ok),
+        "iso_unknown": _src(f"{iso} (risk of unknown scenarios)", wh),
         "warg": _src("Warg et al. 2020, Quantitative Risk Norm, Sec. III-B (budgets add up)", nc),
-        "vt_per_ls": _src(f"one validation target per logical scenario: choice of this course; {iso} 3.33 Note 3 allows several targets", dc),
+        "vt_per_ls": _src(f"one validation target per logical scenario: choice of this course; {iso} allows several targets", dc),
         "behav": _src("behavioural pass/fail criteria of test cases next to the statistical criteria", dc),
         "reserve_choice": _src("reserve fraction is a choice", dc),
         "rule_ep": _src("equal-protection rule a_k = A' lambda_k^U / sum_j lambda_j^U (one chain: b_k = B lambda_k^U / "
@@ -2700,27 +2671,24 @@ def _source_catalogue() -> dict[str, str]:
         "pstar": _src("allowed failure probability p* = b / lambda^U", dc),
         "owen": _src("Owen 2013, Monte Carlo theory, methods and examples, Ch. 9 (importance sampling)", ok),
         "wmax": _src("w_max inside the zero-failure bound", dc),
-        "iso_c1": _src(f"{iso} C.1, p. 125 (simulation accuracy is part of the safety argument)", ok),
+        "iso_simulation": _src(f"{iso} (accuracy of the simulation)", wh),
         "margin": _src("margin delta = one-sided normal tolerance bound (noncentral t) and adding Phi(-z) to the failure bound", dc),
-        "iso107": _src(f"{iso} 10.7, pp. 49-50 (evaluation of the residual risk due to known hazardous "
-                       "scenarios)", ok),
-        "iso_t11": _src(f"{iso} 11.3, Table 11, p. 51 (fleet test, random scenario simulation among the "
-                        "methods)", ok),
+        "iso_known": _src(f"{iso} (risk of known scenarios)", wh),
+        "iso_methods": _src(f"{iso} (driving and random simulation as methods)", wh),
         "putze_sum": _src("Putze et al. 2023, arXiv:2304.10170, Sec. IV-B(b), Eq. (2) (sum of upper bounds)", ok),
         "good": _src("Good 1953, Biometrika 40:237-264 (Good-Turing)", nc),
         "bk": _src("Berend & Kontorovich 2013, arXiv:1210.3248, Theorem 1", ok),
         "unknown_ext": _src("Poisson bound with N1 > 0 for unknown scenarios", dc),
-        "iso833": _src(f"{iso} 8.3.3 (functional restrictions)", nc),
-        "iso123c": _src(f"{iso} 12.3 c), p. 54 (coverage of known scenarios and argument for unknown ones)", ok),
-        "iso124": _src(f"{iso} 12.4 (recommendation for SOTIF release)", nc),
-        "iso131": _src(f"{iso} 13.1, p. 55 (field monitoring process defined before release)", ok),
-        "iso133": _src(f"{iso} 13.3, pp. 56-57 (topics for observation: on-board monitoring, near-triggering "
-                       "events)", ok),
-        "iso134": _src(f"{iso} 13.4 (SOTIF issue evaluation and resolution process)", nc),
+        "iso_restriction": _src(f"{iso} (restricting the function)", wh),
+        "iso_release_basis": _src(f"{iso} (what release rests on)", wh),
+        "iso_release": _src(f"{iso} (release decision)", wh),
+        "iso_field_process": _src(f"{iso} (field monitoring is prepared before release)", wh),
+        "iso_field_topics": _src(f"{iso} (what to watch in the field)", wh),
+        "iso_field_issues": _src(f"{iso} (handling of field issues)", wh),
         "garwood_lower": _src("Garwood 1936, Biometrika 28:437-442 (lower Poisson limit)", nc),
         "monitor": _src("monitoring threshold k_min and the reserve rule for field events", dc),
         "sens": _src("what-if sensitivity on failure counts", dc),
-        "iso_wp": _src(f"{iso} 6.6, 7.5, 9.4, 10.8, 11.4, 12.5, 13.5 (contents of the work-product subclauses)", nc),
+        "iso_documents": _src(f"{iso} (documented results)", wh),
         "putze_full": _src("Putze et al. 2023, arXiv:2304.10170, Sec. IV-B(b) (full conditioning: harm chain per "
                            "logical scenario)", ok),
         "harm_units": _src("budget and release claim in harm units, equal harm probability per encounter", dc),
@@ -2804,15 +2772,15 @@ def build_sections(inputs: WorkbookInputs, res: ChainResults) -> list[Section]:
         sec.quantities.append(Quantity(name, symbol, float(value), unit, f"{sec.step} {sec.title}",
                                        "; ".join(srcs) if srcs else "input", show))
 
-    # Cl. 5 / 6.3 ------------------------------------------------------------------------------------
+    # Stages 1-2a ------------------------------------------------------------------------------------
     hz = res.hazards
-    s = Section("Cl. 5 / 6.3", "Function and hazard identification (record)", [
+    s = Section("Stages 1-2a", "Function and hazard identification (record)", [
         "S_c = sum of share_of_harm_class_budget over the listed hazardous events of harm class c;  S_c <= 1"])
-    q(s, "hazardous_behaviours", "#HB", len(inputs.hazardous_behaviours), "count", S["iso63"])
-    q(s, "hazardous_events", "#HE", len(inputs.hazardous_events), "count", S["iso63"])
+    q(s, "hazardous_behaviours", "#HB", len(inputs.hazardous_behaviours), "count", S["iso_hazards"])
+    q(s, "hazardous_events", "#HE", len(inputs.hazardous_events), "count", S["iso_hazards"])
     for c, v in hz.share_sums.items():
-        q(s, f"share_sum[{c}]", f"S[{c}]", v, "-", S["iso63"], S["warg"], show=False)
-    lines = [f"  Function (Cl. 5): {inputs.function}", "",
+        q(s, f"share_sum[{c}]", f"S[{c}]", v, "-", S["iso_hazards"], S["warg"], show=False)
+    lines = [f"  Function (Stage 1): {inputs.function}", "",
              "  Hazardous behaviours (vehicle level, no situation named):",
              _table(["id", "HEs listed", "description"],
                     [[h.id, hz.he_count[h.id], h.description] for h in inputs.hazardous_behaviours], "lrl"),
@@ -2826,7 +2794,7 @@ def build_sections(inputs: WorkbookInputs, res: ChainResults) -> list[Section]:
              _table(["harm class", "sum of shares S_c", "not assigned in this file"],
                     [[c, f"{v:.2f}", f"{max(0.0, 1.0 - v):.2f}"] for c, v in hz.share_sums.items()], "lrr")]
     s.tables.append("\n".join(lines))
-    s.sources += [S["iso52"], S["iso65"], S["iso_c21_hb"]]
+    s.sources += [S["iso_function"], S["iso_per_behaviour"], S["iso_own_criterion"]]
     s.notes.append(f"Selected: {he.id}, i.e. {hb.id} ({hb.description}) in the operational situation "
                    f"'{he.operational_situation}'; harm class {he.harm_class!r}, share "
                    f"{he.share_of_harm_class_budget:g} of its budget. Each other hazardous event needs its own run of "
@@ -2838,40 +2806,40 @@ def build_sections(inputs: WorkbookInputs, res: ChainResults) -> list[Section]:
                          "the unassigned part above.")
     sections.append(s)
 
-    # Cl. 6.4 ----------------------------------------------------------------------------------------
+    # Stage 2b -------------------------------------------------------------------------------------
     rk = res.risk
-    s = Section("Cl. 6.4", f"Risk evaluation: harm chain of {he.id}", [
+    s = Section("Stage 2b", f"Risk evaluation: harm chain of {he.id}", [
         "G = P_chain = P(E|HB) x P(not C|E) x P(S|not C)  (one occurrence of the HB in this event causes the harm)",
         "optional per LS: G_k = P_E,k x P_C,k x P_S,k (default: the common factors); "
         "P_S,k from a curve = 1 / (1 + exp(-(beta0 + beta1 x impact speed)))"])
     q(s, "P_E", "P(E|HB)", rk.P_E, "-", "input")
     q(s, "P_C", "P(notC|E)", rk.P_C, "-", "input")
     q(s, "P_S", "P(S|notC)", rk.P_S, "-", "input")
-    q(s, "P_chain", "G", rk.P_chain, "-", S["iso_c21"], S["putze_cond"])
+    q(s, "P_chain", "G", rk.P_chain, "-", S["iso_chain"], S["putze_cond"])
     for k, i in enumerate(ids):
-        src_k = S["putze_full"] if rk.G_k[k] != rk.P_chain else S["iso_c21"]
+        src_k = S["putze_full"] if rk.G_k[k] != rk.P_chain else S["iso_chain"]
         q(s, f"P_S[{i}]", f"P_S,{k + 1}", rk.P_S_k[k], "-",
-          S["wang"] if rk.P_S_from[k] == "curve" else ("input" if rk.P_S_from[k] == "input" else S["iso_c21"]),
+          S["wang"] if rk.P_S_from[k] == "curve" else ("input" if rk.P_S_from[k] == "input" else S["iso_chain"]),
           show=False)
         q(s, f"G[{i}]", f"G_{k + 1}", rk.G_k[k], "-", src_k, show=False)
-    q(s, "G_unknown", "G_unk", rk.G_unk, "-", "input" if inputs.unknown.G_unknown is not None else S["iso_c21"])
+    q(s, "G_unknown", "G_unk", rk.G_unk, "-", "input" if inputs.unknown.G_unknown is not None else S["iso_chain"])
     q(s, "per_ls_chain", "per-LS chains", float(rk.per_ls), "bool", S["putze_full"])
     rows = [[i, f"{rk.P_E_k[k]:g}", f"{rk.P_C_k[k]:g}", f"{rk.P_S_k[k]:.4g}", rk.P_S_from[k], f"{rk.G_k[k]:.4g}"]
             for k, i in enumerate(ids)]
     rows.append(["unknown", "", "", "", "input" if inputs.unknown.G_unknown is not None else "common",
                  f"{rk.G_unk:.4g}"])
     s.tables.append(_table(["LS", "P_E,k", "P_C,k", "P_S,k", "P_S from", "G_k"], rows, "lrrrlr"))
-    s.sources += [S["iso64"], S["iso_c21_notes"], S["putze_full"]]
+    s.sources += [S["iso_risk"], S["iso_chain_hara"], S["putze_full"]]
     s.notes.append(f"The HARA rates {he.id} with severity {he.severity or '-'} and controllability "
                    f"{he.controllability or '-'}. These are classes; the quantitative chain needs probabilities, "
                    f"so here they become P(not C|E) = {rk.P_C:g} and P(S|not C) = {rk.P_S:g}. Both must be "
-                   "consistent with the ratings (C.2.1 Note 4).")
-    s.notes.append("The product treats the links as independent of how the behaviour happened (C.2.1 Note 5); "
+                   "consistent with the ratings.")
+    s.notes.append("The product treats the links as independent of how the behaviour happened; "
                    "strictly each factor is conditional on everything before it (a fast failure to yield injures "
                    "more than a slow one).")
     if rk.per_ls:
-        s.notes.append("Per-LS chains are used (full conditioning, Putze et al. 2023): the budget (9.3 (d)) and the "
-                       "release claim (Cl. 12) are kept in harm units. Unknown scenarios use G_unk = "
+        s.notes.append("Per-LS chains are used (full conditioning, Putze et al. 2023): the budget (5d) and the "
+                       "release claim (Stage 8) are kept in harm units. Unknown scenarios use G_unk = "
                        f"{rk.G_unk:.4g}; the largest G_k ({float(rk.G_k.max()):.4g}) would be the conservative choice.")
     else:
         s.notes.append("No logical scenario overrides the chain, so one chain G holds for all of them and the budget "
@@ -2886,11 +2854,11 @@ def build_sections(inputs: WorkbookInputs, res: ChainResults) -> list[Section]:
               "class needs a pedestrian impact-speed curve.")
     sections.append(s)
 
-    # Cl. 6.5 ----------------------------------------------------------------------------------------
+    # Stage 2c -------------------------------------------------------------------------------------
     cr = res.crit
     bm = inputs.benchmark
     bl = bm.label
-    s = Section("Cl. 6.5", f"Acceptance criterion for {he.id} (harm class: {he.harm_class})", [
+    s = Section("Stage 2c", f"Acceptance criterion for {he.id} (harm class: {he.harm_class})", [
         "h = events / exposure hours  (human harm events per hour of driving)" if bm.exposure_hours is not None
         else "h = events / (miles / average speed)  (human harm events per hour of driving)",
         f"A_H = share of the harm-class budget ({he.id}) x margin factor x h",
@@ -2906,9 +2874,9 @@ def build_sections(inputs: WorkbookInputs, res: ChainResults) -> list[Section]:
     q(s, "h", "h", cr.h, "1/h", bl)
     q(s, "margin_factor", "margin", cr.margin, "-", "input")
     q(s, "share_of_harm_class_budget", "share", cr.share, "-", f"input (hazardous event {he.id})")
-    q(s, "harm_class_budget", "margin x h", cr.margin * cr.h, "1/h", S["iso65"])
-    q(s, "A_H_raw", "A_H,raw", cr.A_H_raw, "1/h", S["iso31"], S["iso65"], S["iso_c21_hb"])
-    q(s, "A_H", "A_H", cr.A_H, "1/h", S["iso31"], S["iso65"], S["iso_c21_hb"])
+    q(s, "harm_class_budget", "margin x h", cr.margin * cr.h, "1/h", S["iso_per_behaviour"])
+    q(s, "A_H_raw", "A_H,raw", cr.A_H_raw, "1/h", S["iso_criterion"], S["iso_per_behaviour"], S["iso_own_criterion"])
+    q(s, "A_H", "A_H", cr.A_H, "1/h", S["iso_criterion"], S["iso_per_behaviour"], S["iso_own_criterion"])
     q(s, "kroeger_fatal_or_serious_per_h", "FSI target", KROEGER_FATAL_OR_SERIOUS_PER_H, "1/h", S["kroeger"])
     q(s, "kroeger_fatalities_per_h", "fatality target", KROEGER_FATALITIES_PER_H, "1/h", S["kroeger"])
     ratio_k = cr.margin * cr.h / KROEGER_FATAL_OR_SERIOUS_PER_H
@@ -2934,37 +2902,37 @@ def build_sections(inputs: WorkbookInputs, res: ChainResults) -> list[Section]:
                    "benchmark before relying on the margin.")
     sections.append(s)
 
-    # Annex C.2.1 ------------------------------------------------------------------------------------
-    s = Section("Annex C.2.1", "Tolerable behaviour rate", ["R_HB = A_H / (P(E|HB) x P(not C|E) x P(S|not C))"])
-    q(s, "R_HB", "R_HB", res.tol.R_HB, "1/h", S["iso_c21"], S["putze_cond"])
+    # Stage 2d -------------------------------------------------------------------------------------
+    s = Section("Stage 2d", "Tolerable behaviour rate", ["R_HB = A_H / (P(E|HB) x P(not C|E) x P(S|not C))"])
+    q(s, "R_HB", "R_HB", res.tol.R_HB, "1/h", S["iso_chain"], S["putze_cond"])
     s.notes.append(f"In words: {hb.id} may occur in {he.id} at most once per {_int(1 / res.tol.R_HB)} hours of "
                    "driving.")
     sections.append(s)
 
-    # Annex C.3 --------------------------------------------------------------------------------------
+    # Stage 2e -------------------------------------------------------------------------------------
     nv = res.naive
-    s = Section("Annex C.3", "Naive validation target (for scale)", [
+    s = Section("Stage 2e", "Naive validation target (for scale)", [
         "tau_naive = ln(1/(1-C)) / R_HB  (zero events observed)",
         "fleet days = tau_naive / (cars x hours per day per car); years = days / 365.25"])
     q(s, "C", "C", inputs.confidence.C, "-", "input")
-    q(s, "ln_1_over_1mC", "ln(1/(1-C))", nv.L_single, "-", S["iso_c3"])
-    q(s, "tau_naive_h", "tau_naive", nv.tau_h, "h", S["iso_c3"], S["lw97"], S["kp16"])
+    q(s, "ln_1_over_1mC", "ln(1/(1-C))", nv.L_single, "-", S["iso_zero_events"])
+    q(s, "tau_naive_h", "tau_naive", nv.tau_h, "h", S["iso_zero_events"], S["lw97"], S["kp16"])
     q(s, "fleet_hours_per_day", "fleet h/day", nv.fleet_hours_per_day, "h/day", "input")
-    q(s, "tau_naive_fleet_days", "days", nv.fleet_days, "day", S["iso_c3"])
-    q(s, "tau_naive_fleet_years", "years", nv.fleet_years, "yr", S["iso_c3"])
+    q(s, "tau_naive_fleet_days", "days", nv.fleet_days, "day", S["iso_zero_events"])
+    q(s, "tau_naive_fleet_years", "years", nv.fleet_years, "yr", S["iso_zero_events"])
     s.notes.append(f"For comparison, the planned driving: pilot {_int(inputs.driving.pilot_hours)} h "
                    f"({_f(nv.pilot_fleet_days)} fleet days), confirmatory {_int(inputs.driving.confirmatory_hours)} h "
-                   f"({_f(nv.conf_fleet_days)} fleet days). Clause 12 does not use tau_naive.")
+                   f"({_f(nv.conf_fleet_days)} fleet days). Stage 8 does not use tau_naive.")
     sections.append(s)
 
-    # Cl. 7.3 ----------------------------------------------------------------------------------------
+    # Stage 3 --------------------------------------------------------------------------------------
     tr = res.tcs
-    s = Section("Cl. 7.3", "Logical scenarios and triggering conditions (record)", [
+    s = Section("Stage 3", "Logical scenarios and triggering conditions (record)", [
         f"functional scenario = operational situation of {he.id}; logical scenario = its parameter ranges; "
         "concrete scenario = one parameter value",
         "triggering condition = region of the parameter space inside one or more logical scenarios (no budget)"])
     q(s, "logical_scenarios", "K", inputs.K, "count", "input")
-    q(s, "triggering_conditions", "#TC", len(inputs.triggering_conditions), "count", S["iso73"])
+    q(s, "triggering_conditions", "#TC", len(inputs.triggering_conditions), "count", S["iso_triggers"])
     lines = [f"  Logical scenarios of {he.id} ({he.operational_situation}):"]
     for sc in scen:
         lines.append(f"    {sc.id}  {sc.name}")
@@ -2982,27 +2950,27 @@ def build_sections(inputs: WorkbookInputs, res: ChainResults) -> list[Section]:
                   _table(["TC"] + ids, [[t.id] + ["x" if tr.matrix[i, k] else "." for k in range(inputs.K)]
                                         for i, t in enumerate(inputs.triggering_conditions)], "l" + "c" * inputs.K)]
     s.tables.append("\n".join(lines))
-    s.sources += [S["menzel"], S["iso74"], S["iso_c5"]]
+    s.sources += [S["menzel"], S["iso_response"], S["iso_sampling"]]
     s.notes.append("Triggering conditions are not budget holders: an encounter with several of them present "
                    "(a child at night on a wet road) is counted once, in its logical scenario. They define the "
-                   "targeted cases (Cl. 10) and bias the importance sampling (Annex C.5).")
-    s.notes.append("7.4 (acceptability of the system's response to the triggering conditions) is estimated by the "
-                   "Clause 10 targeted cases and, statistically, by the failure bounds of Clause 11.")
+                   "targeted cases (Stage 6) and bias the importance sampling.")
+    s.notes.append("Whether the system copes with a triggering condition is judged by the "
+                   "Stage 6 targeted cases and, statistically, by the failure bounds of Stage 7.")
     if tr.ls_without_tc:
         s.notes.append("Logical scenarios without a triggering condition: " + ", ".join(tr.ls_without_tc)
-                       + ". Check whether the analysis of 7.3 is complete for them.")
+                       + ". Check whether the analysis is complete for them.")
     sections.append(s)
 
-    # Cl. 9.3 (a) ------------------------------------------------------------------------------------
+    # Stage 5a -------------------------------------------------------------------------------------
     j = res.joint
-    s = Section("Cl. 9.3 (a)", "Joint confidence", [
+    s = Section("Stage 5a", "Joint confidence", [
         f"m = 2K + 2 = {j.m_default} (K exposure, K failure, 1 unknown-scenario, 1 simulator-spread bound)"
         + ("" if inputs.confidence.m_bounds is None else f"; overridden to m = {j.m}"),
         "C_b = 1 - (1 - C)/m;  L = ln(1/(1 - C_b));  F(j) = chi2_{C_b}(2j + 2)/2"])
     q(s, "K", "K", inputs.K, "-", "input")
-    q(s, "m", "m", j.m, "-", S["iso_c632"], S["dunn"])
-    q(s, "C_b", "C_b", j.C_b, "-", S["iso_c632"], S["dunn"])
-    q(s, "L", "L", j.L, "-", S["iso_c3"])
+    q(s, "m", "m", j.m, "-", S["iso_joint"], S["dunn"])
+    q(s, "C_b", "C_b", j.C_b, "-", S["iso_joint"], S["dunn"])
+    q(s, "L", "L", j.L, "-", S["iso_zero_events"])
     lines = ["  Zero-failure factor L for several m (C = %s):" % _f(inputs.confidence.C),
              _table(["m", "C_b", "L", "L / ln(1/(1-C))", ""],
                     [[mm, f"{cb:.6f}", f"{LL:.4f}", f"{LL / nv.L_single:.3f}", "<- used" if mm == j.m else ""]
@@ -3010,43 +2978,43 @@ def build_sections(inputs: WorkbookInputs, res: ChainResults) -> list[Section]:
              "  j-failure factor F(j) at C_b (F(0) = L):",
              _table(["j", "F(j)", "F(j)/L"], [[jj, f"{FF:.4f}", f"{FF / j.L:.3f}"] for jj, FF in j.F_table], "rrr")]
     s.tables.append("\n".join(lines))
-    s.sources += [S["iso91"], S["iso93"]]
+    s.sources += [S["iso_strategy"], S["iso_integration"]]
     if j.m < j.m_default:
         s.notes.append(f"WARNING: m = {j.m} is smaller than 2K + 2 = {j.m_default}. The joint confidence C holds "
                        "only if fewer bounds enter the final claim.")
     sections.append(s)
 
-    # Cl. 9.3 (b) ------------------------------------------------------------------------------------
+    # Stage 5b -------------------------------------------------------------------------------------
     e = res.expo
-    s = Section("Cl. 9.3 (b)", "Exposure per logical scenario (pilot driving)", [
+    s = Section("Stage 5b", "Exposure per logical scenario (pilot driving)", [
         "lambda_k^U = chi2_{C_b}(2 N_k + 2) / (2 tau_pilot)   (one-sided Poisson upper bound)"])
     q(s, "tau_pilot", "tau_pilot", inputs.driving.pilot_hours, "h", "input")
     for k, i in enumerate(ids):
         q(s, f"N_pilot[{i}]", f"N_{k + 1},pilot", e.N[k], "count", "input", show=False)
-        q(s, f"lambda_U_pilot[{i}]", f"lambda_{k + 1}^U", e.lambda_U[k], "1/h", S["garwood"], S["iso_c632"], show=False)
+        q(s, f"lambda_U_pilot[{i}]", f"lambda_{k + 1}^U", e.lambda_U[k], "1/h", S["garwood"], S["iso_joint"], show=False)
     s.tables.append(_table(["LS", "N_pilot", "N/tau [1/h]", "lambda^U [1/h]", "name"],
                            [[i, f"{e.N[k]:,d}", f"{e.point[k]:.4g}", f"{e.lambda_U[k]:.5g}", scen[k].name]
                             for k, i in enumerate(ids)], "lrrrl"))
-    s.notes.append("Planning values only; Clause 11 recomputes the exposure from the confirmatory driving.")
+    s.notes.append("Planning values only; Stage 7 recomputes the exposure from the confirmatory driving.")
     sections.append(s)
 
-    # Cl. 9.3 (c) ------------------------------------------------------------------------------------
+    # Stage 5c -------------------------------------------------------------------------------------
     rv = res.reserve
-    s = Section("Cl. 9.3 (c)", "Reserve for unknown scenarios (Cl. 11) and budget for the logical scenarios",
+    s = Section("Stage 5c", "Reserve for unknown scenarios (Stage 7) and budget for the logical scenarios",
                 ["b_unk = reserve fraction x R_HB;  B = R_HB - b_unk",
                  "in harm units: reserve f x A_H;  A' = (1 - f) x A_H  (= G x B)"])
     q(s, "reserve_fraction", "f", inputs.budget.reserve_fraction, "-", "input")
-    q(s, "b_unk", "b_unk", rv.b_unk, "1/h", S["iso422"], S["iso111"], S["reserve_choice"])
-    q(s, "B", "B", rv.B, "1/h", S["iso111"], S["warg"])
-    q(s, "reserve_harm", "f x A_H", rv.reserve_harm, "1/h", S["iso111"], S["harm_units"])
-    q(s, "A_prime", "A'", rv.A_prime, "1/h", S["iso111"], S["harm_units"])
+    q(s, "b_unk", "b_unk", rv.b_unk, "1/h", S["iso_known_unknown"], S["iso_unknown"], S["reserve_choice"])
+    q(s, "B", "B", rv.B, "1/h", S["iso_unknown"], S["warg"])
+    q(s, "reserve_harm", "f x A_H", rv.reserve_harm, "1/h", S["iso_unknown"], S["harm_units"])
+    q(s, "A_prime", "A'", rv.A_prime, "1/h", S["iso_unknown"], S["harm_units"])
     sections.append(s)
 
-    # Cl. 9.3 (d) ------------------------------------------------------------------------------------
+    # Stage 5d -------------------------------------------------------------------------------------
     al, u = res.alloc, res.alloc.used
     rule_src = {"equal_protection": S["rule_ep"], "proportional_to_human": S["rule_ph"],
                 "equal_split": S["rule_eq"], "fixed": S["rule_fixed"]}
-    s = Section("Cl. 9.3 (d)", f"Budget per logical scenario (safety rule: {al.rule})", [
+    s = Section("Stage 5d", f"Budget per logical scenario (safety rule: {al.rule})", [
         "harm budget a_k per LS, behaviour budget b_k = a_k / G_k  (one common chain: b_k = B x a_k / A')",
         "equal_protection (default): a_k = A' x lambda_k^U / sum_j lambda_j^U  ->  p_k* G_k = A' / sum_j lambda_j^U "
         "in every LS (one chain: p_k* = B / sum_j lambda_j^U)",
@@ -3087,7 +3055,7 @@ def build_sections(inputs: WorkbookInputs, res: ChainResults) -> list[Section]:
               show=False)
             q(s, f"compare_p_star[{r}][{i}]", f"p_{k + 1}* ({r})", oc.targets.p_star[k], "-", rule_src[r],
               S["pstar"], show=False)
-            q(s, f"compare_n[{r}][{i}]", f"n_{k + 1} ({r})", oc.targets.n[k], "runs", rule_src[r], S["iso_c3"],
+            q(s, f"compare_n[{r}][{i}]", f"n_{k + 1} ({r})", oc.targets.n[k], "runs", rule_src[r], S["iso_zero_events"],
               show=False)
         q(s, f"compare_n_total[{r}]", f"sum n_k ({r})", oc.targets.n_total, "runs", rule_src[r], show=False)
         q(s, f"compare_protection_ratio[{r}]", f"protection ratio ({r})", oc.targets.protection_ratio, "-",
@@ -3102,7 +3070,7 @@ def build_sections(inputs: WorkbookInputs, res: ChainResults) -> list[Section]:
                               "given)", ""]
                           for r in ALLOCATION_RULES], "lrrr")]
     s.tables.append("\n".join(lines))
-    s.sources += [S["warg"], S["werling"], S["iso333"]] + ([S["putze_full"]] if res.risk.per_ls else [])
+    s.sources += [S["warg"], S["werling"], S["iso_target"]] + ([S["putze_full"]] if res.risk.per_ls else [])
     s.notes.append("Why the split is a safety rule and not a cost rule: the budget decides how much risk the road "
                    "users in each logical scenario carry and fixes the validation targets. Letting test cost or "
                    "test effort decide it would accept more risk exactly where testing is harder. Cost may decide "
@@ -3120,7 +3088,7 @@ def build_sections(inputs: WorkbookInputs, res: ChainResults) -> list[Section]:
                        "where G_k is smaller, by exactly G / G_k.")
     if not res.risk.per_ls:
         s.notes.append("One harm chain is used for the whole hazardous event, so a_k = G b_k and equal harm per "
-                       "encounter is equal p_k*. With per-LS chains (Cl. 6.4, Putze et al. 2023) the same rule "
+                       "encounter is equal p_k*. With per-LS chains (Stage 2b, Putze et al. 2023) the same rule "
                        "equalises p_k* G_k instead: b_k = A' lambda_k^U / (G_k sum_j lambda_j^U).")
     if u.clamped.any():
         s.notes.append("Human caps bind for: " + ", ".join(i for i, c in zip(ids, u.clamped) if c)
@@ -3133,9 +3101,9 @@ def build_sections(inputs: WorkbookInputs, res: ChainResults) -> list[Section]:
                        "is not allocated (it stays unused, which is conservative).")
     sections.append(s)
 
-    # Cl. 9.3 (e) ------------------------------------------------------------------------------------
+    # Stage 5e -------------------------------------------------------------------------------------
     t = res.targets
-    s = Section("Cl. 9.3 (e)", "Allowed failure probability and zero-failure simulation runs", [
+    s = Section("Stage 5e", "Allowed failure probability and zero-failure simulation runs", [
         "p_k* = b_k / lambda_k^U   (allowed failure probability per encounter)",
         "n_k = L x w_k / p_k* = L x w_k x lambda_k^U / b_k   (runs that must pass without failure)",
         "w_k = 1 / defensive share, unless a lower weight limit is argued separately",
@@ -3146,9 +3114,9 @@ def build_sections(inputs: WorkbookInputs, res: ChainResults) -> list[Section]:
         q(s, f"one_in[{i}]", f"1/p_{k + 1}*", t.one_in[k], "encounters", S["pstar"], show=False)
         q(s, f"harm_per_encounter[{i}]", f"p_{k + 1}* G_{k + 1}", t.harm_per_encounter[k], "-", S["harm_units"],
           show=False)
-        q(s, f"n[{i}]", f"n_{k + 1}", t.n[k], "runs", S["iso_c3"], S["iso_c5"], S["owen"], S["wmax"], show=False)
-        q(s, f"n_ceil[{i}]", f"ceil(n_{k + 1})", t.n_ceil[k], "runs", S["iso_c3"], show=False)
-    q(s, "n_total", "sum n_k", t.n_total, "runs", S["iso_c3"], S["iso_c5"], S["owen"], S["zhao"], S["wmax"])
+        q(s, f"n[{i}]", f"n_{k + 1}", t.n[k], "runs", S["iso_zero_events"], S["iso_sampling"], S["owen"], S["wmax"], show=False)
+        q(s, f"n_ceil[{i}]", f"ceil(n_{k + 1})", t.n_ceil[k], "runs", S["iso_zero_events"], show=False)
+    q(s, "n_total", "sum n_k", t.n_total, "runs", S["iso_zero_events"], S["iso_sampling"], S["owen"], S["zhao"], S["wmax"])
     q(s, "protection_ratio", "max(p*G)/min(p*G)", t.protection_ratio, "-", S["pstar"])
     rows = [[i, f"{u.b[k]:.4e}", f"{res.expo.lambda_U[k]:.5g}", f"{t.p_star[k]:.4e}", _int(t.one_in[k]),
              f"{t.harm_per_encounter[k]:.4e}", f"{scen[k].importance_factor:g}", f"{t.n[k]:,.1f}", _int(t.n_ceil[k])]
@@ -3169,9 +3137,9 @@ def build_sections(inputs: WorkbookInputs, res: ChainResults) -> list[Section]:
     s.sources += [S["patel"]]
     sections.append(s)
 
-    # Cl. 9.3 (f) / Annex C.1 ------------------------------------------------------------------------
+    # Stage 5f -------------------------------------------------------------------------------------
     sm = res.sim
-    s = Section("Cl. 9.3 (f) / Annex C.1", "Simulator credibility", [
+    s = Section("Stage 5f", "Simulator credibility", [
         "k = nct.ppf(C_b, m_pairs - 1, z sqrt(m_pairs)) / sqrt(m_pairs)   (one-sided tolerance factor)",
         "delta = mu_hat + k x sigma_hat;  miss probability Phi(-z)",
         "auto z: Phi(-z) = f x min_k p_k*  ->  z = norm.isf(f x min_k p_k*)"])
@@ -3181,7 +3149,7 @@ def build_sections(inputs: WorkbookInputs, res: ChainResults) -> list[Section]:
     q(s, "sigma_hat", "sigma_hat", sim_in.sigma_hat, "m", "input")
     q(s, "z", "z", sm.z, "-", S["margin"])
     q(s, "k_tol", "k", sm.k, "-", S["margin"])
-    q(s, "delta", "delta", sm.delta, "m", S["margin"], S["iso_c1"])
+    q(s, "delta", "delta", sm.delta, "m", S["margin"], S["iso_simulation"])
     q(s, "p_miss", "Phi(-z)", sm.p_miss, "-", S["margin"])
     q(s, "p_miss_over_min_p_star", "Phi(-z)/min p*", sm.p_miss_over_min_p_star, "-", S["margin"])
     other = "auto" if sm.z_mode == "fixed" else "fixed"
@@ -3198,10 +3166,10 @@ def build_sections(inputs: WorkbookInputs, res: ChainResults) -> list[Section]:
     s.notes.append("A simulated run counts as a pass only if y_sim >= y_crit + delta.")
     sections.append(s)
 
-    # Cl. 9.4 ----------------------------------------------------------------------------------------
-    s = Section("Cl. 9.4", "Validation targets (work product)", [
-        "several validation targets for one acceptance criterion (ISO 21448 3.33 Note 3)"])
-    q(s, "validation_targets", "#VT", len(res.validation_targets), "count", S["iso333"], S["iso94"])
+    # Stage 5g -------------------------------------------------------------------------------------
+    s = Section("Stage 5g", "Validation targets (work product)", [
+        "several validation targets for one acceptance criterion (ISO 21448)"])
+    q(s, "validation_targets", "#VT", len(res.validation_targets), "count", S["iso_target"], S["iso_results"])
     q(s, "targeted_cases_planned", "sum cases_k", sum(sc.targeted_cases for sc in scen), "cases", "input")
     q(s, "tau_conf_fleet_days", "tau_conf / fleet h/day", inputs.driving.confirmatory_hours / nv.fleet_hours_per_day,
       "day", "input")
@@ -3209,12 +3177,12 @@ def build_sections(inputs: WorkbookInputs, res: ChainResults) -> list[Section]:
                            [[vt.id, vt.what, _int(vt.value) if vt.unit in ("runs", "cases", "h", "pairs")
                              else _f(vt.value, 5), vt.unit, vt.evaluated_in] for vt in res.validation_targets],
                            "llrll"))
-    s.sources += [S["iso91"], S["vt_per_ls"]]
+    s.sources += [S["iso_strategy"], S["vt_per_ls"]]
     sections.append(s)
 
-    # Cl. 10 -----------------------------------------------------------------------------------------
+    # Stage 6 --------------------------------------------------------------------------------------
     kn = res.known
-    s = Section("Cl. 10", "Evaluation of known scenarios (targeted cases)", [
+    s = Section("Stage 6", "Known scenarios (targeted cases)", [
         "pass_k = no targeted case of LS k failed (and LS k has cases if a triggering condition lies in it);  "
         "pass = all LS pass"])
     for k, i in enumerate(ids):
@@ -3222,16 +3190,16 @@ def build_sections(inputs: WorkbookInputs, res: ChainResults) -> list[Section]:
         q(s, f"targeted_failures[{i}]", f"failed_{k + 1}", kn.failures[k], "count", "input", show=False)
     q(s, "targeted_cases_total", "sum cases", kn.total_cases, "count", "input")
     q(s, "targeted_failures_total", "sum failed", kn.total_failures, "count", "input")
-    q(s, "known_passed", "Cl. 10 passed", float(kn.passed), "bool", S["iso107"])
+    q(s, "known_passed", "Stage 6 passed", float(kn.passed), "bool", S["iso_known"])
     s.tables.append(_table(["LS", "cases", "failed", "result", "triggering conditions", "case design"],
                            [[i, kn.cases[k], kn.failures[k], "pass" if kn.passed_per_ls[k] else "FAIL",
                              ", ".join(res.tcs.tcs_per_ls[k]) or "-", scen[k].targeted_case_design or "-"]
                             for k, i in enumerate(ids)], "lrrlll"))
-    s.sources += [S["iso74"], S["behav"], S["patel"]]
+    s.sources += [S["iso_response"], S["behav"], S["patel"]]
     s.notes.append(f"Known-scenario evaluation: {'PASSED' if kn.passed else 'NOT PASSED'} "
                    f"({kn.total_cases - kn.total_failures} of {kn.total_cases} targeted cases passed).")
     s.notes.append("This is verification: it shows that the known triggering conditions are handled but gives no "
-                   "failure rate, so it does not enter the sum of Clauses 11 and 12. Release needs it in addition.")
+                   "failure rate, so it does not enter the sum of stages 7 and 8. Release needs it in addition.")
     s.notes.append("Evidence units (Patel & Jung 2026): a targeted case counts only as an independent concrete "
                    "scenario, not as frames or slices of one scene, and a pass under one triggering condition counts "
                    "for another only after a test under that other condition.")
@@ -3240,10 +3208,10 @@ def build_sections(inputs: WorkbookInputs, res: ChainResults) -> list[Section]:
                        "conditions lie there; the evaluation is incomplete and counts as not passed.")
     sections.append(s)
 
-    # Cl. 11 -----------------------------------------------------------------------------------------
+    # Stage 7 --------------------------------------------------------------------------------------
     un = res.unknown
     rk = res.risk
-    s = Section("Cl. 11", "Evaluation of unknown scenarios (upper bounds from fresh data)", [
+    s = Section("Stage 7", "Unknown scenarios (upper bounds from fresh data)", [
         "lambda_k^U,conf = chi2_{C_b}(2 N_k,conf + 2) / (2 tau_conf)",
         "p_k^U = F(j_k) x w_k / n_k + Phi(-z);  F(j) = chi2_{C_b}(2j + 2)/2, F(0) = L;  n_k = runs executed "
         "(default: planned n_k, exact)",
@@ -3258,16 +3226,16 @@ def build_sections(inputs: WorkbookInputs, res: ChainResults) -> list[Section]:
         q(s, f"lambda_U_conf[{i}]", f"lambda_{k + 1}^U,conf", un.lambda_U_conf[k], "1/h", S["garwood"], show=False)
         q(s, f"failures[{i}]", f"j_{k + 1}", sc.failures, "count", "input", show=False)
         q(s, f"n_used[{i}]", f"n_{k + 1},used", un.n_used[k], "runs",
-          "input" if sc.runs_executed is not None else S["iso_c3"], show=False)
-        q(s, f"p_U[{i}]", f"p_{k + 1}^U", un.p_U[k], "-", S["owen"], S["iso_c3"], S["garwood"], S["wmax"], S["margin"],
+          "input" if sc.runs_executed is not None else S["iso_zero_events"], show=False)
+        q(s, f"p_U[{i}]", f"p_{k + 1}^U", un.p_U[k], "-", S["owen"], S["iso_zero_events"], S["garwood"], S["wmax"], S["margin"],
           show=False)
         q(s, f"term[{i}]", f"lambda_{k + 1}^U p_{k + 1}^U", un.terms[k], "1/h", S["putze_sum"], show=False)
         q(s, f"harm_term[{i}]", f"term_{k + 1} G_{k + 1}", un.harm_terms[k], "1/h", S["putze_full"], show=False)
     q(s, "p_new", "p_new", inputs.unknown.p_new, "-", "input (argued from a design rule, not tested)")
     q(s, "N1", "N1", inputs.unknown.N1, "count", "input")
-    q(s, "lambda_new_U", "lambda_new^U", un.lambda_new_U, "1/h", S["iso_c3"], S["lw97"],
+    q(s, "lambda_new_U", "lambda_new^U", un.lambda_new_U, "1/h", S["iso_zero_events"], S["lw97"],
       *([S["unknown_ext"]] if inputs.unknown.N1 > 0 else []))
-    q(s, "unknown_term", "lambda_new^U p_new", un.unknown_term, "1/h", S["putze_sum"], S["iso111"])
+    q(s, "unknown_term", "lambda_new^U p_new", un.unknown_term, "1/h", S["putze_sum"], S["iso_unknown"])
     q(s, "unknown_harm", "unknown x G_unk", un.unknown_harm, "1/h", S["putze_full"], S["harm_units"])
     if un.good_turing is not None:
         q(s, "N_discovery", "N", inputs.unknown.N_discovery, "count", "input")
@@ -3283,7 +3251,7 @@ def build_sections(inputs: WorkbookInputs, res: ChainResults) -> list[Section]:
                            + [["unknown", "", f"{un.lambda_new_U:.5g}", "", "", "", f"p_new = {inputs.unknown.p_new:g}",
                                f"{un.unknown_term:.4e}", f"{rk.G_unk:.4g}", f"{un.unknown_harm:.4e}"]],
                            "lrrrrrrrrr"))
-    s.sources += [S["iso111"], S["iso_t11"], S["iso422"], S["iso833"], S["patel"], S["betschinske"], S["zhao"],
+    s.sources += [S["iso_unknown"], S["iso_methods"], S["iso_known_unknown"], S["iso_restriction"], S["patel"], S["betschinske"], S["zhao"],
                   S["explore"]]
     if inputs.unknown.p_new_rationale:
         s.notes.append(f"p_new is argued, not tested: {inputs.unknown.p_new_rationale}")
@@ -3302,32 +3270,32 @@ def build_sections(inputs: WorkbookInputs, res: ChainResults) -> list[Section]:
     if un.good_turing is not None:
         s.notes.append(f"Good-Turing missing mass N1/N = {_f(un.good_turing)} (point estimate, information only). "
                        f"For independent draws U <= N1/N + eps at C_b with eps = {_f(un.bk_epsilon)}; much weaker than the "
-                       "count bound and not used in Clause 12. Corrected 2026-12-22 (COR-1): eps was "
+                       "count bound and not used in Stage 8. Corrected 2026-12-22 (COR-1): eps was "
                        "sqrt(ln(1/(1 - C_b))/N), which left out the variation of N1/N.")
     sections.append(s)
 
-    # Cl. 12 -----------------------------------------------------------------------------------------
+    # Stage 8 --------------------------------------------------------------------------------------
     ach = res.achievement
-    s = Section("Cl. 12", "Evaluation of the achievement of the SOTIF and recommendation for release", [
+    s = Section("Stage 8", "Release", [
         "harm total = sum_k lambda_k^U,conf x p_k^U x G_k + lambda_new^U x p_new x G_unk;  criterion met if "
         "harm total <= A_H",
         "with one common chain G this is: total = sum_k lambda_k^U,conf x p_k^U + lambda_new^U x p_new <= R_HB",
-        "release recommended (12.4) if: criterion met AND every Clause 10 targeted case passed AND "
+        "release recommended if: criterion met AND every Stage 6 targeted case passed AND "
         "every term <= its human cap"])
     for k, i in enumerate(ids):
         q(s, f"term_over_budget[{i}]", f"term_{k + 1}/b_{k + 1}", ach.term_over_budget[k], "-", S["putze_sum"],
           show=False)
         q(s, f"cap_met[{i}]", f"term_{k + 1}<=h_{k + 1}", float(ach.caps_met[k]), "bool", S["caps"], show=False)
-    q(s, "total", "R^U", ach.total, "1/h", S["putze_sum"], S["iso111"], S["iso_c632"])
-    q(s, "R_HB_limit", "R_HB", ach.R_HB, "1/h", S["iso_c21"])
+    q(s, "total", "R^U", ach.total, "1/h", S["putze_sum"], S["iso_unknown"], S["iso_joint"])
+    q(s, "R_HB_limit", "R_HB", ach.R_HB, "1/h", S["iso_chain"])
     q(s, "total_over_R_HB", "R^U/R_HB", ach.total_over_R_HB, "-", S["putze_sum"])
-    q(s, "harm_total", "H^U", ach.harm_total, "1/h", S["putze_full"], S["iso111"], S["iso_c632"])
-    q(s, "A_H_limit", "A_H", ach.A_H, "1/h", S["iso65"])
+    q(s, "harm_total", "H^U", ach.harm_total, "1/h", S["putze_full"], S["iso_unknown"], S["iso_joint"])
+    q(s, "A_H_limit", "A_H", ach.A_H, "1/h", S["iso_per_behaviour"])
     q(s, "harm_total_over_A_H", "H^U/A_H", ach.ratio, "-", S["putze_full"])
     q(s, "unknown_over_reserve", "unknown/reserve", ach.unknown_over_reserve, "-", S["putze_sum"])
-    q(s, "criterion_met", "H^U<=A_H", float(ach.criterion_met), "bool", S["putze_sum"], S["iso111"])
+    q(s, "criterion_met", "H^U<=A_H", float(ach.criterion_met), "bool", S["putze_sum"], S["iso_unknown"])
     q(s, "caps_all_met", "all terms<=cap", float(ach.caps_all_met), "bool", S["caps"])
-    q(s, "release_recommended", "recommended", float(ach.recommended), "bool", S["iso123c"], S["iso124"])
+    q(s, "release_recommended", "recommended", float(ach.recommended), "bool", S["iso_release_basis"], S["iso_release"])
     rows = [[i, f"{un.terms[k]:.4e}", f"{u.b[k]:.4e}", _pct(ach.term_over_budget[k], 1), f"{un.harm_terms[k]:.4e}",
              _cap(al.caps[k]), _f(bool(ach.caps_met[k]))] for k, i in enumerate(ids)]
     rows.append(["unknown", f"{un.unknown_term:.4e}", f"{res.reserve.b_unk:.4e}",
@@ -3340,7 +3308,7 @@ def build_sections(inputs: WorkbookInputs, res: ChainResults) -> list[Section]:
                             "human cap [1/h]", "bound <= cap"], rows, "lrrrrrl"))
     rec = "recommended" if ach.recommended else "NOT recommended"
     s.notes += [f"Condition {n + 1}: {r}." for n, r in enumerate(ach.reasons)]
-    s.notes.append(f"RECOMMENDATION FOR SOTIF RELEASE (12.4): {rec}. Joint confidence C = {_f(inputs.confidence.C)} "
+    s.notes.append(f"RECOMMENDATION FOR RELEASE: {rec}. Joint confidence C = {_f(inputs.confidence.C)} "
                    f"for the sum (m = {res.joint.m} bounds at C_b = {res.joint.C_b:.5g}); margin "
                    f"{_pct(1 - ach.ratio, 1)} of the criterion.")
     s.notes.append("Terms against budgets: " + ", ".join(
@@ -3348,9 +3316,9 @@ def build_sections(inputs: WorkbookInputs, res: ChainResults) -> list[Section]:
         + f"; unknown term {'within' if ach.unknown_over_reserve <= 1 else 'ABOVE'} the reserve. The total decides; "
           "the per-budget view shows where the margin sits.")
     if not ach.recommended:
-        s.notes.append("Way back: analyse the cause, modify the function (Clause 8, e.g. 8.3.3 functional restrictions "
-                       "such as a lower speed near crossings) and run a new frozen campaign on the new release.")
-    s.sources += [S["iso833"]]
+        s.notes.append("Way back: analyse the cause, modify the function (stage 4, e.g. a lower speed "
+                       "near crossings) and run a new frozen campaign on the new release.")
+    s.sources += [S["iso_restriction"]]
     sections.append(s)
 
     # Sensitivity ------------------------------------------------------------------------------------
@@ -3372,27 +3340,27 @@ def build_sections(inputs: WorkbookInputs, res: ChainResults) -> list[Section]:
           math.inf if row.smallest_failing_j is None else row.smallest_failing_j, "count", S["sens"], show=False)
     s.tables.append(_table(["LS", "factor F(1)/F(j)", "total with j=1 [1/h]", "of criterion", "result",
                             "smallest failing j"], rows, "lrrrlr"))
-    s.notes.append("Planning aid only. After the campaign a failure means analyse, fix (Clause 8) and re-run a frozen "
+    s.notes.append("Planning aid only. After the campaign a failure means analyse, fix (Stage 4) and re-run a frozen "
                    "campaign on the new release; adding runs until the bound fits makes the stopping rule depend on "
                    "the result.")
     sections.append(s)
 
-    # Cl. 13 -----------------------------------------------------------------------------------------
+    # Stage 9 --------------------------------------------------------------------------------------
     op = res.operation
-    s = Section("Cl. 13", "Operation phase: field monitoring thresholds", [
+    s = Section("Stage 9", "Operation phase: field monitoring thresholds", [
         "expected hazardous behaviours per year = R x T",
         "fixed one-year rule: lambda_L(k) = chi2_{1-C}(2k) / (2T);  k_min = smallest k with lambda_L(k) > R_HB  "
         "(equivalently P(X >= k_min | R_HB T) < 1 - C)",
         "detection probability at true rate r: P(X >= k_min | r T)",
         "anytime-valid e-process: E(t) = a^k(t) x exp(-(a - 1) x R_HB x t);  alarm when E(t) >= 1/(1 - C)"])
     q(s, "fleet_hours_per_year", "T", op.T, "h/yr", "input")
-    q(s, "expected_HB_per_year_at_limit", "R_HB x T", op.expected_at_limit, "1/yr", S["iso131"])
-    q(s, "expected_HB_per_year_at_bound", "R^U x T", op.expected_at_bound, "1/yr", S["iso131"])
+    q(s, "expected_HB_per_year_at_limit", "R_HB x T", op.expected_at_limit, "1/yr", S["iso_field_process"])
+    q(s, "expected_HB_per_year_at_bound", "R^U x T", op.expected_at_bound, "1/yr", S["iso_field_process"])
     q(s, "k_min", "k_min", op.k_min, "count", S["garwood_lower"], S["monitor"])
     q(s, "lambda_L_at_k_min", "lambda_L(k_min)", op.lambda_L_k_min, "1/h", S["garwood_lower"])
     q(s, "false_alarm_at_k_min", "P(X>=k_min|R_HB T)", op.false_alarm_k_min, "-", S["garwood_lower"], S["monitor"])
-    q(s, "zero_event_upper_one_year", "ln(1/(1-C))/T", op.zero_event_upper, "1/h", S["iso_c3"])
-    q(s, "zero_event_upper_over_R_HB", "(ln(1/(1-C))/T)/R_HB", op.zero_event_upper / res.tol.R_HB, "-", S["iso_c3"])
+    q(s, "zero_event_upper_one_year", "ln(1/(1-C))/T", op.zero_event_upper, "1/h", S["iso_zero_events"])
+    q(s, "zero_event_upper_over_R_HB", "(ln(1/(1-C))/T)/R_HB", op.zero_event_upper / res.tol.R_HB, "-", S["iso_zero_events"])
     q(s, "alt_factor", "a", op.alt_factor, "-", "input")
     q(s, "e_threshold", "1/(1-C)", op.e_threshold, "-", S["ramdas"])
     q(s, "eprocess_floor", "k as T -> 0", op.e_floor, "count", S["eproc"])
@@ -3402,7 +3370,7 @@ def build_sections(inputs: WorkbookInputs, res: ChainResults) -> list[Section]:
     lines = [f"  Fixed one-year rule: count k of {hb.id} in one year ({_int(op.T)} h) and its lower bound at "
              f"C = {_f(op.C)}:",
              _table(["k", "lambda_L(k) [1/h]", "lambda_L > R_HB", "P(X >= k | R_HB T)"],
-                    [[kk, f"{lam:.4e}", "yes -> 13.4" if ex else "no", f"{pp:.4g}"] for kk, lam, ex, pp in op.rows],
+                    [[kk, f"{lam:.4e}", "yes" if ex else "no", f"{pp:.4g}"] for kk, lam, ex, pp in op.rows],
                     "rrll"),
              f"  Probability that one year reaches k_min = {op.k_min} if the true rate is a multiple of R_HB:",
              _table(["true rate", "P(X >= k_min) in one year"],
@@ -3416,11 +3384,11 @@ def build_sections(inputs: WorkbookInputs, res: ChainResults) -> list[Section]:
                       f"{op.k_min} (end of year 1 only)" if y == 1 else "-"]
                      for y, hours, mu0, ka, e_k, e_km1 in op.e_rows], "rrrrrrl")]
     s.tables.append("\n".join(lines))
-    s.sources += [S["iso133"], S["iso134"], S["wald"]]
-    s.notes.append(f"At the limit the fleet would show {op.expected_at_limit:.3g} {hb.id} per year; at the Clause 12 "
+    s.sources += [S["iso_field_topics"], S["iso_field_issues"], S["wald"]]
+    s.notes.append(f"At the limit the fleet would show {op.expected_at_limit:.3g} {hb.id} per year; at the Stage 8 "
                    f"bound {op.expected_at_bound:.3g}. Observing {op.k_min} or more in one year shows the criterion "
                    f"violated at C = {_f(op.C)} (false-alarm probability {op.false_alarm_k_min:.2g} at R_HB) and "
-                   "triggers the SOTIF issue evaluation and resolution process (13.4).")
+                   "triggers the issue process.")
     e1 = next((r[3] for r in op.e_rows if r[0] == 1), None)
     s.notes.append("The fixed one-year rule is valid for one look at the end of the year; re-computing and checking "
                    "it every month inflates its false-alarm probability, which can then exceed 1 - C. The e-process may "
@@ -3432,9 +3400,9 @@ def build_sections(inputs: WorkbookInputs, res: ChainResults) -> list[Section]:
                      "detect, before operation starts.")
     s.notes.append(f"One year cannot confirm the criterion: with zero events the upper bound is "
                    f"{op.zero_event_upper:.3e} /h, {op.zero_event_upper / res.tol.R_HB:.1f} x R_HB. Field monitoring "
-                   "detects violations; the release evidence of Clauses 10-12 carries the claim.")
+                   "detects violations; the release evidence of stages 6 to 8 carries the claim.")
     s.notes.append("Any field hazardous behaviour that cannot be attributed to a listed triggering condition counts "
-                   "against the reserve for unknown scenarios (b_unk) and triggers 13.4 by itself; it is also a new "
+                   "against the reserve for unknown scenarios (b_unk) and triggers the issue process by itself; it is also a new "
                    "kind of scenario for N1 in the next release.")
     if inputs.operation.hb_detection_rule:
         s.notes.append(f"Field detection rule: {inputs.operation.hb_detection_rule}")
@@ -3446,9 +3414,9 @@ def build_sections(inputs: WorkbookInputs, res: ChainResults) -> list[Section]:
     sections.append(s)
 
     # Work-product map -------------------------------------------------------------------------------
-    s = Section("Work products", "ISO 21448 work-product map", ["which workbook outputs belong to which subclause"])
-    s.tables.append(_table(["subclause", "workbook outputs"], work_product_map(inputs, res), "ll"))
-    s.sources += [S["iso_wp"]]
+    s = Section("Work products", "What belongs to which stage", ["which workbook outputs belong to which stage"])
+    s.tables.append(_table(["stage", "workbook outputs"], work_product_map(inputs, res), "ll"))
+    s.sources += [S["iso_documents"]]
     sections.append(s)
     return sections
 
@@ -3499,12 +3467,12 @@ def format_report(inputs: WorkbookInputs, res: ChainResults, sections: list[Sect
             (f"  A_H = {ach.A_H:.4e} /h; sum of upper bounds on harm = {ach.harm_total:.4e} /h "
              f"({_pct(ach.ratio, 1)} of A_H; per-LS chains); " if res.risk.per_ls else
              f"  R_HB = {ach.R_HB:.4e} /h; sum of upper bounds = {ach.total:.4e} /h ({_pct(ach.ratio, 1)} of R_HB); ")
-            + f"Clause 10: {res.known.total_cases - res.known.total_failures}/{res.known.total_cases} targeted cases "
+            + f"Stage 6: {res.known.total_cases - res.known.total_failures}/{res.known.total_cases} targeted cases "
               f"passed; human caps: {'met' if ach.caps_all_met else 'NOT met'}.",
-            f"  Recommendation for SOTIF release (12.4): {'recommended' if ach.recommended else 'NOT recommended'}.",
-            f"  Operation (Cl. 13): {op.k_min} or more {hb.id} in one year ({_int(op.T)} h) show the criterion violated "
+            f"  Recommendation for release: {'recommended' if ach.recommended else 'NOT recommended'}.",
+            f"  Operation (Stage 9): {op.k_min} or more {hb.id} in one year ({_int(op.T)} h) show the criterion violated "
             f"at C = {_f(op.C)} (one look per year); the anytime-valid e-process alarms at "
-            + ", ".join(f"{r[3]} by {r[0]:g} yr" for r in op.e_rows) + "; both trigger 13.4.",
+            + ", ".join(f"{r[3]} by {r[0]:g} yr" for r in op.e_rows) + "; both trigger the issue process.",
             "=" * W]
     return "\n".join(out)
 
@@ -3594,7 +3562,7 @@ def export_results(inputs: WorkbookInputs, res: ChainResults, sections: list[Sec
 # equal to the common chain reproduce the R_HB formulation exactly, that a lower P_S in LS-3 raises its p*
 # by G / G_3, that a severity curve reproduces a given P_S, and that the e-process keeps its false-alarm
 # guarantee under continuous monitoring. Reference values were computed independently of this code with
-# scipy; the Cl. 13 threshold k_min = 3 and the e-process alarm counts 5, 5, 6, 7 were also checked by
+# scipy; the Stage 9 threshold k_min = 3 and the e-process alarm counts 5, 5, 6, 7 were also checked by
 # hand.
 
 # %%
@@ -3793,7 +3761,7 @@ def _invariant_checks(inputs: WorkbookInputs, res: ChainResults) -> list[tuple[s
     out.append(("Poisson failure bound >= Clopper-Pearson bound", cons, "n in 20..1e6, j in 0..5"))
 
     a0 = what_if_failures(inputs, res, inputs.ls_ids[0], inputs.logical_scenarios[0].failures)
-    out.append(("what-if with observed j reproduces Clause 12", math.isclose(a0.total, res.achievement.total,
+    out.append(("what-if with observed j reproduces Stage 8", math.isclose(a0.total, res.achievement.total,
                 rel_tol=1e-12), f"{a0.total:.6e}"))
 
     raw = _mock_copy()
@@ -3805,7 +3773,7 @@ def _invariant_checks(inputs: WorkbookInputs, res: ChainResults) -> list[tuple[s
     raw = _mock_copy()
     raw["logical_scenarios"][2]["targeted_cases"] = 0
     r10b = run_chain(inputs_from_dict(raw))
-    out.append(("LS with triggering conditions but no targeted case: Cl. 10 incomplete",
+    out.append(("LS with triggering conditions but no targeted case: Stage 6 incomplete",
                 (not r10b.known.passed) and r10b.known.missing_cases == ["LS-3"], str(r10b.known.missing_cases)))
 
     op = res.operation
@@ -3813,11 +3781,11 @@ def _invariant_checks(inputs: WorkbookInputs, res: ChainResults) -> list[tuple[s
     okop = (float(poisson.sf(op.k_min - 1, mu)) < a <= float(poisson.sf(op.k_min - 2, mu))
             and poisson_lower_rate(op.k_min, op.T, inputs.confidence.C) > R
             >= poisson_lower_rate(op.k_min - 1, op.T, inputs.confidence.C))
-    out.append(("Cl. 13: k_min matches the Poisson tail test", okop,
+    out.append(("Stage 9: k_min matches the Poisson tail test", okop,
                 f"P(X>={op.k_min}) = {float(poisson.sf(op.k_min - 1, mu)):.4f} < {a:g} <= "
                 f"P(X>={op.k_min - 1}) = {float(poisson.sf(op.k_min - 2, mu)):.4f}"))
     oke1 = all(e_k >= op.e_threshold > e_km1 for _, _, _, ka, e_k, e_km1 in op.e_rows if ka > 0)
-    out.append(("Cl. 13: e-process alarm count is the smallest k with E >= 1/(1-C)", oke1,
+    out.append(("Stage 9: e-process alarm count is the smallest k with E >= 1/(1-C)", oke1,
                 ", ".join(f"{y:g} yr: k = {ka}" for y, _, _, ka, _, _ in op.e_rows)))
     # Ville's inequality: under the null rate, watched continuously over five years, the e-process raises a false
     # alarm with probability <= 1 - C. Monte Carlo over Poisson paths (an alarm can only start at an event).
@@ -3830,7 +3798,7 @@ def _invariant_checks(inputs: WorkbookInputs, res: ChainResults) -> list[tuple[s
         e_vals = a_f ** np.arange(1, int(c) + 1) * np.exp(-(a_f - 1.0) * R * times)
         alarms += int(np.any(e_vals >= op.e_threshold))
     fa = alarms / n_paths
-    out.append(("Cl. 13: e-process false-alarm rate <= 1 - C under continuous monitoring (5 yr, MC)",
+    out.append(("Stage 9: e-process false-alarm rate <= 1 - C under continuous monitoring (5 yr, MC)",
                 fa <= 1 - inputs.confidence.C, f"{fa:.4f} over {n_paths:,} paths"))
 
     with tempfile.TemporaryDirectory() as td:
@@ -3968,8 +3936,8 @@ def self_test() -> bool:
 # %%
 def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(
-        description="SOTIF (ISO 21448:2022) quantitative validation chain for one hazardous event, "
-                    "structured along the clauses of the standard.")
+        description="SOTIF (ISO 21448) quantitative validation chain for one hazardous event, "
+                    "in nine stages.")
     parser.add_argument("--inputs", type=Path, help="JSON input file (default: built-in robotaxi mock)")
     parser.add_argument("--write-mock", type=Path, metavar="PATH", help="write the mock inputs as JSON to PATH")
     parser.add_argument("--check", action="store_true", help="run the self-test; exit code 1 on failure")

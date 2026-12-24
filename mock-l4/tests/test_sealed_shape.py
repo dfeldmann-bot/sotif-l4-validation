@@ -9,11 +9,11 @@ WRAPPED = ((world, "read_yaml"), (strategy, "plan"), (run, "drive"), (credibilit
            (verdict, "decide"), (operation, "monitor"), (run._Book, "add"))
 
 
-def test_ten_defects_over_the_clauses():
+def test_ten_defects_over_the_stages():
     assert list(sealed.SEALED) == [f"S{i:02d}" for i in range(1, 11)]
-    assert {d["clause"] for d in sealed.SEALED.values()} == set(range(6, 14))
+    assert {d["stage"] for d in sealed.SEALED.values()} == set(range(2, 10))
     for d in sealed.SEALED.values():
-        assert set(d) == {"title", "clause", "why_realistic", "effect", "apply"} and all(d[k] for k in d)
+        assert set(d) == {"title", "stage", "why_realistic", "effect", "apply"} and all(d[k] for k in d)
 
 
 @pytest.mark.parametrize("key", list(sealed.SEALED))

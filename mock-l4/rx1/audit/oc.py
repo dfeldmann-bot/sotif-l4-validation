@@ -121,7 +121,7 @@ def seeds_of(plan: dict, seed: int) -> dict:
 
 def drive_some(release: str, names, hours: float, seed: int, world) -> dict:
     """nature.drive for some scenarios only. Random streams belong to a scenario, so the logs are the same (tested)."""
-    rule = definitions.read_yaml(definitions.WORKPRODUCTS / "cl09_strategy.yaml")["surprise_test"]
+    rule = definitions.read_yaml(definitions.WORKPRODUCTS / "s5_strategy.yaml")["surprise_test"]
     lam, blocks, length, out = nature_params.nature_rates(release, world), definitions.load_ls(), nature._drive_hours(hours), {}
     for ls in names:
         side = 1.0 if ls in rule["dangerous_side"]["x9_large"] else -1.0

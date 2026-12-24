@@ -42,7 +42,7 @@ UNIT = r"(?:%|m/s²|m/s|km/h|mm/h|°C|per hour|per year|hours?|minutes?|seconds?
 QUANTITY = re.compile(rf"(?<![\w.,/-])\d+(?:[.,]\d+)?(?:e-?\d+)?\s?{UNIT}(?![\w/])")
 NUMBER_AS_TEXT = re.compile(r"[-+]?\d+(?:\.\d+)?[eE][-+]?\d+")
 # Numbers under these keys are indices or references, not quantities.
-STRUCTURAL = {"kernel", "parent", "version", "factor", "factors", "level", "seed"}
+STRUCTURAL = {"kernel", "parent", "version", "factor", "factors", "level", "seed", "stage"}
 
 # Terms that must not occur in any work product. The audit can pass more words to validate().
 FORBIDDEN = {
@@ -55,67 +55,67 @@ FORBIDDEN_RE = {k: re.compile(v, re.IGNORECASE if k != "unfinished text" else 0)
 # (file, section, id type, required fields). A nested section is written with a dot.
 STIPULATED = "absent in this world (stipulated)"
 SCHEMA = (
-    ("cl05_specification", "odd", "ODD", ("attribute", "limit", "monitor", "at_exit", "label")),
-    ("cl05_specification", "architecture", "EL", ("name", "task", "known_limitation")),
-    ("cl05_specification", "minimal_risk_manoeuvres", "MRM", ("name", "use", "end_state")),
-    ("cl06_hazards", "hazardous_behaviours", "HB", ("name", "definition", "threshold", "status")),
-    ("cl06_hazards", "hazop", "HZ", ("behaviour", "guideword", "deviation", "hb")),
-    ("cl06_hazards", "stpa.losses", "LOSS", ("text",)),
-    ("cl06_hazards", "stpa.system_hazards", "SH", ("text", "losses")),
-    ("cl06_hazards", "stpa.unsafe_control_actions", "UCA", ("controller", "action", "type", "context", "hazard", "hb", "cause")),
-    ("cl06_hazards", "situations", "OS", ("text",)),
-    ("cl06_hazards", "hazardous_events", "HE", ("hb", "situation", "harm_group", "severity", "controllability", "status")),
-    ("cl06_hazards", "misuse", "MU", ("actor", "kind", "text", "cause", "effect", "handled_by")),
-    ("cl06_hazards", "acceptance_criteria", "AC", ("harm_group", "tier", "limit", "unit", "he", "rationale", "label")),
-    ("cl06_scenarios", "scenarios", "LS", ("name", "he", "hb", "kernel", "injury", "harm_group", "mode", "L_e", "speed_policy", "encounter",
+    ("s1_specification", "odd", "ODD", ("attribute", "limit", "monitor", "at_exit", "label")),
+    ("s1_specification", "architecture", "EL", ("name", "task", "known_limitation")),
+    ("s1_specification", "minimal_risk_manoeuvres", "MRM", ("name", "use", "end_state")),
+    ("s2_hazards", "hazardous_behaviours", "HB", ("name", "definition", "threshold", "status")),
+    ("s2_hazards", "hazop", "HZ", ("behaviour", "guideword", "deviation", "hb")),
+    ("s2_hazards", "stpa.losses", "LOSS", ("text",)),
+    ("s2_hazards", "stpa.system_hazards", "SH", ("text", "losses")),
+    ("s2_hazards", "stpa.unsafe_control_actions", "UCA", ("controller", "action", "type", "context", "hazard", "hb", "cause")),
+    ("s2_hazards", "situations", "OS", ("text",)),
+    ("s2_hazards", "hazardous_events", "HE", ("hb", "situation", "harm_group", "severity", "controllability", "status")),
+    ("s2_hazards", "misuse", "MU", ("actor", "kind", "text", "cause", "effect", "handled_by")),
+    ("s2_hazards", "acceptance_criteria", "AC", ("harm_group", "tier", "limit", "unit", "he", "rationale", "label")),
+    ("s2_scenarios", "scenarios", "LS", ("name", "he", "hb", "kernel", "injury", "harm_group", "mode", "L_e", "speed_policy", "encounter",
                                            "e_k", "lam_plan", "variables", "factors")),
-    ("cl07_triggers", "functional_insufficiencies", "FI", ("name", "kind", "element")),
-    ("cl07_triggers", "triggering_conditions", "TC", ("name", "ls", "hb", "fi", "route", "how_found", "region", "label")),
-    ("cl07_triggers", "interactions", "IQ", ("ls", "factors", "question")),
-    ("cl08_measures", "measures", "MOD", ("name", "release", "kind", "tc", "mechanism", "residual_risk", "side_effects", "test")),
-    ("cl08_requirements", "requirements", "REQ", ("text", "hb", "release", "test")),
-    ("cl09_strategy", "validation_targets", "VT", ("ac", "rule", "ev")),
-    ("cl09_strategy", "evidence", "EV", ("step", "clause", "produces", "claims")),
-    ("cl10_tests", "tests", "TEST", ("name", "kind", "method", "pass", "ev")),
-    ("cl12_argument", "claims", "CLAIM", ("text", "argument")),
-    ("cl12_argument", "assumptions", "AS", ("text", "claims", "if_wrong")),
-    ("cl12_argument", "defeaters", "DEF", ("text", "claims", "status", "owner", "answer")),
-    ("cl12_argument", "open_items", "OPEN", ("text", "counts_for", "owner", "release_condition", "state", "claims")),
-    ("cl12_argument", "readiness", "RC", ("question", "clause", "ev")),
-    ("cl12_argument", "review_records", "WP", ("author_check", "first_assessment", "changed", "independent_review")),
-    ("cl13_operation", "indicators", "SPI", ("name", "kind", "metric", "threshold", "claims", "action", "owner")),
-    ("clause_checklist", "objectives", "CL", ("objective", "kind", "pages", "text")),
-    ("clause_checklist", "work_products", "WP", ("name", "clause", "files", "ev")),
-    ("interfaces", "interfaces", "IF", ("document", "hands_over", "expects", "knowledge", "clauses")),
+    ("s3_triggers", "functional_insufficiencies", "FI", ("name", "kind", "element")),
+    ("s3_triggers", "triggering_conditions", "TC", ("name", "ls", "hb", "fi", "route", "how_found", "region", "label")),
+    ("s3_triggers", "interactions", "IQ", ("ls", "factors", "question")),
+    ("s4_measures", "measures", "MOD", ("name", "release", "kind", "tc", "mechanism", "residual_risk", "side_effects", "test")),
+    ("s4_requirements", "requirements", "REQ", ("text", "hb", "release", "test")),
+    ("s5_strategy", "validation_targets", "VT", ("ac", "rule", "ev")),
+    ("s5_strategy", "evidence", "EV", ("step", "stage", "produces", "claims")),
+    ("s6_tests", "tests", "TEST", ("name", "kind", "method", "pass", "ev")),
+    ("s8_argument", "claims", "CLAIM", ("text", "argument")),
+    ("s8_argument", "assumptions", "AS", ("text", "claims", "if_wrong")),
+    ("s8_argument", "defeaters", "DEF", ("text", "claims", "status", "owner", "answer")),
+    ("s8_argument", "open_items", "OPEN", ("text", "counts_for", "owner", "release_condition", "state", "claims")),
+    ("s8_argument", "readiness", "RC", ("question", "stage", "ev")),
+    ("s8_argument", "review_records", "WP", ("author_check", "first_assessment", "changed", "independent_review")),
+    ("s9_operation", "indicators", "SPI", ("name", "kind", "metric", "threshold", "claims", "action", "owner")),
+    ("checklist", "objectives", "OB", ("stage", "kind", "text")),
+    ("checklist", "work_products", "WP", ("name", "stage", "files", "ev")),
+    ("interfaces", "interfaces", "IF", ("document", "hands_over", "expects", "knowledge", "stages")),
 )
 ALLOWED = {
     ("HB", "status"): {"active", "interface"}, ("HE", "status"): {"active", STIPULATED, "outside the claim"},
     ("LS", "mode"): {"encounter", "hb_event"}, ("TC", "route"): {"inductive", "deductive", "search", "misuse", "field"},
     ("FI", "kind"): {"specification", "performance"}, ("REQ", "release"): {"R1.0", "R1.1", "R1.2"}, ("MOD", "release"): {"R1.1", "R1.2"},
     ("DEF", "status"): {"decided by evidence", "not decided in the mock", "accepted limit", "open"}, ("OPEN", "state"): {"open", "closed"}, ("OPEN", "counts_for"): {"risk outcome", "release recommendation"},
-    ("SPI", "kind"): {"leading", "lagging"}, ("CL", "kind"): {"objective", "expectation"},
+    ("SPI", "kind"): {"leading", "lagging"}, ("OB", "kind"): {"objective", "expectation"},
     ("TEST", "kind"): {"sensing", "planning", "actuation", "integrated", "odd_exit", "misuse", "mrc", "regulation", "regression"},
 }
 
 # Links: (file, section, field, "in" if the named id comes before this one in the chain, "out" if it comes after).
 LINKS = (
-    ("cl06_hazards", "hazop", "leads_to", "out"), ("cl06_hazards", "stpa.unsafe_control_actions", "leads_to", "out"),
-    ("cl06_hazards", "hazardous_events", "hb", "in"), ("cl06_hazards", "acceptance_criteria", "he", "in"),
-    ("cl06_scenarios", "scenarios", "he", "in"),
-    ("cl07_triggers", "triggering_conditions", "ls", "in"), ("cl07_triggers", "triggering_conditions", "fi", "in"),
-    ("cl08_measures", "measures", "tc", "in"), ("cl08_measures", "measures", "test", "out"),
-    ("cl08_requirements", "requirements", "hb", "in"), ("cl08_requirements", "requirements", "he", "in"),
-    ("cl08_requirements", "requirements", "tc", "in"), ("cl08_requirements", "requirements", "mod", "in"),
-    ("cl08_requirements", "requirements", "test", "out"),
-    ("cl09_strategy", "validation_targets", "ac", "in"), ("cl09_strategy", "validation_targets", "ls", "in"),
-    ("cl09_strategy", "validation_targets", "ev", "out"), ("cl09_strategy", "validation_targets", "test", "out"),
-    ("cl09_strategy", "evidence", "claims", "out"),
-    ("cl10_tests", "tests", "tc", "in"), ("cl10_tests", "tests", "ev", "out"),
-    ("cl12_argument", "claims", "supports", "out"), ("cl12_argument", "claims", "wp", "in"), ("cl12_argument", "defeaters", "claims", "out"),
-    ("cl12_argument", "assumptions", "claims", "out"), ("cl12_argument", "open_items", "claims", "out"),
-    ("cl13_operation", "indicators", "claims", "out"),
-    ("clause_checklist", "objectives", "wp", "out"), ("clause_checklist", "objectives", "ev", "out"),
-    ("clause_checklist", "objectives", "open", "out"), ("clause_checklist", "work_products", "ev", "out"),
+    ("s2_hazards", "hazop", "leads_to", "out"), ("s2_hazards", "stpa.unsafe_control_actions", "leads_to", "out"),
+    ("s2_hazards", "hazardous_events", "hb", "in"), ("s2_hazards", "acceptance_criteria", "he", "in"),
+    ("s2_scenarios", "scenarios", "he", "in"),
+    ("s3_triggers", "triggering_conditions", "ls", "in"), ("s3_triggers", "triggering_conditions", "fi", "in"),
+    ("s4_measures", "measures", "tc", "in"), ("s4_measures", "measures", "test", "out"),
+    ("s4_requirements", "requirements", "hb", "in"), ("s4_requirements", "requirements", "he", "in"),
+    ("s4_requirements", "requirements", "tc", "in"), ("s4_requirements", "requirements", "mod", "in"),
+    ("s4_requirements", "requirements", "test", "out"),
+    ("s5_strategy", "validation_targets", "ac", "in"), ("s5_strategy", "validation_targets", "ls", "in"),
+    ("s5_strategy", "validation_targets", "ev", "out"), ("s5_strategy", "validation_targets", "test", "out"),
+    ("s5_strategy", "evidence", "claims", "out"),
+    ("s6_tests", "tests", "tc", "in"), ("s6_tests", "tests", "ev", "out"),
+    ("s8_argument", "claims", "supports", "out"), ("s8_argument", "claims", "wp", "in"), ("s8_argument", "defeaters", "claims", "out"),
+    ("s8_argument", "assumptions", "claims", "out"), ("s8_argument", "open_items", "claims", "out"),
+    ("s9_operation", "indicators", "claims", "out"),
+    ("checklist", "objectives", "wp", "out"), ("checklist", "objectives", "ev", "out"),
+    ("checklist", "objectives", "open", "out"), ("checklist", "work_products", "ev", "out"),
 )
 GROUP_OF = {"pedestrian": "ped", "two_wheeler": "two", "occupant": "occ"}
 # Neighbours that every node of a type must have: (direction, any of these types).
@@ -129,7 +129,7 @@ NEEDS = {
     "MOD": [("in", ("TC",)), ("out", ("REQ",)), ("out", ("TEST",))], "REQ": [("in", ("HB",)), ("out", ("TEST",))],
     "VT": [("in", ("AC",)), ("out", ("EV",))], "TEST": [("in", ("TC", "REQ", "MOD", "VT")), ("out", ("EV",))],
     "EV": [("in", ("TEST", "VT")), ("out", ("CLAIM",))], "CLAIM": [("in", ("EV", "CLAIM", "WP"))],
-    "DEF": [("out", ("CLAIM",))], "SPI": [("out", ("CLAIM",))], "CL": [("out", ("WP", "EV", "OPEN"))],
+    "DEF": [("out", ("CLAIM",))], "SPI": [("out", ("CLAIM",))], "OB": [("out", ("WP", "EV", "OPEN"))],
 }
 TOP_CLAIM = "C-1"
 VERDICT_CLAIMS = ("C-1.5", "C-1.6")     # known and unknown risk: they carry conditions (1) and (2) of the verdict
@@ -214,8 +214,8 @@ def _check_schema(wp: dict) -> list[str]:
                 if t == kind and f in v and v[f] not in allowed:
                     out.append(f"{file}: {k}.{f} = {v[f]!r} is not one of {sorted(allowed)}")
     for file, content in wp.items():
-        if not {"title", "clause", "owner", "version", "date"} <= set(content.get("meta", {})):
-            out.append(f"{file}: meta needs title, clause, owner, version, date")
+        if not {"title", "stage", "owner", "version", "date"} <= set(content.get("meta", {})):
+            out.append(f"{file}: meta needs title, stage, owner, version, date")
         out += [f"{path} is empty (a comma in a text without quotes splits it)" for path in _empty(content, file)]
     return out
 
@@ -259,11 +259,11 @@ def _check_labels(where: str, node, labelled: bool, out: list[str]) -> None:
 
 def _check_regions(wp: dict) -> list[str]:
     """Trigger regions lie inside their scenario; every trigger has one corner test with the right number of points."""
-    out, tests = [], _section(wp, "cl10_tests", "tests").values()
-    for k, t in _section(wp, "cl07_triggers", "triggering_conditions").items():
+    out, tests = [], _section(wp, "s6_tests", "tests").values()
+    for k, t in _section(wp, "s3_triggers", "triggering_conditions").items():
         region = t.get("region") or {}
         box, ridge = region.get("variables") or {}, region.get("ridge")
-        ranges = (_section(wp, "cl06_scenarios", "scenarios").get(t.get("ls")) or {}).get("variables") or {}
+        ranges = (_section(wp, "s2_scenarios", "scenarios").get(t.get("ls")) or {}).get("variables") or {}
         for i, (lo, hi) in box.items():
             v = ranges.get(i) or {}
             if not (v.get("used") and v["lo"] <= lo < hi <= v["hi"]):
@@ -277,8 +277,8 @@ def _check_regions(wp: dict) -> list[str]:
 
 def _check_budget_shares(wp: dict) -> list[str]:
     """The written shares equal e_k / sum of e_j within the harm group, and 3 x 0.8 x share (SPEC 4)."""
-    written, out = _section(wp, "cl06_scenarios", "budget_shares"), []
-    ls = _section(wp, "cl06_scenarios", "scenarios")
+    written, out = _section(wp, "s2_scenarios", "budget_shares"), []
+    ls = _section(wp, "s2_scenarios", "scenarios")
     if not all(isinstance(v["e_k"]["value"], (int, float)) for v in ls.values()):
         return ["budget shares: e_k is not a number"]
     for k, v in ls.items():
@@ -307,7 +307,7 @@ def validate(wp: dict, sources: set[str] | None = None, words: tuple[str, ...] =
                 _check_labels(f"{file}.{section}", node, False, out)
         for path, text in _paths(content, file):
             out += [f"{path}: forbidden term '{m.group(0)}' ({name})" for name, rx in terms.items() if (m := rx.search(text))]
-    for k, r in _section(wp, "cl08_requirements", "requirements").items():
+    for k, r in _section(wp, "s4_requirements", "requirements").items():
         if not REQ_FORM.fullmatch(str(r.get("text", ""))):
             out.append(f"{k} is not in the form 'In <condition>, when <trigger>, RX-1 shall <behaviour> with <limit>.'")
     out += _check_regions(wp) + _check_budget_shares(wp)
@@ -360,7 +360,7 @@ def assign(rule: dict, combination: dict) -> list[str]:
 
 def mece(wp: dict) -> tuple[list[dict], list[tuple[dict, int]]]:
     """(combinations without a row, combinations with more than one row) of the encounter rule."""
-    rule = wp["cl06_scenarios"]["encounter_rule"]
+    rule = wp["s2_scenarios"]["encounter_rule"]
     gaps, overlaps = [], []
     for values in itertools.product(*rule["attributes"].values()):
         c = dict(zip(rule["attributes"], values))
@@ -392,7 +392,7 @@ def _links(wp: dict):
         for k, v in _section(wp, file, section).items():
             for other in _as_list(v.get(field)):
                 yield (other, k) if direction == "in" else (k, other)
-    for ls, v in _section(wp, "cl06_scenarios", "scenarios").items():
+    for ls, v in _section(wp, "s2_scenarios", "scenarios").items():
         for tier in ("serious", "fatal"):
             yield f"AC-{GROUP_OF.get(v.get('harm_group'), '?')}-{tier}", ls
 
@@ -444,7 +444,7 @@ def evidence_problems(evidence_dir: str | Path) -> dict[str, list[str]]:
 
 
 def coverage(wp: dict, evidence_dir: str | Path | None = None) -> dict:
-    """Numbers for M1 (trace closure) and M2 (clause objectives).
+    """Numbers for M1 (trace closure) and M2 (stage objectives).
 
     M1 "pass" needs valid evidence of every release in `evidence_dir`. "definitions" says whether everything except the
     evidence is closed; that is all that can be known before the programme has run."""
@@ -453,9 +453,9 @@ def coverage(wp: dict, evidence_dir: str | Path | None = None) -> dict:
     lost = orphans(graph(wp))
     missing = {} if evidence_dir is None else evidence_problems(evidence_dir)
     missing_ev = {f"EV-{s}" for s in missing}
-    open_now = {k: v for k, v in _section(wp, "cl12_argument", "open_items").items() if v.get("state") != "closed"}
+    open_now = {k: v for k, v in _section(wp, "s8_argument", "open_items").items() if v.get("state") != "closed"}
 
-    products = _section(wp, "clause_checklist", "work_products")
+    products = _section(wp, "checklist", "work_products")
     real = [k for k, v in products.items() if all(wp.get(f) for f in _as_list(v["files"])) and not missing_ev & set(_as_list(v["ev"]))]
     verdict = {k for k, v in open_now.items() if any(c.startswith(VERDICT_CLAIMS) for c in _as_list(v.get("claims")))}
     m1 = {
@@ -464,14 +464,14 @@ def coverage(wp: dict, evidence_dir: str | Path | None = None) -> dict:
         "open_items": len(open_now), "open_without_owner": sorted(k for k, v in open_now.items() if not v.get("owner")),
         "open_not_a_condition": sorted(k for k, v in open_now.items() if v.get("release_condition") is not True),
         "open_supporting_verdict": sorted(verdict),
-        "open_defeaters": sorted(k for k, v in _section(wp, "cl12_argument", "defeaters").items() if v.get("status") == "open"),
+        "open_defeaters": sorted(k for k, v in _section(wp, "s8_argument", "defeaters").items() if v.get("status") == "open"),
         "evidence_checked": evidence_dir is not None, "evidence_problems": missing,
     }
     m1["definitions"] = bool(all(resolved) and links and not lost and not m1["open_defeaters"]
                              and not (m1["open_without_owner"] or m1["open_not_a_condition"] or verdict))
     m1["pass"] = m1["definitions"] and m1["evidence_checked"] and not missing and m1["real_share"] >= 0.9
 
-    rows = {k: v for k, v in _section(wp, "clause_checklist", "objectives").items() if v.get("kind") == "objective"}
+    rows = {k: v for k, v in _section(wp, "checklist", "objectives").items() if v.get("kind") == "objective"}
     has = {k: [w for w in _as_list(v.get("wp")) if w in real] + [e for e in _as_list(v.get("ev")) if e in known and e not in missing_ev]
            for k, v in rows.items()}
     is_open = {k for k, v in rows.items() if set(_as_list(v.get("open"))) & set(open_now)}

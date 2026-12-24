@@ -2,10 +2,10 @@
  "step": "routes",
  "note": "Audit of the fictional RX-1. Contains true risk values: not for process authors. Rates are 100 times larger than realistic.",
  "input_hashes": {
-  "rx1/audit/world/nature.yaml": "7014766d4ff4ebf79332d60d5fc9e9ef719bc67afc4bb2cd1753fd8f355fba2a",
-  "rx1/params/twin_prior.yaml": "99694c316336c645bfdfad53cdef8b99f41643bdf86c0c04aac47b88de4aaf73",
-  "rx1/params/releases.yaml": "449de7a1b9083929fd5ddd7e2377e29a5be075fdc04aa28a10c4f8b54024b9a9",
-  "workproducts/cl06_scenarios.yaml": "5709aef54ba5ffd34836d838b0b69dce37f93f3c3898c41232f7239ac69c9708",
+  "rx1/audit/world/nature.yaml": "cf18c17b5fad2018d6a3496e2024032e931a42496f1e25c712901174fff74080",
+  "rx1/params/twin_prior.yaml": "b29d0b21c1d8cd2b824e80091371dfad01e012a1a1830116a158e76590607ea0",
+  "rx1/params/releases.yaml": "3ee5fd1e67ce41fe46bbfd1f8e2f2d27122c60e77d2a6a3abbaab662c320c36c",
+  "workproducts/s2_scenarios.yaml": "8781a81bfa5a2980695ec6a94e2c0588b5c603ef698122edf107e57cb956c9ae",
   "rx1/kernels.c": "0979b49dfd5f111cbcca1b703381c9b70aadf1007ec5adcc6b65b03cba6d6467"
  },
  "rules": {
@@ -68,7 +68,7 @@
    "bound_valid": 3,
    "bound_not_valid": 0
   },
-  "clause8_measures": {
+  "measures": {
    "executed": 3,
    "release_rules": 0,
    "release_unsafe": 0,
@@ -147,7 +147,7 @@
    "step": "hazards",
    "status": "executed",
    "kind": "finder",
-   "problem": "Analysis documented in cl06_hazards, read against the truth: which hazardous events that carry harm does it reach, and does it name a hidden condition?",
+   "problem": "Analysis documented in s2_hazards, read against the truth: which hazardous events that carry harm does it reach, and does it name a hidden condition?",
    "numbers": {
     "rows_worked_through": 20,
     "active_events_reached": 9,
@@ -256,7 +256,7 @@
    "step": "hazards",
    "status": "executed",
    "kind": "finder",
-   "problem": "Analysis documented in cl06_hazards, read against the truth: which hazardous events that carry harm does it reach, and does it name a hidden condition?",
+   "problem": "Analysis documented in s2_hazards, read against the truth: which hazardous events that carry harm does it reach, and does it name a hidden condition?",
    "numbers": {
     "rows_worked_through": 18,
     "active_events_reached": 9,
@@ -352,7 +352,7 @@
     "D3": "an encounter type that nobody assigned looks the same as one that nobody thought of"
    },
    "failure_case": "Our STPA stopped at the table of unsafe control actions. Without the step on loss scenarios it misses commands that are given correctly and carried out wrongly, 3 of 14 topics in all. Conditions of the pedestrian scenarios that only our HAZOP reaches: TC-02 with 12 % of the true pedestrian harm of R1.0 in its region.",
-   "use_when": "Second, on the control structure with people and measures, with the step on loss scenarios; again after every Clause 8 measure, because a measure is a new control action.",
+   "use_when": "Second, on the control structure with people and measures, with the step on loss scenarios; again after every stage 4 measure, because a measure is a new control action.",
    "insight": "Here every behaviour was found and no hidden cause. A complete hazard list says nothing about the list of triggering conditions.",
    "favours": "The scenarios of this world were built from the same analysis, so the events with harm are the ones that it names.",
    "mark": {
@@ -583,7 +583,7 @@
     "D5": "an optimistic detector moves the failing region; the search shows a region, not that it is misplaced"
    },
    "failure_case": "98 % of the failures from uniform search contain a value more than 4 standard deviations from anything in use, and the share of failing cases (2.7 %) is 107 times the true probability of a contact. That comes from the uniform box, whose limits we set. A search that moves towards likely failures ends, after 11,028 runs in the median, at a case whose most unusual value is 3.3 standard deviations out.",
-   "use_when": "To find regions and side effects of a measure early, best with a search that prefers likely failures; every find goes to Clause 7 as a region, and its frequency is estimated separately.",
+   "use_when": "To find regions and side effects of a measure early, best with a search that prefers likely failures; every find goes to stage 3 as a region, and its frequency is estimated separately.",
    "insight": "A share of failing runs depends on how the cases were drawn. It is not a probability.",
    "favours": null,
    "mark": {
@@ -799,7 +799,7 @@
    },
    "failure_case": "The choice of the driver moves the limit by a factor of 61. And the record behind it is thin: with 20 crashes and a correction for under-reporting that is 1.6 times too high, a limit meant to equal that of RX-1 accepts R1.1 in 71 % of the studies, against 0 % with the true rate and less than 0.1 % with its lower bound.",
    "use_when": "With k above 1, for each group of road users alone, and with the lower bound of a benchmark that is matched in ODD and severity.",
-   "insight": "Which human? Two invented but plausible drivers differ by a factor of 61 in pedestrian risk; the measures of Clause 8 change it by 8.",
+   "insight": "Which human? Two invented but plausible drivers differ by a factor of 61 in pedestrian risk; the measures of stage 4 change it by 8.",
    "favours": null,
    "mark": {
     "state": "none",
@@ -1685,7 +1685,7 @@
    }
   },
   {
-   "id": "validation_target.c2_chain",
+   "id": "validation_target.single_chain",
    "step": "validation_target",
    "status": "executed",
    "kind": "release",
@@ -3889,8 +3889,8 @@
    }
   },
   {
-   "id": "clause8_measures.fixed_cap",
-   "step": "clause8_measures",
+   "id": "measures.fixed_cap",
+   "step": "measures",
    "status": "executed",
    "kind": "measure",
    "problem": "Speed caps for occluded and wet crossings, as in R1.1. True serious pedestrian risk in units of the limit A, known and hidden part, from the same start R1.0.",
@@ -3984,8 +3984,8 @@
    }
   },
   {
-   "id": "clause8_measures.novelty_cap",
-   "step": "clause8_measures",
+   "id": "measures.novelty_cap",
+   "step": "measures",
    "status": "executed",
    "kind": "measure",
    "problem": "Only the cap triggered by the novelty monitor is added; no find is put on the list. True serious pedestrian risk in units of the limit A, known and hidden part, from the same start R1.0.",
@@ -4076,8 +4076,8 @@
    }
   },
   {
-   "id": "clause8_measures.odd_restriction",
-   "step": "clause8_measures",
+   "id": "measures.odd_restriction",
+   "step": "measures",
    "status": "executed",
    "kind": "measure",
    "problem": "RX-1 drives on dry roads only (LS-07 unchanged); risk per hour of driving. True serious pedestrian risk in units of the limit A, known and hidden part, from the same start R1.0.",
@@ -5243,7 +5243,7 @@
    "step": "unknowns",
    "status": "executed",
    "kind": "estimate",
-   "problem": "Hazard topics found by HAZOP and STPA in cl06_hazards; and 40 simulated items, each found with probability 0.6 by each of two teams. It is a point estimate and promises no bound.",
+   "problem": "Hazard topics found by HAZOP and STPA in s2_hazards; and 40 simulated items, each found with probability 0.6 by each of two teams. It is a point estimate and promises no bound.",
    "numbers": {
     "hazop": 10,
     "stpa": 11,
@@ -6040,7 +6040,7 @@
    "step": "update_carry_over",
    "status": "executed",
    "kind": "watch",
-   "problem": "Two ways to trace the change from R1.0 to R1.1: from the numbers of the speed policy that changed, and as the work products of Clause 8 do it, along the side effects of each measure. Against the scenarios whose true risk changed.",
+   "problem": "Two ways to trace the change from R1.0 to R1.1: from the numbers of the speed policy that changed, and as the work products of stage 4 do it, along the side effects of each measure. Against the scenarios whose true risk changed.",
    "numbers": {
     "R1.0 -> R1.1": {
      "traced_by_changed_parameters": [
@@ -6744,8 +6744,8 @@
    "numbers": {
     "defeaters": 22,
     "status": {
-     "not decided in the mock": 3,
      "accepted limit": 11,
+     "not decided in the mock": 3,
      "decided by evidence": 8
     },
     "real_weaknesses_named": {
@@ -6840,7 +6840,7 @@
   "acceptance_criterion.alarp",
   "acceptance_criterion.qrn",
   "small_probability.certifiable_is",
-  "clause8_measures.dynamic_risk",
+  "measures.dynamic_risk",
   "coverage.parameter_space",
   "release_argument.standard_review",
   "release_argument.dempster_shafer"

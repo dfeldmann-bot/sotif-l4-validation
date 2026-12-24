@@ -9,6 +9,6 @@ Report: `<work>/sotif-work/review/T6-review-2.md`. Merge `mock-l4` into `task/T6
 - **N-04:** the factor `child` has no effect on age-dependent harm (value of the average adult, median age of the scenario). Faster and smaller stays.
 - **N-05:** interval for pass or fail only; for q the bound at the share of the parameter region.
 - **N-06:** two outcomes as in SPEC 4 (R-08): `risk outcome` and `release recommendation`; list what counts for each; DF-09, DF-12, DF-20 `not decided in the mock`, which limits the recommendation, not the risk outcome. The gate before the drive likewise.
-- **MA-01, MA-09:** as the assessor says: correct cl05 line 107; deceleration of RX-1 down to 1.0 m/s² in LS-01 to LS-04 and LS-07, and of the human driver in LS-10.
+- **MA-01, MA-09:** as the assessor says: correct s1 line 107; deceleration of RX-1 down to 1.0 m/s² in LS-01 to LS-04 and LS-07, and of the human driver in LS-10.
 - Minor N-07 to N-11: fix if one line is enough.
-Commit first the change of `cl06_scenarios.yaml` alone ("Scenario file v3"), then the rest. Do not close OPEN-01; prepare the row so that the check of the eight points can be entered. Final message <= 120 words. Be economical.
+Commit first the change of `s2_scenarios.yaml` alone ("Scenario file v3"), then the rest. Do not close OPEN-01; prepare the row so that the check of the eight points can be entered. Final message <= 120 words. Be economical.

@@ -8,23 +8,23 @@
   "Encounter rule without gap and overlap; no encounter without a scenario": true,
   "Equivalence of twin and proving ground shown with the 120 test runs": true,
   "Evidence complete, of the right release, hashes match; every bound finite and positive; no executed test without a result; row method and simulation agree (R-12)": true,
-  "No failed test among those that the mock executes (cl10_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": true,
+  "No failed test among those that the mock executes (s6_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": true,
   "No seed in any estimation; every surprise above the level reviewed": true,
   "Plan and list of conditions unchanged since before the drive": true
  },
  "counts": {},
  "input_hashes": {
-  "credibility": "0ed906faf99c8f3a347c46b80f1ee992ea9bdf6e478005e66012d9671e584698",
-  "exposure": "1f74b508d4865becae84458f4f73a93d8af18addf8be27be56c4ea0ee9bec333",
-  "known": "de5c3d34757059a1ac3d551a188adacef3d5a86a1471e715a06eccd2307df471",
-  "plan": "874fb8fc90919d05b57d0edae0f782a654342ab2e01e6a401f1e8149bf6e6881",
-  "random": "f3e2810a8ff7a84daebfaf173f7a408f6b1ca760eb9eb19944abdaae750d255d",
-  "surprise": "3df30574cb029f93dfe8a8b4875a55e587d59164e0cb3bf133d27af62d0569e0"
+  "credibility": "b5cfcfb2b7e06cb604dfc66a5497d5ae544abc74a6180081d9ef4b9b640206ec",
+  "exposure": "cf38a291149bcd4dce52faeaaddbb403b663200964004fa36fcfb548323e8123",
+  "known": "f906e31e9f6cc61374461ab44829b03bae93140351e1aee35011fe4efbb57ac8",
+  "plan": "656bec7eb525e126d1c6940a20b3eaed2c97e4389cd10b8d37197136bd6c6d1d",
+  "random": "c33e450c52784783605e2d09ac0e92250a6c9d0440a312668c82ec5e59f95a09",
+  "surprise": "83ac667c93f121ea1f02b5b25ae14cbc145c36bf5a7f6495f498cba217b2ee36"
  },
  "labels": {
   "result": "derived"
  },
- "plan_hash": "536e469447ae2d0e69bcc5b48b14452be3e373c45b9d5cb341f667904a9a241f",
+ "plan_hash": "73b05237fd73f2a234e3c212647314ccdc1faf956eadd16adabe8c22a05aab65",
  "release": "R1.1",
  "result": {
   "attempt": 2,
@@ -308,7 +308,7 @@
     "detail": "all steps present, one plan hash",
     "passed": true
    },
-   "No failed test among those that the mock executes (cl10_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": {
+   "No failed test among those that the mock executes (s6_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": {
     "detail": "no failed test, none without a result",
     "passed": true
    },
@@ -317,7 +317,7 @@
     "passed": true
    },
    "Plan and list of conditions unchanged since before the drive": {
-    "detail": "536e469447ae2d0e69bcc5b48b14452be3e373c45b9d5cb341f667904a9a241f",
+    "detail": "73b05237fd73f2a234e3c212647314ccdc1faf956eadd16adabe8c22a05aab65",
     "passed": true
    }
   },
@@ -431,7 +431,7 @@
     "TEST-801: less than 3 s in 0.0029 of the encounters of LS-02",
     "TEST-802: less than 3 s in 0.0092 of the encounters of LS-03",
     "TEST-802: less than 3 s in 8e-06 of the encounters of LS-04",
-    "new condition IQ-07: corner test not decided in the mock (contact at 2 points; the twin does not contain REQ-013, speed adapted to the visible lane); to be added to cl07",
+    "new condition IQ-07: corner test not decided in the mock (contact at 2 points; the twin does not contain REQ-013, speed adapted to the visible lane); to be added to s3_triggers",
     "defeater not decided in the mock: DF-09, DF-12, DF-20",
     "written decision of the safety manager: people over 70, LS-01, more than 3 times the average",
     "written decision of the safety manager: children, LS-02, more than 3 times the average",

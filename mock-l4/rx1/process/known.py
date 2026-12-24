@@ -1,4 +1,4 @@
-"""Clause 10: the tests of cl10_tests that the twin can show, and the risk structure of the known scenarios.
+"""Stage 6: the tests of s6_tests that the twin can show, and the risk structure of the known scenarios.
 
 Every triggering condition is run at the points of its region (2^k corners and the centre, or a ridge). A point is one deterministic run
 with every other variable at its median (this run is judged) and 10,000 runs with the remaining spread (P(HB), P(contact), P(harm), reported).
@@ -106,7 +106,7 @@ def run_point(p: LSParams, ls_def: dict, region: dict, values: dict, offset, U, 
 
 
 def corner_test(tc: str, d: dict, e: Estimates, scenario: dict, seed: int, release: str, number: int | None = None) -> dict:
-    """TEST-4nn: all points of one triggering condition. `number` picks the random stream of a condition that is not in cl07 yet."""
+    """TEST-4nn: all points of one triggering condition. `number` picks the random stream of a condition that is not in s3 yet."""
     p, ls_def, out = e.block(), world.load_ls()[e.ls], []
     rng = np.random.default_rng([seed, int(tc[3:]) if number is None else number])
     U, R = rng.standard_normal((REPEATS + 1, NVAR)), rng.random((REPEATS + 1, 2 * NFAC))
@@ -135,7 +135,7 @@ def corner_test(tc: str, d: dict, e: Estimates, scenario: dict, seed: int, relea
     return r
 
 
-# requirement that a corner test looks at (cl10_tests, pass); None = contact rule only
+# requirement that a corner test looks at (s6_tests, pass); None = contact rule only
 REQUIREMENT = {"TC-01": "REQ-001", "TC-03": "REQ-001", "TC-04": "REQ-009", "TC-05": "REQ-002", "TC-06": "REQ-002", "TC-07": "REQ-003",
                "TC-08": "REQ-005", "TC-09": "REQ-005"}
 # functions that the twin does not contain: a contact at such a point is not judged, and its harm stays in q without credit
@@ -214,7 +214,7 @@ def contributions(est, pools, integrals, exposure: dict, plan: dict, conditions:
 
 
 def named_groups(est, pools, integrals, exposure: dict) -> dict:
-    """P(harm) per encounter of children, people over 70 and riders, relative to the average (cl07 named_groups)."""
+    """P(harm) per encounter of children, people over 70 and riders, relative to the average (s3 named_groups)."""
     out, average = {}, {}
     for ls in ("LS-01", "LS-02", "LS-07"):
         e, r = est[ls], pools[ls]
@@ -233,11 +233,11 @@ def named_groups(est, pools, integrals, exposure: dict) -> dict:
 
 
 def interactions(est, seed: int, n: int = 10_000_000) -> dict:
-    """2 x 2 contrasts of cl07_triggers: both factors set by intervention, everything else as in the twin; n encounters per cell.
+    """2 x 2 contrasts of s3_triggers: both factors set by intervention, everything else as in the twin; n encounters per cell.
 
     p = P(HB) in encounter scenarios, P(collision) in HB-event scenarios. own_condition: additive contrast above zero with its 95 % bound."""
     out = {}
-    for iq, d in world.read_yaml(world.WORKPRODUCTS / "cl07_triggers.yaml")["interactions"].items():
+    for iq, d in world.read_yaml(world.WORKPRODUCTS / "s3_triggers.yaml")["interactions"].items():
         p, ls_def, cell = est[d["ls"]].block(), world.load_ls()[d["ls"]], {}
         for k, (a, b) in enumerate(itertools.product((1, 0), repeat=2)):
             on, off = p.p_on.copy(), p.p_off.copy()
@@ -292,8 +292,8 @@ def detection_per_combination(logs, est, pools, integrals, plan: dict, level: fl
 
 
 def new_conditions(est, contrasts: dict, conditions: dict, plan: dict) -> dict:
-    """Corner tests for what is not in cl07 yet: pairs of factors whose contrast is above zero (interaction_rule) and conditions found by an
-    earlier drive (cl08, template). The region has the factors set and the variables of the first condition of the scenario that shares a
+    """Corner tests for what is not in s3 yet: pairs of factors whose contrast is above zero (interaction_rule) and conditions found by an
+    earlier drive (s4, template). The region has the factors set and the variables of the first condition of the scenario that shares a
     factor with it (else of the first one); the contact rule applies."""
     todo = {iq: (d["ls"], d["factors"]) for iq, d in contrasts.items() if d["own_condition"]}
     todo |= {f"finding {f['key']}, {ls}": (ls, [f["index"]]) for f in plan["conditions"]["findings"] for ls in f["ls"]}
@@ -360,7 +360,7 @@ def regression(est, integrals, corner: dict, conditions: dict, plan: dict, expos
             a, b = (np.mean([v["p_serious"] for v in w]) for w in (q, corner[tc]["points"]))
             if b - a > 3 * np.sqrt((a + b) / (REPEATS * len(q))):
                 worse.append(tc)
-    text = str(world.read_yaml(world.WORKPRODUCTS / "cl08_measures.yaml")["feedback"])
+    text = str(world.read_yaml(world.WORKPRODUCTS / "s4_measures.yaml")["feedback"])
     unexplained = [tc for tc in worse if tc not in text]
     return {"result": "passed" if ratio >= 5 and not unexplained else "failed", "harm_of_first_release": old, "harm_now": new, "factor_serious": ratio, "compared_with": before,
             "worse": worse, "worse_and_not_named_in_feedback": unexplained, "cap_removes_more_than_it_creates": old["LS-02"]["serious"] > new["LS-02"]["serious"]}
@@ -370,7 +370,7 @@ def regression(est, integrals, corner: dict, conditions: dict, plan: dict, expos
 
 def run(logs, est, pools, integrals, exposure: dict, paired: dict, plan: dict, full: bool) -> dict:
     """Results of all tests by id, contributions, named groups and (full runs) interactions."""
-    conditions = world.read_yaml(world.WORKPRODUCTS / "cl07_triggers.yaml")["triggering_conditions"]
+    conditions = world.read_yaml(world.WORKPRODUCTS / "s3_triggers.yaml")["triggering_conditions"]
     tests = {t: {"result": NOT_EXECUTED} for t in plan["tests"]["not_executed"]}
     corner = {tc: corner_test(tc, d, est[d["ls"]], plan["scenarios"][d["ls"]], plan["seeds"]["corners"], plan["release"]) for tc, d in conditions.items()}
     share = contributions(est, pools, integrals, exposure, plan, conditions)

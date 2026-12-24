@@ -40,11 +40,11 @@ td:first-child,th:first-child{text-align:left;font-family:"Source Serif 4",Georg
 <table><tr><th>Result</th><th>Value</th></tr><tr><td>R_HB (1/h)</td><td>1.000e-05</td></tr><tr><td>τ, k = 0 (h)</td><td>299,573</td></tr><tr><td>λ_k(C)</td><td>2.9957</td></tr><tr><td>τ_k (h)</td><td>299,573</td></tr><tr><td>Calendar years</td><td>2.00</td></tr></table>
 <h2>Decomposition</h2>
 <div class='eq'>
-<h3><span class='n'>(1)</span>Annex C.2 factorisation of the acceptance criterion</h3>
+<h3><span class='n'>(1)</span>The acceptance criterion as a product</h3>
 <div class='tex'>\[A_H = R_{HB}\cdot P(E\mid HB)\cdot P(\bar C\mid E)\cdot P(S\mid \bar C)\]</div>
 <p>The harm rate is the hazardous-behaviour rate multiplied by the chance it meets an exposing scenario, is not controlled, and reaches severity S.</p>
 <div class='worked'>\[A_H = 1.00\times 10^{-7}\ \mathrm{h^{-1}},\quad P(E\mid HB)=0.1,\ P(\bar C\mid E)=0.5,\ P(S\mid\bar C)=0.2\]</div>
-<p class='src'>Source: ISO 21448:2022, C.2.1, Formula (C.1), p. 127; critique: Putze et al. 2023 (arXiv:2304.10170), Sec. IV-B</p>
+<p class='src'>Source: ISO 21448; critique: Putze et al. 2023 (arXiv:2304.10170), Sec. IV-B</p>
 </div>
 <div class='eq'>
 <h3><span class='n'>(2)</span>Tolerable hazardous-behaviour rate</h3>
@@ -56,7 +56,7 @@ td:first-child,th:first-child{text-align:left;font-family:"Source Serif 4",Georg
 <div class='eq'>
 <h3><span class='n'>(3)</span>Correct conditioning (chain rule)</h3>
 <div class='tex'>\[P(H) = P(HB)\,P(E\mid HB)\,P(\bar C\mid E,HB)\,P(S\mid \bar C,E,HB)\]</div>
-<p>Annex C.2 drops conditioning. Using P(S | C̄) silently assumes severity is independent of the scenario and the behaviour, which you would have to justify.</p>
+<p>The short form drops conditioning. Using P(S | C̄) silently assumes severity is independent of the scenario and the behaviour, which you would have to justify.</p>
 <p class='src'>Source: Putze et al. 2023, §III</p>
 </div>
 <h2>Zero-failure test</h2>
@@ -64,7 +64,7 @@ td:first-child,th:first-child{text-align:left;font-family:"Source Serif 4",Georg
 <h3><span class='n'>(4)</span>Poisson model for hazardous behaviours</h3>
 <div class='tex'>\[P(X = n \mid \lambda) = \frac{\lambda^{n} e^{-\lambda}}{n!},\qquad \lambda = R\,\tau\]</div>
 <p>Expected count after τ hours of exposure at constant rate R (homogeneous Poisson process).</p>
-<p class='src'>Source: ISO 21448:2022, C.3, Example 3 (Poisson stopping rule), p. 137</p>
+<p class='src'>Source: ISO 21448</p>
 </div>
 <div class='eq'>
 <h3><span class='n'>(5)</span>Hypotheses</h3>
@@ -81,9 +81,9 @@ td:first-child,th:first-child{text-align:left;font-family:"Source Serif 4",Georg
 <div class='eq'>
 <h3><span class='n'>(7)</span>Validation target (k = 0)</h3>
 <div class='tex'>\[\tau = \frac{-\ln(1-C)}{R_{HB}}\]</div>
-<p>Required failure-free exposure. Notation: ISO 21448 Formula (C.7) and Putze et al. write α for the confidence C; ISO 21448 C.6.3.2 and Betschinske et al. use α for 1 − C, so their form is −ln(α)/A_H.</p>
+<p>Required failure-free exposure. Notation: Putze et al. write α for the confidence C; Betschinske et al. use α for 1 − C, so their form is −ln(α)/A_H.</p>
 <div class='worked'>\[\tau = \frac{-\ln(1-0.95)}{1.00\times 10^{-5}} = \frac{2.9957}{1.00\times 10^{-5}} = 2.996\times 10^{5}\ \mathrm{h}\]</div>
-<p class='src'>Source: ISO 21448:2022, C.3, Formula (C.7), p. 137 (α = confidence there); Betschinske et al. 2025, Sec. III-C, Eq. 5 (α = type-I error)</p>
+<p class='src'>Source: ISO 21448; Betschinske et al. 2025, Sec. III-C, Eq. 5 (α = type-I error)</p>
 </div>
 <div class='eq'>
 <h3><span class='n'>(8)</span>Rule of three</h3>
@@ -145,7 +145,7 @@ td:first-child,th:first-child{text-align:left;font-family:"Source Serif 4",Georg
 <div class='eq'>
 <h3><span class='n'>(16)</span>Bonferroni-type bound over triggering condition → behaviour → event paths</h3>
 <div class='tex'>\[P(H) \le \sum_{T,B,E} P(T)\,P(B\mid T)\,P(E\mid B,T)\,P(H\mid E,B,T)\]</div>
-<p>Several paths can lead to the same harm, and their contributions add. Annex C.2 omits this aggregation, so the budget A_H must be allocated across paths.</p>
+<p>Several paths can lead to the same harm, and their contributions add. The formula for one behaviour leaves this out, so the budget A_H must be allocated across paths.</p>
 <p class='src'>Source: Putze et al. 2023, Eq. 2</p>
 </div>
 <div class='eq'>

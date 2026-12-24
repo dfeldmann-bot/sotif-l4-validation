@@ -196,7 +196,7 @@ def test_first_screen_names_the_doubts_beside_the_verdict(pages):
 
 
 def test_page_says_what_rejects_a_release(pages):
-    """R1.1: the best estimates and the tail models, each alone. The same words stand at the claim and in Clause 12, and the table shows what blocks R1.2."""
+    """R1.1: the best estimates and the tail models, each alone. The same words stand at the claim and in stage 8, and the table shows what blocks R1.2."""
     text = pages["index.html"]
     result = {r: data.load(data.evidence(r, "verdict"))["result"] for r in ("R1.1", "R1.2")}
     high = sum(c["total_point"] / c["limit"] > 0.9 for c in result["R1.1"]["criteria"].values())
@@ -204,14 +204,14 @@ def test_page_says_what_rejects_a_release(pages):
     assert high == 6 and result["R1.1"]["failed_checks"] == ["At least one tail family fits"] and text.count(words) == 2
     broken = sum(data.true_risk("R1.1", ac).value > c["limit"] for ac, c in data.criteria().items())
     assert f"In truth only {broken} of 6 criteria are broken, both for pedestrians." in text.split('id="claim-R1.1"')[1].split('id="claim-R1.2"')[0]
-    table = text.split('id="c12"')[1].split("</table>")[0]
+    table = text.split('id="s8"')[1].split("</table>")[0]
     assert table.index("alone rejects a release") < table.index("Best estimate") < table.index("At least one tail family fits") < table.index("alone blocks a yes") < table.index("TEST-101")
 
 
 def test_every_alarm_says_what_it_is(pages):
-    """Each row of Clause 13 names the kind of its alarm in words, not only by its mark."""
+    """Each row of stage 9 names the kind of its alarm in words, not only by its mark."""
     alarms = data.load(data.evidence("R1.1", "operation"))["result"]["alarms_on_the_drive"]
-    rows = re.findall(r"<b>(SPI-\d+), (single find|rate):</b>", pages["index.html"].split('id="c13"')[1].split("</section>")[0])
+    rows = re.findall(r"<b>(SPI-\d+), (single find|rate):</b>", pages["index.html"].split('id="s9"')[1].split("</section>")[0])
     assert rows == [(a["spi"], "single find" if a["kind"] == "single find" else "rate") for a in alarms]
 
 
@@ -221,7 +221,7 @@ def test_protection_differs_between_the_groups(pages):
     for ac, c in data.criteria().items():
         if c["tier"] == "serious":
             per[c["harm_group"]] = share * c["limit"] / sum(d["e_k"]["value"] for d in data.scenarios().values() if d["harm_group"] == c["harm_group"])
-    part = pages["index.html"].split('id="c65"')[1].split("</section>")[0]
+    part = pages["index.html"].split('id="s2b"')[1].split("</section>")[0]
     for g in ("two_wheeler", "pedestrian"):
         assert re.search(rf">{per[g] / per['occupant']:.0f}</span> times", part)
 

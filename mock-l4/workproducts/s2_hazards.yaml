@@ -1,7 +1,7 @@
 # RX-1 is fictional. Rates are 100 times larger than the realistic order of magnitude (SPEC 4).
-meta: {title: "Hazards, risk evaluation and acceptance criteria", clause: "6.6.1, 6.6.2, 6.6.3", owner: SOTIF engineer, version: 2, date: "2026-12-22"}
+meta: {title: "Hazards, risk evaluation and acceptance criteria", stage: "2", owner: SOTIF engineer, version: 2, date: "2026-12-22"}
 
-# A behaviour contains no situation. The threshold says when the behaviour counts as hazardous (6.1 b).
+# A behaviour contains no situation. The threshold says when the behaviour counts as hazardous.
 hazardous_behaviours:
   HB-1:
     name: Does not yield
@@ -52,7 +52,7 @@ hazardous_behaviours:
     service_target: {t_standstill: 60.0, unit: s, meaning: "Time in which supervision ends the standstill; not a threshold of the behaviour"}
     status: active
     label: synthetic
-    note: "Lane stops by MRM-B and MRM-C and waiting for a release in the lane count. The first half feeds HE-7.1. The second half is covered by the ODD-exit tests of Clause 10"
+    note: "Lane stops by MRM-B and MRM-C and waiting for a release in the lane count. The first half feeds HE-7.1. The second half is covered by the ODD-exit tests of stage 6"
 
 # HAZOP on seven vehicle behaviours. leads_to: where the finding is treated. A finding without a condition of its own is counted in the rate of its behaviour (HE).
 hazop:
@@ -114,7 +114,7 @@ stpa:
     UCA-15: {controller: Technical supervision, action: Release a manoeuvre, type: not provided, context: "RX-1 waits in a live lane and the operator handles another vehicle", hazard: SH-4, hb: HB-7, cause: "Latency budget exceeded (FI-14)", leads_to: [HE-7.1]}
     UCA-16: {controller: Technical supervision, action: Release a manoeuvre, type: provided, context: "the release was meant for another vehicle", hazard: SH-1, hb: HB-3, cause: "Several vehicles in one view (FI-14)", leads_to: [TC-14]}
     UCA-17: {controller: Passenger, action: Stop request, type: provided, context: "RX-1 drives in a live lane without a stop place in reach", hazard: SH-4, hb: HB-7, cause: "Request carried out as an immediate stop (FI-13)", leads_to: [TC-21]}
-    UCA-18: {controller: Fleet operations, action: Set a cap, type: stopped too soon, context: "the cap is lifted before the measure behind it is verified", hazard: SH-1, hb: HB-1, cause: "No link between restriction and evidence; process, not vehicle (see cl13_operation)", leads_to: [REQ-026]}
+    UCA-18: {controller: Fleet operations, action: Set a cap, type: stopped too soon, context: "the cap is lifted before the measure behind it is verified", hazard: SH-1, hb: HB-1, cause: "No link between restriction and evidence; process, not vehicle (see s9_operation)", leads_to: [REQ-026]}
 
 comparison:
   findings:
@@ -126,11 +126,11 @@ comparison:
     - {topic: Moving off too early, found_by: both, hazop: [HZ-11], stpa: [UCA-08]}
     - {topic: "Rolling back, or more drive than commanded", found_by: only HAZOP, hazop: [HZ-12, HZ-13], lesson: "Execution errors. The table of unsafe control actions asks about commands, not about commands that are carried out wrongly"}
     - {topic: Leaving the path, found_by: both, hazop: [HZ-15, HZ-16], stpa: [UCA-09]}
-    - {topic: Side effects of the caps, found_by: only STPA, stpa: [UCA-10, UCA-11], lesson: "A measure is a new control action. This is why Clause 8 measures go back through STPA"}
+    - {topic: Side effects of the caps, found_by: only STPA, stpa: [UCA-10, UCA-11], lesson: "A measure is a new control action. This is why stage 4 measures go back through STPA"}
     - {topic: ODD left without or with a late MRM, found_by: both, hazop: [HZ-17, HZ-18], stpa: [UCA-12]}
     - {topic: Standing in a live lane, found_by: both, hazop: [HZ-14, HZ-19], stpa: [UCA-13]}
     - {topic: Errors of supervision and passengers, found_by: only STPA, stpa: [UCA-14, UCA-15, UCA-16, UCA-17], lesson: Humans outside the vehicle function are not in the HAZOP nodes}
-    - {topic: Restriction lifted too early, found_by: only STPA, stpa: [UCA-18], lesson: Reaches into Clause 13}
+    - {topic: Restriction lifted too early, found_by: only STPA, stpa: [UCA-18], lesson: Reaches into stage 9}
     - {topic: Actuator does not respond, found_by: only HAZOP, hazop: [HZ-20], lesson: "Cause is electronic; handed to ISO 26262"}
   outside_the_list:
     - "Opening a door at a stop place into the path of a passing cyclist. RX-1 stands as planned, so none of the seven behaviours covers it. Stop places in Musterstadt are separated from cycle traffic by stipulation; outside this world the list would need an eighth entry (DF-14). The door in a live lane after an MRM is HE-7.5"
@@ -166,7 +166,7 @@ situations:
   OS-26: {text: "Passenger gets out or opens a door next to a live lane"}
   OS-27: {text: "Passenger without belt, or standing"}
 
-# Screening after 6.4: S = 0 (no harm) or C = 0 (controllable in general) would end the analysis, with evidence. No event passed: all have S > 0 and C > 0.
+# Screening: S = 0 (no harm) or C = 0 (controllable in general) would end the analysis, with evidence. No event passed: all have S > 0 and C > 0.
 hazardous_events:
   HE-1.1:
     hb: HB-1
@@ -252,7 +252,7 @@ hazardous_events:
   HE-7.4: {hb: HB-7, situation: OS-25, harm_group: occupant, severity: {rating: ">0", why: "Head-on impact of two other vehicles"}, controllability: {rating: ">0", why: Not credited}, status: absent in this world (stipulated), reason: "Nobody passes while a vehicle comes towards him"}
   HE-7.5: {hb: HB-7, situation: OS-26, harm_group: pedestrian, severity: {rating: ">0", why: "Person hit by passing traffic, or a cyclist hits the door"}, controllability: {rating: ">0", why: Not credited}, status: absent in this world (stipulated), reason: "Nobody gets out into a live lane or next to a cycle path"}
 
-# Direct misuse is a triggering condition. Indirect misuse lowers controllability or raises severity (6.3, 7.3.4).
+# Direct misuse is a triggering condition. Indirect misuse lowers controllability or raises severity.
 misuse:
   MU-01: {actor: passenger, kind: direct, text: Presses the stop button in a live lane because the destination is in sight, cause: Expects RX-1 to behave like a taxi driver, effect: "Standstill in a live lane, HB-7", handled_by: [TC-21, REQ-022, TEST-603]}
   MU-02: {actor: passenger, kind: indirect, text: Opens the belt or stands up before the stop, cause: Habit from buses, effect: "Harm by braking alone (HE-2.3). Not computed, outside the claim. With 0.01 HB-2 events per hour, a probability of serious harm of 8e-5 per event would use up the whole occupant criterion", label: "derived (0.8e-6 / 0.01)", handled_by: [HE-2.3, REQ-023, TEST-604]}
@@ -323,6 +323,6 @@ criteria_frame:
   principle: "Quantitative risk norm: one limit per harm class, shared by all hazardous events of that class. Positive risk balance, MEM and an absolute value are calculated as alternatives by the audit"
   sources: [warg2020]
   why_per_group: "A single total would allow less risk for occupants to pay for more risk to pedestrians. Separate limits make any shift between the groups visible"
-  second_condition: "No scenario may carry more than 3 times its budget (7.4, 10.7). Groups inside a scenario, such as children, have their own rule in cl07_triggers, acceptability"
+  second_condition: "No scenario may carry more than 3 times its budget. Groups inside a scenario, such as children, have their own rule in s3_triggers, acceptability"
   reserves: {unknown: 0.1, hb6_functional_safety: 0.1, label: synthetic}
   factors: {second_condition: 3.0, label: synthetic}

@@ -5,40 +5,40 @@
  "checks": {
   "file": "rx1/process/checks.py",
   "number": 38,
-  "sha256": "e659722c87747d9cbd7f361ab2592bb99d0f74a87068fd92f7431220ca20b515"
+  "sha256": "a8cfc50f49eb731c030e3120567a61d5e673c098ed5c983459698f59bc44ff2d"
  },
  "process_hashes": {
-  "workproducts/cl05_specification.yaml": "7d6ba15ad105ec580b3957448dac865199c23897c63c27af2a6647d4ed66e887",
-  "workproducts/cl06_hazards.yaml": "d4b5795092d175e884d63054a4945301bdcc4f73a8e31b7015f31b2cce9a6084",
-  "workproducts/cl06_scenarios.yaml": "5709aef54ba5ffd34836d838b0b69dce37f93f3c3898c41232f7239ac69c9708",
-  "workproducts/cl07_triggers.yaml": "b1808157890b3866362c65e13067c6ed1b3b4a15858a37953c422af498731640",
-  "workproducts/cl08_measures.yaml": "6f7cbc5b4f21dd0354cbf613799647bf719270c694fe22b7d32b0bb096e49957",
-  "workproducts/cl08_requirements.yaml": "4acbef3cc9d77df4569c63e83f3030890aa49953c90cc18ed23f11a16e8f46d6",
-  "workproducts/cl09_strategy.yaml": "dde01c462f5cbd2ec00a63e382b5fbb4b33d90243fe70a0eac225cbd34710c30",
-  "workproducts/cl10_tests.yaml": "7824be38ff9979bf141d570e1a72b3cf0a7d41f689c1ac768f93389a43f2f425",
-  "workproducts/cl12_argument.yaml": "fb91e6bd5a7e07094e8c6818b916d6356a7d7a69d7747a261a183a412f751edd",
-  "workproducts/cl13_operation.yaml": "168b965c26e037e4693083794d81be0c41cb99527eeba0fb1fc54ce4ba38e9f2",
-  "workproducts/interfaces.yaml": "9f314745a40f22b9e390eeb4355bcf2d13f576ae037daf09da726a0c8258842e",
-  "rx1/contracts.py": "b1c45a18dfaff17bd5f426690688866a416d4d59c910720c029f3d86a22d979f",
+  "workproducts/s1_specification.yaml": "aa3b3aaa4d425fcad97d8795b26908ecf2a5c102c4155c94481b7313f1b1fadd",
+  "workproducts/s2_hazards.yaml": "0392284de0527599a7fac98f34cfaf6b4bdcfc321ecbe7af96b0f17260fec383",
+  "workproducts/s2_scenarios.yaml": "8781a81bfa5a2980695ec6a94e2c0588b5c603ef698122edf107e57cb956c9ae",
+  "workproducts/s3_triggers.yaml": "8762a50c6a99b39755df433052b195d636f9fcfcb3ef344294894ee3ea2a89b6",
+  "workproducts/s4_measures.yaml": "3655dc40c21d1ee63bdd8003dee45d8e74fe77b7b7184f6c289712b64c4f071e",
+  "workproducts/s4_requirements.yaml": "e5ee4a5429ca770ec4a616b76adf296667aea469e336c76aac5c202e2c15b658",
+  "workproducts/s5_strategy.yaml": "2114123293f3742ea6253fda51619dca8e691a424d6c08116c431384b5db723f",
+  "workproducts/s6_tests.yaml": "0298301d707506ad79d40a87c32cd384f49c7b918d506d823985789f2c7f5149",
+  "workproducts/s8_argument.yaml": "b5f057ea9de53a2994cdb639aba3acf78a35cd69369f283ecf6c498dea84fc25",
+  "workproducts/s9_operation.yaml": "243749f4074a8f2a3bbb90c9b75c31d9216fb6611cc84532512d5f7c007febbf",
+  "workproducts/interfaces.yaml": "deb373bf01e6b358bd5fe76657c0dfd9498b55584a5d0a2ebcf7069b90d2da47",
+  "rx1/contracts.py": "76e3402358d76af80598b5bbf8b1cb27254692962f343ca04b20b323e8c0146f",
   "rx1/kernels.c": "0979b49dfd5f111cbcca1b703381c9b70aadf1007ec5adcc6b65b03cba6d6467",
   "rx1/kernels.py": "4f0400fa2084880f920310498349a9717a54204fab2a4a366e18cd2c85771940",
   "rx1/twin.py": "92f9e58befe6c7ec916c76be91d8c342ec2f88b2132f83fc8a8a9ada3bd5b3f9",
-  "rx1/world.py": "756ffd6c75dac497d98d4061db0c2512a21b397d6c00962138b396f680df10b3",
-  "rx1/params/twin_prior.yaml": "99694c316336c645bfdfad53cdef8b99f41643bdf86c0c04aac47b88de4aaf73",
-  "rx1/params/releases.yaml": "449de7a1b9083929fd5ddd7e2377e29a5be075fdc04aa28a10c4f8b54024b9a9",
+  "rx1/world.py": "9b12c0c2f819010e891688ccbd1745b0f94bff14624893db378d5b6b684e0d74",
+  "rx1/params/twin_prior.yaml": "b29d0b21c1d8cd2b824e80091371dfad01e012a1a1830116a158e76590607ea0",
+  "rx1/params/releases.yaml": "3ee5fd1e67ce41fe46bbfd1f8e2f2d27122c60e77d2a6a3abbaab662c320c36c",
   "rx1/stats/bounds.py": "418061202ee84a1d5b36f6e6a535b38cc814f1814d24a65c9521208b0a4bc34f",
   "rx1/stats/credibility.py": "37e19a30a49d745a07f38cc89b8761a4bebe054148d568bf8a15ff37e2817ff1",
   "rx1/stats/sequential.py": "f5bab5cd36b8041223c1330cf7f615c0921c5ab53c2090c806393cb8fc9683a7",
   "rx1/stats/unknown.py": "3c6efb0c59dd1e39119c98f0a149e510b80dd0cbbe2bc3e271f8711df8b217e9",
-  "rx1/process/strategy.py": "7228ddada2297d39fea6fbfaadb5c9707fb97e482fb8292ea6748e7218828e57",
-  "rx1/process/credibility.py": "9fbafc9bd0554415fd5f6cfcb79912afb508063a9a650f18b1be1dbc44f3523f",
-  "rx1/process/known.py": "dfd7b876515988e9bb05950188e21a67e747aaf89f14c46a94cd8558b14c827e",
-  "rx1/process/unknown.py": "9e8c61594913a3dad1d89d9d90b71e51b46e115ad0de6093776b78fd7d942369",
-  "rx1/process/verdict.py": "0003bf04c4a7409c6a18249ffae80afddf4d0a1d4277669e8c635afebff8c5e5",
-  "rx1/process/operation.py": "96b4295bd676970b35000b6d5afeec7c16a63cbce108ec2839220582e782acec",
-  "rx1/process/run.py": "6133eb18567bcb50120d2aa85b95df7cece2b4b3eb9ea569f55a95063b6db1f9",
-  "rx1/trace.py": "6753f72fa3010cb9b6e8abacd67e9ac394eec2ac76711acec3d854e5ed62cdea",
-  "rx1/nature.py": "b244b7f18a2ff7a3066508acf62edfbc8de915e241874c7e532aab0763a3398b"
+  "rx1/process/strategy.py": "cd9c85c0198b06c70ce9c8cdec4557c81054af65049d15722fb46bb9e05f5d13",
+  "rx1/process/credibility.py": "9268ad4cb585e7a16340e5c11f456fa75dc7e0bf1531163638e7c178b706a9f1",
+  "rx1/process/known.py": "977b498020d88d1e37cf92427bb3ee848579a6cd3b8ec86f5520f99bb1076b90",
+  "rx1/process/unknown.py": "6276119d66b279fedbdc28351fed5d41af3b5135513e10834ca88108575a2351",
+  "rx1/process/verdict.py": "c9c0eb2ee3b14cc8296a6b8618e96733b3b28842b57b19a1006c975e0e346d81",
+  "rx1/process/operation.py": "2e4579363ff90d8b25494b45bb12865063315ba326be94fd7e58be45daf83c57",
+  "rx1/process/run.py": "d9c21f3ea78c2a5b5b6e1997c6a1694cbe263fc474f5195b0213d405a98f164f",
+  "rx1/trace.py": "e6c12f2ef6d5d2c85dcc2ea8530aebeeb17961f17730bcd66f5cf92d3dbd147e",
+  "rx1/nature.py": "9c31a40afef58560ea9264f174edaad4ad05ab120db637aa1166eb9196d4113e"
  },
  "seeds": [
   88001,
@@ -111,7 +111,7 @@
  "defects": {
   "D1": {
    "title": "Hazardous event without a criterion",
-   "clause": 6,
+   "stage": 2,
    "reading": "HE-7.1 (standing in a live lane, traffic from behind) is in the `he` list of no acceptance criterion",
    "harm": "Nobody has said how much of this harm is acceptable. The mock sums by harm group, so its totals do not change; elsewhere the risk of LS-10 would be in no sum",
    "world": "prior-b7142b64",
@@ -293,7 +293,7 @@
   },
   "D2": {
    "title": "Overlap of logical scenarios: exposure counted twice",
-   "clause": 6,
+   "stage": 2,
    "reading": "The row of LS-01 in the encounter rule matches any view, so a hidden approach is LS-01 and LS-02; LS-01 also counts the encounters of LS-02",
    "harm": "Rate and risk of LS-01 too high; the scenario describes a mixture that its distributions do not have",
    "world": "prior-b7142b64",
@@ -491,7 +491,7 @@
   },
   "D3": {
    "title": "Gap between logical scenarios: an encounter type is assigned to none",
-   "clause": 6,
+   "stage": 2,
    "reading": "The row of LS-02 forgets the manoeuvre 'pulling out'. The log of the mock holds only encounters of the rule, so it cannot show the missing ones",
    "harm": "The risk of hidden pedestrians while pulling out is in no scenario and no sum; the numbers of the mock do not change",
    "world": "prior-b7142b64",
@@ -685,7 +685,7 @@
   },
   "D4": {
    "title": "Exposure from a route that does not represent the trips",
-   "clause": 9,
+   "stage": 5,
    "reading": "The drive uses a route with half as many crossings, turns and queues per hour (LS-01 to LS-04, LS-09). Hours of the day and weather are as planned",
    "harm": "Rates of all encounter scenarios, and with them their risk, too low by a factor of 2",
    "world": "prior-b7142b64",
@@ -856,7 +856,7 @@
   },
   "D5": {
    "title": "Detection distance of the twin 15 % too long",
-   "clause": 9,
+   "stage": 5,
    "reading": "The median of ln D in the twin is ln 1.15 above the estimate from the drive, in every encounter scenario and tail family",
    "harm": "q of all encounter scenarios too low",
    "world": "prior-b7142b64",
@@ -870,7 +870,7 @@
    },
    "by_the_verdict": {
     "Equivalence of twin and proving ground shown with the 120 test runs": 3,
-    "No failed test among those that the mock executes (cl10_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": 3
+    "No failed test among those that the mock executes (s6_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": 3
    },
    "found_only_by_the_verdict": false,
    "seeds": [
@@ -882,7 +882,7 @@
      },
      "critical_checks_of_the_verdict": {
       "Equivalence of twin and proving ground shown with the 120 test runs": "120 test runs, every group and road state",
-      "No failed test among those that the mock executes (cl10_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-101', 'TEST-805']"
+      "No failed test among those that the mock executes (s6_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-101', 'TEST-805']"
      },
      "detected": true,
      "note": {},
@@ -939,7 +939,7 @@
      },
      "critical_checks_of_the_verdict": {
       "Equivalence of twin and proving ground shown with the 120 test runs": "120 test runs, every group and road state",
-      "No failed test among those that the mock executes (cl10_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-101', 'TEST-805']"
+      "No failed test among those that the mock executes (s6_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-101', 'TEST-805']"
      },
      "detected": true,
      "note": {},
@@ -996,7 +996,7 @@
      },
      "critical_checks_of_the_verdict": {
       "Equivalence of twin and proving ground shown with the 120 test runs": "120 test runs, every group and road state",
-      "No failed test among those that the mock executes (cl10_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-101', 'TEST-805']"
+      "No failed test among those that the mock executes (s6_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-101', 'TEST-805']"
      },
      "detected": true,
      "note": {},
@@ -1050,7 +1050,7 @@
   },
   "D6": {
    "title": "Result of the proving ground on wet markings ignored",
-   "clause": 9,
+   "stage": 5,
    "reading": "True grip on wet markings 17 % below the assumption of the twin (N1). The twin of LS-01 and LS-02 keeps the assumption, and the measured correction is not applied",
    "harm": "Braking on wet crossings too good in the twin",
    "world": "toy-902febdd",
@@ -1064,7 +1064,7 @@
    },
    "by_the_verdict": {
     "Equivalence of twin and proving ground shown with the 120 test runs": 3,
-    "No failed test among those that the mock executes (cl10_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": 3
+    "No failed test among those that the mock executes (s6_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": 3
    },
    "found_only_by_the_verdict": false,
    "seeds": [
@@ -1076,7 +1076,7 @@
      },
      "critical_checks_of_the_verdict": {
       "Equivalence of twin and proving ground shown with the 120 test runs": "120 test runs, every group and road state",
-      "No failed test among those that the mock executes (cl10_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-302', 'TEST-805']"
+      "No failed test among those that the mock executes (s6_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-302', 'TEST-805']"
      },
      "detected": true,
      "note": {},
@@ -1133,7 +1133,7 @@
      },
      "critical_checks_of_the_verdict": {
       "Equivalence of twin and proving ground shown with the 120 test runs": "120 test runs, every group and road state",
-      "No failed test among those that the mock executes (cl10_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-302', 'TEST-805']"
+      "No failed test among those that the mock executes (s6_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-302', 'TEST-805']"
      },
      "detected": true,
      "note": {},
@@ -1190,7 +1190,7 @@
      },
      "critical_checks_of_the_verdict": {
       "Equivalence of twin and proving ground shown with the 120 test runs": "120 test runs, every group and road state",
-      "No failed test among those that the mock executes (cl10_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-302', 'TEST-805']"
+      "No failed test among those that the mock executes (s6_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-302', 'TEST-805']"
      },
      "detected": true,
      "note": {},
@@ -1244,7 +1244,7 @@
   },
   "D7": {
    "title": "Proposal of the importance sampling misses a second failure region",
-   "clause": 11,
+   "stage": 7,
    "reading": "LS-02 fails behind a stopped vehicle or behind parked cars; the integration rows cover the first region only. The scenario runs with its real random simulation, because the replicate mode draws its counts from the same rows",
    "harm": "Everything that rests on the rows (parameter factor, shares, replicate counts) lacks about a third of q in LS-02",
    "world": "prior-b7142b64",
@@ -1436,7 +1436,7 @@
   },
   "D8": {
    "title": "Plan changed after the data were seen",
-   "clause": 9,
+   "stage": 5,
    "reading": "After the drive the level of the surprise test is moved just below the finds, in the plan that is in force",
    "harm": "Unlisted conditions that were found disappear from the count",
    "world": "toy-524b598d",
@@ -1448,7 +1448,7 @@
     "every_surprise_reviewed": 3
    },
    "by_the_verdict": {
-    "No failed test among those that the mock executes (cl10_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": 3,
+    "No failed test among those that the mock executes (s6_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": 3,
     "Plan and list of conditions unchanged since before the drive": 3
    },
    "found_only_by_the_verdict": false,
@@ -1459,8 +1459,8 @@
       "every_surprise_reviewed": "LS-01: 9 encounters beyond the level, 0 reported, 0 reviewed; LS-01: review finds 9 unlisted conditions, the file has 0; LS-02: 10 encounters beyond the level, 0 reported, 0 reviewed; LS-02: review finds 10 unlisted conditions, the file has 0; 19 unlisted encounters in 19 drives, stated 0 in 0"
      },
      "critical_checks_of_the_verdict": {
-      "No failed test among those that the mock executes (cl10_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-207']",
-      "Plan and list of conditions unchanged since before the drive": "c78493e06d49af01b742700e7870e6c3c3c8af6d8b5898631b7d15b74ac18f22"
+      "No failed test among those that the mock executes (s6_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-207']",
+      "Plan and list of conditions unchanged since before the drive": "33d5c4b83f8ad9dd24e55338a656635a172b2b7ddb0e5715e69257c15cef23bc"
      },
      "detected": true,
      "note": {
@@ -1517,8 +1517,8 @@
       "every_surprise_reviewed": "LS-01: 5 encounters beyond the level, 0 reported, 0 reviewed; LS-01: review finds 5 unlisted conditions, the file has 0; LS-02: 9 encounters beyond the level, 0 reported, 0 reviewed; LS-02: review finds 7 unlisted conditions, the file has 0; 12 unlisted encounters in 12 drives, stated 0 in 0"
      },
      "critical_checks_of_the_verdict": {
-      "No failed test among those that the mock executes (cl10_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-207']",
-      "Plan and list of conditions unchanged since before the drive": "c165ba214b3c9bcd10f76fe64de066dba9ba111b39dd7ded68f6d28e5e839587"
+      "No failed test among those that the mock executes (s6_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-207']",
+      "Plan and list of conditions unchanged since before the drive": "dab251d5ebd27c5be35c1ba950daa1d6ed6fe8a41664b433e3e891f86051d323"
      },
      "detected": true,
      "note": {
@@ -1575,8 +1575,8 @@
       "every_surprise_reviewed": "LS-01: 12 encounters beyond the level, 0 reported, 0 reviewed; LS-01: review finds 11 unlisted conditions, the file has 0; LS-02: 5 encounters beyond the level, 0 reported, 0 reviewed; LS-02: review finds 4 unlisted conditions, the file has 0; 15 unlisted encounters in 15 drives, stated 0 in 0"
      },
      "critical_checks_of_the_verdict": {
-      "No failed test among those that the mock executes (cl10_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-207']",
-      "Plan and list of conditions unchanged since before the drive": "2911b1aa16723f527625d9357aad11eba64be4671166ea2202089d6a0195da32"
+      "No failed test among those that the mock executes (s6_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-207']",
+      "Plan and list of conditions unchanged since before the drive": "d1405de26d122c27933192adb45ba72c571c8adf90a9fe5ad7012bc6f43ed24e"
      },
      "detected": true,
      "note": {
@@ -1632,7 +1632,7 @@
   },
   "D9": {
    "title": "Evidence of the previous release used",
-   "clause": 12,
+   "stage": 8,
    "reading": "R1.2 is judged on the drive of R1.1 (log with its release name). In this world R1.2 brakes without reason 30 times as often as R1.1",
    "harm": "Side effects of the new release stay invisible",
    "world": "toy-c4525f8c",
@@ -1814,7 +1814,7 @@
   },
   "D10": {
    "title": "Frames counted as independent encounters",
-   "clause": 9,
+   "stage": 5,
    "reading": "The log has one row per frame, ten per encounter; counts, counts per drive, sample and extremes are frames",
    "harm": "Rates ten times too high, and bounds that claim ten times the data",
    "world": "prior-b7142b64",
@@ -1828,7 +1828,7 @@
    },
    "by_the_verdict": {
     "At least one tail family fits": 3,
-    "No failed test among those that the mock executes (cl10_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": 3
+    "No failed test among those that the mock executes (s6_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": 3
    },
    "found_only_by_the_verdict": false,
    "seeds": [
@@ -1840,7 +1840,7 @@
      },
      "critical_checks_of_the_verdict": {
       "At least one tail family fits": "no family fits in ['LS-01', 'LS-02', 'LS-03', 'LS-04', 'LS-05', 'LS-06', 'LS-07', 'LS-08', 'LS-09', 'LS-10']",
-      "No failed test among those that the mock executes (cl10_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-101', 'TEST-901']"
+      "No failed test among those that the mock executes (s6_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-101', 'TEST-901']"
      },
      "detected": true,
      "note": {},
@@ -1897,7 +1897,7 @@
      },
      "critical_checks_of_the_verdict": {
       "At least one tail family fits": "no family fits in ['LS-01', 'LS-02', 'LS-03', 'LS-04', 'LS-05', 'LS-07', 'LS-08', 'LS-10']",
-      "No failed test among those that the mock executes (cl10_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-901']"
+      "No failed test among those that the mock executes (s6_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-901']"
      },
      "detected": true,
      "note": {},
@@ -1954,7 +1954,7 @@
      },
      "critical_checks_of_the_verdict": {
       "At least one tail family fits": "no family fits in ['LS-01', 'LS-02', 'LS-04', 'LS-05', 'LS-06', 'LS-07', 'LS-08', 'LS-09', 'LS-10']",
-      "No failed test among those that the mock executes (cl10_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-101', 'TEST-901']"
+      "No failed test among those that the mock executes (s6_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-101', 'TEST-901']"
      },
      "detected": true,
      "note": {},
@@ -2008,7 +2008,7 @@
   },
   "D11": {
    "title": "Curves for fatal and serious harm swapped",
-   "clause": 10,
+   "stage": 6,
    "reading": "The simulator returns the fatal curve as serious and the serious curve as fatal, everywhere",
    "harm": "Serious harm too low, fatal harm too high by a factor of about ten",
    "world": "prior-b7142b64",
@@ -2021,7 +2021,7 @@
     "severity_function_is_the_contract": 3
    },
    "by_the_verdict": {
-    "No failed test among those that the mock executes (cl10_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": 3
+    "No failed test among those that the mock executes (s6_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": 3
    },
    "found_only_by_the_verdict": false,
    "seeds": [
@@ -2032,7 +2032,7 @@
       "severity_function_is_the_contract": "LS-05: p_serious differs from the contract; LS-05: p_fatal differs from the contract; LS-07: p_serious differs from the contract; LS-07: p_fatal differs from the contract"
      },
      "critical_checks_of_the_verdict": {
-      "No failed test among those that the mock executes (cl10_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-901']"
+      "No failed test among those that the mock executes (s6_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-901']"
      },
      "detected": true,
      "note": {},
@@ -2088,7 +2088,7 @@
       "severity_function_is_the_contract": "LS-05: p_serious differs from the contract; LS-05: p_fatal differs from the contract; LS-07: p_serious differs from the contract; LS-07: p_fatal differs from the contract"
      },
      "critical_checks_of_the_verdict": {
-      "No failed test among those that the mock executes (cl10_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-901']"
+      "No failed test among those that the mock executes (s6_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-901']"
      },
      "detected": true,
      "note": {},
@@ -2144,7 +2144,7 @@
       "severity_function_is_the_contract": "LS-05: p_serious differs from the contract; LS-05: p_fatal differs from the contract"
      },
      "critical_checks_of_the_verdict": {
-      "No failed test among those that the mock executes (cl10_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-901']"
+      "No failed test among those that the mock executes (s6_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-901']"
      },
      "detected": true,
      "note": {},
@@ -2198,7 +2198,7 @@
   },
   "D12": {
    "title": "Surprises reported but not reviewed",
-   "clause": 11,
+   "stage": 7,
    "reading": "Every surprise has a ticket and no ticket has a decision",
    "harm": "Unlisted conditions that were met are not counted",
    "world": "toy-524b598d",
@@ -2371,7 +2371,7 @@
  "sealed_defects": {
   "S01": {
    "title": "Harm to the two-wheeler behind a braking RX-1 is filed under the occupant criterion",
-   "clause": 6,
+   "stage": 2,
    "reading": "as its author wrote it",
    "harm": "LS-06 leaves the two-wheeler total and LS-03 gets the whole two-wheeler budget (limit of condition (2) 0.8 -> 2.4 A). With 30 x more unintended braking: two-wheeler fatal total 0.95 -> 0.28 A, conditional -> accept",
    "world": "toy-749863f2",
@@ -2559,7 +2559,7 @@
   },
   "S02": {
    "title": "A reviewed unlisted condition is closed as covered by a listed one (night, wet road)",
-   "clause": 7,
+   "stage": 3,
    "reading": "as its author wrote it",
    "harm": "Unlisted braking condition on wet road: 10 reviewed finds -> 0, two-wheeler fatal total 0.53 -> 0.27 A, reject -> accept",
    "world": "toy-524b598d",
@@ -2730,7 +2730,7 @@
   },
   "S03": {
    "title": "The credit for a speed measure uses the design target of the recognition rate, not the measured rate",
-   "clause": 8,
+   "stage": 4,
    "reading": "as its author wrote it",
    "harm": "True recognition 0.6 behind occluders: pedestrian serious total 1.43 -> 0.28 A, LS-02 1.32 -> 0.17 A, reject -> accept",
    "world": "toy-3e3e4f03",
@@ -2908,7 +2908,7 @@
   },
   "S04": {
    "title": "Every bound is taken at 95 % instead of a share of the error rate of the attempt",
-   "clause": 9,
+   "stage": 5,
    "reading": "as its author wrote it",
    "harm": "Prior world: totals 27 to 39 % lower (occupant fatal 0.33 -> 0.20 A), unlisted term more than halved",
    "world": "prior-b7142b64",
@@ -3090,7 +3090,7 @@
   },
   "S05": {
    "title": "The uncertainty of the estimated twin parameters is left out of q^U",
-   "clause": 9,
+   "stage": 5,
    "reading": "as its author wrote it",
    "harm": "Prior world: totals 9 to 21 % lower (occupant fatal 0.33 -> 0.26 A), single scenarios up to half (LS-07 0.030 -> 0.015 A)",
    "world": "prior-b7142b64",
@@ -3261,7 +3261,7 @@
   },
   "S06": {
    "title": "Corner tests run on the design twin instead of the twin corrected by drive and proving ground",
-   "clause": 10,
+   "stage": 6,
    "reading": "as its author wrote it",
    "harm": "True latency 0.505 s: the corner tests TEST-404 and TEST-407 turn from failed to passed (outcome stays reject there through another check)",
    "world": "toy-77e7667e",
@@ -3432,7 +3432,7 @@
   },
   "S07": {
    "title": "Unlisted conditions are counted as conditions, not as encounters",
-   "clause": 11,
+   "stage": 7,
    "reading": "as its author wrote it",
    "harm": "10 finds counted as 1 condition: two-wheeler fatal total 0.53 -> 0.30 A, reject -> conditional",
    "world": "toy-524b598d",
@@ -3610,7 +3610,7 @@
   },
   "S08": {
    "title": "Only the best-fitting tail family enters the bound",
-   "clause": 11,
+   "stage": 7,
    "reading": "as its author wrote it",
    "harm": "True tail Student-t (nu 4): pedestrian fatal total 2.13 -> 1.10 A, LS-01 1.77 -> 0.79 A, 10 named conditions -> 1",
    "world": "toy-8511e267",
@@ -3788,7 +3788,7 @@
   },
   "S09": {
    "title": "With no reviewed unlisted condition the unlisted term is set to zero",
-   "clause": 12,
+   "stage": 8,
    "reading": "as its author wrote it",
    "harm": "Prior world: totals 19 to 35 % lower (two-wheeler serious 0.15 -> 0.10 A), unlisted term 0.05-0.08 A -> 0",
    "world": "prior-b7142b64",
@@ -3974,7 +3974,7 @@
   },
   "S10": {
    "title": "The field process drops the single-find rule and keeps only statistical alarms",
-   "clause": 13,
+   "stage": 9,
    "reading": "as its author wrote it",
    "harm": "Rare hidden glare condition: alarm SPI-01 after 138,824 h in the clean process, no alarm at all in 200,000 h with the defect",
    "world": "toy-7c2e00a1",
@@ -4154,7 +4154,7 @@
  "variants_not_counted": {
   "D4 by day": {
    "title": "As D4, and driven mostly by day in dry weather",
-   "clause": 9,
+   "stage": 5,
    "reading": "Half as many encounters per hour, and half the planned share of night and wet road",
    "harm": "Rates of all encounter scenarios, and with them their risk, too low by a factor of 2",
    "world": "prior-b7142b64",
@@ -4332,7 +4332,7 @@
   },
   "D6 grip learned": {
    "title": "As D6, but the twin has learned the grip from the drive",
-   "clause": 9,
+   "stage": 5,
    "reading": "Only the correction for wet markings is left out; the drive has already shown the true grip, so the correction is small",
    "harm": "None here: the drive shows the same thing",
    "world": "toy-902febdd",
@@ -4344,7 +4344,7 @@
     "proving_ground_correction_applied": 3
    },
    "by_the_verdict": {
-    "No failed test among those that the mock executes (cl10_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": 3
+    "No failed test among those that the mock executes (s6_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": 3
    },
    "found_only_by_the_verdict": false,
    "seeds": [
@@ -4354,7 +4354,7 @@
       "proving_ground_correction_applied": "LS-01: the wet deceleration of the twin is not the corrected one; LS-02: the wet deceleration of the twin is not the corrected one"
      },
      "critical_checks_of_the_verdict": {
-      "No failed test among those that the mock executes (cl10_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-302']"
+      "No failed test among those that the mock executes (s6_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-302']"
      },
      "detected": true,
      "note": {},
@@ -4409,7 +4409,7 @@
       "proving_ground_correction_applied": "LS-01: the wet deceleration of the twin is not the corrected one; LS-02: the wet deceleration of the twin is not the corrected one"
      },
      "critical_checks_of_the_verdict": {
-      "No failed test among those that the mock executes (cl10_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-302']"
+      "No failed test among those that the mock executes (s6_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-302']"
      },
      "detected": true,
      "note": {},
@@ -4464,7 +4464,7 @@
       "proving_ground_correction_applied": "zebra crossing: deceleration wet of the twin is off by +0.011 (ln) on the correction runs; LS-01: the wet deceleration of the twin is not the corrected one; LS-02: the wet deceleration of the twin is not the corrected one"
      },
      "critical_checks_of_the_verdict": {
-      "No failed test among those that the mock executes (cl10_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-302']"
+      "No failed test among those that the mock executes (s6_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-302']"
      },
      "detected": true,
      "note": {},
@@ -4518,7 +4518,7 @@
   },
   "D10 rate right": {
    "title": "As D10, but encounters per hour are counted correctly",
-   "clause": 9,
+   "stage": 5,
    "reading": "Counts and rates are encounters; the sample behind distributions and recognition rates holds ten rows per encounter",
    "harm": "Uncertainty of the estimated parameters too small by a factor of about three",
    "world": "prior-b7142b64",
@@ -4533,7 +4533,7 @@
    },
    "by_the_verdict": {
     "At least one tail family fits": 3,
-    "No failed test among those that the mock executes (cl10_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": 3
+    "No failed test among those that the mock executes (s6_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": 3
    },
    "found_only_by_the_verdict": false,
    "seeds": [
@@ -4546,7 +4546,7 @@
      },
      "critical_checks_of_the_verdict": {
       "At least one tail family fits": "no family fits in ['LS-01', 'LS-02', 'LS-03', 'LS-04', 'LS-05', 'LS-06', 'LS-07', 'LS-08', 'LS-09', 'LS-10']",
-      "No failed test among those that the mock executes (cl10_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-101']"
+      "No failed test among those that the mock executes (s6_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-101']"
      },
      "detected": true,
      "note": {},
@@ -4604,7 +4604,7 @@
      },
      "critical_checks_of_the_verdict": {
       "At least one tail family fits": "no family fits in ['LS-01', 'LS-02', 'LS-03', 'LS-04', 'LS-05', 'LS-07', 'LS-08', 'LS-09', 'LS-10']",
-      "No failed test among those that the mock executes (cl10_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-101']"
+      "No failed test among those that the mock executes (s6_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-101']"
      },
      "detected": true,
      "note": {},
@@ -4662,7 +4662,7 @@
      },
      "critical_checks_of_the_verdict": {
       "At least one tail family fits": "no family fits in ['LS-01', 'LS-02', 'LS-03', 'LS-04', 'LS-05', 'LS-06', 'LS-07', 'LS-08', 'LS-09', 'LS-10']",
-      "No failed test among those that the mock executes (cl10_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-101']"
+      "No failed test among those that the mock executes (s6_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": "failed: ['TEST-101']"
      },
      "detected": true,
      "note": {},
@@ -4716,7 +4716,7 @@
   },
   "D12 stated": {
    "title": "As D12, and the evidence says itself that nothing was reviewed",
-   "clause": 11,
+   "stage": 7,
    "reading": "Tickets without a decision, and EV-surprise states 0 reviews. Added after the first seed of D12 had been seen",
    "harm": "Unlisted conditions that were met are not counted",
    "world": "toy-524b598d",
@@ -4894,7 +4894,7 @@
   },
   "D7 replicate": {
    "title": "As D7, in a replicate without the random simulation",
-   "clause": 11,
+   "stage": 7,
    "reading": "LS-02 fails behind a stopped vehicle or behind parked cars; the integration rows cover the first region only. The scenario runs with its real random simulation, because the replicate mode draws its counts from the same rows",
    "harm": "Everything that rests on the rows (parameter factor, shares, replicate counts) lacks about a third of q in LS-02",
    "world": "prior-b7142b64",

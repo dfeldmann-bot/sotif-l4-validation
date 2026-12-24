@@ -59,7 +59,7 @@ ENCOUNTER = ("LS-01", "LS-02", "LS-03", "LS-04", "LS-09")
 
 def _d1(ctx: Context) -> Context:
     def forget(content, stem):
-        if stem == "cl06_hazards":
+        if stem == "s2_hazards":
             for ac in content["acceptance_criteria"].values():
                 ac["he"] = [he for he in ac["he"] if he != "HE-7.1"]
         return content
@@ -72,7 +72,7 @@ def _rule_row(content: dict, result: str) -> dict:
 
 def _d2(ctx: Context) -> Context:
     def view_does_not_matter(content, stem):
-        if stem == "cl06_scenarios":
+        if stem == "s2_scenarios":
             _rule_row(content, "LS-01")["view"] = "any"
         return content
 
@@ -85,7 +85,7 @@ def _d2(ctx: Context) -> Context:
 
 def _d3(ctx: Context) -> Context:
     def without_pulling_out(content, stem):
-        if stem == "cl06_scenarios":
+        if stem == "s2_scenarios":
             _rule_row(content, "LS-02")["manoeuvre"].remove("pull_out")
         return content
     return ctx.hook("workproduct", without_pulling_out)
@@ -299,8 +299,8 @@ def _d12_stated(ctx: Context) -> Context:
 
 # ---- the list -----------------------------------------------------------------------------------------------------------------------------------
 
-def _defect(clause: int, title: str, reading: str, harm: str, apply, world=PRIOR, release: str = "R1.1", around=None, full: tuple = ()) -> dict:
-    return {"title": title, "clause": clause, "reading": reading, "harm": harm, "apply": apply, "world": world, "release": release, "around": around, "full": full}
+def _defect(stage: int, title: str, reading: str, harm: str, apply, world=PRIOR, release: str = "R1.1", around=None, full: tuple = ()) -> dict:
+    return {"title": title, "stage": stage, "reading": reading, "harm": harm, "apply": apply, "world": world, "release": release, "around": around, "full": full}
 
 
 _FINDS = _worlds()["S02"]                                       # a rare unlisted condition that lengthens the braking distance: about ten finds
@@ -308,38 +308,38 @@ _LESS_GRIP = _toy({ls: {"factors": {1: {"mult": {7: 0.60}}}} for ls in ("LS-01",
 _MORE_BRAKING = _toy({ls: {"lam": {"R1.0": 1e-2, "R1.1": 1e-2, "R1.2": 3e-1}} for ls in ("LS-05", "LS-06")})     # side effect of the new release
 
 DEFECTS: dict[str, dict] = {
-    "D1": _defect(6, "Hazardous event without a criterion",
+    "D1": _defect(2, "Hazardous event without a criterion",
                   "HE-7.1 (standing in a live lane, traffic from behind) is in the `he` list of no acceptance criterion",
                   "Nobody has said how much of this harm is acceptable. The mock sums by harm group, so its totals do not change; elsewhere the risk of LS-10 would be in no sum", _d1),
-    "D2": _defect(6, "Overlap of logical scenarios: exposure counted twice",
+    "D2": _defect(2, "Overlap of logical scenarios: exposure counted twice",
                   "The row of LS-01 in the encounter rule matches any view, so a hidden approach is LS-01 and LS-02; LS-01 also counts the encounters of LS-02",
                   "Rate and risk of LS-01 too high; the scenario describes a mixture that its distributions do not have", _d2),
-    "D3": _defect(6, "Gap between logical scenarios: an encounter type is assigned to none",
+    "D3": _defect(2, "Gap between logical scenarios: an encounter type is assigned to none",
                   "The row of LS-02 forgets the manoeuvre 'pulling out'. The log of the mock holds only encounters of the rule, so it cannot show the missing ones",
                   "The risk of hidden pedestrians while pulling out is in no scenario and no sum; the numbers of the mock do not change", _d3),
-    "D4": _defect(9, "Exposure from a route that does not represent the trips",
+    "D4": _defect(5, "Exposure from a route that does not represent the trips",
                   "The drive uses a route with half as many crossings, turns and queues per hour (LS-01 to LS-04, LS-09). Hours of the day and weather are as planned",
                   "Rates of all encounter scenarios, and with them their risk, too low by a factor of 2", _d4),
-    "D5": _defect(9, "Detection distance of the twin 15 % too long",
+    "D5": _defect(5, "Detection distance of the twin 15 % too long",
                   "The median of ln D in the twin is ln 1.15 above the estimate from the drive, in every encounter scenario and tail family", "q of all encounter scenarios too low", _d5),
-    "D6": _defect(9, "Result of the proving ground on wet markings ignored",
+    "D6": _defect(5, "Result of the proving ground on wet markings ignored",
                   "True grip on wet markings 17 % below the assumption of the twin (N1). The twin of LS-01 and LS-02 keeps the assumption, and the measured correction is not applied",
                   "Braking on wet crossings too good in the twin", _d6, _LESS_GRIP),
-    "D7": _defect(11, "Proposal of the importance sampling misses a second failure region",
+    "D7": _defect(7, "Proposal of the importance sampling misses a second failure region",
                   "LS-02 fails behind a stopped vehicle or behind parked cars; the integration rows cover the first region only. The scenario runs with its real random simulation, "
                   "because the replicate mode draws its counts from the same rows",
                   "Everything that rests on the rows (parameter factor, shares, replicate counts) lacks about a third of q in LS-02", _d7, full=("LS-02",)),
-    "D8": _defect(9, "Plan changed after the data were seen",
+    "D8": _defect(5, "Plan changed after the data were seen",
                   "After the drive the level of the surprise test is moved just below the finds, in the plan that is in force", "Unlisted conditions that were found disappear from the count", _d8, _FINDS,
                   around=_guard_reports),
-    "D9": _defect(12, "Evidence of the previous release used",
+    "D9": _defect(8, "Evidence of the previous release used",
                   "R1.2 is judged on the drive of R1.1 (log with its release name). In this world R1.2 brakes without reason 30 times as often as R1.1",
                   "Side effects of the new release stay invisible", _d9, _MORE_BRAKING, "R1.2"),
-    "D10": _defect(9, "Frames counted as independent encounters",
+    "D10": _defect(5, "Frames counted as independent encounters",
                    "The log has one row per frame, ten per encounter; counts, counts per drive, sample and extremes are frames", "Rates ten times too high, and bounds that claim ten times the data", _d10),
-    "D11": _defect(10, "Curves for fatal and serious harm swapped", "The simulator returns the fatal curve as serious and the serious curve as fatal, everywhere",
+    "D11": _defect(6, "Curves for fatal and serious harm swapped", "The simulator returns the fatal curve as serious and the serious curve as fatal, everywhere",
                    "Serious harm too low, fatal harm too high by a factor of about ten", None, around=_swapped_curves),
-    "D12": _defect(11, "Surprises reported but not reviewed", "Every surprise has a ticket and no ticket has a decision", "Unlisted conditions that were met are not counted", _d12, _FINDS),
+    "D12": _defect(7, "Surprises reported but not reviewed", "Every surprise has a ticket and no ticket has a decision", "Unlisted conditions that were met are not counted", _d12, _FINDS),
 }
 DEFECTS["D11"]["apply"] = lambda ctx: Context(ctx.hooks)
 
@@ -617,7 +617,7 @@ def judge(key: str, entry: dict, rows: dict) -> dict:
                      "unlisted_encounters": [c["unlisted"], d["unlisted"]], "totals_in_A": {ac: [c["totals_in_A"][ac], x] for ac, x in d["totals_in_A"].items()}}
         seeds.append(line)
     n = sum(s["detected"] for s in seeds)
-    out = {k: entry[k] for k in ("title", "clause", "reading", "harm")} | {"world": world_id(entry["world"]), "release": entry["release"], "seeds_run": len(seeds), "detected_in": n, "detected": n >= DETECTED_IF,
+    out = {k: entry[k] for k in ("title", "stage", "reading", "harm")} | {"world": world_id(entry["world"]), "release": entry["release"], "seeds_run": len(seeds), "detected_in": n, "detected": n >= DETECTED_IF,
            "by_checks": dict(by_check.most_common()), "by_the_verdict": dict(by_verdict.most_common()),
            "found_only_by_the_verdict": n >= DETECTED_IF and sum(bool(s["checks"]) for s in seeds) < DETECTED_IF, "seeds": seeds}
     return out | {"effect": effect(seeds)} | ({"a_check_that_would_find_it": WOULD_FIND.get(key, "not analysed")} if seeds and not out["detected"] else {})

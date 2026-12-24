@@ -1,6 +1,6 @@
 # Rights of others
 
-**Standards.** This repository contains no copy, table or figure of ISO 21448 or of any other standard. Clauses are described in our own words with their number and page. Titles of clauses, short terms and formulas are named so that a reader can find the place. ISO standards are protected by copyright, © ISO. To use the method you need your own copy of ISO 21448:2022, and its licence decides what you may do with it, also whether you may process it with AI tools. Nothing here replaces the standard, and ISO has not reviewed it.
+**Standards.** This repository contains no copy, table or figure of ISO 21448 or of any other standard. The standard is only named, never quoted, and no place in it is given. The nine stages used here are our own order of the work, not the structure of the standard. ISO standards are protected by copyright, © ISO. To use the method you need your own copy of ISO 21448:2022, and its licence decides what you may do with it, also whether you may process it with AI tools. Nothing here replaces the standard, and ISO has not reviewed it.
 
 **Papers.** Results of other authors are summarised in our own words and cited. Short quotations stand in quotation marks with their source. All figures were made for this repository.
 

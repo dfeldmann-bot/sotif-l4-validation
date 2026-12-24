@@ -397,7 +397,7 @@ z
 </svg>
 </div><figcaption><b>Figure 1.</b> Toy cut-in. A uniform grid design puts 5.4% of its runs in the failure region, but the real-world probability of failure per cut-in is 4.9e-05, about 1,000× smaller. Only the weights \(w_i\) connect test runs to the real world. Non-critical runs are evidence too: they are the bulk of the sum.</figcaption></figure>
 <p>Post-2022 alternatives for the rare-event step: adaptive state-dependent IS proposals (Delecki et al. 2024, arXiv:2412.02154), dense reinforcement learning for accelerated testing (Feng et al. 2023, <i>Nature</i> 615:620) and Bayesian safety validation (Moss et al., arXiv:2305.02449). All keep the requirement that the sampling distribution, and hence the weights, be known.</p>
-<p>Falsification and criticality search find <em>triggering conditions</em> (Clause 10 → Clause 8). They do not estimate risk unless you can write down the distribution \(q\) they sampled from. Keep the two campaigns separate.</p>
+<p>Falsification and criticality search find <em>triggering conditions</em> (stage 6; the fix is stage 4). They do not estimate risk unless you can write down the distribution \(q\) they sampled from. Keep the two campaigns separate.</p>
 
 <h3>Importance sampling</h3>
 <figure class="plot"><div class="plot-svg"><svg role="img" preserveAspectRatio="xMidYMid meet" xmlns:xlink="http://www.w3.org/1999/xlink" width="508.18582pt" height="273.323562pt" viewBox="0 0 508.18582 273.323562" xmlns="http://www.w3.org/2000/svg" version="1.1">
@@ -3267,8 +3267,8 @@ L 234.834102 46.847578
 </svg>
 </div><figcaption><b>Figure 2.</b> Plain Monte Carlo needs thousands of runs before its first collision; importance sampling from a proposal \(q\) that over-samples critical conditions converges much earlier and stays unbiased. Report the effective sample size \((\sum w)^2/\sum w^2\) <em>and</em> the relative standard error \(\mathrm{sd}(w h)/(\sqrt N\,\hat p)\) with every IS estimate: Kish's ESS depends only on the weights, so for rare events it does not measure precision. In the full example, 1,000 IS runs reproduce the 200,000-run plain estimate to a factor of 0.73.</figcaption></figure>
 
-<h3>Relation to Annex C</h3>
-<p>ISO 21448:2022 C.2.1, Formula (C.1), p. 127, writes \(A_H = R_{HB}\cdot P_{E|HB}\cdot P_{C|E}\cdot P_{S|C}\), where \(P_{C|E}\) is the probability of <em>not</em> controlling. Those factors are the scenario averages of the integral above. The standard's own AEB example (C.2.2, pp. 127–134) already uses a Monte Carlo over trailing distance and reaction time, and C.5 (pp. 145–152) covers KDE fitting and importance sampling. The scenario approach keeps the \(\theta\)-dependence that Annex C averages away. That makes it more efficient, and also more demanding of data.</p>
+<h3>Relation to ISO 21448</h3>
+<p>ISO 21448 multiplies averages: \(A_H = R_{HB}\cdot P_{E|HB}\cdot P_{C|E}\cdot P_{S|C}\), where \(P_{C|E}\) is the probability of <em>not</em> controlling. Those factors are the scenario averages of the integral above. The scenario approach keeps the \(\theta\)-dependence that these averages lose. That makes it more efficient, and also more demanding of data.</p>
 
 <h2>3 · Relation to validation targets</h2>
 <p>The field-only approach has one target, \(\tau = -\ln(1-C)/R_{HB}\) (lesson 1). The scenario approach replaces it with one claim and several evidence targets:</p>
@@ -5428,13 +5428,13 @@ z
 <tr><td>\(P(\bar C\mid E)\)</td><td>L4: only other road users' evasion, via reactive agent models, or 1</td><td>an assumption to justify</td></tr>
 <tr><td>\(P(S\mid HB,\theta)\)</td><td>simulated \(\Delta v\), impact angle → injury risk curve</td><td>carry the curve's confidence band</td></tr>
 </tbody></table></div>
-<p class="meta">References: ISO 21448:2022 (Cl. 6, 9–11, Annex C); ISO 34502:2022; Putze et al. 2023 (arXiv:2304.10170); Betschinske et al. 2025 (arXiv:2506.10363); de Gelder 2022 (TU Delft); Zhao et al. 2017 (arXiv:1605.04965).</p>
+<p class="meta">References: ISO 21448:2022; ISO 34502:2022; Putze et al. 2023 (arXiv:2304.10170); Betschinske et al. 2025 (arXiv:2506.10363); de Gelder 2022 (TU Delft); Zhao et al. 2017 (arXiv:1605.04965).</p>
 
 
 <h2 id="reading">References and further reading</h2>
 <h3>Standards</h3>
 <ul class="refs">
-<li>ISO 21448:2022, <i>Road vehicles — Safety of the intended functionality</i>. Clauses 6, 9–13, Annex C.</li>
+<li>ISO 21448:2022, <i>Road vehicles — Safety of the intended functionality</i>.</li>
 <li>ISO/TS 5083:2025, <i>Road vehicles — Safety for automated driving systems — Design, verification and validation</i>.</li>
 <li>ISO 34502:2022, <i>Scenario based safety evaluation framework</i>; ISO 34504, <i>Scenario categorization</i>.</li>
 <li>ISO 15622, <i>Adaptive cruise control systems — Performance requirements and test procedures</i>.</li>

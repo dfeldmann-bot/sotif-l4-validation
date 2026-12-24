@@ -26,8 +26,8 @@
 <span class="sn"><span class="sn-ref">1</span> Schaller et al., <em>Discover AI</em> 6:1172 (2026), §5.1. They note this is the order of magnitude civil aviation uses for “extremely improbable” and call the testing needed “prohibitive”.</span>
 
 <h2>1 · The chain</h2>
-<p>ISO 21448 sets an <strong>acceptance criterion</strong> <var>A</var><sub>H</sub> for each harm <var>H</var> (Clause 6). Clause 9 then turns it into one or more <strong>validation targets</strong>: test effort with pass/fail criteria. Annex C.2 gets there by peeling the harm rate back to the rate of the <strong>hazardous behaviour</strong> (HB) that the system itself controls:<span class="sn-ref">2</span></p>
-<span class="sn"><span class="sn-ref">2</span> ISO 21448:2022, C.2.1, Formulas (C.1)–(C.2), p. 127. The standard writes P<sub>C|E</sub> for “not controllable” and P<sub>S|C</sub> for severity after unsuccessful control. Critique: <a href="https://arxiv.org/abs/2304.10170">Putze et al. (DLR, 2023)</a>, §IV-B.</span>
+<p>ISO 21448 sets an <strong>acceptance criterion</strong> <var>A</var><sub>H</sub> for each harm <var>H</var>. The strategy then turns it into one or more <strong>validation targets</strong>: test effort with pass/fail criteria. This is done by peeling the harm rate back to the rate of the <strong>hazardous behaviour</strong> (HB) that the system itself controls:<span class="sn-ref">2</span></p>
+<span class="sn"><span class="sn-ref">2</span> ISO 21448. The standard writes P<sub>C|E</sub> for “not controllable” and P<sub>S|C</sub> for severity after unsuccessful control. Critique: <a href="https://arxiv.org/abs/2304.10170">Putze et al. (DLR, 2023)</a>, §IV-B.</span>
 <div class="eq"><var>A</var><sub>H</sub> = <var>R</var><sub>HB</sub> · P(E | HB) · P(C̄ | E) · P(S | C̄) <span class="lbl">(1)</span></div>
 <p>Solve for <var>R</var><sub>HB</sub>. Every factor below 1 that you can justify buys test effort. If only 10% of hazardous behaviours occur in an exposing scenario, the system may misbehave ten times more often than the harm criterion allows. The same applies to the other two factors.</p>
 
@@ -39,7 +39,7 @@
 <p>At <var>C</var> = 0.95, −ln 0.05 ≈ 3.00. This is the reliability engineer’s <em>rule of three</em>: you need about three times the inverse target rate, with zero events. RAND’s famous result is exactly this formula. 1.09 fatalities per 10⁸ miles gives about 275 million failure-free miles.<span class="sn-ref">3</span></p>
 <span class="sn"><span class="sn-ref">3</span> <a href="https://www.rand.org/pubs/research_reports/RR1478.html">Kalra &amp; Paddock, RAND RR-1478 (2016)</a>. They use <var>n</var> = ln(1−<var>C</var>)/ln(1−<var>F</var>), which equals (2) to first order in <var>F</var>.</span>
 
-<div class="assume"><strong>Notation trap</strong>In ISO 21448 Formula (C.7) (C.3, p. 137), “α” is the <em>confidence level</em>, and Putze et al. follow it. In C.6.3.2 (p. 156) the same standard writes the confidence as 1 − α. In Betschinske et al., α is the <em>type-I error</em>, so their formula reads −ln(α). This course always writes <var>C</var> for confidence. When an assessor quotes “α = 0.05”, ask which one they mean.</div>
+<div class="assume"><strong>Notation trap</strong>“α” does not always mean the same. In Putze et al. it is the <em>confidence level</em>. In Betschinske et al., α is the <em>type-I error</em>, so their formula reads −ln(α). This course always writes <var>C</var> for confidence. When an assessor quotes “α = 0.05”, ask which one they mean.</div>
 
 <details class="reveal"><summary>Check your §0 prediction</summary>
 <p><var>τ</var> = 3.00 / 10⁻⁹ h⁻¹ ≈ <span class="num">3.0 × 10⁹ h</span>. That is about 342,000 years for one vehicle running 24/7, or 34 years for a fleet of 10,000. This is why Schaller et al. turn to monitor outputs as proxy evidence. It is also why ISO 21448 lets you argue absence of unreasonable risk by means other than direct failure probabilities.</p>
@@ -65,7 +65,7 @@
 <li><strong>Homogeneous Poisson.</strong> A constant rate and independent events. In reality the rate varies with road type, weather and traffic density, so the result is an average over whatever mix you happened to drive.</li>
 <li><strong>Representative exposure.</strong> The test mix of conditions matches the deployed mix. Your test fleet is not your customer fleet.</li>
 <li><strong>Frozen software.</strong> Every hour was driven on the release candidate. A fix resets the count unless you argue why old hours still apply.</li>
-<li><strong>One behaviour per harm.</strong> If several HBs lead to <var>H</var>, their rates add. Annex C.2 leaves this aggregation out without flagging it (Putze et al.). Lesson 3 covers it.</li>
+<li><strong>One behaviour per harm.</strong> If several HBs lead to <var>H</var>, their rates add. The formula for one behaviour does not show this (Putze et al.). Lesson 3 covers it.</li>
 <li><strong>Frequentist meaning.</strong> “95%” means a system exactly at the limit would pass at most 5% of the time. It does <em>not</em> mean P(rate &lt; <var>R</var>) = 0.95 unless you state a prior.</li>
 </ol>
 
@@ -122,7 +122,7 @@
   "options":["Nothing, since each behaviour met the same target","Only the most severe behaviour needed any validation","Their contributions add, so harm may approach 3·A<sub>H</sub>","Validation targets apply per scenario, never per behaviour"],
   "answer":2,
   "explain":"P(H) is bounded by the sum over (trigger, behaviour, event) paths, which is a Bonferroni-type bound (Putze et al., Eq. 2). Giving every path the whole budget can triple the harm rate. You have to allocate the budget across paths, which is lesson 3. Confidence aggregates too: joint confidence ≥ 1 − Σ(1 − C<sub>i</sub>)."},
- {"prompt":"Putze et al. criticise the Annex C.2 term P(S | C). What is their objection?",
+ {"prompt":"Putze et al. criticise the term P(S | C). What is their objection?",
   "options":["Severity is no probability, so it cannot be conditioned","Severity also depends on event and behaviour, not controllability","Controllability belongs to ISO 26262, not to SOTIF analysis","The term double-counts the exposure already contained within R<sub>HB</sub>"],
   "answer":1,
   "explain":"A correct chain-rule decomposition needs P(S | C, E, HB). The same behaviour can be more severe in one exposing scenario than in another. Dropping the conditioning silently assumes independence, and you would have to justify that."}
@@ -132,7 +132,7 @@
 
 <div class="source">
   <p class="w-title">Primary source for this lesson</p>
-  <p style="margin:0"><a href="https://arxiv.org/abs/2304.10170">Putze, Westhofen, Koopmann, Böde &amp; Neurohr, “On Quantification for SOTIF Validation of Automated Driving Systems” (DLR, 2023)</a>. It is 8 pages; read §III alongside ISO 21448 Annex C.2–C.3 (a licensed copy). Then skim the “base model” section of <a href="https://arxiv.org/abs/2506.10363">Betschinske et al. (2025)</a> for the hypothesis-test framing.</p>
+  <p style="margin:0"><a href="https://arxiv.org/abs/2304.10170">Putze, Westhofen, Koopmann, Böde &amp; Neurohr, “On Quantification for SOTIF Validation of Automated Driving Systems” (DLR, 2023)</a>. It is 8 pages; read §III alongside ISO 21448 (a licensed copy). Then skim the “base model” section of <a href="https://arxiv.org/abs/2506.10363">Betschinske et al. (2025)</a> for the hypothesis-test framing.</p>
 </div>
 
 <p class="ask">Anything unclear, or something you would push back on? A good question to check your understanding: “How would I defend P(E | HB) = 0.1 for our ODD?”</p>

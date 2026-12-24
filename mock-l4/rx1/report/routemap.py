@@ -15,33 +15,33 @@ WEAK = ("secondary", "not_read")
 
 # What the standard process of RX-1 uses in each step: routes, what it does if no single route fits, and the files that show it.
 USED = {
-    "hazards": (["hazop", "stpa"], "Both analyses on the same function, then a comparison of what each one misses.", [D.wp("cl06_hazards")]),
-    "triggering_conditions": (["inductive", "deductive", "falsification", "causal_2x2"], "Lists, traces and a search lead to regions in the scenarios. Pairs of factors are tested for interaction.", [D.wp("cl07_triggers"), "mock-l4/rx1/process/known.py"]),
-    "acceptance_criterion": (["qrn"], "One limit per harm class and road-user group. The values are invented.", [D.wp("cl06_hazards")]),
-    "budget_split": (["equal_protection"], "Budgets in proportion to how often a situation occurs. Test cost is not allowed as an input.", [D.wp("cl09_strategy"), "mock-l4/rx1/process/strategy.py"]),
-    "clause8_measures": (["fixed_cap", "novelty_cap"], "Caps for listed conditions from R1.1 on. The novelty cap comes with R1.2 and gets no credit in the verdict.", [D.wp("cl08_measures"), D.RELEASE_FILE]),
-    "update_carry_over": (["full_reset"], "Every release has its own plan, drive and simulation.", [D.wp("cl13_operation")]),
-    "validation_target": ([], "An upper bound for every logical scenario, added up per criterion. The error rate is shared between all bounds.", [D.wp("cl09_strategy"), "mock-l4/rx1/process/verdict.py"]),
-    "known_risk_structure": (["sum_over_ls"], "One bound for the rate and one for the harm of every scenario, added per criterion, with an extra term for unlisted conditions.", [D.wp("cl09_strategy"), "mock-l4/rx1/process/verdict.py"]),
+    "hazards": (["hazop", "stpa"], "Both analyses on the same function, then a comparison of what each one misses.", [D.wp("s2_hazards")]),
+    "triggering_conditions": (["inductive", "deductive", "falsification", "causal_2x2"], "Lists, traces and a search lead to regions in the scenarios. Pairs of factors are tested for interaction.", [D.wp("s3_triggers"), "mock-l4/rx1/process/known.py"]),
+    "acceptance_criterion": (["qrn"], "One limit per harm class and road-user group. The values are invented.", [D.wp("s2_hazards")]),
+    "budget_split": (["equal_protection"], "Budgets in proportion to how often a situation occurs. Test cost is not allowed as an input.", [D.wp("s5_strategy"), "mock-l4/rx1/process/strategy.py"]),
+    "measures": (["fixed_cap", "novelty_cap"], "Caps for listed conditions from R1.1 on. The novelty cap comes with R1.2 and gets no credit in the verdict.", [D.wp("s4_measures"), D.RELEASE_FILE]),
+    "update_carry_over": (["full_reset"], "Every release has its own plan, drive and simulation.", [D.wp("s9_operation")]),
+    "validation_target": ([], "An upper bound for every logical scenario, added up per criterion. The error rate is shared between all bounds.", [D.wp("s5_strategy"), "mock-l4/rx1/process/verdict.py"]),
+    "known_risk_structure": (["sum_over_ls"], "One bound for the rate and one for the harm of every scenario, added per criterion, with an extra term for unlisted conditions.", [D.wp("s5_strategy"), "mock-l4/rx1/process/verdict.py"]),
     "dependence": (["gaussian_copula"], "Correlations are estimated from ranks of the drive.", ["mock-l4/rx1/process/credibility.py"]),
-    "simulator_credibility": ([], "Paired runs correct and test the simulator. The delta method covers the parameters, three tail models cover the form.", [D.wp("cl09_strategy"), "mock-l4/rx1/process/credibility.py"]),
+    "simulator_credibility": ([], "Paired runs correct and test the simulator. The delta method covers the parameters, three tail models cover the form.", [D.wp("s5_strategy"), "mock-l4/rx1/process/credibility.py"]),
     "small_probability": (["crude_mc"], "Random simulation from real use with an exact bound on the count.", ["mock-l4/rx1/process/known.py", "mock-l4/rx1/kernels.py"]),
-    "coverage": ([], "Corners and centre of every triggering condition. Every listed factor needs 100 encounters in the drive.", [D.wp("cl10_tests"), D.wp("cl09_strategy")]),
-    "unknowns": (["surprise_rate"], "Every encounter of the drive is compared with the simulator, and what does not fit is reviewed.", [D.wp("cl09_strategy"), "mock-l4/rx1/process/unknown.py"]),
-    "release_argument": (["claims_defeaters"], "Claims with evidence and a list of open doubts.", [D.wp("cl12_argument"), "mock-l4/rx1/trace.py"]),
-    "monitoring": (["e_process"], "Every single find is examined. Rates are watched with e-processes.", [D.wp("cl13_operation"), "mock-l4/rx1/process/operation.py"]),
+    "coverage": ([], "Corners and centre of every triggering condition. Every listed factor needs 100 encounters in the drive.", [D.wp("s6_tests"), D.wp("s5_strategy")]),
+    "unknowns": (["surprise_rate"], "Every encounter of the drive is compared with the simulator, and what does not fit is reviewed.", [D.wp("s5_strategy"), "mock-l4/rx1/process/unknown.py"]),
+    "release_argument": (["claims_defeaters"], "Claims with evidence and a list of open doubts.", [D.wp("s8_argument"), "mock-l4/rx1/trace.py"]),
+    "monitoring": (["e_process"], "Every single find is examined. Rates are watched with e-processes.", [D.wp("s9_operation"), "mock-l4/rx1/process/operation.py"]),
 }
 OWN = "RX-1: own mix"
 
 
-def clauses(step: dict) -> list[str]:
-    """Main clause numbers of a step: '9, 10 (Annex C.1)' gives 9 and 10."""
-    return list(dict.fromkeys(re.findall(r"(?<![\w.])(\d+)", re.sub(r"\(.*?\)", "", str(step["clause"])))))
+def stages(step: dict) -> list[str]:
+    """Main stage numbers of a step: '5, 6' gives 5 and 6."""
+    return list(dict.fromkeys(re.findall(r"(?<![\w.])(\d+)", re.sub(r"\(.*?\)", "", str(step["stage"])))))
 
 
 def ordered() -> list[tuple[int, dict]]:
-    """(position in routes.yaml, step) in the order of the first clause."""
-    return sorted(enumerate(D.load(R)), key=lambda x: float(re.match(r"[\d.]+", str(x[1]["clause"])).group()))
+    """(position in routes.yaml, step) in the order of the first stage."""
+    return sorted(enumerate(D.load(R)), key=lambda x: float(re.match(r"[\d.]+", str(x[1]["stage"])).group()))
 
 
 def source_url(identifier: str) -> str:
@@ -123,21 +123,21 @@ def card(p: Page, step: dict, r: dict, result: dict | None, at: int | None, used
         right = "<h4>Not run on RX-1</h4><p>This route is documented from its sources only. It has no score.</p>"
     files = [link("mock-l4/rx1/audit/routes.py", "code of the test"), link(D.ROUTES, "result file")] if result else []
     files += [link(f, f.split("/")[-1]) for f in USED[step["id"]][2]] if used else []
-    return (f'<details class="route" id="r-{key}" data-key="{key}" data-clause="{" ".join(clauses(step))}" data-run="{int(result is not None)}" data-bound="{bound_word(result)}" data-used="{int(used)}">'
+    return (f'<details class="route" id="r-{key}" data-key="{key}" data-stage="{" ".join(stages(step))}" data-run="{int(result is not None)}" data-bound="{bound_word(result)}" data-used="{int(used)}">'
             f'<summary><span class="rn">{escape(r["name"])}</span><span class="ri">{escape(r["idea"])}</span><span class="rm">{marks}</span></summary>'
             f'<div class="body"><div>{left}<h4>Sources</h4><ul class="srcs">{"".join(map(source_line, r["sources"]))}</ul>{"<h4>Files</h4><p>" + ", ".join(files) + "</p>" if files else ""}</div><div>{right}</div></div></details>')
 
 
 def connected(step: dict) -> str:
-    """Documents linked to the clauses of a step, from edges.tsv."""
+    """Documents linked to the stages of a step, from edges.tsv."""
     rows = [line.split("\t") for line in D.load(E).strip().splitlines()[1:]]
-    wanted, out = {f"ISO 21448 cl.{c}" for c in clauses(step)}, []
+    wanted, out = {f"stage {c}" for c in stages(step)}, []
     for a, b, relation, why, sid in rows:
         if a in wanted or b in wanted or f'step:{step["id"]}' in (a, b):
             other = b if a in wanted or a == f'step:{step["id"]}' else a
             weak = next(x["status"] for x in D.load(S) if x["id"] == sid) in WEAK
             out.append(f'<li><b>{escape(other.replace("step:", "step "))}</b> ({escape(relation.replace("_", " "))}): {escape(why)}{" <span class=" + chr(34) + "read weak" + chr(34) + ">original not read</span>" if weak else ""}</li>')
-    return f'<details class="conn"><summary>{len(out)} links to other documents for {"Clause" if len(clauses(step)) == 1 else "Clauses"} {" and ".join(clauses(step))}</summary><ul>{"".join(out)}</ul></details>' if out else ""
+    return f'<details class="conn"><summary>{len(out)} links to other documents for {"Stage" if len(stages(step)) == 1 else "Stages"} {" and ".join(stages(step))}</summary><ul>{"".join(out)}</ul></details>' if out else ""
 
 
 def section(p: Page, i: int, step: dict, results: dict) -> tuple[str, str]:
@@ -154,9 +154,9 @@ def section(p: Page, i: int, step: dict, results: dict) -> tuple[str, str]:
     chips.sort(key=lambda c: 'class="chip used"' not in c)               # the way of RX-1 comes first, so that the line runs straight down
     if not used:
         chips.insert(0, f'<a class="chip used own" href="#{step["id"]}">{OWN}</a>')
-    row = (f'<li class="stop" data-clause="{" ".join(clauses(step))}"><a class="sn" href="#{step["id"]}"><b>{escape(str(step["clause"]))}</b> {escape(step["name"])}</a><div class="lanes">{"".join(chips)}</div></li>')
+    row = (f'<li class="stop" data-stage="{" ".join(stages(step))}"><a class="sn" href="#{step["id"]}"><b>{escape(str(step["stage"]))}</b> {escape(step["name"])}</a><div class="lanes">{"".join(chips)}</div></li>')
     names = [r["name"] for r in step["routes"] if r["id"] in used]
-    sec = (f'<section class="step" id="{step["id"]}" data-clause="{" ".join(clauses(step))}"><header><h2>{escape(step["name"])}</h2><p class="cl">Clause {escape(str(step["clause"]))}</p></header>'
+    sec = (f'<section class="step" id="{step["id"]}" data-stage="{" ".join(stages(step))}"><header><h2>{escape(step["name"])}</h2><p class="cl">Stage {escape(str(step["stage"]))}</p></header>'
            f'<p class="q">{escape(step["question"])}</p><p class="use"><b>{"RX-1 uses " + escape(", ".join(names)) + "." if names else "RX-1 uses its own mix."}</b> {escape(how)} {", ".join(link(f, f.split("/")[-1]) for f in files)}</p>'
            f'{"".join(cards)}{connected(step)}</section>')
     return row, sec
@@ -176,10 +176,10 @@ def build() -> str:
     tally = {k: D.total(D.num(D.ROUTES, "summary", s["id"], k) for _, s in steps) for k in ("executed", "release_rules", "release_unsafe", "release_no_use", "bound_valid", "bound_not_valid")}
     rules = D.entry(D.ROUTES, "rules")
     counts = {k: D.num(S, f"{D.COUNT} status={k}") for k in STATUS}
-    clause_list = sorted({c for _, s in steps for c in clauses(s)}, key=int)
+    stage_list = sorted({c for _, s in steps for c in stages(s)}, key=int)
     scale, hours = D.found("mock-l4/rx1/contracts.py", r"SCALE = ([\d.]+)"), D.found(D.SPEC, r"with ([\d,]+) h the fatal criteria")
     filters = (f'<form class="filters" role="search" onsubmit="return false"><label class="find">Search <input type="search" id="q" placeholder="for example: subset, prior, copula" autocomplete="off"></label>'
-               f'<label>Clause <select id="clause"><option value="">all</option>{"".join(f"<option>{c}</option>" for c in clause_list)}</select></label>'
+               f'<label>Stage <select id="stage"><option value="">all</option>{"".join(f"<option>{c}</option>" for c in stage_list)}</select></label>'
                '<label class="ck"><input type="checkbox" id="run"> run on RX-1</label><label class="ck"><input type="checkbox" id="valid"> bound holds</label><label class="ck"><input type="checkbox" id="used"> used by RX-1</label>'
                '<p id="hits" role="status"></p><button type="button" id="clear" hidden>Clear filters</button></form>')
     body = f"""
@@ -198,9 +198,9 @@ def build() -> str:
 <details><summary>All sources</summary><ul class="srcs all">{"".join(source_line(s["id"]) for s in D.load(S))}</ul></details><p>Knowledge base: {link(R, "routes.yaml")}, {link(C, "contradictions.yaml")}, {link(S, "sources.yaml")}, {link(E, "edges.tsv")}, {link(KB + "corrections.yaml", "corrections.yaml")}.</p>
 {p.sources()}</section>"""
     nav = [("map", "Map")] + [(s["id"], NAV[s["id"]]) for _, s in steps] + [("contradictions", "Contradictions"), ("sources", "Sources")]
-    return document(p, "Every route to a SOTIF argument", "All routes for each step of ISO 21448, scored on a fictional robotaxi with known risk", nav, body, ["base.css", "map.css"], ["common.js", "map.js"], {})
+    return document(p, "Every route to a SOTIF argument", "All routes for each step of the SOTIF process, scored on a fictional robotaxi with known risk", nav, body, ["base.css", "map.css"], ["common.js", "map.js"], {})
 
 
-NAV = {"hazards": "Hazards", "acceptance_criterion": "Criterion", "budget_split": "Budget", "triggering_conditions": "Triggers", "clause8_measures": "Measures", "update_carry_over": "Change",
+NAV = {"hazards": "Hazards", "acceptance_criterion": "Criterion", "budget_split": "Budget", "triggering_conditions": "Triggers", "measures": "Measures", "update_carry_over": "Change",
        "validation_target": "Target", "dependence": "Dependence", "simulator_credibility": "Simulator", "small_probability": "Rare events", "known_risk_structure": "Structure", "coverage": "Coverage", "unknowns": "Unknowns",
        "release_argument": "Release", "monitoring": "Field"}

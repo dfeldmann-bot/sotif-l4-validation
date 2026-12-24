@@ -1,5 +1,5 @@
 # The team's numbers before any data ("twin prior"). RX-1 is fictional; nothing here was measured.
-# Format: rx1/world.py. Scenarios, variables, ranges and factor names: workproducts/cl06_scenarios.yaml. Index = index there.
+# Format: rx1/world.py. Scenarios, variables, ranges and factor names: workproducts/s2_scenarios.yaml. Index = index there.
 # lognormal: p1 median, p2 spread of ln; normal: p1 mean, p2 spread; uniform: p1 to p2; const: p1. SI units, age in years.
 # p_on: probability of the factor if its parent is present, p_off: if the parent is absent; without a parent both are equal.
 # Labels: ASSUMPTION = the order of magnitude is judgement about town traffic in general (reason beside the value);
@@ -9,7 +9,7 @@
 #   night 0.30 of the trips, wet road 0.20 of the time in a temperate climate.
 #   v0 near crossings 9.0 +- 1.2 m/s (32 km/h): many crossings lie in 30 km/h zones or near junctions.
 #   t_sys 0.45 s and a 7.0 +- 0.6 m/s² on a dry road: emergency braking, better than the planning values 0.5 s and 5.0 m/s²
-#   in cl05_specification. Wet road times 0.72 (5.0 m/s²).
+#   in s1_specification. Wet road times 0.72 (5.0 m/s²).
 #   Walking 1.35 m/s, older people slower (correlation with age -0.3), children are 1.4 times faster (1.9 m/s).
 #   Age has no factor: children count like an average adult (R-09), because the harm curves were not checked for them.
 #   Detection distance: spread 0.12 to 0.14 of ln D given the factors; most of the variation comes from the factors. A wider spread

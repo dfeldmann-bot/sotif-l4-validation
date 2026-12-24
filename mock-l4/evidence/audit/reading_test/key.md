@@ -8,22 +8,22 @@ Where: mock-l4/README.md "What closed means here"; SCORECARD.md top table; site/
 ## 2
 Answer: Conditional means no limit is shown to be broken (no estimate above a limit, no critical check failed), but a bound or a named condition is open. R1.2 is in truth safe (0.27 of the criterion); the recommendation can never be better than conditional because tests with people and hardware and a human assessor are missing.
 Must contain: meaning (not a reject, not a yes; something open); truly safe / below the limit; never better than conditional, with the missing human assessor (or missing tests).
-Where: record/README.md "Terms"; site/index.html Clause 12; mock-l4/README.md result table and "Who did what".
+Where: record/README.md "Terms"; site/index.html stage 8; mock-l4/README.md result table and "Who did what".
 
 ## 3
 Answer: The rule on rare (thin) combinations of conditions: combinations met in fewer than 30 encounters carry about 33-34 % of the harm probability of LS-01, where at most 10 % is allowed. The bounds themselves hold (0.81 of the limit, 0.9 allowed).
 Must contain: rare/thin combinations rule (too few stored encounters for a length-of-drive reason); not that a risk bound exceeded the limit.
-Where: site/index.html "Two levers" chart and text; REPRODUCE.md C, clause 7 row; record/journal.yaml J-223.
+Where: site/index.html "Two levers" chart and text; REPRODUCE.md C, stage 3 row; record/journal.yaml J-223.
 
 ## 4
 Answer: A limit per harm class and road-user group, split over the scenarios in proportion to exposure (equal protection), with reserves for unlisted conditions and electronic faults; frozen hashed plan and a gate before the drive; bound of known risk per scenario (random simulation, tail models, parameter and rate uncertainty) plus bound of unlisted risk; reject if an estimate is above a limit or a critical check fails, accept if all bounds stay below their limits (sum at most 0.9 A), else conditional.
 Must contain: split of the criterion into budgets; upper bounds, known plus unlisted summed against the limit; the three outcomes; (plan frozen before the drive is a plus).
-Where: site/index.html Clauses 6.5/9, 10, 11, 12.
+Where: site/index.html stage 2/9, 10, 11, 12.
 
 ## 5
 Answer: Listed conditions: corner tests, random simulation with an exact count bound and factors for parameter and tail-form error. Unlisted: every drive encounter compared with the simulator, surprises reviewed blind, bound on the rate divided by detection power (from planted anomalies) times a capped harm per encounter. Needed because the lists were incomplete: none of the 3 hidden conditions was listed, and in R1.1 they cause 81 % of serious pedestrian harm.
 Must contain: simulation-based bound for known; drive comparison/surprise review for unknown with detection power and harm cap (at least one of the two); reason: lists miss conditions that dominate the risk.
-Where: site/index.html Clauses 7, 10, 11.
+Where: site/index.html stages 3, 6, 7.
 
 ## 6
 Answer: No. More runs tighten the bounds but add no road hours, so the blocking rule does not move; more hours help only slowly, the rule opening at about 15 to 20 times the drive (with a log that grows), not at 10 times. Importance sampling with one design point misses other failure regions, so the estimate is too low and its interval looks certain while the bound does not hold.
@@ -38,7 +38,7 @@ Where: site/sotif-map.html "Validation target", card "Bayesian, prior from the u
 ## 8
 Answer: HAZOP and STPA reached all 9 hazardous events with harm but named none of the 3 hidden triggering conditions. The drive of R1.1, compared with the simulator and reviewed, found 2 of the 3.
 Must contain: behaviours/events found, causes (hidden conditions) not; the drive with surprise review found two.
-Where: site/sotif-map.html "Hazard identification" and "Reviewed surprise rate"; site/index.html Clause 7.
+Where: site/sotif-map.html "Hazard identification" and "Reviewed surprise rate"; site/index.html stage 3.
 
 ## 9
 Answer: Rates are 100 times larger than realistic, so 800,000 h stand for 80 million hours, which nobody drives before release. A real argument needs staged release with few vehicles, limits on speed, area and conditions, field monitoring that can stop the fleet, or named assumptions.

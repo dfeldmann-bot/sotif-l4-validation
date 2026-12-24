@@ -2257,7 +2257,7 @@ L 327.829414 224.362172
 </svg>
 </div><figcaption><b>Figure 7.</b> Synthetic min-TTC per encounter. Only the lowest 5% are used to fit the tail, which is then extrapolated to TTC values never observed. This is how near misses can say something about crash frequency. The answer is only as good as the threshold choice and the extreme-value assumptions (Åsljung et al.; reviewed in Betschinske et al. 2025).</figcaption></figure>
 <ul>
-<li><strong>Discovery rate of unknown scenarios</strong> (Clause 11). Good–Turing estimate of the probability that the next scenario is of an unseen type: \(\hat P_{\text{new}} \approx n_1/N\) (types seen exactly once ÷ all occurrences). This is a point estimate; for independent draws an upper confidence bound adds \((1+\sqrt2)\sqrt{\ln(2/\delta)/N}\) (Berend &amp; Kontorovich for the missing mass, McDiarmid for \(n_1/N\)). <strong>Corrected 2026-12-22:</strong> the earlier term \(\sqrt{\ln(1/\delta)/N}\) left out the variation of \(n_1/N\); it was 2.7 times too small for \(N=2\cdot10^5\), \(\delta=0.05\) (COR-1).</li>
+<li><strong>Discovery rate of unknown scenarios</strong> (stage 7). Good–Turing estimate of the probability that the next scenario is of an unseen type: \(\hat P_{\text{new}} \approx n_1/N\) (types seen exactly once ÷ all occurrences). This is a point estimate; for independent draws an upper confidence bound adds \((1+\sqrt2)\sqrt{\ln(2/\delta)/N}\) (Berend &amp; Kontorovich for the missing mass, McDiarmid for \(n_1/N\)). <strong>Corrected 2026-12-22:</strong> the earlier term \(\sqrt{\ln(1/\delta)/N}\) left out the variation of \(n_1/N\); it was 2.7 times too small for \(N=2\cdot10^5\), \(\delta=0.05\) (COR-1).</li>
 <li><strong>Representativeness</strong>: \(\chi^2\) or Wasserstein divergence between tested and target ODD distributions per stratum.</li>
 <li><strong>Change detection</strong>: CUSUM or sequential tests on rates; exact conditional Poisson test for software-version rate ratios. For continuous monitoring with valid error control at any stopping time, use confidence sequences / e-processes (safe anytime-valid inference, Ramdas et al. 2023, arXiv:2210.01948).</li>
 <li><strong>Benchmarks</strong>: compare lagging SPIs with human benchmarks aligned to the same vehicle types, road types and locations, by crash type (Kusano et al. 2025, arXiv:2505.01515), not with one national statistic.</li>
@@ -2265,7 +2265,7 @@ L 327.829414 224.362172
 
 <h2>3 · Safety performance indicators</h2>
 <div class="callout"><b>UL 4600:</b> an SPI is <i>“a metric supported by evidence that uses a threshold comparison to condition a claim in a safety case”</i>, and <i>“relying solely on lagging indicators is not acceptable”</i> (quoted in Ratiu et al. 2024). <b>Koopman:</b> a KPI asks <i>how well do we drive</i>; an SPI asks <i>how often are we potentially unsafe</i>.</div>
-<p>ISO 21448:2022 13.3 (p. 56) already asks for this at higher automation: the vehicle should notice a functional insufficiency before it causes an accident. Signs are too little distance, a reaction that was nearly triggered, a surprising take-over, or the need for a minimal risk condition. These are leading SPIs; DSSAD/EDR data (p. 57) feed the lagging ones.</p>
+<p>ISO 21448 already asks for this at higher automation: the vehicle should notice a functional insufficiency before it causes an accident. Signs are too little distance, a reaction that was nearly triggered, a surprising take-over, or the need for a minimal risk condition. These are leading SPIs; DSSAD/EDR data (p. 57) feed the lagging ones.</p>
 <p>Each SPI needs four things: (1) the safety-case claim it conditions; (2) the metric and its data source; (3) a threshold derived from the risk budget; (4) the response when it is breached. Responses: update the safety case, restrict operations (speed, geofence), update the system, or ground the fleet.</p>
 <div class="tbl-wrap"><table class="doc"><thead><tr><th>Type</th><th>SPI</th><th>Claim it conditions</th><th>Threshold</th></tr></thead><tbody>
 <tr><td>Lagging</td><td>rear-end collisions with ego struck, per h, by severity</td><td>overall validation target</td><td>\(A_H\)</td></tr>
@@ -4005,13 +4005,13 @@ z
  </defs>
 </svg>
 </div><figcaption><b>Figure 8.</b> Fleet time to detect a doubling of the SPI rate for a fleet of 50 vehicles × 3,000 h/yr. Lagging SPIs near the acceptance criterion would take decades to centuries. Leading SPIs detect drift in days to weeks, and each is tied to one term of the risk equation, so a breach says which term moved.</figcaption></figure>
-<p class="meta">References: ANSI/UL 4600 Ch. 16; Ratiu, Rohlinger, Stolte, Wagner 2024 (arXiv:2410.00578); Koopman, <i>SPI vs KPI</i> (CMU lecture notes); Betschinske et al. 2025; Schaller et al. 2026 (<i>Discover AI</i> 6:1172); ISO 21448:2022 Cl. 13.</p>
+<p class="meta">References: ANSI/UL 4600 Ch. 16; Ratiu, Rohlinger, Stolte, Wagner 2024 (arXiv:2410.00578); Koopman, <i>SPI vs KPI</i> (CMU lecture notes); Betschinske et al. 2025; Schaller et al. 2026 (<i>Discover AI</i> 6:1172); ISO 21448.</p>
 
 
 <h2 id="reading">References and further reading</h2>
 <h3>Standards</h3>
 <ul class="refs">
-<li>ISO 21448:2022, <i>Road vehicles — Safety of the intended functionality</i>. Clauses 6, 9–13, Annex C.</li>
+<li>ISO 21448:2022, <i>Road vehicles — Safety of the intended functionality</i>.</li>
 <li>ISO/TS 5083:2025, <i>Road vehicles — Safety for automated driving systems — Design, verification and validation</i>.</li>
 <li>ISO 34502:2022, <i>Scenario based safety evaluation framework</i>; ISO 34504, <i>Scenario categorization</i>.</li>
 <li>ISO 15622, <i>Adaptive cruise control systems — Performance requirements and test procedures</i>.</li>

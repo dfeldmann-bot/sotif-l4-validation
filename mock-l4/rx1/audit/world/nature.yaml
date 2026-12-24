@@ -10,7 +10,7 @@
 #     higher speed. c) Exposure is clustered: route, hour and weather are shared by the encounters of one drive (Gamma shape
 #     12 = 29 % spread of the rate between drives); hazardous behaviours come in bursts (shape 0.5), because their causes,
 #     such as a bad map section or dirt on a sensor, last for a while.
-# MOD-01 to MOD-03 make HB-2 a little more frequent (side effect named in cl08_measures).
+# MOD-01 to MOD-03 make HB-2 a little more frequent (side effect named in s4_measures).
 # H1 to H3: conditions that nobody has listed. H1 and H2 leave about a fifth of the detection distance, inside the claim of the
 #     surprise test (15 to 30 %), and stay below the cap on harm per unlisted encounter in R1.1 and R1.2. In R1.0, which
 #     drives into the glare without a cap, H1 exceeds it by about a tenth. They are frequent (some hundred encounters in the

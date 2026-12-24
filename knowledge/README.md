@@ -7,7 +7,7 @@ What the research behind RX-1 found, in files that code and people can read. Sta
 | `sources.yaml` | Every source with identifier and reading status |
 | `routes.yaml` | Alternative routes for each process step. RX-1 executed 55 of them; the results against the truth are in [routes.json](../mock-l4/evidence/audit/routes.json) and on the [method map](../mock-l4/site/sotif-map.html) |
 | `contradictions.yaml` | Where sources disagree, and how RX-1 treats it |
-| `edges.tsv` | Links between ISO 21448 clauses, other documents and process steps |
+| `edges.tsv` | Links between the nine stages of the SOTIF process, other documents and the steps with alternatives |
 | `corrections.yaml` | Errors found in our own earlier documents |
 | `kb.py` | Full-text search over these files, `docs/` and `mock-l4/` |
 | `check_sources.py` | Consistency check |

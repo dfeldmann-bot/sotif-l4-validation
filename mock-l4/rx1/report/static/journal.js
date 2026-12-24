@@ -3,7 +3,7 @@
   "use strict";
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const cards = $$(".entry"), text = new Map(cards.map(c => [c, c.textContent.toLowerCase()]));
-  const q = $("#f-q"), pick = { clause: $("#f-clause"), kind: $("#f-kind"), found: $("#f-found"), step: $("#f-step") };
+  const q = $("#f-q"), pick = { stage: $("#f-stage"), kind: $("#f-kind"), found: $("#f-found"), step: $("#f-step") };
   const hits = $("#hits"), clear = $("#f-clear"), test = $("#test"), list = $("#list"), next = $("#next"), section = $("#entries");
   let quiz = false, order = [];
 
@@ -23,7 +23,7 @@
     clear.hidden = !filtered();
     $("#none").hidden = ok.length > 0;
     $("#again").hidden = !quiz || ok.length < 2;
-    $$("[data-set=clause]").forEach(a => a.dataset.value === pick.clause.value ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+    $$("[data-set=stage]").forEach(a => a.dataset.value === pick.stage.value ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
   }
   function ask() {                                           /* the next question; after the last one they start again */
     const now = order.shift();
@@ -45,13 +45,13 @@
   test.addEventListener("click", () => setQuiz(!quiz));
   next.addEventListener("click", () => { ask(); list.scrollIntoView({ block: "center" }); });
 
-  function choose(key, value) {                              /* a clause or a finder from the pictures above */
+  function choose(key, value) {                              /* a stage or a finder from the pictures above */
     reset();
     pick[key].value = value;
     if (quiz) setQuiz(false); else show();
     section.scrollIntoView();
   }
-  function go() {                                            /* #J-024 opens an entry, #clause-11 filters */
+  function go() {                                            /* #J-024 opens an entry, #Stage 7 filters */
     const e = document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if (!e) return;
     if (e.matches(".entry")) {

@@ -1,4 +1,4 @@
-"""Clause 12: conditions (1) and (2) for every criterion, critical checks, risk outcome and release recommendation (SPEC 4, cl12_argument).
+"""Stage 8: conditions (1) and (2) for every criterion, critical checks, risk outcome and release recommendation (SPEC 4, s8_argument).
 
     (1)  sum_k lam_k^U q_k,s^U + U_s <= 0.9 A_s   and   U_s <= 0.1 A_s
     (2)  lam_k^U q_k,s^U <= 3 b_k,s   for every scenario k
@@ -20,7 +20,7 @@ from rx1.process.known import FOR_RECOMMENDATION, NOT_DECIDED, NOT_EXECUTED
 
 
 def _cl12() -> dict:
-    return world.read_yaml(world.WORKPRODUCTS / "cl12_argument.yaml")
+    return world.read_yaml(world.WORKPRODUCTS / "s8_argument.yaml")
 
 
 def terms(plan: dict, exposure: dict, random: dict, surprise: dict) -> dict:
@@ -52,10 +52,10 @@ def terms(plan: dict, exposure: dict, random: dict, surprise: dict) -> dict:
 
 
 def critical_checks(facts: dict) -> dict[str, dict]:
-    """The critical checks of cl12_argument, in its words: {text: {passed, detail}}. A check without a fact fails."""
+    """The critical checks of s8_argument, in its words: {text: {passed, detail}}. A check without a fact fails."""
     texts = _cl12()["outcomes"]["risk_outcome"]["critical_checks"]
     keys = ("plan", "evidence", "encounter_rule", "equivalence", "tails", "surprises", "tests")
-    world.require(len(texts) == len(keys), "cl12_argument: the critical checks have changed")
+    world.require(len(texts) == len(keys), "s8_argument: the critical checks have changed")
     return {t: {"passed": facts.get(k, (False, ""))[0] is True, "detail": facts.get(k, (False, "no result"))[1]} for t, k in zip(texts, keys)}
 
 
@@ -98,7 +98,7 @@ def named_conditions(plan: dict, exposure: dict, table: dict, known: dict) -> li
 
 
 def outcome(by_points: list, failed_checks: list, named: list) -> Verdict:
-    """The rule of SPEC 4 and cl12_argument."""
+    """The rule of SPEC 4 and s8_argument."""
     return Verdict.REJECT if by_points or failed_checks else Verdict.CONDITIONAL if named else Verdict.ACCEPT
 
 
@@ -139,7 +139,7 @@ def decide(plan: dict, exposure: dict, random: dict, surprise: dict, facts: dict
     undecided = [k for k, v in argument["defeaters"].items() if v["status"] == "not decided in the mock"]
     legal = [f"{k}: failed at the corner points" for k in FOR_RECOMMENDATION if tests.get(k, {}).get("result") == "failed"] + [
         f"{k}: less than 3 s in {v['below_3_s']:.2g} of the encounters of {ls}" for k in FOR_RECOMMENDATION for ls, v in tests.get(k, {}).get("shares", {}).items() if v["below_3_s"] > 0]
-    new = [f"new condition {k}: corner test {v['result']} ({v['reason']}); to be added to cl07" for k, v in known.get("new_conditions", {}).items() if v["result"] not in ("passed", "covered")]
+    new = [f"new condition {k}: corner test {v['result']} ({v['reason']}); to be added to s3_triggers" for k, v in known.get("new_conditions", {}).items() if v["result"] not in ("passed", "covered")]
     ready = readiness(checks, table, named, known, still_open, undecided)
     recommendation = {
         "conditions": named + [f"{NOT_EXECUTED}: {', '.join(by_result(NOT_EXECUTED))}"] + [f"{NOT_DECIDED}: {k}, {tests[k]['reason']}" for k in by_result(NOT_DECIDED)] + legal + new

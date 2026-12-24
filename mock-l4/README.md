@@ -1,6 +1,6 @@
 # RX-1: SOTIF for one fictional Level 4 system, checked against the truth
 
-RX-1 is an invented robotaxi in an invented town. Its world is a set of closed formulas, so its true risk can be computed. A safety process works through ISO 21448, Clauses 5 to 13, without seeing that truth, and decides about three releases. Then an audit compares every decision with the truth.
+RX-1 is an invented robotaxi in an invented town. Its world is a set of closed formulas, so its true risk can be computed. A safety process works through ISO 21448 in nine stages, from design to field, without seeing that truth, and decides about three releases. Then an audit compares every decision with the truth.
 
 **Scale.** Rates are 100 times larger than realistic. 800,000 h in the example are 80 million hours at a realistic scale. Nobody drives that before a release: at a real scale the same argument has to rest on staged release, monitoring and conditions, or on assumptions that are named as such.
 
@@ -17,7 +17,7 @@ Four things, all of them checkable ([SPEC.md](SPEC.md), section 1):
 
 - **No unsafe release was accepted:** 0 of 80 independent sets of test drives per criterion, so at most 3.7 % at 95 % confidence. For hidden conditions outside the claimed size it is 0 of 16 to 18, at most 15 to 17 %. Both assume that every road user is in the log and every surprise is reviewed.
 - **The safe release R1.2 was not accepted either:** 0 of 60 programmes. RX-1 without its two frequent hidden conditions, at 0.3 of the limit for one group of road users, is accepted in 86 to 96 %; 24 other invented worlds in 63 to 79 % on average.
-- One activity of Clause 13 was only rehearsed by calculation (point 1). The predicted blind zone fits in 4 of 5 ranges (point 4).
+- One activity of stage 9 was only rehearsed by calculation (point 1). The predicted blind zone fits in 4 of 5 ranges (point 4).
 - In the field a frequent hidden condition raises an alarm after 0.0092 expected serious harms. One as rare as the rarest here would take 38 fleet years, with almost no harm in that time.
 
 Details: [SCORECARD.md](SCORECARD.md). Thresholds were not changed after the results.
@@ -44,7 +44,7 @@ Details: [SCORECARD.md](SCORECARD.md). Thresholds were not changed after the res
 
 ### What a true verdict here does not show
 
-The real world and the simulator of RX-1 share the same equations. Only parameters and hidden conditions differ. So true verdicts show that the statistics are consistent. They do not show that the approach finds what a real team did not think of. Of the unknown scenarios of Clause 11, RX-1 tests one kind only: unlisted conditions in known scenario types. New scenario types are excluded by stipulation.
+The real world and the simulator of RX-1 share the same equations. Only parameters and hidden conditions differ. So true verdicts show that the statistics are consistent. They do not show that the approach finds what a real team did not think of. Of the unknown scenarios of stage 7, RX-1 tests one kind only: unlisted conditions in known scenario types. New scenario types are excluded by stipulation.
 
 ## Find your way
 
@@ -54,7 +54,7 @@ The real world and the simulator of RX-1 share the same equations. Only paramete
 | compare methods | [site/sotif-map.html](site/sotif-map.html), data in [routes.json](evidence/audit/routes.json) |
 | learn from the build | [site/journal.html](site/journal.html): every question, decision, error and surprise; text in [record/](record/README.md) |
 | repeat it, or do it for a real system | [REPRODUCE.md](REPRODUCE.md) |
-| read the safety work | [workproducts/](workproducts/): one YAML file per clause, from the ODD to field monitoring |
+| read the safety work | [workproducts/](workproducts/): one or two YAML files per stage, from the ODD to field monitoring |
 | know the rules that were fixed before the first result | [SPEC.md](SPEC.md) |
 | know what was changed on the way, and why | [LEDGER.md](LEDGER.md): rulings with dates |
 | follow a number | `evidence/<release>/<step>.json`: seed, input hashes, counts, result, assumptions |

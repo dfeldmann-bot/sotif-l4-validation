@@ -93,7 +93,7 @@ If the owner prefers real magnitudes: keep A, drop M6, and let every release end
 Closed form for the map: a trigger is missed if f·π ≤ 3/T and breaks the criterion if f·h ≥ A, so the blind zone is h ≥ π·T·A/3. With today's numbers: every trigger with P(serious) above 1.3e-4 per encounter.
 
 T7 tests:
-> R1.0 is rejected in ≥ 95 % of 200 seeds. The decisions for R1.1 and R1.2 are recorded, not asserted. If the unknown term or a credibility item is unmet, the outcome is "conditional acceptance" with named conditions (Cl. 12.4).
+> R1.0 is rejected in ≥ 95 % of 200 seeds. The decisions for R1.1 and R1.2 are recorded, not asserted. If the unknown term or a credibility item is unmet, the outcome is "conditional acceptance" with named conditions (stage 8).
 
 ## F3 · K1 is physically wrong for LS-05 and LS-06 (SPEC §5)
 
@@ -120,7 +120,7 @@ hb = coll or ( vz > 10/3.6 and t_arr - 2 < tz <= t_out )
 HB-1 "does not yield" and HB-5 "insufficient deceleration" are the same vehicle behaviour: braking is missing, late or too weak. They differ only in the partner (crossing actor or object ahead), and that is the **situation**. "Yield" also presupposes someone with priority. HB-6 is defined by its cause (E/E), not by behaviour. This is the owner's own correction.
 
 **Fix:**
-> HB-1 missing, late or insufficient deceleration · HB-2 unintended or excessive deceleration · HB-3 unintended or excessive acceleration · HB-4 unintended or excessive lateral motion · HB-5 no, late or unsuitable minimal-risk condition (including standstill at an unsuitable place). Each HB has a measurable threshold (Cl. 6.1 b, p. 25). E/E causes of HB-1 to HB-5 are an interface to ISO 26262 with a reserve of 10 %, not a separate HB.
+> HB-1 missing, late or insufficient deceleration · HB-2 unintended or excessive deceleration · HB-3 unintended or excessive acceleration · HB-4 unintended or excessive lateral motion · HB-5 no, late or unsuitable minimal-risk condition (including standstill at an unsuitable place). Each HB has a measurable threshold. E/E causes of HB-1 to HB-5 are an interface to ISO 26262 with a reserve of 10 %, not a separate HB.
 
 HE-5.1 and HE-5.2 become HE-1.5 and HE-1.6. HB-5 closes the gap in F8.
 
@@ -177,19 +177,19 @@ Good news: g ≤ 0 ⇔ coll holds in K1 (0 errors in 4e6) and K5 (0 in 2e6). K2 
 
 Hidden factors enter correctly through P(F). But C is drawn independently of D, while a novelty monitor and the detector fail together. Say so in §9, or give nature a p_cap that depends on D.
 
-## F8 · Clause gaps (ISO 21448:2022, printed pages)
+## F8 · Gaps against ISO 21448
 
-| Missing in SPEC §6 and T6 | Clause, page | Fix |
-|---|---|---|
-| Reasonably foreseeable misuse, direct and indirect (passengers, other road users, remote operator) | 7.1 a) p. 31; 7.3.4 p. 36–37; 8.3.5 p. 41; 10.1 b) p. 46 | misuse table and ≥ 2 TC from it |
-| MRC and DDT fallback evaluated; behaviour outside the ODD and at ODD exit; no activation outside the ODD | 9.2 p. 43; 10.1 NOTE p. 46; 12.3 b) p. 53–54 | HB-5 (F4) and one HE "standstill in a live lane"; ODD-exit test cases |
-| **Second acceptance condition**: no known scenario with unreasonable risk for specific road users; risk per individual vehicle | 6.5 NOTE 4 p. 31; 7.4 p. 37; 10.7 p. 49 | per-LS limit (F9) |
-| S = 0 / C = 0 screening and measurable HB thresholds | 6.1 b) p. 25; 6.4 p. 29 | column in the HE table |
-| Side effects of measures: a new speed cap or novelty trigger must go back through Cl. 6 and 7 | 8.3.1 p. 39; 9.3 NOTE 6 p. 44 | R1.1 and R1.2 have changed HB-2 rates in the parameters, and LS-07/08 are re-run |
-| Outcome "conditional acceptance" | 12.4 p. 54 | third verdict value |
-| Review of work products for completeness, correctness, consistency | 12.1 a) p. 52 | review record per work product |
-| Field process defined **before** release; roles; immediate mitigation; context evolution | 13.1 p. 55; 13.3 c) p. 56; 13.4 p. 57 | in T6, with an evidence check |
-| Rationale for the split between simulation, track and road | 11.3 p. 52; C.1 p. 125 | one paragraph in the Cl. 9 strategy |
+| Missing in SPEC §6 and T6 | Fix |
+|---|---|
+| Reasonably foreseeable misuse, direct and indirect (passengers, other road users, remote operator) | misuse table and ≥ 2 TC from it |
+| MRC and DDT fallback evaluated; behaviour outside the ODD and at ODD exit; no activation outside the ODD | HB-5 (F4) and one HE "standstill in a live lane"; ODD-exit test cases |
+| **Second acceptance condition**: no known scenario with unreasonable risk for specific road users; risk per individual vehicle | per-LS limit (F9) |
+| S = 0 / C = 0 screening and measurable HB thresholds | column in the HE table |
+| Side effects of measures: a new speed cap or novelty trigger must go back through stages 2 and 3 | R1.1 and R1.2 have changed HB-2 rates in the parameters, and LS-07/08 are re-run |
+| Outcome "conditional acceptance" | third verdict value |
+| Review of work products for completeness, correctness, consistency | review record per work product |
+| Field process defined **before** release; roles; immediate mitigation; context evolution | in T6, with an evidence check |
+| Rationale for the split between simulation, track and road | one paragraph in the stage 5 strategy |
 
 ## F9 · Verdict formula: valid in form, incomplete in content (SPEC §3.2, §4)
 
@@ -204,7 +204,7 @@ Hidden factors enter correctly through P(F). But C is drawn independently of D, 
 **Replacement:**
 > For each AC s: Σ_k λ_k^U · P(E|HB)_k^U · q_k,s^U + U_s ≤ 0.9·A_s **and** U_s ≤ 0.1·A_s, with U_s = λ_sur^U · h̄_s / π̄. (P(E|HB) = 1 in per-encounter mode.) λ_sur^U is the Poisson bound on encounters that fail the surprise test and have no assigned TC; h̄_s is the declared cap on harm per such encounter (pedestrian and two-wheeler 1e-2 / 1e-3, occupant 5e-3 / 5e-4, `ASSUMPTION`); π̄ is a lower bound on the power of the surprise test, measured with seeded anomalies.
 > α = 5 % per AC and programme, spent as 1 % / 2 % / 2 % over at most three release attempts, divided over all bounds of that AC including one share per LS for the parameter region. No further correction across AC.
-> LS budget b_k,s = 0.8·A_s·e_k/Σe_j, where e_k is the rate of the **operational situation** (measured, independent of the system), never the HB rate. Condition 2 (Cl. 7.4, 10.7): λ_k^U·P(E|HB)_k^U·q_k,s^U ≤ 3·b_k,s for every LS.
+> LS budget b_k,s = 0.8·A_s·e_k/Σe_j, where e_k is the rate of the **operational situation** (measured, independent of the system), never the HB rate. Condition 2 (stages 3, 6): λ_k^U·P(E|HB)_k^U·q_k,s^U ≤ 3·b_k,s for every LS.
 
 Replace "pessimistic corner" as the main route by a parametric bootstrap of ln q (at n = 240: ×5.9 instead of ×14; at n = 5,000: ×1.6 instead of ×1.9). Keep the corner as an executed alternative.
 
@@ -238,7 +238,7 @@ T3 stores nature and twin blocks in `rx1/params/`. Process code can `open()` tha
    Order: T0 → {T1, T2, T4} → {T6, T9} → T3 → T5 → T7 → T8.
 3. **Two sources for TC regions:** T6 (work products) and T3 (params). Rule: the work-product YAML is the only source; `world.py` reads it.
 4. **No owner:** `audit/scorecard.py`, `SCORECARD.md`, `evidence/`, the package `__init__.py` files, `tests/conftest.py`. T11 owns `/tools/` while T0 imports files there.
-5. **Too big for one agent.** Split T3 into T3a (world, nature and twin API) and T3b (truth, calibration). Split T7 into T7a (Cl. 5–9 and credibility), T7b (Cl. 10–13), T7c (`checks.py`). Split T8 into T8a (routes), T8b (M5, M6, M8), T8c (defects, scorecard).
+5. **Too big for one agent.** Split T3 into T3a (world, nature and twin API) and T3b (truth, calibration). Split T7 into T7a (stages 1–5 and credibility), T7b (stages 6–9), T7c (`checks.py`). Split T8 into T8a (routes), T8b (M5, M6, M8), T8c (defects, scorecard).
 6. **Separation of knowledge.** T3b knows the truth; it must not implement or review T7 or write T8c.
 7. **Tier.** T4 is the statistical base and contains own derivations: opus, or sonnet with an opus review that re-derives each bound. I checked the Good–Turing constant (1+√2), the two conservative-Bayesian mileages and P2 = 3.507e-5: correct. T9 on sonnet is fine for transcription, but `contradictions.yaml` needs an opus review.
 8. **Missing tests:** sign of g ⇔ coll on 1e6 random cases per kernel; largest step of g on a fine line grid; numerical motion check also for K3 and K5; ΣP(F,C) = 1; p_fatal ≤ p_serious; cap never applied in K5; NaN scan at the clip limits.
@@ -249,9 +249,9 @@ M9 demands ≥ 3 routes for *each process step*, but §7 has no row for hazard i
 
 | Step | Add | Source |
 |---|---|---|
-| Validation target | **the standard's own chain** R_HB = A_H/(P_E|HB·P_C|E·P_S|C); TC-wise union bound | ISO C.2.1 p. 126–127; R1 (Putze) |
-| Known risk | modular argument with sufficient conditions per component | ISO C.6.2, C.6.3.2 p. 153–154 |
-| Acceptance criterion | GAMAB and ALARP (both named in 6.5 p. 30); QRN, which is what §4 actually uses | R1 (Warg, Kläs) |
+| Validation target | **the standard's own chain** R_HB = A_H/(P_E|HB·P_C|E·P_S|C); TC-wise union bound | ISO 21448; R1 (Putze) |
+| Known risk | modular argument with sufficient conditions per component | ISO 21448 |
+| Acceptance criterion | GAMAB and ALARP (both named in ISO 21448); QRN, which is what §4 actually uses | R1 (Warg, Kläs) |
 | Hazards | HAZOP · STPA · HARA reuse | R2 §1a |
 | Triggering conditions | inductive · deductive · falsification search · 2×2 causal contrast | R2 §1b, §2 |
 | Dependence | independent · Gaussian copula · tail-dependent copula | course doc 03 |
@@ -282,6 +282,6 @@ M9 demands ≥ 3 routes for *each process step*, but §7 has no row for hazard i
 4. Verdict: product and union bound valid; P(E|HB), α for the parameter region, attempts and the unknown term missing (F9).
 5. Truth: correct once C is enumerated and s0 is stratified (F7).
 6. M5: yes, a trick as worded; M8 cannot fail. New text in F2.
-7. Clauses: misuse, MRC/ODD exit, the second acceptance condition, side effects of measures, conditional acceptance (F8).
+7. Gaps: misuse, MRC/ODD exit, the second acceptance condition, side effects of measures, conditional acceptance (F8).
 8. Plan: contracts, order, splits (F12); cuts (F18).
 9. Routes: F13.

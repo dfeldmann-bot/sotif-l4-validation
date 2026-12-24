@@ -26,7 +26,7 @@ def plan():
 def test_twelve_open_defects_in_the_words_of_the_spec():
     assert list(D.DEFECTS) == [f"D{i}" for i in range(1, 13)]
     for d in [*D.DEFECTS.values(), *D.VARIANTS.values()]:
-        assert all(d[k] for k in ("title", "clause", "reading", "harm", "world", "release")) and d["clause"] in range(5, 14)
+        assert all(d[k] for k in ("title", "stage", "reading", "harm", "world", "release")) and d["stage"] in range(1, 10)
         ctx = d["apply"](Context())
         assert {name for name, _ in ctx.hooks} <= set(NAMES) and (ctx.hooks or d["around"])
     assert not set(D.SEEDS) & set(D.CLEAN_SEEDS) and len(set(D.CLEAN_SEEDS)) == 200
@@ -39,7 +39,7 @@ def test_work_product_defects_change_the_file_and_nothing_else(key):
         wp = trace.load_all()
     gaps, overlaps = trace.mece(wp)
     assert (bool(gaps), bool(overlaps)) == (key == "D3", key == "D2")
-    assert any("HE-7.1" in ac["he"] for ac in wp["cl06_hazards"]["acceptance_criteria"].values()) == (key != "D1")
+    assert any("HE-7.1" in ac["he"] for ac in wp["s2_hazards"]["acceptance_criteria"].values()) == (key != "D1")
     assert trace.mece(trace.load_all()) == ([], [])
 
 
@@ -97,7 +97,7 @@ def test_the_guard_of_the_plan_reports_and_is_put_back():
 
 def test_memory_gives_the_same_numbers_and_is_put_back():
     functions = (world.read_yaml, trace.load_all, process_run.drive, kernels.line_integral)
-    path = world.WORKPRODUCTS / "cl09_strategy.yaml"
+    path = world.WORKPRODUCTS / "s5_strategy.yaml"
     with D._remembering():
         a = process_run.drive("R1.1", 80, 5, PRIOR)
         assert a is process_run.drive("R1.1", 80, 5, PRIOR) and a is not process_run.drive("R1.1", 80, 6, PRIOR)
@@ -110,7 +110,7 @@ def test_memory_gives_the_same_numbers_and_is_put_back():
 
 def _rows(found: int, clean_fails=()):
     """Raw lines of a defect that check 'a' finds in `found` of the seeds."""
-    entry, rows = D.CLEAN | {"title": "t", "clause": 9, "reading": "r", "harm": "h"}, {}
+    entry, rows = D.CLEAN | {"title": "t", "stage": 5, "reading": "r", "harm": "h"}, {}
     line = dict(critical={}, outcome="accept", outcome_without_checks="accept", gate=True, unlisted=0, totals_in_A={"AC": 0.3})
     for i, seed in enumerate(D.SEEDS):
         rows[D.clean_key(entry, seed)] = {**line, "failed": dict.fromkeys(clean_fails, "noise")}
@@ -287,7 +287,7 @@ def test_the_summary_says_no_more_than_the_evidence():
     for words in ("accepted no unsafe release, but not the safe R1.2 either", "0 of 80 independent", "outside the claim 0 of 16 to 18, at most 15 to 17 %", "0.3 of the limit is accepted in 86 to 96 %", "other invented worlds in 63 to 79 %"):
         assert words in text
     assert text in S.markdown(json.loads((S.AUDIT / "scorecard.json").read_text(encoding="utf-8")))
-    assert "share the same equations" in S.SCOPE and "Clause 11" in S.SCOPE and "AS-05" in S.SCOPE
+    assert "share the same equations" in S.SCOPE and "stage 7" in S.SCOPE and "AS-05" in S.SCOPE
 
 
 def test_m2_names_the_command_that_says_otherwise():
@@ -305,15 +305,15 @@ def test_an_activity_that_was_only_rehearsed_is_not_real():
     """M2 by a rule: `is carried out` + every test of its only evidence is labelled synthetic. Declared as open, or really carried out, it would pass."""
     import copy
     wp, t = trace.load_all(), S.trace_evidence()
-    assert list(t["closer_look"]["rehearsed"]) == ["CL-13.1b"] and S.m2(t)["status"] == S.MISSED and "CL-13.1b" in S.m2(t)["in_short"]
+    assert list(t["closer_look"]["rehearsed"]) == ["OB-29"] and S.m2(t)["status"] == S.MISSED and "OB-29" in S.m2(t)["in_short"]
     declared = copy.deepcopy(t)
-    declared["M2"]["open"].append("CL-13.1b")
+    declared["M2"]["open"].append("OB-29")
     declared["M2"]["real"] -= 1
     assert S.m2(declared)["status"] == S.MET and S.m2(declared)["value"].startswith("23 of 25")
     other = copy.deepcopy(wp)
-    other["clause_checklist"]["objectives"]["CL-13.1b"]["ev"].append("EV-exposure")       # evidence from the drive beside the rehearsal
+    other["checklist"]["objectives"]["OB-29"]["ev"].append("EV-exposure")       # evidence from the drive beside the rehearsal
     assert S.closer_look(other, ["R1.0", "R1.1", "R1.2"])["rehearsed"] == {}
-    assert set(t["closer_look"]["partly_shown"]) == {"CL-10.1b", "CL-10.1e"}
+    assert set(t["closer_look"]["partly_shown"]) == {"OB-20", "OB-23"}
 
 
 def test_the_narrow_reading_of_m1_is_stated():

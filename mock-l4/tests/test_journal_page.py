@@ -11,7 +11,7 @@ import pytest
 from rx1.report import data, journal
 from rx1.report.html import STATIC
 
-KEYS = ("clause", "kind", "found", "step")
+KEYS = ("stage", "kind", "found", "step")
 
 
 @pytest.fixture(scope="module")
@@ -39,7 +39,7 @@ def test_every_entry_is_complete(page, record):
     assert list(found) == [e["id"] for e in record]
     for e in record:
         attributes, text = found[e["id"]]
-        assert attributes["clause"].split("|") == [str(c) for c in e["clause"]] and attributes["kind"] == e["kind"] and attributes["found"] == e["found_by"]
+        assert attributes["stage"].split("|") == [str(c) for c in e["stage"]] and attributes["kind"] == e["kind"] and attributes["found"] == e["found_by"]
         words = plain(text)
         for field in ("title", "question", "answer", "why", "cost_if_missed", "in_a_real_project"):
             assert plain(journal.prose(e[field])) in words, (e["id"], field)
@@ -52,9 +52,9 @@ def test_counts_equal_the_file(page, record):
     title = plain(re.search(r"<figcaption>(Independent.*?)</figcaption>", page)[1])
     assert [int(n) for n in re.findall(r"\d+", title)] == [total(found_by="independent reader"), len(record), total(found_by="test"), total(kind="error"),
                                                           total(kind="error", found_by="independent reader"), total(kind="error", found_by="test")]
-    for c in journal.CLAUSES:
-        shown = re.search(rf'data-set="clause" data-value="{c}">.*?<span class="cc">(\d+)</span>', page)[1]
-        assert int(shown) == sum(c in map(str, e["clause"]) for e in record)
+    for c in journal.STAGES:
+        shown = re.search(rf'data-set="stage" data-value="{c}">.*?<span class="cc">(\d+)</span>', page)[1]
+        assert int(shown) == sum(c in map(str, e["stage"]) for e in record)
     for f, n in collections.Counter(e["found_by"] for e in record).items():
         assert re.search(rf'data-set="found" data-value="{f}">.*?<b>(\d+)</b>', page)[1] == str(n)
 
@@ -69,7 +69,7 @@ def test_time_line_has_one_mark_per_entry(page, record):
 
 
 def test_every_value_has_a_name_and_a_shape(record):
-    assert {str(c) for e in record for c in e["clause"]} <= set(journal.CLAUSES)
+    assert {str(c) for e in record for c in e["stage"]} <= set(journal.STAGES)
     assert {e["found_by"] for e in record} <= set(journal.FINDERS) and {e["kind"] for e in record} <= set(journal.KINDS)
     assert set(journal.FINDERS.values()) == set(journal.SHAPES)
 
@@ -110,10 +110,10 @@ const make = (over = {}) => Object.assign({ value: "", textContent: "", hidden: 
   classList: { toggle() {} }, setAttribute(k, v) { this.set[k] = v; }, removeAttribute(k) { delete this.set[k]; }, focus() {}, scrollIntoView() {},
   addEventListener(k, f) { this.on[k] = f; }, matches: () => false }, over);
 const ids = {};
-for (const i of ["f-q", "f-clause", "f-kind", "f-found", "f-step", "hits", "f-clear", "test", "list", "next", "entries", "none", "again"]) ids[i] = make();
+for (const i of ["f-q", "f-stage", "f-kind", "f-found", "f-step", "hits", "f-clear", "test", "list", "next", "entries", "none", "again"]) ids[i] = make();
 const cards = d.cards.map(c => make({ id: c.id, textContent: c.text, dataset: c.data, matches: s => s === ".entry" }));
 cards.forEach(c => { ids[c.id] = c; });
-const chooser = make({ dataset: { set: "clause", value: "11" } }); ids["clause-11"] = chooser;
+const chooser = make({ dataset: { set: "stage", value: "7" } }); ids["Stage 7"] = chooser;
 const page = {};
 globalThis.document = { querySelector: s => ids[s.slice(1)], querySelectorAll: s => s === ".entry" ? cards : [chooser], getElementById: i => ids[i] || null, addEventListener(k, f) { page[k] = f; } };
 globalThis.location = { hash: d.hash }; globalThis.addEventListener = (k, f) => { page[k] = f; };
@@ -133,22 +133,22 @@ def test_filters(page, record):
     script = """
     const put = (k, v) => { ids["f-" + k].value = v; ids["f-" + k].on.input(); };
     const out = { all: seen() };
-    put("clause", "11"); out.clause = seen(); put("kind", "error"); out.both = seen(); out.hits = ids.hits.textContent;
+    put("stage", "7"); out.stage = seen(); put("kind", "error"); out.both = seen(); out.hits = ids.hits.textContent;
     ids["f-clear"].on.click(); out.cleared = seen();
     put("found", "test"); out.test = seen(); ids["f-clear"].on.click(); put("q", "J-131"); out.q = seen(); put("q", "xyzzy"); out.none = [seen(), ids.none.hidden];
     console.log(JSON.stringify(out));"""
     out, everything = run(page, script), [e["id"] for e in record]
     assert out["all"] == out["cleared"] == everything
-    assert out["clause"] == [e["id"] for e in record if 11 in e["clause"]]
-    assert out["both"] == [e["id"] for e in record if 11 in e["clause"] and e["kind"] == "error"] and out["hits"] == f"{len(out['both'])} of {len(record)} entries"
+    assert out["stage"] == [e["id"] for e in record if 7 in e["stage"]]
+    assert out["both"] == [e["id"] for e in record if 7 in e["stage"] and e["kind"] == "error"] and out["hits"] == f"{len(out['both'])} of {len(record)} entries"
     assert out["test"] == [e["id"] for e in record if e["found_by"] == "test"]
     assert "J-131" in out["q"] and out["none"] == [[], False]
 
 
-def test_a_link_opens_its_entry_and_a_clause_filters(page, record):
+def test_a_link_opens_its_entry_and_a_stage_filters(page, record):
     out = run(page, 'console.log(JSON.stringify([ids["J-123"].open, ids["J-122"].open]));', "#J-123")
     assert out == [True, False]
-    assert run(page, "console.log(JSON.stringify(seen()));", "#clause-11") == [e["id"] for e in record if 11 in e["clause"]]
+    assert run(page, "console.log(JSON.stringify(seen()));", "#Stage 7") == [e["id"] for e in record if 7 in e["stage"]]
 
 
 def test_questions_come_one_by_one_without_repetition(page, record):

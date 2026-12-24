@@ -4,7 +4,7 @@
   "function": "Urban robotaxi (SAE Level 4), roads up to 50 km/h, day and night, dry and wet.",
   "hazardous_behaviours": [
     {
-      "_note": "Cl. 6.3. Vehicle level: no situation named. ISO 21448 6.5 sets acceptance criteria per hazardous behaviour.",
+      "_note": "Stage 2a. Vehicle level: no situation named. ISO 21448 sets acceptance criteria per hazardous behaviour.",
       "id": "HB-1",
       "description": "Does not yield: no or too little deceleration although another road user has right of way"
     },
@@ -31,7 +31,7 @@
   ],
   "hazardous_events": [
     {
-      "_units": "Cl. 6.3. One hazardous behaviour (hb_id) in one operational situation. severity and controllability: rating text from the HARA. share_of_harm_class_budget: fraction of the harm-class budget given to this event [-]; per harm class the shares of all hazardous events (of all hazardous behaviours) must sum to at most 1.",
+      "_units": "Stage 2a. One hazardous behaviour (hb_id) in one operational situation. severity and controllability: rating text from the HARA. share_of_harm_class_budget: fraction of the harm-class budget given to this event [-]; per harm class the shares of all hazardous events (of all hazardous behaviours) must sum to at most 1.",
       "id": "HE-1.1",
       "hb_id": "HB-1",
       "operational_situation": "Pedestrian about to cross at a zebra crossing",
@@ -70,7 +70,7 @@
   ],
   "selected_hazardous_event": "HE-1.1",
   "benchmark": {
-    "_units": "Cl. 6.5. harm_class: must equal the harm class of the selected hazardous event; events: human harm events over the benchmark exposure [count]; exposure_hours: human driving hours in a comparable ODD [h]. Alternative to exposure_hours (give exactly one of the two): miles [mi] with average_speed_mph [mi/h], then exposure = miles / speed. source_note: where the data come from; synthetic: true marks placeholder data (label 'input (synthetic)'), set it to false or remove it for real data",
+    "_units": "Stage 2c. harm_class: must equal the harm class of the selected hazardous event; events: human harm events over the benchmark exposure [count]; exposure_hours: human driving hours in a comparable ODD [h]. Alternative to exposure_hours (give exactly one of the two): miles [mi] with average_speed_mph [mi/h], then exposure = miles / speed. source_note: where the data come from; synthetic: true marks placeholder data (label 'input (synthetic)'), set it to false or remove it for real data",
     "harm_class": "pedestrian injury",
     "events": 50,
     "exposure_hours": 10000000.0,
@@ -78,12 +78,12 @@
     "synthetic": true
   },
   "criterion": {
-    "_units": "Cl. 6.5. margin_factor: robotaxi harm rate / human harm rate [-] (0.1 = ten times better); round_A_H_to: round A_H to the nearest multiple of this [1/h], null = no rounding. The share of the harm-class budget comes from the selected hazardous event.",
+    "_units": "Stage 2c. margin_factor: robotaxi harm rate / human harm rate [-] (0.1 = ten times better); round_A_H_to: round A_H to the nearest multiple of this [1/h], null = no rounding. The share of the harm-class budget comes from the selected hazardous event.",
     "margin_factor": 0.1,
     "round_A_H_to": null
   },
   "chain": {
-    "_units": "Cl. 6.4, for the selected hazardous event. P_E = P(E | HB), P_C = P(not C | E), P_S = P(S | not C); all [-], in (0, 1]",
+    "_units": "Stage 2b, for the selected hazardous event. P_E = P(E | HB), P_C = P(not C | E), P_S = P(S | not C); all [-], in (0, 1]",
     "P_E": 0.5,
     "P_C": 0.5,
     "P_S": 0.8
@@ -105,14 +105,14 @@
     "discovery_hours": 20000
   },
   "budget": {
-    "_units": "reserve_fraction: share of R_HB kept for unknown scenarios (Cl. 11) [-], in [0, 1); allocation_rule: 'equal_protection' (default: same allowed failure probability per encounter in every logical scenario), 'proportional_to_human' (needs human_share), 'equal_split' (for comparison only) or 'fixed' (needs fixed_share)",
+    "_units": "reserve_fraction: share of R_HB kept for unknown scenarios (Stage 7) [-], in [0, 1); allocation_rule: 'equal_protection' (default: same allowed failure probability per encounter in every logical scenario), 'proportional_to_human' (needs human_share), 'equal_split' (for comparison only) or 'fixed' (needs fixed_share)",
     "reserve_fraction": 0.1,
     "allocation_rule": "equal_protection"
   },
   "unknown": {
     "_units": "p_new: failure probability per encounter with an unknown scenario [-], argued from a design rule, not tested statistically; N1: kinds of scenario seen exactly once in the discovery data [count] (a kind outside the K logical scenarios would show up here; 0 = none appeared); N_discovery: encounters classified in the discovery data [count], null = unknown (here 80,000 + 10,000 + 6,000 from the confirmatory driving)",
     "p_new": 0.0001,
-    "p_new_rationale": "Functional restriction (Cl. 8.3.3): any unclassified object within 3 m of a crosswalk caps the speed at 10 km/h; the fallback is tested on its own.",
+    "p_new_rationale": "Functional restriction (Stage 4): any unclassified object within 3 m of a crosswalk caps the speed at 10 km/h; the fallback is tested on its own.",
     "G_unknown": null,
     "_G_unknown": "G_unknown: probability that one occurrence of the behaviour in an unknown scenario causes the harm [-], in (0, 1]; null = the common chain of the hazardous event (P_E P_C P_S). Only matters when logical scenarios have their own chains; a conservative choice is the largest G_k.",
     "N1": 0,
@@ -120,7 +120,7 @@
   },
   "triggering_conditions": [
     {
-      "_units": "Cl. 7.3. A triggering condition is a region of the parameter space inside one or more logical scenarios: logical_scenarios = list of LS ids, or \"all\". It holds no budget; it steers the targeted cases (Cl. 10) and the importance sampling (Annex C.5).",
+      "_units": "Stage 3. A triggering condition is a region of the parameter space inside one or more logical scenarios: logical_scenarios = list of LS ids, or \"all\". It holds no budget; it steers the targeted cases (Stage 6) and the importance sampling.",
       "id": "TC-1",
       "description": "Occlusion by a stationary vehicle (parked car, van, bus)",
       "parameter_region": "occluder type car, van or bus between pedestrian and robotaxi; defines LS-2",
@@ -158,7 +158,7 @@
   ],
   "logical_scenarios": [
     {
-      "_units": "Derived from the selected hazardous event (functional -> logical -> concrete scenarios). N_pilot, N_conf: encounters counted in pilot / confirmatory driving [count]; defensive_share a: share of the real-world density in the sampling density [-], in (0, 1], default 1 = plain Monte Carlo; the run count then uses the weight limit w_k = 1/a; importance_factor w_k with importance_factor_argument: optional lower weight limit p/q in the failure region [-], in (0, 1], only with a written argument that no other failure region exists (default: none, no credit for importance sampling); human_share s_k: share of this harm that human drivers cause in this LS [-], all LS sum to 1, null = not known; human_cap_behaviour_rate h_k: human-level rate of the behaviour in this LS [1/h], null = no cap; targeted_cases, targeted_failures: Clause 10 cases built from the triggering conditions and how many failed [count]; failures j_k: failures in the confirmatory simulation runs [count]; runs_executed: runs actually executed, null = the planned n_k; fixed_share: only for allocation_rule 'fixed', all LS sum to 1. Optional per-LS harm chain (Putze et al. 2023): P_E, P_C, P_S [-] in (0, 1], null = the chain of the hazardous event; severity_curve {beta0, beta1, impact_speed, source_note}: P_S = 1/(1 + exp(-(beta0 + beta1 impact_speed))), instead of P_S (not both), impact_speed in the unit the coefficients were fitted for. independent_units_note: why the runs and targeted cases are independent evidence units (text)",
+      "_units": "Derived from the selected hazardous event (functional -> logical -> concrete scenarios). N_pilot, N_conf: encounters counted in pilot / confirmatory driving [count]; defensive_share a: share of the real-world density in the sampling density [-], in (0, 1], default 1 = plain Monte Carlo; the run count then uses the weight limit w_k = 1/a; importance_factor w_k with importance_factor_argument: optional lower weight limit p/q in the failure region [-], in (0, 1], only with a written argument that no other failure region exists (default: none, no credit for importance sampling); human_share s_k: share of this harm that human drivers cause in this LS [-], all LS sum to 1, null = not known; human_cap_behaviour_rate h_k: human-level rate of the behaviour in this LS [1/h], null = no cap; targeted_cases, targeted_failures: Stage 6 cases built from the triggering conditions and how many failed [count]; failures j_k: failures in the confirmatory simulation runs [count]; runs_executed: runs actually executed, null = the planned n_k; fixed_share: only for allocation_rule 'fixed', all LS sum to 1. Optional per-LS harm chain (Putze et al. 2023): P_E, P_C, P_S [-] in (0, 1], null = the chain of the hazardous event; severity_curve {beta0, beta1, impact_speed, source_note}: P_S = 1/(1 + exp(-(beta0 + beta1 impact_speed))), instead of P_S (not both), impact_speed in the unit the coefficients were fitted for. independent_units_note: why the runs and targeted cases are independent evidence units (text)",
       "id": "LS-1",
       "name": "Pedestrian approaches the crossing in clear view",
       "parameters": "ego speed 20-50 km/h; pedestrian speed 0.8-2.5 m/s; time to arrival 0.5-5 s; light (day, dusk, night); road (dry, wet); pedestrian size (adult, child)",
@@ -220,7 +220,7 @@
     }
   ],
   "simulator": {
-    "_units": "Annex C.1. m_pairs: paired sim/real runs [count]; mu_hat, sigma_hat: mean and standard deviation of e = y_sim - y_real [m], where y is the distance between robotaxi and pedestrian when the pedestrian reaches the conflict zone; z_mode: 'fixed' or 'auto'; z_fixed [-]; z_auto_fraction f [-]: auto mode picks z with Phi(-z) = f * min_k p_k*",
+    "_units": "Stage 5f. m_pairs: paired sim/real runs [count]; mu_hat, sigma_hat: mean and standard deviation of e = y_sim - y_real [m], where y is the distance between robotaxi and pedestrian when the pedestrian reaches the conflict zone; z_mode: 'fixed' or 'auto'; z_fixed [-]; z_auto_fraction f [-]: auto mode picks z with Phi(-z) = f * min_k p_k*",
     "m_pairs": 180,
     "mu_hat": 0.05,
     "sigma_hat": 0.15,
@@ -229,9 +229,9 @@
     "z_auto_fraction": 0.01
   },
   "operation": {
-    "_units": "Cl. 13. fleet_hours_per_year: planned fleet driving per year of operation [h/yr] (100 cars x 20 h x 365 days); alt_factor a [-], > 1: the e-process tests R_HB against the alternative a x R_HB, null = 2; hb_detection_rule: how a hazardous behaviour is counted in the field (text)",
+    "_units": "Stage 9. fleet_hours_per_year: planned fleet driving per year of operation [h/yr] (100 cars x 20 h x 365 days); alt_factor a [-], > 1: the e-process tests R_HB against the alternative a x R_HB, null = 2; hb_detection_rule: how a hazardous behaviour is counted in the field (text)",
     "fleet_hours_per_year": 730000,
     "alt_factor": 2,
-    "hb_detection_rule": "HB-1 is counted when the robotaxi enters the conflict zone of a crossing above 10 km/h while a pedestrian with right of way is less than 2 s from it (on-board monitoring, Cl. 13.3)."
+    "hb_detection_rule": "HB-1 is counted when the robotaxi enters the conflict zone of a crossing above 10 km/h while a pedestrian with right of way is less than 2 s from it (on-board monitoring, Stage 9)."
   }
 }

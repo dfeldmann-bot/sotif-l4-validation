@@ -4,12 +4,12 @@ What does it take to close ISO 21448 (SOTIF) for one Level 4 system, and how wou
 
 | Start here | |
 |---|---|
-| [`mock-l4/`](mock-l4/README.md) | **RX-1, a fictional robotaxi whose true risk is known.** Clauses 5 to 13 are worked through on it. Field operation was only rehearsed by calculation, and 27 of 59 tests need hardware or people and were not run. The process never sees the truth; afterwards every verdict is compared with it |
+| [`mock-l4/`](mock-l4/README.md) | **RX-1, a fictional robotaxi whose true risk is known.** The whole SOTIF work is done on it in nine stages, from design to field. Field operation was only rehearsed by calculation, and 27 of 59 tests need hardware or people and were not run. The process never sees the truth; afterwards every verdict is compared with it |
 | [`mock-l4/SCORECARD.md`](mock-l4/SCORECARD.md) | Is SOTIF closed for RX-1? 14 metrics (15 rows) with thresholds that were fixed before the first result: met, missed, and why |
 | [`mock-l4/site/index.html`](mock-l4/site/index.html) | The example on one page, with pictures |
 | [`mock-l4/site/sotif-map.html`](mock-l4/site/sotif-map.html) | Every route to a SOTIF argument: what it assumes, when it breaks, how it did against the truth of this one world |
 | [`mock-l4/site/journal.html`](mock-l4/site/journal.html) | What the build taught: questions, answers, errors and surprises, each with what to take care of in a real project. Text: [`mock-l4/record/`](mock-l4/record/README.md) |
-| [`mock-l4/REPRODUCE.md`](mock-l4/REPRODUCE.md) | How to repeat it exactly, and what the same work on a real system needs before each clause |
+| [`mock-l4/REPRODUCE.md`](mock-l4/REPRODUCE.md) | How to repeat it exactly, and what the same work on a real system needs before each stage |
 | [`knowledge/`](knowledge/README.md) | 115 sources with their reading status, routes per process step, 23 contradictions between sources, corrections to our own documents |
 
 The three pages under `site/` are HTML files, and GitHub shows only their source. Download the repository (Code → Download ZIP) and open them in a browser.
@@ -31,7 +31,7 @@ This repository starts with the finished state. Commit marks in the ledger, the 
 | `tools/build_workbook.py` → `tools/sotif_validation_targets.xlsx` | Every lesson 1 calculation as live Excel formulas |
 | `tools/make_equations_html.py` | Renders all validation-target equations (MathJax) with worked numbers; takes your inputs as CLI flags |
 | `tools/ub_sim.py` + `tools/build_ub_example.py` → `tools/unintended_braking_risk_example.xlsx` | Worked example: one validation target (MAIS2+ rear-end injury from unintended braking) over 100 logical scenarios and 1,000 importance-sampled concrete scenarios (Gaussian-copula parameters): exposure × HB rate × P(collision\|HB) × P(injury), with point, Bonferroni and Bayesian bounds, per-cell evidence targets, and a live copula sheet |
-| `docs/*.html` | **Rendered docs with formulas and plots** (open in a browser): 01–04 background, `05-unintended-braking-report.html` (visual report of the 1,000-scenario workbook), `06-scaling-to-acc-and-robotaxi.html` (outlook). `07-scenario-database-and-completeness.html`: L4 vehicle-level SOTIF strategy, scenario database and data pipeline, automatic scenario identification, ODD-tag granularity, completeness arguments, OpenLABEL vs ISO 34504. Rebuild with `python3 tools/build_docs_html.py` |
+| `docs/*.html` | **Rendered docs with formulas and plots** (open in a browser): 01–04 background, `05-unintended-braking-report.html` (visual report of the 1,000-scenario workbook), `06-scaling-to-acc-and-robotaxi.html` (outlook). `07-scenario-database-and-completeness.html`: L4 V&V strategy, scenario database and data pipeline, automatic scenario identification, ODD-tag granularity, completeness arguments, OpenLABEL vs ISO 34504. Rebuild with `python3 tools/build_docs_html.py` |
 | `docs/08-risk-budget-split.md` (+ `08-budget-tree.png`) | How to split an acceptance criterion over scenarios: equal protection per encounter, reserves, QRN budget condition. The split never depends on what a test costs (revision of 2 Nov 2026) |
 | `docs/09-risk-budget-map.html` | Visual explainer: severity-class acceptance criteria shared by hazardous events, split into one validation target per hazardous behaviour (HB → HE → AC map, binding class, solved example) |
 | `docs/10-validation-path.html` | Paper-style note: the equations from acceptance criteria to budget split, test hours and simulation runs, and why the decomposition (not importance sampling) reduces driving |
@@ -43,8 +43,8 @@ This repository starts with the finished state. Commit marks in the ledger, the 
 | `docs/02-field-data-and-spis.md` | What to collect in field testing, statistics to compute, leading/lagging SPIs with an example SPI register |
 | `docs/03-gaussian-copula.md` | Gaussian copula for scenario parameters: sampling, density for IS weights, fitting, limits |
 | `docs/04-how-the-concrete-scenarios-were-generated.md` | Exact method behind the 1,000 made-up concrete scenarios: distributions f and q, copula sampling, kinematic model, importance weights, checks |
-| `report/sotif_residual_risk_report.pdf` (+ `.tex`, `figures/`, `_latex.zip`) | 33-page LaTeX report: the full residual-risk argument with pinpoint citations (clause, section, page). Figures and numbers from `tools/gen_report_figs.py` |
-| `report/VERIFICATION.md` | Audit log: every ISO 21448 citation checked against ISO 21448:2022(E), corrections made, equation audit against post-2022 literature, and references whose location is still unverified |
+| `report/sotif_residual_risk_report.pdf` (+ `.tex`, `figures/`, `_latex.zip`) | 31-page LaTeX report: the full residual-risk argument with pinpoint citations (section, page). Figures and numbers from `tools/gen_report_figs.py` |
+| `report/VERIFICATION.md` | Audit log: corrections made, equation audit against post-2022 literature, and references whose location is still unverified |
 | `tools/check_equations.py` | 15 numeric checks of the core equations (χ² factor, Poisson/Jeffreys bounds, allocation rule, copula identities, IS estimator, missing-mass bound); reads the workbook totals |
 | `MISSION.md`, `RESOURCES.md`, `NOTES.md` | What the course teaches, curated sources, change log |
 
@@ -64,13 +64,13 @@ The workbooks are written by openpyxl without cached values. Excel recalculates 
 
 ## Important
 
-**All numbers in the examples are synthetic and illustrative.** The examples demonstrate the calculation chain and describe no real system. Equation corrections (ESS vs relative SE, confidence transfer) are logged in `report/VERIFICATION.md`. Splitting a risk budget by test cost was withdrawn as a recommendation on 2 November 2026. Errors found in December 2026 are listed in `knowledge/corrections.yaml` and corrected in the documents; the PDF report was rebuilt on 24 December 2026. ISO 21448 references were checked against ISO 21448:2022(E) (first edition, 2022-06; printed page numbers). ISO/TS 5083 and UL 4600 references are taken from the secondary sources named with them.
+**All numbers in the examples are synthetic and illustrative.** The examples demonstrate the calculation chain and describe no real system. Equation corrections (ESS vs relative SE, confidence transfer) are logged in `report/VERIFICATION.md`. Splitting a risk budget by test cost was withdrawn as a recommendation on 2 November 2026. Errors found in December 2026 are listed in `knowledge/corrections.yaml` and corrected in the documents; the PDF report was rebuilt on 24 December 2026. ISO 21448 is named as a whole, without places. ISO/TS 5083 and UL 4600 references are taken from the secondary sources named with them.
 
 Rights of others (standards, papers, fonts): [`THIRD-PARTY.md`](THIRD-PARTY.md).
 
 ## Key sources
 
-- ISO 21448:2022(E), 6.5, 9.1, 11, 13.3, Annex C (C.2.1 Formula C.1 p. 127; C.3 Formula C.7 p. 137; C.5 pp. 145–152)
+- ISO 21448:2022, *Road vehicles — Safety of the intended functionality*
 - Putze et al. (2023), *On Quantification for SOTIF Validation of Automated Driving Systems*, arXiv:2304.10170
 - Betschinske et al. (2025), *Towards more efficient quantitative safety validation of residual risk…*, arXiv:2506.10363
 - Kalra & Paddock (2016), *Driving to Safety*, RAND RR-1478

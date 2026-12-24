@@ -1,6 +1,6 @@
-"""Clause 9: everything that is fixed before the confirmatory drive, and the hash that keeps it fixed.
+"""Stage 5: everything that is fixed before the confirmatory drive, and the hash that keeps it fixed.
 
-plan(release, attempt, listed_findings, seed) computes the numbers of workproducts/cl09_strategy.yaml: budgets, error shares,
+plan(release, attempt, listed_findings, seed) computes the numbers of workproducts/s5_strategy.yaml: budgets, error shares,
 runs, surprise levels, seeds. freeze(plan) is the SHA-256 of the plan and of the files it relies on. Planning uses the twin
 prior, which stands for the result of the 5,000 h pilot; no result of the drive enters. Rates per hour, SI units.
 """
@@ -38,12 +38,12 @@ THIN_ROWS, THIN_SHARE = 30, 0.10         # TEST-101: combinations of factors wit
 ROWS_SIGMAS, ROWS_RATIO, ROWS_ERROR = 4.0, 0.10, 0.20     # line integration against random simulation: one of the first two must hold
 #                                                         (R-12), and the claimed error of the rows is at most the third
 GOF_LEVEL = 1e-3             # a tail family is rejected below this p-value (ASSUMPTION)
-P_CAP_TARGET = 0.90          # design target of the recognition rate of a condition found in the field, gate only (cl10 TEST-203, vehicles)
+P_CAP_TARGET = 0.90          # design target of the recognition rate of a condition found in the field, gate only (s6 TEST-203, vehicles)
 UNKNOWN_SIZE = {"p_on": 1e-5, "mult": {LINE: 0.25}}   # planning numbers of a finding without data (ASSUMPTION)
 SEED_USES = ("drive", "proving_ground", "split", "random", "anomalies", "review", "corners", "field", "count")
 
-WORK_PRODUCTS = ("cl05_specification", "cl06_hazards", "cl06_scenarios", "cl07_triggers", "cl08_measures", "cl08_requirements",
-                 "cl09_strategy", "cl10_tests", "cl12_argument", "cl13_operation", "interfaces")
+WORK_PRODUCTS = ("s1_specification", "s2_hazards", "s2_scenarios", "s3_triggers", "s4_measures", "s4_requirements",
+                 "s5_strategy", "s6_tests", "s8_argument", "s9_operation", "interfaces")
 CODE = ("contracts.py", "kernels.c", "kernels.py", "twin.py", "world.py", "params/twin_prior.yaml", "params/releases.yaml",
         "stats/bounds.py", "stats/credibility.py", "stats/sequential.py", "stats/unknown.py", "process/strategy.py",
         "process/credibility.py", "process/known.py", "process/unknown.py", "process/verdict.py", "process/operation.py", "process/run.py",
@@ -138,7 +138,7 @@ def scenario_groups() -> dict[str, list[str]]:
 
 def criteria() -> dict[str, dict]:
     """{AC id: {group, tier, limit}}, limit A in 1/h."""
-    ac = world.read_yaml(world.WORKPRODUCTS / "cl06_hazards.yaml")["acceptance_criteria"]
+    ac = world.read_yaml(world.WORKPRODUCTS / "s2_hazards.yaml")["acceptance_criteria"]
     return {k: {"group": v["harm_group"], "tier": v["tier"], "limit": float(v["limit"])} for k, v in ac.items()}
 
 
@@ -185,8 +185,8 @@ def allowed_deviations(p: LSParams) -> list[LSParams]:
     """The planning twin with everything that the plan lets pass, on the dangerous side: 5 % less deceleration and 0.05 s more latency
     (equivalence limits), a wet road on which the 5 % quantile of the deceleration is just the 3.5 m/s² of TEST-302, a speed effect of
     either sign, and the planning tail."""
-    rules = world.read_yaml(world.WORKPRODUCTS / "cl09_strategy.yaml")["frozen_before_the_drive"]["equivalence"]["limits"]
-    wet = world.read_yaml(world.WORKPRODUCTS / "cl05_specification.yaml")["performance_targets"]["planning_deceleration"]["wet"]
+    rules = world.read_yaml(world.WORKPRODUCTS / "s5_strategy.yaml")["frozen_before_the_drive"]["equivalence"]["limits"]
+    wet = world.read_yaml(world.WORKPRODUCTS / "s1_specification.yaml")["performance_targets"]["planning_deceleration"]["wet"]
     p1, p2, mult = p.p1.copy(), p.p2.copy(), p.mult.copy()
     less = 1 - rules["deceleration_percent"] / 100
     p1[7], p2[7], p1[6] = p1[7] * less, p2[7] * less, p1[6] + rules["latency_s"]
@@ -217,7 +217,7 @@ def plan(release: str, attempt: int, listed_findings: list[dict] = (), seed: int
     """All choices that are frozen before the drive. listed_findings: [{key, ls, index, description, planning}] of earlier drives."""
     world.require(release in world.RELEASES and attempt in ALPHA_PER_ATTEMPT, "unknown release or attempt")
     findings = sorted((rounded(dict(f)) for f in listed_findings), key=lambda f: f["index"])
-    rules = world.read_yaml(world.WORKPRODUCTS / "cl09_strategy.yaml")
+    rules = world.read_yaml(world.WORKPRODUCTS / "s5_strategy.yaml")
     frozen, surprise = rules["frozen_before_the_drive"], rules["surprise_test"]
     defs, ac = world.load_ls(), criteria()
     budgets, scope = _budgets(defs, ac), [ls for ls, d in defs.items() if d["mode"] == "encounter"]
@@ -236,7 +236,7 @@ def plan(release: str, attempt: int, listed_findings: list[dict] = (), seed: int
             levels[ls] = {"x9": a, "g": b}
     state = np.random.SeedSequence([int(seed), world.RELEASES.index(release), attempt]).generate_state(len(SEED_USES), np.uint64)
     seeds = {use: int(s >> np.uint64(1)) for use, s in zip(SEED_USES, state)}
-    tests = world.read_yaml(world.WORKPRODUCTS / "cl10_tests.yaml")["tests"]
+    tests = world.read_yaml(world.WORKPRODUCTS / "s6_tests.yaml")["tests"]
     executed = {"TEST-101", "TEST-207", "TEST-301", "TEST-302", "TEST-801", "TEST-802", "TEST-804", "TEST-805", "TEST-901", "TEST-902"}
     executed |= {f"TEST-4{i:02d}" for i in range(1, 23)}
     return rounded({
@@ -245,7 +245,7 @@ def plan(release: str, attempt: int, listed_findings: list[dict] = (), seed: int
         "pilot": {"hours": 5000, "use": "planning only; its result is the twin prior (rx1/params/twin_prior.yaml)", "label": "synthetic"},
         "criteria": ac, "reserve": {"unlisted": 0.1, "hb6": 0.1}, "scenarios": scenarios,
         "errors": _errors(release, attempt, defs, findings, cells),
-        "conditions": {"triggering_conditions": sorted(world.read_yaml(world.WORKPRODUCTS / "cl07_triggers.yaml")["triggering_conditions"]),
+        "conditions": {"triggering_conditions": sorted(world.read_yaml(world.WORKPRODUCTS / "s3_triggers.yaml")["triggering_conditions"]),
                        "factors": {ls: [f["name"] for f in d["factors"].values() if f["name"] != world.RESERVED] for ls, d in defs.items()},
                        "findings": findings},
         "estimators": {k: frozen[k] for k in ("rates", "probabilities", "parameters", "parameter_uncertainty", "tail_rule", "recognition")},
@@ -266,7 +266,7 @@ def plan(release: str, attempt: int, listed_findings: list[dict] = (), seed: int
                      "size": [surprise["seeds"]["size"]["detection_distance_at_least"], surprise["seeds"]["size"]["detection_distance_at_most"]],
                      "margin_loss_at_least_m": surprise["seeds"]["size"]["margin_loss_at_least_m"], "harm_cap": HARM_CAP, "reference": "twin prior, frozen with this plan"},
         "tests": {"executed": sorted(executed & set(tests)), "not_executed": sorted(set(tests) - executed)},
-        "labels": {"scenarios": "derived (cl06_scenarios, cl09_strategy)", "runs": "derived", "levels": "derived (planning twin)",
+        "labels": {"scenarios": "derived (s2_scenarios, s5_strategy)", "runs": "derived", "levels": "derived (planning twin)",
                    "capacity": "ASSUMPTION", "gof_level": "ASSUMPTION", "seeds": "synthetic"},
     })
 

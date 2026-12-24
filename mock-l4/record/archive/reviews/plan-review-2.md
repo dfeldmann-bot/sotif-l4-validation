@@ -24,12 +24,12 @@ Exposures, HB rates and LS-01 parameters are again my assumptions. I checked the
 | F5 same equations | **fixed** | – |
 | F6 kernels | **fixed** | trivial: K3 for u ≤ 0 leaves out −x5 (section 2) |
 | F7 truth | **fixed** | M3 numbers are wrong, and that was my error (N6) |
-| F8 clauses | **fixed** | "ODD left without MRM" (second half of HB-7) has no HE. Give it one or list it (N4) |
+| F8 gaps | **fixed** | "ODD left without MRM" (second half of HB-7) has no HE. Give it one or list it (N4) |
 | F9 verdict | **partly** | N1, N3, N5; π̄ needs its own share of α; λ^U must be clustered by drive, because N3 of the SPEC breaks the plain Poisson bound (`per_drive` is already in the log) |
 | F10 metrics | **partly** | N2, N6 |
 | F11 leaks | **mostly fixed** | `load_ls('nature', …)` sits in `rx1/world.py`, which process code imports. An import test cannot see a string argument. Move it to `rx1/audit/`, or test the call sites |
 | F12 plan | **partly** | N8 |
-| F13 routes | **mostly fixed** | no row for Clause 8 measures (fixed cap · novelty cap · ODD restriction · dynamic risk assessment, SINADRA style); ISO C.6.2/C.6.3.2 modular argument (p. 153–154) missing under "small probability / known risk" |
+| F13 routes | **mostly fixed** | no row for stage 4 measures (fixed cap · novelty cap · ODD restriction · dynamic risk assessment, SINADRA style); modular argument missing under "small probability / known risk" |
 
 ## 2. Kernels of version 2 (`v2t.py`)
 

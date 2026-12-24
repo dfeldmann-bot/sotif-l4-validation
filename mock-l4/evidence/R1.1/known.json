@@ -1,20 +1,20 @@
 {
  "assumptions": [
   "a point of a corner test is judged on its median run",
-  "the twin has no gap rule, no ODD monitor, no speed adapted to sight (cl10, what_the_twin_shows)"
+  "the twin has no gap rule, no ODD monitor, no speed adapted to sight (s6, what_the_twin_shows)"
  ],
  "attempt": 2,
  "checks": {},
  "counts": {},
  "input_hashes": {
-  "credibility": "0ed906faf99c8f3a347c46b80f1ee992ea9bdf6e478005e66012d9671e584698",
-  "exposure": "1f74b508d4865becae84458f4f73a93d8af18addf8be27be56c4ea0ee9bec333",
-  "plan": "874fb8fc90919d05b57d0edae0f782a654342ab2e01e6a401f1e8149bf6e6881"
+  "credibility": "b5cfcfb2b7e06cb604dfc66a5497d5ae544abc74a6180081d9ef4b9b640206ec",
+  "exposure": "cf38a291149bcd4dce52faeaaddbb403b663200964004fa36fcfb548323e8123",
+  "plan": "656bec7eb525e126d1c6940a20b3eaed2c97e4389cd10b8d37197136bd6c6d1d"
  },
  "labels": {
   "result": "derived (twin)"
  },
- "plan_hash": "536e469447ae2d0e69bcc5b48b14452be3e373c45b9d5cb341f667904a9a241f",
+ "plan_hash": "73b05237fd73f2a234e3c212647314ccdc1faf956eadd16adabe8c22a05aab65",
  "release": "R1.1",
  "result": {
   "contributions_in_A": {

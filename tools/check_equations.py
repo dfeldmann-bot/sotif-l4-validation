@@ -5,12 +5,12 @@ from scipy.stats import chi2, poisson, beta, gamma, norm, multivariate_normal, t
 rng=np.random.default_rng(0); out=[]
 def rec(name, ok, detail): out.append((name, ok, detail)); print(f"[{'OK' if ok else 'ISSUE'}] {name}: {detail}")
 
-# E1 Annex C decomposition: exact only under conditional-independence assumptions
+# E1 decomposition along the chain: exact only under conditional-independence assumptions
 # toy: S depends on E-type (two exposing scenarios with different severity)
 pE={'a':0.03,'b':0.02}; pCbar={'a':0.1,'b':0.1}; pS={'a':0.01,'b':0.2}; R=1e-4
 true_A = R*sum(pE[e]*pCbar[e]*pS[e] for e in pE)
 PE=sum(pE.values()); PC=sum(pE[e]*pCbar[e] for e in pE)/PE; PS=sum(pE[e]*pCbar[e]*pS[e] for e in pE)/sum(pE[e]*pCbar[e] for e in pE)
-rec("C.1 decomposition", abs(R*PE*PC*PS-true_A)/true_A<1e-12, "exact when each factor is the properly conditioned average; using a P(S|C) estimated from field data of a different scenario mix would give "
+rec("chain decomposition", abs(R*PE*PC*PS-true_A)/true_A<1e-12, "exact when each factor is the properly conditioned average; using a P(S|C) estimated from field data of a different scenario mix would give "
     + f"{R*PE*PC*(0.01*0.5+0.2*0.5)/true_A:.2f}x the true A_H in this toy")
 
 # E3 zero-failure tau: system exactly at R passes with prob 1-C

@@ -42,7 +42,7 @@ pre.flow{font:400 .85rem/1.5 var(--mono);background:var(--panel);padding:.9rem 1
 <tr><td><b>Parameters θ</b></td><td>7</td><td>≈10–20 (lead/cut-in kinematics, follower, road, friction, sensor conditions)</td><td>≈50–100+ (multi-agent trajectories, occlusion geometry, intent, weather, map context)</td></tr>
 <tr><td><b>Agent interaction</b></td><td>open loop: follower reacts, ego doesn't</td><td>closed loop: ACC reacts to lead; driver as fallback</td><td>closed loop, many reactive agents; behaviour models are themselves uncertain</td></tr>
 <tr><td><b>Controllability</b></td><td>other driver only</td><td>driver override (L2, ISO 15622 context)</td><td>none from occupants; MRM, remote assistance, other road users</td></tr>
-<tr><td><b>Acceptance criterion</b></td><td>one \(A_H\)</td><td>per-HE criteria, often relative to the human-driver benchmark (Annex C)</td><td>positive risk balance vs. a human benchmark in the same ODD (ISO/TS 5083), split per harm type</td></tr>
+<tr><td><b>Acceptance criterion</b></td><td>one \(A_H\)</td><td>per-HE criteria, often relative to the human-driver benchmark</td><td>positive risk balance vs. a human benchmark in the same ODD (ISO/TS 5083), split per harm type</td></tr>
 </tbody></table></div>
 
 <h2>2 · ACC: what to add</h2>
@@ -1048,7 +1048,7 @@ L 78.025 219.563289
 <h2 id="reading">References and further reading</h2>
 <h3>Standards</h3>
 <ul class="refs">
-<li>ISO 21448:2022, <i>Road vehicles — Safety of the intended functionality</i>. Clauses 6, 9–13, Annex C.</li>
+<li>ISO 21448:2022, <i>Road vehicles — Safety of the intended functionality</i>.</li>
 <li>ISO/TS 5083:2025, <i>Road vehicles — Safety for automated driving systems — Design, verification and validation</i>.</li>
 <li>ISO 34502:2022, <i>Scenario based safety evaluation framework</i>; ISO 34504, <i>Scenario categorization</i>.</li>
 <li>ISO 15622, <i>Adaptive cruise control systems — Performance requirements and test procedures</i>.</li>

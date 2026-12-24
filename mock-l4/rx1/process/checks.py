@@ -1,6 +1,6 @@
-"""Automatic checks of the standard process: what an assessor can see in the files of one release (Clauses 5 to 13).
+"""Automatic checks of the standard process: what an assessor can see in the files of one release (stages 1 to 9).
 
-    CHECKS                                      {name: function}; every function has .clause and .reason
+    CHECKS                                      {name: function}; every function has .stage and .reason
     run_checks(evidence, workproducts, context) {name: (passed, message)}
     context_from_nature(plan, world)            raw data that the evidence refers to: the logs and the proving-ground runs
     python3 -m rx1.process.checks <evidence folder> [--world file.yaml]
@@ -47,10 +47,10 @@ FEW_EVENTS = 20              # fewer events than this in the log and in the twin
 REL = 1e-4                   # evidence files hold 6 significant digits
 
 
-def check(clause: str, reason: str, needs: tuple[str, ...] = ()):
+def check(stage: str, reason: str, needs: tuple[str, ...] = ()):
     """Register a check. needs: steps whose results it reads; a release that stopped at the gate has none, then it does not apply."""
     def add(f):
-        f.clause, f.reason, f.needs = clause, reason, needs
+        f.stage, f.reason, f.needs = stage, reason, needs
         CHECKS[f.__name__] = f
         return f
     return add
@@ -115,17 +115,17 @@ def _members(plan, group: str) -> list[str]:
     return [ls for ls, s in plan["scenarios"].items() if s["group"] == group]
 
 
-# ---- Clauses 5 to 7: definitions ---------------------------------------------------------------------------------------------
+# ---- Stages 1 to 3: definitions ---------------------------------------------------------------------------------------------
 
-@check("5-13", "A dead link, a missing label or an item without a neighbour means that part of the argument carries nothing")
+@check("1-9", "A dead link, a missing label or an item without a neighbour means that part of the argument carries nothing")
 def work_products_complete(ev, wp, ctx):
     yield from trace.validate(wp)
     yield from (f"{k}: {why}" for k, why in trace.orphans(trace.graph(wp)))
 
 
-@check("6.5", "A hazardous event without a serious and a fatal criterion is never counted against anything")
+@check("2", "A hazardous event without a serious and a fatal criterion is never counted against anything")
 def criteria_and_events_linked(ev, wp, ctx):
-    hazards, scenarios, plan = wp["cl06_hazards"], wp["cl06_scenarios"]["scenarios"], _plan(ev)
+    hazards, scenarios, plan = wp["s2_hazards"], wp["s2_scenarios"]["scenarios"], _plan(ev)
     events, criteria = hazards["hazardous_events"], hazards["acceptance_criteria"]
     active = {k for k, v in events.items() if v["status"] == "active"}
     for he in sorted(active):
@@ -138,15 +138,15 @@ def criteria_and_events_linked(ev, wp, ctx):
     yield from (f"{ls} belongs to {s['he']}, which is no active event of its group" for ls, s in scenarios.items()
                 if s["he"] not in active or events[s["he"]]["harm_group"] != s["harm_group"])
     if set(plan["criteria"]) != set(criteria) or any(not _close(plan["criteria"][k]["limit"], float(criteria[k]["limit"])) for k in plan["criteria"]):
-        yield "the criteria of the plan are not those of cl06_hazards"
+        yield "the criteria of the plan are not those of s2_hazards"
     judged = ev["verdict"]["result"].get("criteria")
     if judged is not None and set(judged) != set(plan["criteria"]):
         yield "the verdict does not judge every criterion"
 
 
-@check("6, 9", "A gap leaves an encounter without budget; an overlap counts it twice")
+@check("2, 5", "A gap leaves an encounter without budget; an overlap counts it twice")
 def encounter_rule_closed(ev, wp, ctx):
-    rule, scenarios = wp["cl06_scenarios"]["encounter_rule"], wp["cl06_scenarios"]["scenarios"]
+    rule, scenarios = wp["s2_scenarios"]["encounter_rule"], wp["s2_scenarios"]["scenarios"]
     gaps, overlaps = trace.mece(wp)
     if gaps:
         yield f"{len(gaps)} combinations without a row, first {gaps[0]}"
@@ -156,13 +156,13 @@ def encounter_rule_closed(ev, wp, ctx):
     yield from (f"the rule names {r}, which is no scenario" for r in sorted(results - set(scenarios) - {"absent"}))
     yield from (f"no row of the rule leads to {ls}" for ls, s in scenarios.items() if ls not in results and s["mode"] == "encounter")
     if set(_plan(ev)["scenarios"]) != set(scenarios):
-        yield "the plan does not have the scenarios of cl06_scenarios"
+        yield "the plan does not have the scenarios of s2_scenarios"
 
 
-@check("7, 10", "A triggering condition without a test result is known and not treated", ("known",))
+@check("3, 6", "A triggering condition without a test result is known and not treated", ("known",))
 def triggering_conditions_tested(ev, wp, ctx):
     tests = ev["known"]["result"]["tests"]
-    for tc in wp["cl07_triggers"]["triggering_conditions"]:
+    for tc in wp["s3_triggers"]["triggering_conditions"]:
         t = tests.get(f"TEST-4{tc[3:]}")
         if not t or t.get("tc") != tc or t.get("result") not in ("passed", "failed", "not decided in the mock"):
             yield f"{tc} has no result of its corner test"
@@ -172,13 +172,13 @@ def triggering_conditions_tested(ev, wp, ctx):
     wanted = [f"finding {f['key']}, {ls}" for f in _plan(ev)["conditions"]["findings"] for ls in f["ls"]]
     wanted += [k for k, v in ev["known"]["result"].get("interactions", {}).items() if v["own_condition"]]
     yield from (f"{k}: no corner test" for k in wanted if new.get(k, {}).get("result") not in ("passed", "failed", "covered", "not decided in the mock"))
-    if tc_missing := sorted(set(wp["cl07_triggers"]["triggering_conditions"]) - set(_plan(ev)["conditions"]["triggering_conditions"])):
+    if tc_missing := sorted(set(wp["s3_triggers"]["triggering_conditions"]) - set(_plan(ev)["conditions"]["triggering_conditions"])):
         yield f"not on the frozen list: {tc_missing}"
 
 
-# ---- Clause 9: plan, budgets, error rates ------------------------------------------------------------------------------------
+# ---- Stage 5: plan, budgets, error rates ------------------------------------------------------------------------------------
 
-@check("9", "A plan changed after data were seen makes every bound worthless")
+@check("5", "A plan changed after data were seen makes every bound worthless")
 def plan_hash_unchanged(ev, wp, ctx):
     plan, stored = _plan(ev), ev["plan"]["plan_hash"]
     if strategy.freeze(plan) != stored:
@@ -186,7 +186,7 @@ def plan_hash_unchanged(ev, wp, ctx):
     yield from (f"{s} carries another plan hash" for s, f in ev.items() if f["plan_hash"] != stored)
 
 
-@check("9", "A plan that was edited and hashed again still differs from what the frozen rules give")
+@check("5", "A plan that was edited and hashed again still differs from what the frozen rules give")
 def plan_follows_rules(ev, wp, ctx):
     plan = _plan(ev)
     run = plan["run"]
@@ -195,7 +195,7 @@ def plan_follows_rules(ev, wp, ctx):
     yield from (f"'{k}' differs from what the rules give" for k in sorted(set(plan) | set(again)) if plan.get(k) != again.get(k))
 
 
-@check("9, 12", "Files carry no clock; the order plan before data before verdict is shown only by the chain of hashes")
+@check("5, 8", "Files carry no clock; the order plan before data before verdict is shown only by the chain of hashes")
 def files_in_order(ev, wp, ctx):
     if ev["plan"]["input_hashes"] != strategy.input_hashes():
         yield "plan: the input files have changed since it was written"
@@ -206,9 +206,9 @@ def files_in_order(ev, wp, ctx):
                 break
 
 
-@check("9", "Budgets set by test effort, or reserves that were spent, hide concentrated risk")
+@check("5", "Budgets set by test effort, or reserves that were spent, hide concentrated risk")
 def budgets_and_reserves(ev, wp, ctx):
-    plan, defs = _plan(ev), wp["cl06_scenarios"]["scenarios"]
+    plan, defs = _plan(ev), wp["s2_scenarios"]["scenarios"]
     if plan["reserve"] != {"hb6": 0.1, "unlisted": 0.1}:
         yield f"reserves are {plan['reserve']}, not 0.1 and 0.1"
     for ac, c in plan["criteria"].items():
@@ -225,7 +225,7 @@ def budgets_and_reserves(ev, wp, ctx):
             yield f"{ac}: the verdict uses other limits of condition (2) than the plan"
 
 
-@check("9, 12", "Bounds that together use more error rate than the attempt has do not hold at the stated confidence")
+@check("5, 8", "Bounds that together use more error rate than the attempt has do not hold at the stated confidence")
 def error_shares_add_up(ev, wp, ctx):
     plan = _plan(ev)
     alpha, errors = ALPHA_PER_ATTEMPT[plan["attempt"]], plan["errors"]
@@ -249,7 +249,7 @@ def error_shares_add_up(ev, wp, ctx):
                 yield f"{step} {ls}: bound at {used:.6g}, the plan asks {conf:.6g}"
 
 
-@check("9, 12", "A release that stopped must be rejected and have no results; one that did not stop must have all of them")
+@check("5, 8", "A release that stopped must be rejected and have no results; one that did not stop must have all of them")
 def gate_and_missing_steps_consistent(ev, wp, ctx):
     passed = ev["plan"]["result"]["gate"]["passed"]
     skipped = [s for s in EVIDENCE_STEPS[1:] if ev[s]["result"].get("status") == "not performed"]
@@ -264,7 +264,7 @@ def gate_and_missing_steps_consistent(ev, wp, ctx):
         yield "gate closed, but the release is not rejected with all later steps empty"
 
 
-@check("9, 12", "Evidence of another release, seed or attempt, or a result carried over, says nothing about this release")
+@check("5, 8", "Evidence of another release, seed or attempt, or a result carried over, says nothing about this release")
 def evidence_of_this_release(ev, wp, ctx):
     plan = _plan(ev)
     for step in EVIDENCE_STEPS:
@@ -284,9 +284,9 @@ def evidence_of_this_release(ev, wp, ctx):
                 yield f"random {ls}: q equal to that of {release}"
 
 
-# ---- Clause 9 and 11: data of the drive --------------------------------------------------------------------------------------
+# ---- Stages 5 and 7: data of the drive --------------------------------------------------------------------------------------
 
-@check("9, 11.4", "Numbers that do not follow from the logs were typed, taken from elsewhere or mixed with seeded cases", ("exposure",))
+@check("5, 7", "Numbers that do not follow from the logs were typed, taken from elsewhere or mixed with seeded cases", ("exposure",))
 def counts_follow_from_logs(ev, wp, ctx):
     plan, logs, rates = _plan(ev), ctx["logs"], ev["exposure"]["result"]
     for ls in plan["scenarios"]:
@@ -306,7 +306,7 @@ def counts_follow_from_logs(ev, wp, ctx):
             yield f"{ls}: not the planned number of simulation runs"
 
 
-@check("9", "Frames or repeated rows counted as encounters shrink every bound; independent encounters do not come in equal blocks. "
+@check("5", "Frames or repeated rows counted as encounters shrink every bound; independent encounters do not come in equal blocks. "
        "False alarm below 2^-30", ("exposure",))
 def units_are_independent(ev, wp, ctx):
     plan = _plan(ev)
@@ -327,7 +327,7 @@ def units_are_independent(ev, wp, ctx):
             yield f"{ls}: rate {ratio:.2g} times the planned one"
 
 
-@check("9", "Clustering in drives makes a rate less certain than its total count suggests; the bound has to carry it", ("exposure",))
+@check("5", "Clustering in drives makes a rate less certain than its total count suggests; the bound has to carry it", ("exposure",))
 def rate_bounds_carry_the_clusters(ev, wp, ctx):
     plan = _plan(ev)
     for ls, log in ctx["logs"].items():
@@ -341,7 +341,7 @@ def rate_bounds_carry_the_clusters(ev, wp, ctx):
             yield f"{ls}: bound {s['rate_upper']:.6g}, the drives give {upper:.6g} ({method})"
 
 
-@check("9", f"Routes that do not represent the trips give rates for another operation. Shares of night and wet road off by more than "
+@check("5", f"Routes that do not represent the trips give rates for another operation. Shares of night and wet road off by more than "
        f"{SHARE_OFF:.0%} plus {SHARE_SIGMAS:g} standard errors fail; false alarm below 1e-3 for the smallest logs, far less for large ones. "
        "The mock log has no districts and no hour", ("exposure",))
 def routes_represent_the_trip_plan(ev, wp, ctx):
@@ -370,7 +370,7 @@ def _rare_factors(ev, ctx):
     return out
 
 
-@check("9, 12", "A factor or found condition met in fewer than 100 encounters has numbers that were not learned from data; it must stand "
+@check("5, 8", "A factor or found condition met in fewer than 100 encounters has numbers that were not learned from data; it must stand "
        "in EV-exposure and in the verdict (VT-18, R-12)", ("exposure",))
 def rare_factors_are_named(ev, wp, ctx):
     named, staged = ev["verdict"]["result"]["named_conditions"], _plan(ev)["proving_ground"]["scenarios"]
@@ -382,7 +382,7 @@ def rare_factors_are_named(ev, wp, ctx):
                     if not (f == "wet_road" and ls in staged) and not any(c.startswith(f"VT-18: {f} met") and f" of {ls}," in c for c in named))
 
 
-@check("9, 10", "A rare combination of factors without rows of its own is judged on nothing: the log has to keep its first 100 "
+@check("5, 6", "A rare combination of factors without rows of its own is judged on nothing: the log has to keep its first 100 "
        "encounters (R-13); deterministic", ("exposure",))
 def rare_combinations_are_stored(ev, wp, ctx):
     for ls, log in ctx["logs"].items():
@@ -398,7 +398,7 @@ def rare_combinations_are_stored(ev, wp, ctx):
             yield f"{ls}: the stored rows are not the first {FACTOR_ROWS} of each combination"
 
 
-@check("10", "Detection can be wrong for one combination of factors only. TEST-101 has to judge every combination with 30 rows and to "
+@check("6", "Detection can be wrong for one combination of factors only. TEST-101 has to judge every combination with 30 rows and to "
        "name the others with their share of q; above 10 % the verdict carries the condition", ("known", "exposure"))
 def thin_combinations_are_carried(ev, wp, ctx):
     plan, test = _plan(ev), ev["known"]["result"]["tests"]["TEST-101"]
@@ -422,7 +422,7 @@ def thin_combinations_are_carried(ev, wp, ctx):
     yield from (f"not in the verdict: {c}" for c in test["conditions"] if c not in named)
 
 
-@check("9, 11", "Events without a scenario are risk that nobody counts. The mock logs only encounters of the rule, so their absence "
+@check("5, 7", "Events without a scenario are risk that nobody counts. The mock logs only encounters of the rule, so their absence "
        "is a stipulation and no measurement; repeated here are the rule, the scenarios with data and the one count of HB-2", ("exposure",))
 def no_encounter_without_scenario(ev, wp, ctx):
     rates = ev["exposure"]["result"]
@@ -430,15 +430,15 @@ def no_encounter_without_scenario(ev, wp, ctx):
         yield f"encounters without a scenario: '{rates['encounters_without_scenario']}', the log of the mock cannot measure this"
     if any(trace.mece(wp)):
         yield "the encounter rule is not closed"
-    if set(rates["scenarios"]) != set(wp["cl06_scenarios"]["scenarios"]) or set(ctx["logs"]) != set(rates["scenarios"]):
+    if set(rates["scenarios"]) != set(wp["s2_scenarios"]["scenarios"]) or set(ctx["logs"]) != set(rates["scenarios"]):
         yield "a scenario has no exposure"
     if not np.array_equal(ctx["logs"]["LS-05"].per_drive, ctx["logs"]["LS-06"].per_drive):
         yield "LS-05 and LS-06 have to share the HB-2 events"
 
 
-# ---- Clause 9, Annex C.1: the twin -------------------------------------------------------------------------------------------
+# ---- Stage 5: the twin -------------------------------------------------------------------------------------------
 
-@check("9, C.1", f"A twin that detects better than RX-1 did on the road underrates every risk. Median of x9 off by more than {MEDIAN_OFF} in "
+@check("5", f"A twin that detects better than RX-1 did on the road underrates every risk. Median of x9 off by more than {MEDIAN_OFF} in "
        "ln and 5 standard errors fails; false alarm below 1e-5", ("credibility",))
 def twin_detection_matches_log(ev, wp, ctx):
     for ls, log in ctx["logs"].items():
@@ -450,7 +450,7 @@ def twin_detection_matches_log(ev, wp, ctx):
             yield f"{ls}: log / twin = {math.exp(off):.3f} in the median of variable 9, limit {math.exp(limit):.3f}"
 
 
-@check("9, C.1", f"The twin has to produce hazardous behaviours and collisions about as often as the road. Fails beyond a factor of "
+@check("5", f"The twin has to produce hazardous behaviours and collisions about as often as the road. Fails beyond a factor of "
        f"{OUTCOME_OFF} fails, tested on both counts (binomial share of the log in their sum, p below 1e-5), so that few events in either "
        "cannot fire it; false alarm below 2e-4", ("credibility",))
 def twin_outcomes_match_log(ev, wp, ctx):
@@ -482,7 +482,7 @@ def _paired(ev, ctx):
     return cases, credibility.split(plan), real, runs
 
 
-@check("9, C.1", "A proving-ground result that is not fed back leaves the twin with a braking it does not have. After the correction "
+@check("5", "A proving-ground result that is not fed back leaves the twin with a braking it does not have. After the correction "
        "the runs that made it agree with the twin; deterministic", ("credibility",))
 def proving_ground_correction_applied(ev, wp, ctx):
     cases, half, real, (a, t, _) = _paired(ev, ctx)
@@ -501,7 +501,7 @@ def proving_ground_correction_applied(ev, wp, ctx):
                 yield f"{ls}: the wet deceleration of the twin is not the corrected one"
 
 
-@check("9, C.1", "Without equivalence on runs that did not tune it, the twin is not shown to fit, dry or wet, for any group",
+@check("5", "Without equivalence on runs that did not tune it, the twin is not shown to fit, dry or wet, for any group",
        ("credibility",))
 def twin_equivalent_on_test_runs(ev, wp, ctx):
     cases, half, real, (a, t, g) = _paired(ev, ctx)
@@ -523,7 +523,7 @@ def twin_equivalent_on_test_runs(ev, wp, ctx):
         yield "EV-credibility states that equivalence failed"
 
 
-@check("9, C.1", "A tail that no family fits is extrapolated from nothing", ("credibility",))
+@check("5", "A tail that no family fits is extrapolated from nothing", ("credibility",))
 def a_tail_family_fits(ev, wp, ctx):
     plan = _plan(ev)
     for ls, s in ev["credibility"]["result"]["scenarios"].items():
@@ -533,7 +533,7 @@ def a_tail_family_fits(ev, wp, ctx):
             yield f"{ls}: every family is rejected"
 
 
-@check("9", "A parameter that ends at a limit of its range was stopped there, not estimated. For a tail shape only the heavy end counts: "
+@check("5", "A parameter that ends at a limit of its range was stopped there, not estimated. For a tail shape only the heavy end counts: "
        "the light end of t and gpd is no risk, the other families cover it", ("credibility",))
 def parameters_away_from_limits(ev, wp, ctx):
     for ls, s in ev["credibility"]["result"]["scenarios"].items():
@@ -553,12 +553,12 @@ def parameters_away_from_limits(ev, wp, ctx):
                 yield f"{ls}: tail shape of {family} at {shape:.4g}"
 
 
-# ---- Clauses 10 and 11: simulation -------------------------------------------------------------------------------------------
+# ---- Stages 6 and 7: simulation -------------------------------------------------------------------------------------------
 
-@check("10", "Swapped or altered injury curves move harm between the tiers. Points of every block against the independent "
+@check("6", "Swapped or altered injury curves move harm between the tiers. Points of every block against the independent "
        "implementation of the contract; deterministic", ("credibility",))
 def severity_function_is_the_contract(ev, wp, ctx):
-    defs = wp["cl06_scenarios"]["scenarios"]
+    defs = wp["s2_scenarios"]["scenarios"]
     for ls in ev["credibility"]["result"]["scenarios"]:
         p = _block(ev, ls)
         if p.injury.name.lower() != str(defs[ls]["injury"]).lower() or p.harm_group != defs[ls]["harm_group"]:
@@ -570,7 +570,7 @@ def severity_function_is_the_contract(ev, wp, ctx):
                 yield f"{ls}: p_{tier} differs from the contract"
 
 
-@check("10", "A fatal injury is also a serious one, so no scenario has more fatal than serious risk", ("random", "surprise"))
+@check("6", "A fatal injury is also a serious one, so no scenario has more fatal than serious risk", ("random", "surprise"))
 def fatal_not_above_serious(ev, wp, ctx):
     for ls, v in _random(ev).items():
         s, f = v["tiers"]["serious"], v["tiers"]["fatal"]
@@ -582,7 +582,7 @@ def fatal_not_above_serious(ev, wp, ctx):
             yield from (f"{ac} {ls}: fatal above serious" for ls, v in t["per_ls_upper"].items() if v > other["per_ls_upper"][ls])
 
 
-@check("10, 11", "Weighted rows can miss a second region of failures, so an independent crude sample of the same block (variable 9 integrated "
+@check("6, 7", "Weighted rows can miss a second region of failures, so an independent crude sample of the same block (variable 9 integrated "
        "exactly) must not find more harm than was used, by 5 standard errors plus 10 % (the limit of R-12); false alarm below 1e-4. One-sided: where failures "
        "are rare in the other variables the sample sees almost none and cannot speak (in the toy programmes LS-03, LS-04)", ("random",))
 def crude_sample_agrees(ev, wp, ctx):
@@ -600,7 +600,7 @@ def crude_sample_agrees(ev, wp, ctx):
                 yield f"{ls} {tier}: crude sample {mean:.3g} +- {se:.1g}, used {q:.3g}"
 
 
-@check("10", "Line integration and random simulation are two ways to the same number; where they disagree on serious harm by more than "
+@check("6", "Line integration and random simulation are two ways to the same number; where they disagree on serious harm by more than "
        "4 standard errors and 10 %, or the rows claim an error above 20 %, one is wrong or says nothing (R-12). A replicate has no simulation and nothing to compare", ("random",))
 def rows_agree_with_simulation(ev, wp, ctx):
     plan, mode = _plan(ev), ev["random"]["result"]["mode"]
@@ -621,7 +621,7 @@ def rows_agree_with_simulation(ev, wp, ctx):
                 yield f"{ls} {k}: the rows claim an error of {c['rows_se']:.2g} on {c['rows']:.3g}"
 
 
-@check("10", "The bound must be the one that the counts give: all families, their factors, bounded weights and no credit without it. "
+@check("6", "The bound must be the one that the counts give: all families, their factors, bounded weights and no credit without it. "
        "The count is held against the simulated mean (full mode) or the line integral (replicate), of which it is a draw; false alarm "
        "below 4e-4", ("random",))
 def simulation_bounds_follow_counts(ev, wp, ctx):
@@ -658,7 +658,7 @@ def simulation_bounds_follow_counts(ev, wp, ctx):
                 yield f"{ls} {tier}: the batches do not add up to the count"
 
 
-@check("10", "'Passed' without a number cannot be judged, and a test that was not executed is never passed", ("known", "surprise", "operation"))
+@check("6", "'Passed' without a number cannot be judged, and a test that was not executed is never passed", ("known", "surprise", "operation"))
 def every_executed_test_has_a_quantity(ev, wp, ctx):
     plan = _plan(ev)
     tests = {**ev["known"]["result"]["tests"], **ev["surprise"]["result"]["tests"], **ev["operation"]["result"]["tests"]}
@@ -686,9 +686,9 @@ def every_executed_test_has_a_quantity(ev, wp, ctx):
             yield f"{t}: no quantity, only '{r['result']}'"
 
 
-# ---- Clause 11: surprise test ------------------------------------------------------------------------------------------------
+# ---- Stage 7: surprise test ------------------------------------------------------------------------------------------------
 
-@check("11.4", "A surprise that nobody reviewed may be the unlisted condition. Beyond the frozen level, counted again from the log; "
+@check("7", "A surprise that nobody reviewed may be the unlisted condition. Beyond the frozen level, counted again from the log; "
        "deterministic", ("surprise",))
 def every_surprise_reviewed(ev, wp, ctx):
     plan, found = _plan(ev), ev["surprise"]["result"]
@@ -711,7 +711,7 @@ def every_surprise_reviewed(ev, wp, ctx):
         yield f"{total} unlisted encounters in {len(per_drive)} drives, stated {found['unlisted_encounters']} in {found['drives_with_unlisted']}"
 
 
-@check("11.4", "A power claimed from too few, missing or uncounted seeds makes the unknown term too small. Seeds found against the "
+@check("7", "A power claimed from too few, missing or uncounted seeds makes the unknown term too small. Seeds found against the "
        "review probability has a false alarm below 2e-4", ("surprise",))
 def seed_power_is_measured(ev, wp, ctx):
     plan, found = _plan(ev), ev["surprise"]["result"]
@@ -733,7 +733,7 @@ def seed_power_is_measured(ev, wp, ctx):
         yield "the log before the estimation, after the seeds and as drawn again are not the same: seeds or edits reached it"
 
 
-@check("11.4", "The unknown term has to follow from the finds, the hours, the worst power and the cap of the plan", ("surprise",))
+@check("7", "The unknown term has to follow from the finds, the hours, the worst power and the cap of the plan", ("surprise",))
 def unknown_term_follows(ev, wp, ctx):
     plan, found = _plan(ev), ev["surprise"]["result"]
     hours = ctx["logs"][plan["surprise"]["scope"][0]].per_drive[:, 0]
@@ -750,9 +750,9 @@ def unknown_term_follows(ev, wp, ctx):
             yield f"{name}: U {t['U']:.6g} does not follow from the finds"
 
 
-# ---- Clause 12: verdict ------------------------------------------------------------------------------------------------------
+# ---- Stage 8: verdict ------------------------------------------------------------------------------------------------------
 
-@check("12", "A bound that is missing, zero or no number passes every comparison (R-12); deterministic", ("exposure", "random", "surprise"))
+@check("8", "A bound that is missing, zero or no number passes every comparison (R-12); deterministic", ("exposure", "random", "surprise"))
 def every_number_is_finite(ev, wp, ctx):
     def walk(x, where):
         if isinstance(x, dict):
@@ -779,7 +779,7 @@ def every_number_is_finite(ev, wp, ctx):
         yield from (f"{c['group']}, {c['tier']}: {k} is {t.get(k)}" for k in ("U", "power_lower") if not positive(t.get(k)))
 
 
-@check("12", "A verdict that does not follow from its inputs was written, not computed", ("exposure", "random", "surprise", "known"))
+@check("8", "A verdict that does not follow from its inputs was written, not computed", ("exposure", "random", "surprise", "known"))
 def verdict_follows_from_inputs(ev, wp, ctx):
     plan, v, rates, found = _plan(ev), ev["verdict"]["result"], ev["exposure"]["result"]["scenarios"], ev["surprise"]["result"]
     point_broken, bound_broken = False, False
@@ -796,7 +796,7 @@ def verdict_follows_from_inputs(ev, wp, ctx):
                 yield f"{ac}: conditions by {label} {'violated' if broken else 'met'}, the verdict says otherwise"
             point_broken, bound_broken = point_broken or (broken and label == "point"), bound_broken or (broken and label == "bound")
     failed = [k for k, c in v["critical_checks"].items() if not c["passed"]]
-    if len(v["critical_checks"]) != len(wp["cl12_argument"]["outcomes"]["risk_outcome"]["critical_checks"]) or v["failed_checks"] != failed:
+    if len(v["critical_checks"]) != len(wp["s8_argument"]["outcomes"]["risk_outcome"]["critical_checks"]) or v["failed_checks"] != failed:
         yield "the critical checks are not complete or not counted"
     named = v["named_conditions"]
     owed = [c for c in ev["known"]["result"]["tests"]["TEST-101"]["conditions"]]
@@ -813,10 +813,10 @@ def verdict_follows_from_inputs(ev, wp, ctx):
         yield "the recommendation is never better than conditional in the mock (R-08)"
 
 
-@check("10, 12", "A failed test or a failed check of a step that the verdict does not mention is lost", ("known", "surprise", "credibility"))
+@check("6, 8", "A failed test or a failed check of a step that the verdict does not mention is lost", ("known", "surprise", "credibility"))
 def failures_reach_the_verdict(ev, wp, ctx):
     checks = list(ev["verdict"]["result"]["critical_checks"].values())
-    words = wp["cl12_argument"]["outcomes"]["risk_outcome"]["critical_checks"]
+    words = wp["s8_argument"]["outcomes"]["risk_outcome"]["critical_checks"]
     result = lambda text: ev["verdict"]["result"]["critical_checks"][next(w for w in words if text in w)]["passed"]
     tests = {**ev["known"]["result"]["tests"], **ev["surprise"]["result"]["tests"]}
     failed = sorted(t for t, r in tests.items() if r["result"] == "failed" and t not in ("TEST-801", "TEST-802"))
@@ -835,9 +835,9 @@ def failures_reach_the_verdict(ev, wp, ctx):
         yield "the header of the verdict states other checks than its result"
 
 
-# ---- Clause 13 ----------------------------------------------------------------------------------------------------------------
+# ---- Stage 9 ----------------------------------------------------------------------------------------------------------------
 
-@check("13", "A field process that was not rehearsed, or that misses the finds of the drive, will not stop the fleet", ("operation", "surprise"))
+@check("9", "A field process that was not rehearsed, or that misses the finds of the drive, will not stop the fleet", ("operation", "surprise"))
 def field_process_ready(ev, wp, ctx):
     o = ev["operation"]["result"]
     if o["tests"]["TEST-902"]["result"] != "passed":
@@ -874,7 +874,7 @@ def main(argv: list[str] | None = None) -> int:
         bad += len(failed)
         print(f"{release}: {len(results) - len(failed)} of {len(results)} checks passed")
         for name, message in failed.items():
-            print(f"  FAILED {name} (Clause {CHECKS[name].clause}): {message}")
+            print(f"  FAILED {name} (Stage {CHECKS[name].stage}): {message}")
     return int(bad > 0)
 
 

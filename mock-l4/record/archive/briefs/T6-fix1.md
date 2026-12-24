@@ -4,7 +4,7 @@ Historical record. Later corrections: see journal and ledger.
 
 Report of the assessor: `<work>/sotif-work/review/T6-review.md`. SPEC is now 2.4 (rulings R-04 to R-07 in `mock-l4/LEDGER.md`). Merge `mock-l4` into `task/T6` first. The overseer already committed the rates of R-05 in your branch.
 
-**Order matters: another task waits for `cl06_scenarios.yaml`. Do part A first, commit it, then part B.**
+**Order matters: another task waits for `s2_scenarios.yaml`. Do part A first, commit it, then part B.**
 
 ## A. Scenario file (and what must agree with it)
 1. New keys per LS where needed: `L_p: 4.5` for LS-04 (partner length; W of LS-01..03 contains the partner). LS-10: `mode: hb_event` stays.

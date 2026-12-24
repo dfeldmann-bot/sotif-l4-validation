@@ -1,4 +1,4 @@
-"""RX-1 in operation (Clause 13): when do the indicators see what the release has missed? Metric M14. For the audit only: it knows the true risk.
+"""RX-1 in operation (stage 9): when do the indicators see what the release has missed? Metric M14. For the audit only: it knows the true risk.
 
 System: R1.2 with H1 and H2 listed, H3 undetected; 100 vehicles x 4,000 h per year; the field plan and the monitor of rx1.process.operation; one log per month.
 Reading of M14, fixed before the first run
@@ -123,7 +123,7 @@ def friction_alarm(plans: int = 4_000, seed: int = SEED) -> dict:
     one; every month the share of all approaches of the field below it is tested against 5 % with an exact bound. The true share below the limit is a Beta order
     statistic, whatever the distribution of the friction is. {scenario: chance of an alarm within one and two years, over the luck of the drive}."""
     rng, out, alpha = np.random.default_rng(seed), {}, operation.ERROR_RATE
-    spi = definitions.read_yaml(definitions.WORKPRODUCTS / "cl13_operation.yaml")["indicators"]
+    spi = definitions.read_yaml(definitions.WORKPRODUCTS / "s9_operation.yaml")["indicators"]
     alpha /= max(sum(c in v["claims"] for v in spi.values()) for c in spi["SPI-11"]["claims"]) * 2
     for ls in ("LS-01", "LS-02"):
         t = truth.truth("R1.2", False)[ls]

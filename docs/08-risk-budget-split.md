@@ -6,7 +6,7 @@
 >
 > The course now allocates the budget **per logical scenario**, each with one validation target, by a safety principle: **equal protection per encounter**, b_k = B·λ_k^U / Σ_j λ_j^U, so every logical scenario gets the same allowed failure probability per encounter. With per-scenario harm chains (Putze et al. 2023, Sec. IV-B(b)), equalise the harm probability per encounter instead. Triggering conditions are regions of the parameter space inside the logical scenarios; they steer targeted cases and importance sampling but hold no budget. The human-baseline cap, the reserves and the five rules for a valid confidence claim below still apply. Cost may decide *how* evidence is produced (simulation, proving ground, replay), never *how much risk* is accepted.
 >
-> Worked through along ISO 21448 Clauses 5–13 in doc 14 (robotaxi crosswalk example), on the map in doc 13, and in `tools/sotif_validation_workbook.py`.
+> Worked through in nine stages in doc 14 (robotaxi crosswalk example), on the map in doc 13, and in `tools/sotif_validation_workbook.py`.
 
 Split the acceptance criterion top-down: one budget per consequence class, minus reserves, shared over mutually exclusive incident types, then over evidence cells by minimum total evidence cost, B_j ∝ √(c_j·λ_k,j·G_j). The pass/fail verdict is on the sum of upper bounds, not on each share.
 
@@ -31,7 +31,7 @@ Levels 1–3 set the safety goals. Level 4 sets the validation targets. Only lev
 Seven steps take the budget from the acceptance criterion down to hours per evidence cell. Steps 1–4 follow the literature directly. Steps 5–7 are this course's derivation, built on standard optimal-allocation results.
 
 1. **Set one acceptance criterion per consequence class.** Use injury levels or Δv bands, each with a maximum frequency per hour ([Warg et al. 2020](https://www.es.mdh.se/pdf_publications/5963.pdf), Sec. III-A; [Werling et al. 2025](https://arxiv.org/abs/2503.20544), Sec. 2).
-2. **Take the reserves off the top.** Keep a share for triggering conditions not in the taxonomy (ISO 21448:2022, Clause 11; 10 % in the example). Keep another share for ISO 26262 E/E faults if both draw on one vehicle-level criterion. Aviation does the same: about 10 % of the accident rate goes to systems, spread over about 100 failure conditions, which gives 10⁻⁹ per condition ([AMJ 25.1309](https://www.fzt.haw-hamburg.de/pers/Scholz/vorschriften/AMJ-25.html), para. 4.a).
+2. **Take the reserves off the top.** Keep a share for triggering conditions not in the taxonomy (10 % in the example). Keep another share for ISO 26262 E/E faults if both draw on one vehicle-level criterion. Aviation does the same: about 10 % of the accident rate goes to systems, spread over about 100 failure conditions, which gives 10⁻⁹ per condition ([AMJ 25.1309](https://www.fzt.haw-hamburg.de/pers/Scholz/vorschriften/AMJ-25.html), para. 4.a).
 3. **Define incident types that are mutually exclusive and collectively exhaustive (MECE).** Each type gets one safety goal. Record its fractions π_i,s across the consequence classes ([Warg et al. 2020](https://www.es.mdh.se/pdf_publications/5963.pdf), Sec. III-B). In a HARA with 120 hazardous events, the incident types are those events, grouped by harm class.
 4. **Give each incident type a provisional share.** Start equal or from expert judgement, and treat the shares as movable ([Werling et al. 2025](https://arxiv.org/abs/2503.20544), Sec. 3.3, Remark 3.7).
 5. **Estimate three numbers per evidence cell from a pilot.** These are the harm weight G_j, the bound factor λ_k,j = ½χ²_2(k_j+1)(C_b), and the cost per evidence hour c_j.
@@ -86,9 +86,9 @@ In the workbook (`tools/unintended_braking_risk_example.xlsx`), these figures si
 The split only plans the testing. The claim stays valid if these five rules hold.
 
 - **Freeze before confirming.** Shares computed from pilot data (k_j, G_j) are fixed before the confirmatory hours start. Shifting shares between hazard scenarios ([Werling et al. 2025](https://arxiv.org/abs/2503.20544), Remark 3.7) is allowed between campaigns, never within one.
-- **Split α as well as the risk.** With n simultaneous bounds, require Σ(1 − C_b) ≤ 1 − C. An equal Bonferroni split is the default ([Putze et al. 2023](https://arxiv.org/abs/2304.10170), Sec. IV-B). For a joint claim from two separate tests, ISO 21448:2022 C.6.3.3 (p. 156) gives the confidence as 1 − (α₁ + α₂).
+- **Split α as well as the risk.** With n simultaneous bounds, require Σ(1 − C_b) ≤ 1 − C. An equal Bonferroni split is the default ([Putze et al. 2023](https://arxiv.org/abs/2304.10170), Sec. IV-B). For a joint claim from two separate tests, ISO 21448 gives the confidence as 1 − (α₁ + α₂).
 - **Judge the sum, not each share.** Passing means Σ upper bounds ≤ B for every class. Slack in one cell absorbs an overrun in another, as long as the sum holds.
-- **Keep the reserves.** The reserve for unknown triggers is covered by field hours in which every hazardous behaviour maps to a known trigger; any unexplained one counts against the reserve (ISO 21448:2022, Clause 11).
+- **Keep the reserves.** The reserve for unknown triggers is covered by field hours in which every hazardous behaviour maps to a known trigger; any unexplained one counts against the reserve (ISO 21448).
 - **Re-run after every change.** Changing the ODD, the taxonomy or the software changes G_j and k_j, so the allocation is computed again.
 
 ## When evidence is shared: equal tolerable rates
@@ -115,7 +115,7 @@ in independent units, computed before recording. When the target is shown not to
 - JAA [AMJ 25.1309](https://www.fzt.haw-hamburg.de/pers/Scholz/vorschriften/AMJ-25.html), para. 4.a (derivation of 10⁻⁹ per failure condition); current FAA text: AC 25.1309-1B (2024), Sec. 3.2.4.1.
 - MIL-HDBK-338, *Electronic Reliability Design Handbook* (equal, AGREE, feasibility-of-objectives, minimum-effort apportionment); summary at [Reliability Analytics](https://reliabilityanalytics.com/blog/?p=587).
 - Cochran, W. G. (1977). *Sampling Techniques*, 3rd ed. Wiley (optimum allocation with cost). Valliant, R., Dever, J., Kreuter, F. (2018). *Practical Tools for Designing and Weighting Survey Samples*, 2nd ed., ch. 3 ([Eq. 3.14 restated](https://bookdown.org/content/78e0de27-f084-46fb-be7c-c77a199d2abf/stratification.html)).
-- ISO 21448:2022(E), Clause 11; Annex C.6.3.3, p. 156.
+- ISO 21448.
 - Patel, M., Jung, R. (2026). [Uncertainty Evaluation to Support SOTIF Analysis for Determining the Applicability of Performance Targets Across Triggering Conditions in ML-Based LiDAR Object Detection](https://arxiv.org/abs/2610.35092). arXiv:2610.35092. Sec. 3.5 (Eq. 5), Sec. 6.1 (Table 5).
 
 Locations for Cochran (1977) and MIL-HDBK-338 are given by chapter topic only; their section numbers were not checked.

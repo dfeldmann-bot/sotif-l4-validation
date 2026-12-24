@@ -33,7 +33,7 @@ def clean():
 def test_clean_programme_passes_every_check(clean):
     out = checks.run_checks(*clean)
     assert len(out) >= 20 and {k: m for k, (ok, m) in out.items() if not ok} == {}
-    assert all(f.clause and f.reason for f in checks.CHECKS.values())
+    assert all(f.stage and f.reason for f in checks.CHECKS.values())
 
 
 def test_few_events_in_the_twin_are_no_alarm(clean):
@@ -54,20 +54,20 @@ def log(ctx, ls, **change):
 
 
 def no_criterion(ev, wp, ctx):                  # D1
-    wp["cl06_hazards"]["acceptance_criteria"]["AC-ped-fatal"]["he"].remove("HE-1.1")
+    wp["s2_hazards"]["acceptance_criteria"]["AC-ped-fatal"]["he"].remove("HE-1.1")
 
 
 def overlap(ev, wp, ctx):                       # D2
-    table = wp["cl06_scenarios"]["encounter_rule"]["table"]
+    table = wp["s2_scenarios"]["encounter_rule"]["table"]
     table.append(dict(table[0]))
 
 
 def gap(ev, wp, ctx):                           # D3
-    wp["cl06_scenarios"]["encounter_rule"]["table"].pop(0)
+    wp["s2_scenarios"]["encounter_rule"]["table"].pop(0)
 
 
 def dead_link(ev, wp, ctx):
-    wp["cl07_triggers"]["triggering_conditions"]["TC-01"]["fi"] = "FI-99"
+    wp["s3_triggers"]["triggering_conditions"]["TC-01"]["fi"] = "FI-99"
 
 
 def condition_not_tested(ev, wp, ctx):

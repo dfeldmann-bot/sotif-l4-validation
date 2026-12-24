@@ -12,7 +12,7 @@ For a real vehicle nobody can observe the true risk, so nobody can prove that SO
 
 | | Closure | Meaning |
 |---|---|---|
-| S1 | **Complete argument** | Every activity of Clauses 5–13 has a work product; every hazardous behaviour traces to evidence. |
+| S1 | **Complete argument** | Every activity of stages 1–9 has a work product; every hazardous behaviour traces to evidence. |
 | S2 | **True verdicts** | In a world whose true risk is known, and hidden from the process, safe releases are accepted and unsafe ones rejected at the stated confidence. |
 | S3 | **Defects are caught** | Errors planted in argument, data and simulator are detected. |
 | S4 | **Limits are numbers** | For what cannot be shown (hidden triggering conditions, tail model, simulator form) the blind spot is computed, reserved for, and watched in operation. |
@@ -24,7 +24,7 @@ S2 holds only for worlds of the same family as RX-1; M13 measures how it degrade
 | ID | Metric | Pass if |
 |---|---|---|
 | M1 | Trace closure HB→HE→AC→LS→TC→target→evidence→claim | 100 % of links resolve, 0 orphans; ≥ 90 % real work products; every open item has an owner role and is a release condition; no open item supports the verdict |
-| M2 | Paraphrased objectives of Cl. 5–13 with a work product | ≥ 90 % real, the rest open items as in M1 |
+| M2 | Paraphrased objectives of stages 1–9 with a work product | ≥ 90 % real, the rest open items as in M1 |
 | M3 | Truth: line integration vs. brute force (until ≥ 1,600 collisions, cap 2·10⁹ runs; capped cells repeated in a noisier world) | ratio within ±10 % and \|z\| ≤ 4 for every LS and release; ≥ 1 LS per kernel also reproduced with the NumPy kernel |
 | M4 | Bound validity at the confidence **actually used**, ≥ 20,000 replicates per ground-truth problem; Poisson, Clopper–Pearson, scaled thinning, bounded-weight and Good–Turing bounds must claim validity | coverage ≥ nominal − 3 binomial standard errors; median (bound / truth) reported; coverage of the **composite** q^U against nature's q (N1–N3 active) reported per LS |
 | M5a | **False release, total risk**: share of replicate programmes that release a system whose true total risk, **hidden factors included**, exceeds any criterion; true ratios 1.0, 1.2, 2, 5; hidden triggers inside the declared envelope. "Release" = outcome `accept` | 95 % upper limit ≤ 5 % at every ratio, 5,000 replicates (response surface of ln q per LS and tail family, checked against ≥ 200 full programmes). This is the deciding metric |
@@ -50,7 +50,7 @@ A missed metric is reported as missed. Thresholds are not changed after results 
 5. Budgets, plans, estimators and pass criteria are frozen (hashed) before confirmatory data exist.
 6. The process never reads the truth. Nature's parameters live in `rx1/audit/world/`; process code reaches nature only through `nature.drive()` and `nature.proving_ground()`, whose outputs carry no hidden flags. Enforced by an import test and a taint test.
 7. The calibrated world is hashed before the first run of the process. A later change needs a ruling, and a process result is never an allowed reason. M5, M6 and M8 also run on ≥ 20 worlds drawn after the freeze.
-8. Every number is `sourced` (with id), `derived`, `ASSUMPTION` or `synthetic`. ISO text is paraphrased with clause numbers. No employer or client information.
+8. Every number is `sourced` (with id), `derived`, `ASSUMPTION` or `synthetic`. ISO 21448 is named as a whole; its text is not repeated. No employer or client information.
 9. A probability is reported with estimate, bound, method, assumptions, and the detection floor for unexplored regions.
 10. No verdict is scripted. Tests may assert that R1.0 is rejected in ≥ 95 % of seeds; the decisions on R1.1 and R1.2 are recorded, whatever they are.
 
@@ -85,7 +85,7 @@ A missed metric is reported as missed. Thresholds are not changed after results 
 
 LS-05/06 share the rate of HB-2; each HB rate is bounded once. LS-10: variable 0, D and t_sys describe the *human* driver who approaches the standing RX-1, so no speed cap, no `beta` and no N2 apply there; λ_10 = rate of HB-7 × mean number of approaching vehicles per standstill.
 
-In Musterstadt only the encounter types of this table occur; that is stipulated for the fictional world. Other hazardous events found by HAZOP and STPA are physically possible; they are recorded as `absent in this world (stipulated)`, and the claim names them as not covered. An encounter has one partner; several partners in conflict are several encounters, a group walking together is one partner with a longer corridor. HB-6 (ISO 26262) is an interface with a 10 % reserve, not an open item. "ODD left without MRM" is covered by ODD-exit tests in Clause 10.
+In Musterstadt only the encounter types of this table occur; that is stipulated for the fictional world. Other hazardous events found by HAZOP and STPA are physically possible; they are recorded as `absent in this world (stipulated)`, and the claim names them as not covered. An encounter has one partner; several partners in conflict are several encounters, a group walking together is one partner with a longer corridor. HB-6 (ISO 26262) is an interface with a 10 % reserve, not an open item. "ODD left without MRM" is covered by ODD-exit tests in stage 6.
 
 - **Acceptance criteria** (events per hour for one vehicle, before any split; `synthetic`, RX-1 scale): serious = MAIS3+ or fatal: pedestrian 1.6e-6, two-wheeler 1.6e-6, occupant 0.8e-6; fatal: 1.2e-7, 1.1e-7, 0.7e-7. Divided by 100 the sums are 4e-8 and 3e-9 per hour, the order proposed by Kröger (2025); the indicative aggregate in a footnote of Regulation (EU) 2022/1426, Annex II 7.1.1 is 1e-7 fatalities per hour.
 - **Reserves:** at most 10 % of each A for unknown scenarios, 10 % for HB-6.
@@ -102,8 +102,8 @@ For each AC s, both must hold:
 - U_s = λ_unl^U · h̄_s / π̄: λ_unl^U is the Poisson bound on *reviewed* surprises with an unlisted condition; h̄_s the declared cap on harm per such encounter (pedestrian and two-wheeler 1e-2 serious, 1e-3 fatal; occupant 5e-3, 5e-4; `ASSUMPTION`: it holds for conditions that leave detection partly working. A condition that blinds detection exceeds it, by a factor of 2 to 13 for pedestrians between 30 and 50 km/h; every verdict therefore also reports U_s for blind detection); π̄ a lower bound on the power of surprise test plus review, measured with seeded anomalies whose kinds, size distribution and number are frozen with the plan. The claim covers only conditions of at least that size.
 - Budget b_k,s = 0.8·A_s·e_k/Σe_j with e_k the rate of the **operational situation** in separate episodes per hour for a reference vehicle that drives with the traffic (independent of the system), defined for each LS in the work products and frozen with the budgets.
 - Error rate: 5 % per AC and programme, spent as 1 % / 2 % / 2 % over at most three release attempts, divided over all bounds of that AC (rates, q bounds, parameter regions, unlisted rate, π̄). Rates are bounded with drives as the independent unit (clustered exposure). No correction across ACs, because all six must pass.
-- Outcomes: `reject` if a point estimate violates (1) or (2) or a critical check fails; `accept` if (1) and (2) hold with their bounds and no check fails; `conditional` (named conditions, Cl. 12.4) otherwise. This is the **risk outcome**, which the metrics compare with the truth. The **release recommendation** adds what the mock cannot do (tests with hardware, a track or people; a human assessor); it is therefore never better than `conditional` here (R-08).
-- Consequence, stated openly: with 800,000 h the fatal criteria tolerate **no** reviewed unlisted condition. One find means: back to Clause 7. "Unlisted" always refers to the list of conditions frozen before the drive. After a find λ_unl comes only from hours driven after the new freeze; every release has its own drive.
+- Outcomes: `reject` if a point estimate violates (1) or (2) or a critical check fails; `accept` if (1) and (2) hold with their bounds and no check fails; `conditional` (named conditions, stage 8) otherwise. This is the **risk outcome**, which the metrics compare with the truth. The **release recommendation** adds what the mock cannot do (tests with hardware, a track or people; a human assessor); it is therefore never better than `conditional` here (R-08).
+- Consequence, stated openly: with 800,000 h the fatal criteria tolerate **no** reviewed unlisted condition. One find means: back to stage 3. "Unlisted" always refers to the list of conditions frozen before the drive. After a find λ_unl comes only from hours driven after the new freeze; every release has its own drive.
 
 ## 5. The mock world
 
@@ -155,22 +155,22 @@ P(v) = 1/(1+exp(−(a + b·v + c·age))). **Pedestrian, two-wheeler** (v in km/h
 ### Nature, twin, releases
 - **Nature** differs from the twin's initial assumptions by: N1 lower friction on wet road markings (LS-01, 02); N2 detection distance 6 % shorter; N3 model form: Student-t tail of ln D (same variance), D depends on speed (`beta` ≠ 0), exposure clustered per drive; and three **hidden triggering conditions**: H1 low sun or lamp glare on wet road, H2 pedestrian with a bulky or unusual object, H3 temporary worksite crossing. The size of N3 and H1–H3 is chosen by the truth owner, hashed, and not given to the process authors. The process is told only that model-form errors and unlisted conditions may exist.
 - **Twin** = the team's simulator: same kernels, parameters estimated from logs and proving ground.
-- **Releases:** R1.0 first candidate; R1.1 after Clause 8 measures (occlusion-aware speed, wet-crossing cap; both raise the HB-2 rate slightly); R1.2 after field findings (measures against the unlisted conditions actually found, plus novelty-triggered cap).
+- **Releases:** R1.0 first candidate; R1.1 after stage 4 measures (occlusion-aware speed, wet-crossing cap; both raise the HB-2 rate slightly); R1.2 after field findings (measures against the unlisted conditions actually found, plus novelty-triggered cap).
 - **Truth requirements** (checked by the audit only): R1.0 ≥ 3 × pedestrian-serious, mainly LS-02; R1.1 ≤ 0.3 × every A without hidden factors and > 1 × pedestrian-serious with them; R1.2 meets the three M6 limits including hidden factors. H1 and H2 occur often enough to be met in the confirmatory drive (≥ 5 expected events each); H3 is so rare (≤ 1e-7 per hour) that it stays undetected, and so small that it does not break A. LS that count HB events hold ≤ 3 % of any A.
 
 ## 6. Process (what "the team" does)
 
-| Clause | Activity in the mock |
+| Stage | Activity in the mock |
 |---|---|
-| 5 | Function, ODD, architecture, known limitations, MRM and technical supervision concept |
-| 6 | HAZOP **and** STPA compared; S/C screening; HE; AC; foreseeable misuse |
-| 7 | TC by inductive list, deductive trace and search; causal effect and 2×2 interaction; acceptability of the response (condition 2) |
-| 8 | Measures, their side effects fed back through Cl. 6–7; ODD and speed restrictions; hand-over to supervision |
-| 9 | Strategy: rationale for simulation / track / road; pilot 5,000 h; exposure; distributions and copula; budgets; surprise-test level; frozen plan (estimators, tail families, exclusion rules, seeds). **The pilot is for planning only; the numerical values of the twin used in the verdict are estimated once, with the frozen estimators, from the confirmatory drive.** Annex C.1 credibility with 240 paired proving-ground runs (friction, latency, twin offset): half of them correct the twin, the other half test equivalence within frozen limits |
-| 10 | Every TC × LS at region corners; sensing, planning, actuation, integrated; ODD exit; misuse cases; AFGBV Annex 1 checks (time to collision, ≥ 3 parameter sets per hazardous scenario) |
-| 11 | Random simulation with the frozen twin; confirmatory drive 800,000 h (= 8·10⁷ h at real scale, which no pre-release programme can drive: reported on the first page); surprise test with review; discovery log |
-| 12 | Verdict per AC; defeater log; assurance case; review record of the work products |
-| 13 | Field process defined before release: indicators, e-processes, surprise review, roles, immediate mitigation; Cl. 8 loop |
+| 1 | Function, ODD, architecture, known limitations, MRM and technical supervision concept |
+| 2 | HAZOP **and** STPA compared; S/C screening; HE; AC; foreseeable misuse |
+| 3 | TC by inductive list, deductive trace and search; causal effect and 2×2 interaction; acceptability of the response (condition 2) |
+| 4 | Measures, their side effects fed back through stages 2–3; ODD and speed restrictions; hand-over to supervision |
+| 5 | Strategy: rationale for simulation / track / road; pilot 5,000 h; exposure; distributions and copula; budgets; surprise-test level; frozen plan (estimators, tail families, exclusion rules, seeds). **The pilot is for planning only; the numerical values of the twin used in the verdict are estimated once, with the frozen estimators, from the confirmatory drive.** Credibility of the model with 240 paired proving-ground runs (friction, latency, twin offset): half of them correct the twin, the other half test equivalence within frozen limits |
+| 6 | Every TC × LS at region corners; sensing, planning, actuation, integrated; ODD exit; misuse cases; AFGBV Annex 1 checks (time to collision, ≥ 3 parameter sets per hazardous scenario) |
+| 7 | Random simulation with the frozen twin; confirmatory drive 800,000 h (= 8·10⁷ h at real scale, which no pre-release programme can drive: reported on the first page); surprise test with review; discovery log |
+| 8 | Verdict per AC; defeater log; assurance case; review record of the work products |
+| 9 | Field process defined before release: indicators, e-processes, surprise review, roles, immediate mitigation; stage 4 loop |
 
 **Surprise test:** residual of the line variable, and of the margin g, against the twin **as frozen before the drive** for the same encounter (a frequent unlisted condition cannot hide by widening the spread that it is compared with); residuals below a frozen level are reviewed; a review sees an unlisted condition with probability 0.95 if there is one. Reviews without an unlisted condition cost effort, not budget. The test covers the encounter scenarios (LS-01 to LS-04, LS-09); its power is the lowest over scenarios and kinds of seeds in a harm group. An unlisted condition that causes more hazardous behaviours is already in the measured rate; one that only makes the harm after the behaviour worse is not covered (R-09).
 
@@ -181,10 +181,10 @@ P(v) = 1/(1+exp(−(a + b·v + c·age))). **Pedestrian, two-wheeler** (v in km/h
 | Hazards | *HAZOP* · *STPA* · HARA reuse · LLM-assisted |
 | Triggering conditions | *inductive* · deductive · *falsification search* · *2×2 causal contrast* · data mining |
 | Acceptance criterion | *positive risk balance* · *MEM* · *absolute value* · GAMAB · ALARP · quantitative risk norm (used in §4) · *reference-driver preventability* |
-| Validation target | *zero-failure Poisson* · *k-failure* · *SPRT* · *Bayesian, flat prior* · *Bayesian, prior from the twin* · *conservative Bayesian* · *Annex C.2 chain R_HB* · *TC-wise union bound* |
+| Validation target | *zero-failure Poisson* · *k-failure* · *SPRT* · *Bayesian, flat prior* · *Bayesian, prior from the twin* · *conservative Bayesian* · *single chain R_HB* · *TC-wise union bound* |
 | Small probability | *crude MC* · *IS with one design point* · *IS with several design points* · *defensive IS with CLT and with bounded weights* · *stratified IS + MC* · *subset simulation* · *extreme value (shown failure case)* |
-| Known risk, structure | *sum over LS* (used in §4) · *modular argument with sufficient conditions per component (Annex C.6)* · *TC-wise sum* |
-| Measures (Cl. 8) | *fixed speed cap* · *novelty-triggered cap* · *ODD restriction* · dynamic risk assessment (SINADRA style) |
+| Known risk, structure | *sum over LS* (used in §4) · *modular argument with sufficient conditions per component* · *TC-wise sum* |
+| Measures (stage 4) | *fixed speed cap* · *novelty-triggered cap* · *ODD restriction* · dynamic risk assessment (SINADRA style) |
 | Dependence | *independent* · *Gaussian copula* · *tail-dependent copula* |
 | Budget split | *equal protection* · *proportional to human* · *equal split* |
 | Unknowns | *reviewed surprise rate* · *Good–Turing with a valid bound* · *Chao1* · *capture–recapture* |

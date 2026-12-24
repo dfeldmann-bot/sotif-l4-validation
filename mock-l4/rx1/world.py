@@ -1,7 +1,7 @@
 """Definitions of the logical scenarios (work products) + numbers (rx1/params) -> LSParams. Knows nothing about nature.
 
 Numbers of one LS: {vars: {i: {type, p1, p2}}, factors: {f: {p_on, p_off, mult: {i: m}, parent, p_cap}}, corr: [[i, j, rho]],
-line: {family, ...}, beta, lam, cluster, label}. Indices are integers as in workproducts/cl06_scenarios.yaml. SI units.
+line: {family, ...}, beta, lam, cluster, label}. Indices are integers as in workproducts/s2_scenarios.yaml. SI units.
 p_cap is optional: a measured (or true) recognition rate that replaces the design value of releases.yaml wherever the release
 has a cap for the factor.
 """
@@ -61,8 +61,8 @@ def read_yaml(path) -> dict:
 
 
 def load_ls() -> dict:
-    """{LS id: definition from cl06_scenarios.yaml, with the id added as 'id'}."""
-    return {ls: {**d, "id": ls} for ls, d in read_yaml(WORKPRODUCTS / "cl06_scenarios.yaml")["scenarios"].items()}
+    """{LS id: definition from s2_scenarios.yaml, with the id added as 'id'}."""
+    return {ls: {**d, "id": ls} for ls, d in read_yaml(WORKPRODUCTS / "s2_scenarios.yaml")["scenarios"].items()}
 
 
 def speed_policy(release: str, ls: str) -> dict:

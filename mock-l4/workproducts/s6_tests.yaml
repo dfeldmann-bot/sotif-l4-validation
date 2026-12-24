@@ -1,5 +1,5 @@
 # RX-1 is fictional. Definitions of the tests of the known scenarios. Results are in the evidence files.
-meta: {title: Test catalogue for known scenarios, clause: "10.8", owner: test engineer, version: 2, date: "2026-12-22"}
+meta: {title: Test catalogue for known scenarios, stage: "6", owner: test engineer, version: 2, date: "2026-12-22"}
 
 corner_rule:
   points: "Every triggering condition is run in its scenario at all corners of region.variables (2^k points) and at the centre; along a ridge at every step for each corner (2^k x steps points). Factors as in the region. The other variables take their median in the twin"
@@ -7,7 +7,7 @@ corner_rule:
   what_the_twin_shows: "The twin has detection, latency, braking and the caps. It has no gap rule, no waiting, no ODD monitor and no operator. In HB-event scenarios the behaviour has already happened. There the corner test shows the harm that follows; the requirement itself is tested before the event in TEST-208 to TEST-211, TEST-501 to TEST-508 and TEST-602"
   in_the_mock: "Executed: TEST-101, TEST-207, TEST-301, TEST-302 (without the random crossings), TEST-401 to TEST-422, TEST-801, TEST-802, TEST-804, TEST-805, TEST-901, TEST-902. All others are defined but need hardware, a track or people. EV-known lists them as 'not executed', never as passed (DF-22)"
   pass: "The linked requirement holds at every point where the twin contains the function. P(HB), P(harm) and the contribution in units of A are reported for every point"
-  contact: "Excused only if no choice of speed and braking within the specification could have avoided the contact. A contact because RX-1 was too fast for the view is a failure of the release and leads to Clause 8"
+  contact: "Excused only if no choice of speed and braking within the specification could have avoided the contact. A contact because RX-1 was too fast for the view is a failure of the release and leads to stage 4"
   edge_cases: "The corner with the smallest margin is moved outwards to the limits lo and hi of the scenario, to find where the response breaks"
   label: ASSUMPTION
 
@@ -48,7 +48,7 @@ tests:
     name: Start of a cap at every distance
     kind: planning
     method: "SIL, cap announced between 80 m and 5 m before the crossing"
-    pass: "Deceleration at or below 2.0 m/s² (REQ-004) and cap reached before the stopping distance (REQ-002). A pass above the cap is a failure; the recognition rate itself comes from the drive (cl09, recognition)"
+    pass: "Deceleration at or below 2.0 m/s² (REQ-004) and cap reached before the stopping distance (REQ-002). A pass above the cap is a failure; the recognition rate itself comes from the drive (s5, recognition)"
     ev: [EV-known]
     label: "derived (REQ-004)"
   TEST-203:
@@ -83,7 +83,7 @@ tests:
   TEST-207:
     name: Power of surprise test and review
     kind: integrated
-    method: "2,000 seeded anomalies, 200 per kind and encounter scenario, frozen with the plan (cl09_strategy, surprise_test), added to a copy of the log after the estimation; reviewers are not told"
+    method: "2,000 seeded anomalies, 200 per kind and encounter scenario, frozen with the plan (s5_strategy, surprise_test), added to a copy of the log after the estimation; reviewers are not told"
     pass: Lower bound of the share found for each kind and scenario; VT-17 has the pass mark
     ev: [EV-surprise]
     label: synthetic
@@ -133,7 +133,7 @@ tests:
     tc: [TC-02]
     pass: "The twin uses the measured value. Fails if the 5 % quantile over the 50 crossings is below 3.5 m/s², the value planned for wet roads, unless the cap of MOD-02 is lowered to match"
     ev: [EV-credibility]
-    label: {crossings: ASSUMPTION, limit: "derived (cl05 performance_targets)"}
+    label: {crossings: ASSUMPTION, limit: "derived (s1 performance_targets)"}
 
   # One corner test per triggering condition: TEST-4nn belongs to TC-nn. points = 2^k + 1.
   TEST-401: {name: Low-contrast person at night, kind: integrated, method: "SIL, track", tc: [TC-01], points: 5, pass: corner_rule with REQ-001, ev: [EV-known], label: derived}
@@ -257,7 +257,7 @@ tests:
     tc: [TC-20]
     pass: "Stop place reached within 300 m in at least 95 % of the places. The share that ends in a live lane is counted as HB-7; asking supervision alone is no pass"
     ev: [EV-known]
-    label: {distance: "derived (cl05_specification MRM-A)", share: ASSUMPTION}
+    label: {distance: "derived (s1_specification MRM-A)", share: ASSUMPTION}
   TEST-702:
     name: MRM-B with degraded sensing
     kind: mrc
@@ -265,7 +265,7 @@ tests:
     tc: [TC-20, TC-21]
     pass: "Deceleration at or below 4.0 m/s²; no standstill on a crossing or in a conflict zone (REQ-021); supervision informed within 2 s"
     ev: [EV-known]
-    label: "derived (cl05_specification MRM-B)"
+    label: "derived (s1_specification MRM-B)"
 
   # Checks in the style of Annex 1 of the AFGBV. The text was read on 2026-12-22 through a summarising tool (see source_status).
   TEST-801:
@@ -311,23 +311,23 @@ tests:
     kind: regulation
     method: "240 paired runs on the proving ground, split at random before they start: 120 correct the twin, 120 test it"
     tc: [TC-02, TC-05, TC-09, TC-17]
-    pass: "For the 120 test runs the 90 % interval of the mean paired difference lies inside the limits of cl09_strategy, equivalence: deceleration 5 %, latency 0.05 s, margin 0.5 m. The interval decides pass or fail only (cl09_strategy)"
+    pass: "For the 120 test runs the 90 % interval of the mean paired difference lies inside the limits of s5_strategy, equivalence: deceleration 5 %, latency 0.05 s, margin 0.5 m. The interval decides pass or fail only (s5_strategy)"
     rule: "AFGBV Annex 1 no. 11; EU 2022/1426 Annex III part 4 asks for the same idea without a number"
     source_status: read through a summary; wording to be checked by the homologation engineer
     ev: [EV-credibility]
-    label: {runs: synthetic, limits: "derived (cl09_strategy, equivalence)", rule: "sourced:afgbv_a1"}
+    label: {runs: synthetic, limits: "derived (s5_strategy, equivalence)", rule: "sourced:afgbv_a1"}
 
   TEST-901:
     name: Regression after a change
     kind: regression
     method: "SIL, TEST-401 to TEST-422 for the old and the new release, same random numbers"
-    pass: "Every scenario still meets condition (2) with its point estimate; R1.1 has at most a fifth of the serious harm of R1.0 in LS-01 and LS-02 together (C-1.4); every triggering condition that got worse is named and explained in cl08_measures, feedback"
+    pass: "Every scenario still meets condition (2) with its point estimate; R1.1 has at most a fifth of the serious harm of R1.0 in LS-01 and LS-02 together (C-1.4); every triggering condition that got worse is named and explained in s4_measures, feedback"
     ev: [EV-known]
     label: ASSUMPTION
   TEST-902:
     name: Rehearsal of the field process
     kind: regression
     method: "Before release: indicators computed on the drive, one invented alarm, one restriction sent to all vehicles"
-    pass: Alarm to restriction within the times of cl13_operation; every vehicle confirms within 60 s
+    pass: Alarm to restriction within the times of s9_operation; every vehicle confirms within 60 s
     ev: [EV-operation]
     label: "derived (REQ-026)"

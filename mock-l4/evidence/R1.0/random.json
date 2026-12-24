@@ -7,15 +7,15 @@
  "checks": {},
  "counts": {},
  "input_hashes": {
-  "credibility": "394a2ab7084cadf7b786c3c303a7ad80d9ac982b8dd1cfec000a5195df4c7aa9",
-  "exposure": "3dde577ac4f8e0974664d07863561c2dcd83c608ae40aeb89bc8cc7b99ee0f35",
-  "known": "58bdf37e8ecc72288da2dbcbf4e2938e817d020a8efa9ffdbd316be3b549a85d",
-  "plan": "d217778528acf8e22b9a81c1d1d77801fd7634df5aa769ca317003284e48ae7a"
+  "credibility": "401beda80e0a701170e019dbb1d4aaf32c10302a1dc06878575cedbf571f6eae",
+  "exposure": "db4df20c2365f09ef233711e415b7e9a26ae37996447be6b68615d0d2bf682e4",
+  "known": "5a32b625dc27b582be90681219c54c695680efb7a63fbc2dd10609cd847d4d2f",
+  "plan": "104cf648d1e63b3ba9cd4c8bcfed94720fc9baa6a43d767c9d2c98c36098593d"
  },
  "labels": {
   "result": "derived (twin)"
  },
- "plan_hash": "397e71d6fca4944bc06e65547a6490d7c3d906334ab3b1f3095683d2251177a7",
+ "plan_hash": "b1b4f737ea7fbf298538e96b32ae24b38b751994a2674bfbc5b2b9a9fd7aa6ad",
  "release": "R1.0",
  "result": {
   "reason": "gate before the drive: LS-02 serious: 14.7 b, limit 3 b; LS-02 fatal: 11.9 b, limit 3 b",

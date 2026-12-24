@@ -2,7 +2,7 @@
 # status: read_full | read_partial | abstract | secondary | not_read. It says how much the research for RX-1 read.
 # year: null where the research did not record it.
 # --- ISO, IEC, UL, IEEE, SAE, ASAM, national standards
-- {id: iso21448, title: "ISO 21448:2022 Road vehicles - Safety of the intended functionality", authors: ISO, year: 2022, type: standard, identifier: "https://www.iso.org/standard/77490.html", status: read_partial, note: "Selected clauses and Annex C checked for the course documents (report/VERIFICATION.md). Not read in the 2026-12-22 research."}
+- {id: iso21448, title: "ISO 21448:2022 Road vehicles - Safety of the intended functionality", authors: ISO, year: 2022, type: standard, identifier: "https://www.iso.org/standard/77490.html", status: read_partial, note: "Named as a whole, without places."}
 - {id: iso21448ed2, title: "ISO 21448 second edition, working draft (project page)", authors: ISO, year: 2025, type: web, identifier: "https://www.iso.org/standard/93071.html", status: read_partial, note: "Project status only. Draft text not seen."}
 - {id: iso26262, title: "ISO 26262-1:2018 Road vehicles - Functional safety - Part 1: Vocabulary", authors: ISO, year: 2018, type: standard, identifier: "https://www.iso.org/standard/68383.html", status: secondary, note: "Stands for the ISO 26262 series. Statements about other parts rest on secondary sources."}
 - {id: isots5083, title: "ISO/TS 5083:2025 Safety for automated driving systems", authors: ISO, year: 2025, type: standard, identifier: "https://www.iso.org/standard/81920.html", status: abstract, note: "Known from a curated index entry."}

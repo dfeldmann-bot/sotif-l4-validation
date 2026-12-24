@@ -526,7 +526,7 @@ READING = """
 <h2 id="reading">References and further reading</h2>
 <h3>Standards</h3>
 <ul class="refs">
-<li>ISO 21448:2022, <i>Road vehicles — Safety of the intended functionality</i>. Clauses 6, 9–13, Annex C.</li>
+<li>ISO 21448:2022, <i>Road vehicles — Safety of the intended functionality</i>.</li>
 <li>ISO/TS 5083:2025, <i>Road vehicles — Safety for automated driving systems — Design, verification and validation</i>.</li>
 <li>ISO 34502:2022, <i>Scenario based safety evaluation framework</i>; ISO 34504, <i>Scenario categorization</i>.</li>
 <li>ISO 15622, <i>Adaptive cruise control systems — Performance requirements and test procedures</i>.</li>
@@ -630,7 +630,7 @@ def outlook_body(fess):
 <tr><td><b>Parameters θ</b></td><td>7</td><td>≈10–20 (lead/cut-in kinematics, follower, road, friction, sensor conditions)</td><td>≈50–100+ (multi-agent trajectories, occlusion geometry, intent, weather, map context)</td></tr>
 <tr><td><b>Agent interaction</b></td><td>open loop: follower reacts, ego doesn't</td><td>closed loop: ACC reacts to lead; driver as fallback</td><td>closed loop, many reactive agents; behaviour models are themselves uncertain</td></tr>
 <tr><td><b>Controllability</b></td><td>other driver only</td><td>driver override (L2, ISO 15622 context)</td><td>none from occupants; MRM, remote assistance, other road users</td></tr>
-<tr><td><b>Acceptance criterion</b></td><td>one \\(A_H\\)</td><td>per-HE criteria, often relative to the human-driver benchmark (Annex C)</td><td>positive risk balance vs. a human benchmark in the same ODD (ISO/TS 5083), split per harm type</td></tr>
+<tr><td><b>Acceptance criterion</b></td><td>one \\(A_H\\)</td><td>per-HE criteria, often relative to the human-driver benchmark</td><td>positive risk balance vs. a human benchmark in the same ODD (ISO/TS 5083), split per harm type</td></tr>
 </tbody></table></div>
 
 <h2>2 · ACC: what to add</h2>
@@ -762,16 +762,16 @@ def scenario_db_body(fg, ft, fp, fs):
 <p>How to validate an L4 system for SOTIF at vehicle level, what a scenario database contributes, how recordings feed it, how scenarios are identified automatically, how fine the ODD tags must be, and how to argue completeness. Plots use synthetic data.</p>
 
 <h2>1 · The vehicle-level V&amp;V strategy for L4</h2>
-<p>Terminology: in ISO 21448 the name “vehicle-level SOTIF strategy” (VLSS) stands for <i>requirements</i> on the vehicle, and the V&amp;V strategy of Clause 9 says how they are verified (3.34, p. 10; D.1, p. 159). What follows is that Clause 9 strategy. ISO 21448 divides scenarios into known not hazardous (area 1), known hazardous (2), unknown hazardous (3) and unknown not hazardous (4) areas (4.2.2, pp. 12–14). Validation shows that the known-unsafe and unknown-unsafe areas carry acceptable residual risk. For L4, complement it with ISO/TS 5083 (ADS level; positive risk balance is already a rationale in ISO 21448 6.5, p. 30), UL 4600 (SPIs, safety case) and, for EU type approval, the UNECE NATM pillars (audit, simulation, track, real world, in-service monitoring; ECE/TRANS/WP.29/2021/61, Regulation (EU) 2022/1426).</p>
-<div class="tbl-wrap"><table class="doc"><thead><tr><th>Pillar</th><th>SOTIF</th><th>What it shows</th><th>Feeds</th></tr></thead><tbody>
-<tr><td>ODD spec, HARA, triggering-condition analysis</td><td>Cl. 5–7</td><td>what can go wrong, where</td><td>\\(A_s\\), HB/HE list, taxonomy</td></tr>
-<tr><td>Component V&amp;V (perception KPIs per ODD stratum, planner checks)</td><td>Cl. 10</td><td>component insufficiencies</td><td>perception error models</td></tr>
-<tr><td><b>Scenario-based simulation</b> from the database (falsification + IS estimation)</td><td>Cl. 10</td><td>risk in known scenarios</td><td>\\(p_\\ell\\), coverage</td></tr>
-<tr><td>Log replay / XiL</td><td>Cl. 10</td><td>real inputs, current software</td><td>\\(\\lambda\\) per context</td></tr>
-<tr><td>Proving ground</td><td>Cl. 10</td><td>sim anchoring at extremes</td><td>sim-to-real bounds</td></tr>
-<tr><td><b>Public-road exploration and FOT</b></td><td>Cl. 11</td><td>unknown triggers, exposure</td><td>\\(\\nu,\\ f(\\theta),\\ R_{{\\text{{unknown}}}}\\)</td></tr>
-<tr><td>Shadow mode / operation</td><td>Cl. 13</td><td>assumptions still hold</td><td>SPIs</td></tr>
-<tr><td>Release argument</td><td>Cl. 12</td><td>claim per harm</td><td>\\(\\sum_\\ell \\nu_\\ell^U p_\\ell^U + R_{{\\text{{unknown}}}}^U \\le A_s\\)</td></tr>
+<p>This is the plan of all tests and drives that together support the release. It is not a list of requirements on the vehicle. Scenarios can be known or unknown, and hazardous or not. The plan has to show that the hazardous ones, known and unknown, leave only an acceptable risk. For L4, complement it with ISO/TS 5083 (ADS level; positive risk balance is already a rationale in ISO 21448), UL 4600 (SPIs, safety case) and, for EU type approval, the UNECE NATM pillars (audit, simulation, track, real world, in-service monitoring; ECE/TRANS/WP.29/2021/61, Regulation (EU) 2022/1426).</p>
+<div class="tbl-wrap"><table class="doc"><thead><tr><th>Pillar</th><th>Stage</th><th>What it shows</th><th>Feeds</th></tr></thead><tbody>
+<tr><td>ODD spec, HARA, triggering-condition analysis</td><td>1–3</td><td>what can go wrong, where</td><td>\\(A_s\\), HB/HE list, taxonomy</td></tr>
+<tr><td>Component V&amp;V (perception KPIs per ODD stratum, planner checks)</td><td>6</td><td>component insufficiencies</td><td>perception error models</td></tr>
+<tr><td><b>Scenario-based simulation</b> from the database (falsification + IS estimation)</td><td>6</td><td>risk in known scenarios</td><td>\\(p_\\ell\\), coverage</td></tr>
+<tr><td>Log replay / XiL</td><td>6</td><td>real inputs, current software</td><td>\\(\\lambda\\) per context</td></tr>
+<tr><td>Proving ground</td><td>6</td><td>sim anchoring at extremes</td><td>sim-to-real bounds</td></tr>
+<tr><td><b>Public-road exploration and FOT</b></td><td>7</td><td>unknown triggers, exposure</td><td>\\(\\nu,\\ f(\\theta),\\ R_{{\\text{{unknown}}}}\\)</td></tr>
+<tr><td>Shadow mode / operation</td><td>9</td><td>assumptions still hold</td><td>SPIs</td></tr>
+<tr><td>Release argument</td><td>8</td><td>claim per harm</td><td>\\(\\sum_\\ell \\nu_\\ell^U p_\\ell^U + R_{{\\text{{unknown}}}}^U \\le A_s\\)</td></tr>
 </tbody></table></div>
 
 <h2>2 · What the scenario database contributes</h2>
@@ -781,7 +781,7 @@ def scenario_db_body(fg, ft, fp, fs):
 <li><b>Generates tests</b> (logical → concrete, e.g. OpenSCENARIO) with traceability triggering condition → HB → HE → requirement → test.</li>
 <li><b>Shows coverage:</b> which cells (scenario × triggering condition × software version) have evidence.</li>
 <li><b>Stores every run</b> with \\(\\theta\\), \\(q(\\theta)\\), software hash and outcome, so the risk can be recomputed after each change.</li>
-<li><b>Moves unknown to known</b>: newly discovered types become categories, and their arrival rate is a Clause 11 SPI.</li>
+<li><b>Moves unknown to known</b>: newly discovered types become categories, and their arrival rate is an SPI of stage 7.</li>
 </ol>
 <pre class="flow">Recording(id, vehicle, sw_hash, map_ver, calib_state, route, hours, raw_uri)
 ExposureSlice(recording_id, t0, t1, odd_tags…)              -- denominators, incl. “nothing happened”
@@ -806,12 +806,12 @@ TestRun(id, category_id, θ…, q_density, platform, sw_hash, outcome, Δv)</pre
 <p><b>Known types: tag-based extraction.</b> Tag each actor's activities (braking, lane change, turning) and relations (lead vehicle, cut-in, crossing). A category is a tag combination, and \\(\\theta\\) is read at an anchor event, e.g. lane crossing for a cut-in (Guo, Muñoz Sánchez, de Gelder, van der Sande 2023, on a public motion dataset). The tagger is a classifier, so validate it against a human-labelled sample and correct the exposure:</p>
 <div class="math">\\[ \\hat\\nu_\\ell = \\frac{{n_{{\\text{{detected}}}}\\cdot \\text{{precision}}}}{{\\text{{recall}}\\cdot T}} \\]</div>
 {figure(tag_svg, f"Synthetic cut-in tagger thresholding the peak lateral speed. At 0.35 m/s it finds {r0:.0%} of real cut-ins, and {p0:.0%} of its detections are real. Uncorrected, exposure would be biased by the factor precision/recall. Measure both per ODD stratum, because rain and night change them.", 1)}
-<p><b>New types: Clause 11 discovery.</b> (1) A queue of <i>unexplained critical events</i> (low TTC, hard braking, HB flags, monitor flags, disengagements, remote assistance) that match no category goes to human review. (2) Unsupervised clustering of time-window embeddings, with outliers far from all known clusters flagged. (3) ODD novelty: conditions outside the spec, or rare tag combinations.</p>
+<p><b>New types: discovery (stage 7).</b> (1) A queue of <i>unexplained critical events</i> (low TTC, hard braking, HB flags, monitor flags, disengagements, remote assistance) that match no category goes to human review. (2) Unsupervised clustering of time-window embeddings, with outliers far from all known clusters flagged. (3) ODD novelty: conditions outside the spec, or rare tag combinations.</p>
 
 <h2>5 · ODD tags: coverage and granularity</h2>
 <p>ISO 34503 gives the ODD taxonomy (scenery, environmental conditions, dynamic elements). ISO 34504 gives scenario-categorisation tags. Both are a <b>shared vocabulary, not a sufficient resolution</b>: ISO 34504 offers examples rather than prescribed values, and does not fix thresholds such as what “moving faster” means. Two things must be added for your function.</p>
 <h3>Missing tags</h3>
-<p>Risk-relevant attributes for <i>your</i> triggering conditions are often not standard tags: overhead structures, road spray and low-sun angle for phantom braking, for example. Derive extra tags from the Clause 7 triggering-condition analysis, from SINADRA-style structured environment models (guide phrases over an environment ontology identify the factors that change a hazardous situation's risk; Reich 2026), and from unexplained field events. Map each custom tag to a parent in ISO 34503/34504 so the vocabulary stays exchangeable.</p>
+<p>Risk-relevant attributes for <i>your</i> triggering conditions are often not standard tags: overhead structures, road spray and low-sun angle for phantom braking, for example. Derive extra tags from the analysis of triggering conditions, from SINADRA-style structured environment models (guide phrases over an environment ontology identify the factors that change a hazardous situation's risk; Reich 2026), and from unexplained field events. Map each custom tag to a parent in ISO 34503/34504 so the vocabulary stays exchangeable.</p>
 <h3>Granularity: how fine is fine enough?</h3>
 <p>A class may lump values together as long as a shift of the distribution <i>within</i> the class cannot move the risk materially. With conditional harm \\(p(\\theta)\\), class exposure \\(\\nu_c\\), and test vs. deployment distributions inside the class:</p>
 <div class="math">\\[ \\big|\\Delta R_c\\big| = \\nu_c\\left|\\int_c p(\\theta)\\,\\big(f^{{\\text{{dep}}}}_c - f^{{\\text{{test}}}}_c\\big)\\,d\\theta\\right| \;\\le\; \\nu_c\\,\\big(p^{{\\max}}_c - p^{{\\min}}_c\\big)\\,\\mathrm{{TV}}\\big(f^{{\\text{{dep}}}}_c, f^{{\\text{{test}}}}_c\\big) \\]</div>
@@ -828,8 +828,8 @@ TestRun(id, category_id, θ…, q_density, platform, sw_hash, outcome, Δv)</pre
 <li><b>By construction:</b> taxonomy derived systematically (ISO 34503 attributes × guidewords, SEM, triggering-condition analysis), reviewed by independent experts; atomicity of base scenarios.</li>
 <li><b>Explained time (Type II coverage):</b> the share of driven time assigned to some category. Glasmacher et al. report no unassigned seconds at base-scenario level on inD. Every unassigned second is a candidate unknown.</li>
 <li><b>Saturation:</b> the discovery curve flattens, and the estimated missing mass is small.</li>
-<li><b>Risk-weighted remainder:</b> what matters is not the number of missing types but their risk. Bound it with the Clause 11 field evidence (lesson 1) inside the reserve \\(\\varepsilon A_H\\).</li>
-<li><b>Kept open in operation</b> (Cl. 13): discovery rate, unexplained-event rate and tagger recall as SPIs, since completeness claims expire.</li>
+<li><b>Risk-weighted remainder:</b> what matters is not the number of missing types but their risk. Bound it with the field evidence of stage 7 (lesson 1) inside the reserve \\(\\varepsilon A_H\\).</li>
+<li><b>Kept open in operation</b> (stage 9): discovery rate, unexplained-event rate and tagger recall as SPIs, since completeness claims expire.</li>
 </ol>
 <div class="math">\\[ \\hat M_0 = \\frac{{f_1}}{{N}}\\ \\ (\\text{{Good–Turing}}), \\qquad \\hat S = S_{{\\text{{obs}}}} + \\frac{{f_1(f_1-1)}}{{2(f_2+1)}}\\ \\ (\\text{{Chao1}}), \\qquad R_{{\\text{{unknown}}}} \\lesssim \\hat M_0\\,\\nu_{{\\text{{tot}}}}\\,\\bar p_{{\\text{{unk}}}} \\]</div>
 <p>\\(f_1, f_2\\): number of types seen exactly once or twice; \\(N\\): occurrences; \\(\\nu_{{\\text{{tot}}}}\\): total scenario occurrence rate; \\(\\bar p_{{\\text{{unk}}}}\\): harm per unknown occurrence, bounded conservatively or by field driving. Hauer et al. (2019) frame the same question as “did we test all scenario types?”.</p>
@@ -961,13 +961,13 @@ def main():
 <h3>Counting critical runs is not a risk estimate</h3>
 {figure(f1, f"Toy cut-in. A uniform grid design puts {crit_frac:.1%} of its runs in the failure region, but the real-world probability of failure per cut-in is {p_true:.1e}, about 1,000× smaller. Only the weights \\(w_i\\) connect test runs to the real world. Non-critical runs are evidence too: they are the bulk of the sum.", 1)}
 <p>Post-2022 alternatives for the rare-event step: adaptive state-dependent IS proposals (Delecki et al. 2024, arXiv:2412.02154), dense reinforcement learning for accelerated testing (Feng et al. 2023, <i>Nature</i> 615:620) and Bayesian safety validation (Moss et al., arXiv:2305.02449). All keep the requirement that the sampling distribution, and hence the weights, be known.</p>
-<p>Falsification and criticality search find <em>triggering conditions</em> (Clause 10 → Clause 8). They do not estimate risk unless you can write down the distribution \\(q\\) they sampled from. Keep the two campaigns separate.</p>
+<p>Falsification and criticality search find <em>triggering conditions</em> (stage 6; the fix is stage 4). They do not estimate risk unless you can write down the distribution \\(q\\) they sampled from. Keep the two campaigns separate.</p>
 
 <h3>Importance sampling</h3>
 {figure(f2, f"Plain Monte Carlo needs thousands of runs before its first collision; importance sampling from a proposal \\(q\\) that over-samples critical conditions converges much earlier and stays unbiased. Report the effective sample size \\((\\sum w)^2/\\sum w^2\\) <em>and</em> the relative standard error \\(\\mathrm{{sd}}(w h)/(\\sqrt N\\,\\hat p)\\) with every IS estimate: Kish's ESS depends only on the weights, so for rare events it does not measure precision. In the full example, 1,000 IS runs reproduce the 200,000-run plain estimate to a factor of {R_is/R_point:.2f}.", 2)}
 
-<h3>Relation to Annex C</h3>
-<p>ISO 21448:2022 C.2.1, Formula (C.1), p. 127, writes \\(A_H = R_{{HB}}\\cdot P_{{E|HB}}\\cdot P_{{C|E}}\\cdot P_{{S|C}}\\), where \\(P_{{C|E}}\\) is the probability of <em>not</em> controlling. Those factors are the scenario averages of the integral above. The standard's own AEB example (C.2.2, pp. 127–134) already uses a Monte Carlo over trailing distance and reaction time, and C.5 (pp. 145–152) covers KDE fitting and importance sampling. The scenario approach keeps the \\(\\theta\\)-dependence that Annex C averages away. That makes it more efficient, and also more demanding of data.</p>
+<h3>Relation to ISO 21448</h3>
+<p>ISO 21448 multiplies averages: \\(A_H = R_{{HB}}\\cdot P_{{E|HB}}\\cdot P_{{C|E}}\\cdot P_{{S|C}}\\), where \\(P_{{C|E}}\\) is the probability of <em>not</em> controlling. Those factors are the scenario averages of the integral above. The scenario approach keeps the \\(\\theta\\)-dependence that these averages lose. That makes it more efficient, and also more demanding of data.</p>
 
 <h2>3 · Relation to validation targets</h2>
 <p>The field-only approach has one target, \\(\\tau = -\\ln(1-C)/R_{{HB}}\\) (lesson 1). The scenario approach replaces it with one claim and several evidence targets:</p>
@@ -975,7 +975,7 @@ def main():
 <div class="tbl-wrap"><table class="doc"><thead><tr><th>Term</th><th>Validation target</th><th>Measured in</th></tr></thead><tbody>
 <tr><td>\\(\\nu_\\ell^U\\)</td><td>enough naturalistic data per scenario class (Poisson bound on counts)</td><td>hours of ODD data</td></tr>
 <tr><td>\\(f_\\ell\\)</td><td>estimation error of the fitted distribution below a threshold</td><td>scenario instances</td></tr>
-<tr><td>\\(p_\\ell^U\\)</td><td>upper bound per scenario. Plain MC with 0 failures needs \\(N = 3/p^*\\) runs, the rule of three, so IS is not optional</td><td>runs, ESS</td></tr>
+<tr><td>\\(p_\\ell^U\\)</td><td>upper bound per scenario. Plain MC with 0 failures needs \\(N = 3/p^*\\) runs, the rule of three. Importance sampling can save runs, but only with a bound that also holds for failure regions that no pilot has found (COR-4)</td><td>runs, ESS</td></tr>
 <tr><td>sim credibility</td><td>real-vs-sim agreement for the same \\(\\theta\\) within a stated bound</td><td>proving ground, replays</td></tr>
 <tr><td>\\(R_{{\\text{{unknown}}}}^U\\)</td><td>field driving with no unexplained HB (lesson 1 \\(\\tau\\), restricted to what the taxonomy misses)</td><td>hours / km</td></tr>
 </tbody></table></div>
@@ -1006,7 +1006,7 @@ def main():
 <tr><td>\\(P(\\bar C\\mid E)\\)</td><td>L4: only other road users' evasion, via reactive agent models, or 1</td><td>an assumption to justify</td></tr>
 <tr><td>\\(P(S\\mid HB,\\theta)\\)</td><td>simulated \\(\\Delta v\\), impact angle → injury risk curve</td><td>carry the curve's confidence band</td></tr>
 </tbody></table></div>
-<p class="meta">References: ISO 21448:2022 (Cl. 6, 9–11, Annex C); ISO 34502:2022; Putze et al. 2023 (arXiv:2304.10170); Betschinske et al. 2025 (arXiv:2506.10363); de Gelder 2022 (TU Delft); Zhao et al. 2017 (arXiv:1605.04965).</p>
+<p class="meta">References: ISO 21448:2022; ISO 34502:2022; Putze et al. 2023 (arXiv:2304.10170); Betschinske et al. 2025 (arXiv:2506.10363); de Gelder 2022 (TU Delft); Zhao et al. 2017 (arXiv:1605.04965).</p>
 """
     # ------------------------------------------------------------------ 02
     b2 = f"""
@@ -1036,7 +1036,7 @@ def main():
 </ul>
 {figure(f8, "Synthetic min-TTC per encounter. Only the lowest 5% are used to fit the tail, which is then extrapolated to TTC values never observed. This is how near misses can say something about crash frequency. The answer is only as good as the threshold choice and the extreme-value assumptions (Åsljung et al.; reviewed in Betschinske et al. 2025).", 7)}
 <ul>
-<li><strong>Discovery rate of unknown scenarios</strong> (Clause 11). Good–Turing estimate of the probability that the next scenario is of an unseen type: \\(\\hat P_{{\\text{{new}}}} \\approx n_1/N\\) (types seen exactly once ÷ all occurrences). This is a point estimate; for independent draws an upper confidence bound adds \\((1+\\sqrt2)\\sqrt{{\\ln(2/\\delta)/N}}\\) (Berend &amp; Kontorovich for the missing mass, McDiarmid for \\(n_1/N\\)). <strong>Corrected 2026-12-22:</strong> the earlier term \\(\\sqrt{{\\ln(1/\\delta)/N}}\\) left out the variation of \\(n_1/N\\); it was 2.7 times too small for \\(N=2\\cdot10^5\\), \\(\\delta=0.05\\) (COR-1).</li>
+<li><strong>Discovery rate of unknown scenarios</strong> (stage 7). Good–Turing estimate of the probability that the next scenario is of an unseen type: \\(\\hat P_{{\\text{{new}}}} \\approx n_1/N\\) (types seen exactly once ÷ all occurrences). This is a point estimate; for independent draws an upper confidence bound adds \\((1+\\sqrt2)\\sqrt{{\\ln(2/\\delta)/N}}\\) (Berend &amp; Kontorovich for the missing mass, McDiarmid for \\(n_1/N\\)). <strong>Corrected 2026-12-22:</strong> the earlier term \\(\\sqrt{{\\ln(1/\\delta)/N}}\\) left out the variation of \\(n_1/N\\); it was 2.7 times too small for \\(N=2\\cdot10^5\\), \\(\\delta=0.05\\) (COR-1).</li>
 <li><strong>Representativeness</strong>: \\(\\chi^2\\) or Wasserstein divergence between tested and target ODD distributions per stratum.</li>
 <li><strong>Change detection</strong>: CUSUM or sequential tests on rates; exact conditional Poisson test for software-version rate ratios. For continuous monitoring with valid error control at any stopping time, use confidence sequences / e-processes (safe anytime-valid inference, Ramdas et al. 2023, arXiv:2210.01948).</li>
 <li><strong>Benchmarks</strong>: compare lagging SPIs with human benchmarks aligned to the same vehicle types, road types and locations, by crash type (Kusano et al. 2025, arXiv:2505.01515), not with one national statistic.</li>
@@ -1044,7 +1044,7 @@ def main():
 
 <h2>3 · Safety performance indicators</h2>
 <div class="callout"><b>UL 4600:</b> an SPI is <i>“a metric supported by evidence that uses a threshold comparison to condition a claim in a safety case”</i>, and <i>“relying solely on lagging indicators is not acceptable”</i> (quoted in Ratiu et al. 2024). <b>Koopman:</b> a KPI asks <i>how well do we drive</i>; an SPI asks <i>how often are we potentially unsafe</i>.</div>
-<p>ISO 21448:2022 13.3 (p. 56) already asks for this at higher automation: the vehicle should notice a functional insufficiency before it causes an accident. Signs are too little distance, a reaction that was nearly triggered, a surprising take-over, or the need for a minimal risk condition. These are leading SPIs; DSSAD/EDR data (p. 57) feed the lagging ones.</p>
+<p>ISO 21448 already asks for this at higher automation: the vehicle should notice a functional insufficiency before it causes an accident. Signs are too little distance, a reaction that was nearly triggered, a surprising take-over, or the need for a minimal risk condition. These are leading SPIs; DSSAD/EDR data (p. 57) feed the lagging ones.</p>
 <p>Each SPI needs four things: (1) the safety-case claim it conditions; (2) the metric and its data source; (3) a threshold derived from the risk budget; (4) the response when it is breached. Responses: update the safety case, restrict operations (speed, geofence), update the system, or ground the fleet.</p>
 <div class="tbl-wrap"><table class="doc"><thead><tr><th>Type</th><th>SPI</th><th>Claim it conditions</th><th>Threshold</th></tr></thead><tbody>
 <tr><td>Lagging</td><td>rear-end collisions with ego struck, per h, by severity</td><td>overall validation target</td><td>\\(A_H\\)</td></tr>
@@ -1061,7 +1061,7 @@ def main():
 <h3>Why lagging SPIs alone cannot steer</h3>
 <p>The time an SPI needs to detect that its rate has doubled depends only on the expected count. For a one-sided exact Poisson test (\\(\\alpha=0.05\\), power 0.8) that takes \\(\\mu^*\\approx{mu:.1f}\\) expected events, so \\(T = \\mu^*/\\lambda\\):</p>
 {figure(f7, "Fleet time to detect a doubling of the SPI rate for a fleet of 50 vehicles × 3,000 h/yr. Lagging SPIs near the acceptance criterion would take decades to centuries. Leading SPIs detect drift in days to weeks, and each is tied to one term of the risk equation, so a breach says which term moved.", 8)}
-<p class="meta">References: ANSI/UL 4600 Ch. 16; Ratiu, Rohlinger, Stolte, Wagner 2024 (arXiv:2410.00578); Koopman, <i>SPI vs KPI</i> (CMU lecture notes); Betschinske et al. 2025; Schaller et al. 2026 (<i>Discover AI</i> 6:1172); ISO 21448:2022 Cl. 13.</p>
+<p class="meta">References: ANSI/UL 4600 Ch. 16; Ratiu, Rohlinger, Stolte, Wagner 2024 (arXiv:2410.00578); Koopman, <i>SPI vs KPI</i> (CMU lecture notes); Betschinske et al. 2025; Schaller et al. 2026 (<i>Discover AI</i> 6:1172); ISO 21448.</p>
 """
     # ------------------------------------------------------------------ 03
     Rm = ub_sim.R; nm = ["v_e", "h", "T_r", "a_f"]

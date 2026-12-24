@@ -1,5 +1,5 @@
 # RX-1 is fictional. Rates are 100 times larger than realistic (SPEC 4). Defined before release; the operation step executes it.
-meta: {title: Field monitoring process, clause: "13.5", owner: head of fleet safety, version: 2, date: "2026-12-22"}
+meta: {title: Field monitoring process, stage: "9", owner: head of fleet safety, version: 2, date: "2026-12-22"}
 
 observed:
   events: "Accidents, contacts, HB events, near misses, MRMs, refused releases, surprises, complaints of passengers and citizens"
@@ -16,7 +16,7 @@ indicators:
     metric: Reviewed surprises with a condition that is not on the list, per hour
     threshold: "Every single one is examined within 7 days; this is the protection. The statistical alarm (e-process against the rate that uses up the reserve, 0.1 A_s x power / h_s, error rate 5 %) is slow: at twice that rate a fleet needs more than a year. It serves only to correct the claim"
     claims: [C-1.6]
-    action: "Restriction level 1 for the place or weather of the finding at once; Clause 7 and the template of cl08_measures"
+    action: "Restriction level 1 for the place or weather of the finding at once; stage 3 and the template of s4_measures"
     owner: validation lead
     label: {days: ASSUMPTION, error_rate: synthetic, formula: derived, duration: "derived (assessment of 2026-12-22, 400,000 h per year)"}
   SPI-02:
@@ -34,7 +34,7 @@ indicators:
     metric: "HB-1 per encounter in LS-01 to LS-04, for every crossing and for the named groups; passes with a gap between 2 s and 3 s"
     threshold: Release bound of P(HB-1) for the scenario
     claims: [C-1.5.3, C-1.3]
-    action: Restriction level 1 for the crossings concerned; Clause 7
+    action: Restriction level 1 for the crossings concerned; stage 3
     owner: SOTIF engineer
     label: "derived (HB-1, REQ-001)"
   SPI-04:
@@ -77,7 +77,7 @@ indicators:
     metric: "Encounters that the rule cannot place, or places in 'absent', from the classification on board (REQ-029)"
     threshold: The first one
     claims: [C-1.2]
-    action: "New hazardous event or new line in the rule; Clause 6"
+    action: "New hazardous event or new line in the rule; stage 2"
     owner: SOTIF engineer
   SPI-09:
     name: ODD exit without MRM
@@ -163,7 +163,7 @@ roles:
   safety duty officer: "On duty whenever RX-1 drives. Can restrict and ground alone"
   head of technical supervision: "Reports MRCs, refused releases and link losses every day"
   surprise reviewers: "At least two, not from development"
-  SOTIF engineer: "Checks each finding against Clauses 6 and 7 and proposes the way back"
+  SOTIF engineer: "Checks each finding against stages 2 and 3 and proposes the way back"
   head of fleet safety: "Weekly meeting, monthly report, keeps the deadlines"
   safety manager: "Decides if the argument still holds; lifts restrictions"
   homologation engineer: Reports to authorities
@@ -179,18 +179,18 @@ reporting:
 # One rule: every release has its own plan, its own drive and its own surprise test. Nothing measured with the old release enters the new verdict (SPEC 4).
 # The table says which tests have to be repeated before the drive and what may be used for planning.
 change_impact:
-  - {change: "Perception, prediction or fusion software", again: "All tests of Clause 10", for_planning: "Exposure, proving-ground friction, recordings for replay"}
+  - {change: "Perception, prediction or fusion software", again: "All tests of stage 6", for_planning: "Exposure, proving-ground friction, recordings for replay"}
   - {change: "Cap value or speed policy, no other software", again: "TEST-202, TEST-203, TEST-209, TEST-211, TEST-901, random simulation; then drive with surprise test", for_planning: "Detection distance, exposure"}
   - {change: Brakes or tyres, again: "TEST-301, TEST-302, TEST-503, TEST-805, random simulation; then drive", for_planning: "Detection distance, exposure"}
   - {change: "Condition added to the list after a find", again: "Corner test of the new region, TEST-901, new plan with the longer list; then drive. Hours before the new freeze do not count for the rate of unlisted conditions", for_planning: "Frequency and size of the find"}
   - {change: "Map update inside the operating area", again: "Stop places, sight distances, TEST-506, TEST-701 for changed roads. No new release if the rates stay inside the release bounds", for_planning: Everything}
-  - {change: "New district, hour or weather (ODD extension)", again: "All from Clause 5 on for the new part; then drive there", for_planning: Results of the old part}
+  - {change: "New district, hour or weather (ODD extension)", again: "All from stage 1 on for the new part; then drive there", for_planning: Results of the old part}
   - {change: "Technical supervision, workplace or number of vehicles", again: "TEST-504, TEST-602, latency budget, rates of HB-3 and HB-7", for_planning: "Everything else"}
   - {change: "Larger fleet, same release", again: Expected harm before an alarm for the new size, for_planning: "Everything; the criteria are per vehicle and hour"}
 
 context_evolution:
   - {what: New road users, examples: "Electric scooters on cycle paths, delivery robots on footways", seen_by: [SPI-02, SPI-08], consequence: "New factor or new event; speed range of LS-03"}
   - {what: Map and road changes, examples: "New crossings, moved bus stops, new parking rules in front of crossings", seen_by: [SPI-06, SPI-08], consequence: "Exposure of LS-02; stop places"}
-  - {what: Traffic rules, examples: "Lower town speed limit, new priority for cyclists", seen_by: [], consequence: "Driving policy, Clause 5; checked by the homologation engineer every quarter"}
+  - {what: Traffic rules, examples: "Lower town speed limit, new priority for cyclists", seen_by: [], consequence: "Driving policy, stage 1; checked by the homologation engineer every quarter"}
   - {what: Habits, examples: "People who step out because RX-1 always stops; drivers who push from behind", seen_by: [SPI-03, SPI-04], consequence: "Exposure of TC-04 and TC-12"}
   - {what: Season, examples: "Leaves on markings, first frost, darkness on the way to school", seen_by: [SPI-06, SPI-11], consequence: "Representativeness of a drive that did not last a year"}

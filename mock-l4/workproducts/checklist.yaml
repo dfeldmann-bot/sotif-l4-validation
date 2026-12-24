@@ -1,0 +1,64 @@
+# What the work has to show in each stage, in our own words. The first four rows are expectations about management and do not count for M2.
+meta: {title: Checklist and register of work products, stage: "1, 2, 3, 4, 5, 6, 7, 8, 9", owner: SOTIF engineer, version: 2, date: "2026-12-22"}
+
+objectives:
+  OB-01: {stage: management, kind: expectation, text: "Compliance means that every objective is reached and that a work product shows it", wp: [WP-15]}
+  OB-02: {stage: management, kind: expectation, text: "SOTIF work runs inside quality management and next to functional safety; both look at every measure", wp: [WP-14]}
+  OB-03: {stage: management, kind: expectation, text: "Partners agree who does which SOTIF work and what information is shared", wp: [WP-14], note: One fictional organisation; only the technical interfaces are described}
+  OB-04: {stage: management, kind: expectation, text: "An element developed without its vehicle brings its assumptions, and they are checked in the vehicle", wp: [WP-14], note: No such element in RX-1; the map and the link are treated as elements of the vehicle}
+  OB-05: {stage: 1, kind: objective, text: "The specification holds enough information for all SOTIF work", wp: [WP-01]}
+  OB-06: {stage: 1, kind: objective, text: "It is updated after every loop", wp: [WP-01, WP-07]}
+  OB-07: {stage: 2, kind: objective, text: "Hazards at vehicle level are found in a systematic way", wp: [WP-02]}
+  OB-08: {stage: 2, kind: objective, text: "Risk is evaluated together with the scenarios in which harm can follow; measurable parameters say when a behaviour is hazardous", wp: [WP-02, WP-03]}
+  OB-09: {stage: 2, kind: objective, text: "Acceptance criteria for the remaining risk are set", wp: [WP-04]}
+  OB-10: {stage: 3, kind: objective, text: "Insufficiencies of specification and performance and their triggering conditions are found, direct misuse included, and those that lead to hazardous behaviour are picked out", wp: [WP-05]}
+  OB-11: {stage: 3, kind: objective, text: "How RX-1 reacts to them is judged as acceptable or not", wp: [WP-06], ev: [EV-known]}
+  OB-12: {stage: 4, kind: objective, text: "Measures against SOTIF risk are specified and built in", wp: [WP-07]}
+  OB-13: {stage: 4, kind: objective, text: "What they change is written back into the specification", wp: [WP-07, WP-01]}
+  OB-14: {stage: 5, kind: objective, text: "The strategy with its targets says how possibly hazardous scenarios are evaluated", wp: [WP-08]}
+  OB-15: {stage: 5, kind: objective, text: "The strategy covers the relevant space of scenarios sufficiently", wp: [WP-08]}
+  OB-16: {stage: 5, kind: objective, text: "The strategy names the evidence that is needed", wp: [WP-08], ev: [EV-plan]}
+  OB-17: {stage: 5, kind: objective, text: "The strategy says how the evidence is produced", wp: [WP-08], ev: [EV-plan]}
+  OB-18: {stage: 5, kind: objective, text: "Reasons are given for the methods, for the split between them and for the targets", wp: [WP-08], ev: [EV-credibility]}
+  OB-19: {stage: 6, kind: objective, text: "For each scenario that might be hazardous it is decided whether it is", wp: [WP-09], ev: [EV-known]}
+  OB-20: {stage: 6, kind: objective, text: "System and elements do what is specified in known hazardous scenarios and under foreseeable misuse", wp: [WP-09], ev: [EV-known]}
+  OB-21: {stage: 6, kind: objective, text: "Hazardous behaviour that follows from the specification itself is judged", wp: [WP-06], ev: [EV-known, EV-random]}
+  OB-22: {stage: 6, kind: objective, text: "Known scenarios are covered as the strategy demands", wp: [WP-09], ev: [EV-known]}
+  OB-23: {stage: 6, kind: objective, text: "Results show for each validation target that it is reached; fallback and minimal-risk condition are included", wp: [WP-09], ev: [EV-random, EV-verdict]}
+  OB-24: {stage: 7, kind: objective, text: "The remaining risk from unknown scenarios meets the criteria with enough confidence", wp: [WP-10, WP-11], ev: [EV-surprise, EV-verdict]}
+  OB-25: {stage: 8, kind: objective, text: "Somebody checks every work product: is it complete, is it right, does it fit the others?", wp: [WP-12], open: [OPEN-01, OPEN-02], note: "Two looks by an independent AI agent; check of the last eight points and human reviewer missing"}
+  OB-26: {stage: 8, kind: objective, text: "An argument shows that SOTIF is achieved, built on the objectives and the work products", wp: [WP-12]}
+  OB-27: {stage: 8, kind: objective, text: "The argument is evaluated and a release is recommended or not", wp: [WP-12], ev: [EV-verdict]}
+  OB-28: {stage: 9, kind: objective, text: "A process for watching the field is defined before release", wp: [WP-13], ev: [EV-operation]}
+  OB-29: {stage: 9, kind: objective, text: "The process is carried out during operation and keeps the SOTIF achieved", wp: [WP-13], ev: [EV-operation], note: "In the mock the operation is simulated by the operation step"}
+
+# Points that are easy to miss.
+easy_to_miss:
+  - {point: "Direct and indirect misuse, by passengers, others and operators", covered_by: "MU-01 to MU-08, TC-04 TC-14 TC-21, TEST-601 to TEST-604"}
+  - {point: "Leaving the ODD, no start outside it, suitability of the minimal-risk condition", covered_by: "ODD-01 to ODD-09, TEST-501 to TEST-508, TEST-701, TEST-702"}
+  - {point: "No unreasonable risk for a particular group of road users or a particular vehicle", covered_by: "Condition (2) for scenarios, the rule for named groups in s3_triggers, SPI-03 for single crossings"}
+  - {point: "S = 0 or C = 0 ends the analysis and needs its own evidence", covered_by: "Ratings of all events; none was screened out, so no such evidence is needed"}
+  - {point: "Exposure and triggering condition can depend on each other", covered_by: "Factors inside the scenarios, causal graph in s3_triggers"}
+  - {point: "Measures can have unwanted effects and go back through stages 2 and 3", covered_by: "side_effects in s4_measures, TC-07 TC-13, own drive for every release"}
+  - {point: "Reason for the share of simulation, track and road", covered_by: "split in s5_strategy"}
+  - {point: "Third outcome: conditional acceptance, with conditions that are verified before release", covered_by: "outcomes in s8_argument, for risk outcome and release recommendation"}
+  - {point: "Changes in the world after release", covered_by: "context_evolution in s9_operation"}
+  - {point: "Immediate mitigation without waiting for a software fix", covered_by: "mitigation in s9_operation"}
+
+# Register of the work products that the standard asks for, and two of our own (WP-14, WP-15).
+work_products:
+  WP-01: {name: Specification and design, stage: "1", files: [s1_specification, s4_requirements], ev: []}
+  WP-02: {name: Hazards at vehicle level, stage: "2", files: [s2_hazards], ev: []}
+  WP-03: {name: Risk evaluation of hazardous behaviours, stage: "2", files: [s2_hazards, s2_scenarios], ev: []}
+  WP-04: {name: Acceptance criteria, stage: "2", files: [s2_hazards], ev: []}
+  WP-05: {name: Insufficiencies and triggering conditions, stage: "3", files: [s3_triggers], ev: []}
+  WP-06: {name: Evaluation of the response, stage: "3", files: [s3_triggers], ev: [EV-known]}
+  WP-07: {name: Specification of SOTIF measures, stage: "4", files: [s4_measures, s4_requirements], ev: []}
+  WP-08: {name: Verification and validation strategy, stage: "5", files: [s5_strategy, s6_tests], ev: [EV-plan]}
+  WP-09: {name: Results for known scenarios, stage: "6", files: [s6_tests], ev: [EV-credibility, EV-known, EV-random]}
+  WP-10: {name: Validation results for unknown scenarios, stage: "7", files: [s5_strategy], ev: [EV-exposure, EV-surprise]}
+  WP-11: {name: Evaluation of the residual risk, stage: "7", files: [s5_strategy], ev: [EV-surprise, EV-verdict]}
+  WP-12: {name: SOTIF release argument, stage: "8", files: [s8_argument], ev: [EV-verdict]}
+  WP-13: {name: Field monitoring process, stage: "9", files: [s9_operation], ev: [EV-operation]}
+  WP-14: {name: Interfaces, stage: "1, 2, 3, 4, 5, 6, 7, 8, 9", files: [interfaces], ev: []}
+  WP-15: {name: Checklist, stage: "1, 2, 3, 4, 5, 6, 7, 8, 9", files: [checklist], ev: []}

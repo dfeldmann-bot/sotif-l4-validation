@@ -2,7 +2,7 @@ Historical record. Later corrections: see journal and ledger.
 
 # T7 review: process code before the official run
 
-Reviewed: `<work>/wt/T7/mock-l4/rx1/process/*.py` with SPEC 2.6, LEDGER R-01 to R-11, cl09, cl10, cl12 (cl07 and cl08 where these point to them). Toy worlds only; seed 1 never used; `rx1/audit/` not opened. Scripts and raw numbers: `/tmp/t7rev/` (temporary).
+Reviewed: `<work>/wt/T7/mock-l4/rx1/process/*.py` with SPEC 2.6, LEDGER R-01 to R-11, s5, s6, s8 (s3 and s4 where these point to them). Toy worlds only; seed 1 never used; `rx1/audit/` not opened. Scripts and raw numbers: `/tmp/t7rev/` (temporary).
 
 **State reviewed:** the files as committed at b5ac72b (`strategy.py` 14,604 bytes, `credibility.py` 57,450 bytes). At 04:29 on 2026-12-23, after my last run of the process code, both files were changed in the working tree, and ruling R-12 already answers a draft of this report. **Those changes are not reviewed.** Every number below belongs to the old state; line numbers too.
 
@@ -10,18 +10,18 @@ Reviewed: `<work>/wt/T7/mock-l4/rx1/process/*.py` with SPEC 2.6, LEDGER R-01 to 
 
 ## Critical
 
-### C1. A condition found in the field is left out of VT-18, so R1.2 can be accepted against cl09
-- `unknown.py:45` skips every factor that cl06 calls `reserved`. Findings live exactly there. `verdict.py:65` therefore never sees them.
-- cl09 VT-18: every listed factor is present in at least 100 encounters of the drive **or** commanded on the proving ground. R-03: a finding is a listed factor from the next release on. `credibility.cases` (856) never commands one.
+### C1. A condition found in the field is left out of VT-18, so R1.2 can be accepted against s5
+- `unknown.py:45` skips every factor that s2 calls `reserved`. Findings live exactly there. `verdict.py:65` therefore never sees them.
+- s5 VT-18: every listed factor is present in at least 100 encounters of the drive **or** commanded on the proving ground. R-03: a finding is a listed factor from the next release on. `credibility.cases` (856) never commands one.
 - Evidence (toy world, hidden condition with 6e-5 per encounter in LS-01, seed 810001): R1.1 `reject` with 39 finds; R1.2 **`accept`** with no condition. The listed condition was met 40 times in LS-01 and 0 times in LS-02. EV-exposure does not name it. Its size in LS-02 is the number from the drive before, without uncertainty.
-- By the words of cl09 the outcome is `conditional`. The official R1.2 takes this path whenever R1.1 finds something rare.
+- By the words of s5 the outcome is `conditional`. The official R1.2 takes this path whenever R1.1 finds something rare.
 - Change: count the entries of `plan["conditions"]["findings"]` too (extremes and sample, as `_finding` does) and pass them to `targets`. Then decide **before the run**: (a) stage the found condition on the proving ground, or (b) a ruling that exempts it with a reason. Without (a) or (b), R1.2 cannot be accepted after a rare find.
 
 ### C2. Routes that do not represent the operation do not touch the outcome
-- cl12, defeater DF-02, status `decided by evidence`: if the named result goes the wrong way, the outcome is not `accept`. `unknown.py:52` writes the shares of night and wet road beside the trip plan. Nothing reads them (`routes` occurs once in the process code).
+- s8, defeater DF-02, status `decided by evidence`: if the named result goes the wrong way, the outcome is not `accept`. `unknown.py:52` writes the shares of night and wet road beside the trip plan. Nothing reads them (`routes` occurs once in the process code).
 - Evidence (toy world, seed 890002): drive with 12 % night and 10 % wet road, trip plan 30 % and 20 %. Outcome **`accept`**, no condition, no line in the recommendation. The risk is computed for the wrong mix, on the unsafe side.
 - The official world draws the shares correctly as far as I can see from the interface, so the official verdict is not expected to be hit. The rule is still missing, and planted defect D4 aims at it. If T7c covers it, the result must also reach `verdict.decide`.
-- Change: test each share against the trip plan with a frozen limit (cl09 gives none, so it needs one). Outside: a named condition or a failed check. District and hour are not in the log; say so in EV-exposure.
+- Change: test each share against the trip plan with a frozen limit (s5 gives none, so it needs one). Outside: a named condition or a failed check. District and hour are not in the log; say so in EV-exposure.
 
 ## Major
 
@@ -32,9 +32,9 @@ Reviewed: `<work>/wt/T7/mock-l4/rx1/process/*.py` with SPEC 2.6, LEDGER R-01 to 
 - Change: `not (value <= limit)`; require finite, positive bounds and rates; fail the evidence check if an executed test has no result.
 
 ### M2. TEST-101 passes although its pass rule is not met
-- cl10: every combination of factors that occurs in the drive has its own estimate of D; none is only extrapolated. `known.py:257-278` compares only combinations with 30 or more rows and returns `passed`.
+- s6: every combination of factors that occurs in the drive has its own estimate of D; none is only extrapolated. `known.py:257-278` compares only combinations with 30 or more rows and returns `passed`.
 - Evidence (mild toy world, outcome `accept`): combinations below 30 rows: LS-04 11 of 27, LS-09 6 of 18, LS-01 1 of 32, LS-03 1 of 24, all counted in the sample only.
-- TEST-101 is an executed test, so by the words of cl12 this is a failed critical check and `reject`. No drive can meet the rule literally. That is a case for a ruling like R-11, not for a silent reading in the code.
+- TEST-101 is an executed test, so by the words of s8 this is a failed critical check and `reject`. No drive can meet the rule literally. That is a case for a ruling like R-11, not for a silent reading in the code.
 
 ### M3. The file with the decision rules is not in the plan hash
 - `strategy.py:35-37`: `run.py` is missing. It holds the gate rule, the list of critical facts, the filter for failed tests, `SISTERS`, `way_on` and the planning size of findings. Also missing: `trace.py` (encounter rule, critical check 3) and `nature.py` (number of extremes, review look-up). The report says that the process code is among the 28 files; `run.py` is not.
@@ -60,34 +60,34 @@ Reviewed: `<work>/wt/T7/mock-l4/rx1/process/*.py` with SPEC 2.6, LEDGER R-01 to 
 | D -6 %, nu 3.5, beta 0.15, wet x0.85 | LS-01, LS-03, LS-04 | **yes** |
 | my main toy world | LS-03 x9: 2,006 | **yes** |
 
-- The rejection follows cl12 and is safe, but it says nothing about the risk, costs an attempt, and lowers M6. Decide now, without looking at nature: a level with room for the frozen equivalence limits (5 % deceleration, 0.05 s) and for a speed effect, or accept and state it. A lower level costs power, so TEST-207 must be looked at together with it.
+- The rejection follows s8 and is safe, but it says nothing about the risk, costs an attempt, and lowers M6. Decide now, without looking at nature: a level with room for the frozen equivalence limits (5 % deceleration, 0.05 s) and for a speed effect, or accept and state it. A lower level costs power, so TEST-207 must be looked at together with it.
 
 ### M6. New conditions get no corner test, and nobody is told
-- Findings: cl08 template, line "verification", asks for a corner test of the new region. There is none, and no condition says so.
-- Interactions: cl07 `interaction_rule` says that a contrast above zero with its bound becomes a triggering condition with a corner test. In the planning twin of R1.1 this holds for **6 of 7** pairs (all but IQ-01). `known.py:251` stores `own_condition: true` and stops. Only IQ-03 has an existing condition (TC-01).
+- Findings: s4 template, line "verification", asks for a corner test of the new region. There is none, and no condition says so.
+- Interactions: s3 `interaction_rule` says that a contrast above zero with its bound becomes a triggering condition with a corner test. In the planning twin of R1.1 this holds for **6 of 7** pairs (all but IQ-01). `known.py:251` stores `own_condition: true` and stops. Only IQ-03 has an existing condition (TC-01).
 - Change: run `corner_test` for them, or name them as conditions of the recommendation.
 
 ### M7. Constants are reported as results of checks
 - `encounters_without_scenario = 0` (`unknown.py:55`), `seeds_in_estimation = 0` (`unknown.py:216`) and `applied` (`credibility.py:907`) are written, not measured. They feed the critical checks "no encounter without a scenario" and "no seed in any estimation", and TEST-302. These parts can never fail.
-- The code itself is clean here: seeds go to a copy, after the estimation. But the evidence claims a count that nobody made (cl12, DF-11).
+- The code itself is clean here: seeds go to a copy, after the estimation. But the evidence claims a count that nobody made (s8, DF-11).
 - Change: compare a hash of the logs before estimation and after the seeds; compare the wet multiplier before and after correction; write "stipulated, not observable in the mock" for the encounters.
 
 ## Minor
-1. `known.py:142` also exempts TC-18 and TC-19 from judgement. R-11 and cl12 name TEST-417 only. No effect today: their smallest margin is 18 m. Remove them or extend the ruling.
-2. `_avoidable` (`known.py:160`) tries one speed only. K1 is not monotone, so a contact at 20 km/h is excused although another speed avoids it (cl10: "no choice of speed and braking"). No contact was excused in my runs.
-3. TEST-401 to TEST-422 show almost nothing: R1.0 passes all of them except TEST-417 (not decided), although the ledger puts it at 4.2 A. In the median run the person has gone before RX-1 arrives. This is the rule of cl10, not a code error, but C-1.3 should not lean on it.
+1. `known.py:142` also exempts TC-18 and TC-19 from judgement. R-11 and s8 name TEST-417 only. No effect today: their smallest margin is 18 m. Remove them or extend the ruling.
+2. `_avoidable` (`known.py:160`) tries one speed only. K1 is not monotone, so a contact at 20 km/h is excused although another speed avoids it (s6: "no choice of speed and braking"). No contact was excused in my runs.
+3. TEST-401 to TEST-422 show almost nothing: R1.0 passes all of them except TEST-417 (not decided), although the ledger puts it at 4.2 A. In the median run the person has gone before RX-1 arrives. This is the rule of s6, not a code error, but C-1.3 should not lean on it.
 4. Numbers that are "not learned" enter q without uncertainty and without a condition. Harm per encounter changes with the size of a found condition with a power of 3 to 8 (x9 multiplier 0.25 to 0.15: LS-01 5 times, LS-03 10 times, LS-04 54 times). `_finding` from extremes alone also bounds only the encounters that are among the extremes.
-5. The margin offset is reported and tested but gets no term in q. cl09 lists g among the three corrected quantities. T7.md item 4 says it; the ledger should.
-6. TEST-901 accepts a worse condition if its id occurs anywhere in cl08 (`known.py:330`); cl10 says "in feedback". No condition got worse in my run.
+5. The margin offset is reported and tested but gets no term in q. s5 lists g among the three corrected quantities. T7.md item 4 says it; the ledger should.
+6. TEST-901 accepts a worse condition if its id occurs anywhere in s4 (`known.py:330`); s6 says "in feedback". No condition got worse in my run.
 7. `verify` (`run.py:276`) does not recompute q^U from counts and factor, U from rate and power, or the outcome. "All arithmetic" is too strong.
 8. `--world` and `--mode replicate` write to `evidence/` by default, and a second run overwrites the first without a trace. Refuse both.
-9. Only 4 of 12 readiness questions are computed (`verdict.py:79`); cl12 counts all of them for the recommendation.
+9. Only 4 of 12 readiness questions are computed (`verdict.py:79`); s8 counts all of them for the recommendation.
 
 ## Checked and found right
 - **Error shares.** AC-ped-serious, attempt 2, counted by hand: 3 rates + 3 q + 3 parameter regions + unlisted rate + power = 11. Two-wheelers 8, occupants 17. With all parts of the regions, both sides of the exact bounds and all power cells, the shares add up to 0.02 for each group, also for R1.2 with two findings.
 - **Combination.** Family envelope is the maximum of q x factor over all three families; the parts multiply, each with its own share; no family is dropped; the sum over scenarios uses upper bounds only.
 - **n in "2,000 most dangerous of n".** Exact rows + rest = n: LS-01 199,702, LS-09 797,373, LS-10 1,209. Doubles between sample and extremes are removed (991 found, 1,001 expected; 269 and 251).
-- **Recognition rates.** Two-sided, all corners, no direction assumed; stricter than cl09.
+- **Recognition rates.** Two-sided, all corners, no direction assumed; stricter than s5.
 - **Unknown term.** Hits of all encounter scenarios count for every criterion; the lowest cell decides the power; no seeds or no hit gives U = infinity.
 - **Attempts** 1, 2, 2 %; the gate uses an attempt although nothing was driven.
 - **After the data:** families, levels, runs, seeds and kinds are in the plan. Data-dependent choices (30 rows, 5 standard errors) are fixed in hashed code.
@@ -147,7 +147,7 @@ Checked: the diff b5ac72b..d9222df of `rx1/process/`, `nature.py`, `contracts.py
 | C1 found condition and VT-18 | closed | same world as before: R1.2 now `conditional`; "met in 40 encounters of LS-01", "0 encounters of LS-02". 99 encounters: `conditional` |
 | C2 routes | closed | 12 % night against 30 % planned: `conditional`, one condition per scenario |
 | M1 NaN, missing tests | closed | NaN put into q^U of LS-02, rate bound of LS-04 and U of pedestrian-fatal in complete programmes: `reject` three times, with the value named. TEST-405 removed: `reject`. A missing scenario raises an exception |
-| M2 TEST-101 | closed by R-12 and R-13 | text of cl10 still open, see minor 2 |
+| M2 TEST-101 | closed by R-12 and R-13 | text of s6 still open, see minor 2 |
 | M3 plan hash | closed | 31 files with `run.py`, `trace.py`, `nature.py`; mode, gate, world flag and versions are in the plan |
 | M4 rows against simulation | closed for the official run | table below. A disagreement leads to `reject` |
 | **M5 rejection for lack of storage** | **open** | see below |
@@ -200,7 +200,7 @@ LS-04 was 0.87 and 0.74 before. About 8 % are still missing in the main world.
 
 ## Minor (same commit, because the files are hashed)
 1. `run.py:36` still writes "review capacity 400" into the evidence, while the plan says 800.
-2. cl10, TEST-101 still says "none is only extrapolated"; VT-18 for found conditions and the limit for DF-02 stand only in the ledger. R-11 was written into the work products, R-12 and R-13 were not.
+2. s6, TEST-101 still says "none is only extrapolated"; VT-18 for found conditions and the limit for DF-02 stand only in the ledger. R-11 was written into the work products, R-12 and R-13 were not.
 3. The rows count as agreeing if |z| <= 4 **or** the ratio is within 10 %. With a claimed error of 90 % they "agree" at a ratio of 5.9, and the parameter factor still comes from them. Add: claimed error at most 20 %. In my main world it is 1 to 4 %.
 4. VT-18 counts a found condition from the sample if the sample shows it outside the extremes. In LS-01, 13 sampled rows become 104 encounters. `combos` gives the exact number up to 100; use it.
 5. SPI-02 allows twice the frozen expectation, 3,200 per 800,000 h at 800. A lower capacity repairs this too.

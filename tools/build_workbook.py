@@ -68,7 +68,7 @@ for col, w in zip("ABCDE", (50, 12, 14, 10, 80)):
 
 # ---------------- Validation Target ----------------
 vt = wb.create_sheet("Validation Target")
-title(vt, "Acceptance criterion → validation target", "ISO 21448 Annex C.2 decomposition + Poisson test (Lesson 1, Eq. 1–3)")
+title(vt, "Acceptance criterion → validation target", "ISO 21448 decomposition + Poisson test (Lesson 1, Eq. 1–3)")
 header(vt, 4, ["Quantity", "Symbol", "Value", "Unit", "Formula / equation"])
 calc = [
     ("Acceptance criterion", "A_H", "=Inputs!C5", "1/h", "Input", GREEN, SCI),
@@ -194,7 +194,7 @@ items = [
     "7. k and τ are fixed before testing; extending after an observed event inflates the type-I error.",
     "",
     "Sources",
-    "ISO 21448:2022, Clauses 6 and 9, Annex C.2–C.3 (licensed standard).",
+    "ISO 21448 (licensed standard).",
     "Putze, Westhofen, Koopmann, Böde, Neurohr (2023). On Quantification for SOTIF Validation of Automated Driving Systems. arXiv:2304.10170",
     "Betschinske et al. (2025). Towards more efficient quantitative safety validation of residual risk for assisted and automated driving. arXiv:2506.10363",
     "Kalra, N. & Paddock, S. M. (2016). Driving to Safety. RAND RR-1478. https://www.rand.org/pubs/research_reports/RR1478.html",

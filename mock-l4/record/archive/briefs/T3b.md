@@ -2,7 +2,7 @@ Historical record. Later corrections: see journal and ledger.
 
 # T3b: Nature and truth (you are the only one who knows the true risk)
 
-Read `COMMON.md`, SPEC (all), PLAN, LEDGER rulings, `rx1/contracts.py`, `rx1/world.py`, `rx1/nature.py`, `rx1/audit/nature_params.py`, `rx1/params/*.yaml`, `workproducts/cl06_scenarios.yaml`, `cl07_triggers.yaml`, `cl08_measures.yaml`, `cl09_strategy.yaml`, and the reports T1.md, T2.md, T3a.md and `<work>/sotif-work/review/T1-review.md` (section "Trapezoid error": rows are the real problem, stratify).
+Read `COMMON.md`, SPEC (all), PLAN, LEDGER rulings, `rx1/contracts.py`, `rx1/world.py`, `rx1/nature.py`, `rx1/audit/nature_params.py`, `rx1/params/*.yaml`, `workproducts/s2_scenarios.yaml`, `s3_triggers.yaml`, `s4_measures.yaml`, `s5_strategy.yaml`, and the reports T1.md, T2.md, T3a.md and `<work>/sotif-work/review/T1-review.md` (section "Trapezoid error": rows are the real problem, stratify).
 Worktree `<work>/wt/T3b`, branch `task/T3b`. Report: `<work>/sotif-work/reports/T3b.md` (it contains the truth: mark it CONFIDENTIAL on the first line; the authors of process code will not get it).
 
 You own: `rx1/audit/world/`, `rx1/audit/truth.py`, `tests/test_truth.py`. During calibration you may also change NUMBERS (not structure) in `rx1/params/twin_prior.yaml` and `releases.yaml` (R-03).
@@ -22,7 +22,7 @@ Nature = twin prior + N1 (friction on wet road markings lower: LS-01, LS-02) + N
 - H1 and H2 must be recognisable in the field data: the standardised residual of x9 must be beyond -4 in most encounters with them, while their expected number in 800,000 h is >= 5 each. H1 and H2 together must push R1.1 above 1.0 x pedestrian-serious. H3 <= 1e-7 per hour, harmless for A.
 - Plausibility comes first: no value outside the ranges and reasons in the work products. If a requirement cannot be met, say so with numbers and propose the smallest change of the world. Metrics are never changed.
 - Dry run of reachability (your own throw-away script, not in the repository): for R1.2, with 800,000 h, 3e9 simulation runs, zero unlisted conditions and a lower power bound of 0.85, would conditions (1) and (2) hold with their upper bounds in >= 80 % of programmes? Use the bounds of `rx1/stats` (if already merged) with 1 % per AC split over 11 / 8 / 17 bounds. Report the margin per AC. Also report how many of the 2,000 extreme residuals per LS lie beyond -4 because of the Student-t tail alone (these are the reviews the process has to pay for).
-- Then freeze: write `rx1/audit/world/FROZEN.json` with sha256 of nature.yaml, twin_prior.yaml, releases.yaml, cl06_scenarios.yaml, kernels.c and a date. A test checks the hashes.
+- Then freeze: write `rx1/audit/world/FROZEN.json` with sha256 of nature.yaml, twin_prior.yaml, releases.yaml, s2_scenarios.yaml, kernels.c and a date. A test checks the hashes.
 - `worlds(seed, n) -> list[dict]` in `truth.py`: random worlds of the same family for M5, M6 and M8 (>= 20 used later): all nature numbers varied within stated ranges, tails from {normal, t, gpd}, hidden conditions with random LS, frequency, strength; total true risk can be scaled to a requested ratio r for a chosen AC (`scale_to(world, ac, r)`, by changing encounter rates or one documented spread, say which and why). Ranges documented.
 
 ## 4. Tests

@@ -101,7 +101,7 @@ def _row(problem, numbers, score, why, failure, use_when, *, bound=None, runs=0,
     return row | {"mark": mark(row)}
 
 
-# ---- marks -------------------------------------------------------------------------------------------------------------------------
+# ---- marks -----------------------------------------------------------------------------------------------------------------------
 
 UNSAFE, NO_USE = 0.05, 0.005
 RULES = {
@@ -342,7 +342,7 @@ def _regions(release: str, quick: bool) -> dict:
     """Shares of the true serious harm of LS-01 and LS-02: with a hidden condition, and by region of the listed triggering conditions.
 
     Harm with a hidden condition present counts as unlisted wherever it lies: no region names its cause."""
-    tcs = world.read_yaml(world.WORKPRODUCTS / "cl07_triggers.yaml")["triggering_conditions"]
+    tcs = world.read_yaml(world.WORKPRODUCTS / "s3_triggers.yaml")["triggering_conditions"]
     risk = {h: {ls: _table(release, h)[ls]["lam"] * _table(release, h)[ls]["q_serious"] for ls in ("LS-01", "LS-02")} for h in (True, False)}
     total, inside = sum(risk[True].values()), {}
     for ls in risk[True]:
@@ -362,7 +362,7 @@ def _regions(release: str, quick: bool) -> dict:
             "by_tc": {tc: share([tc]) for tc in names}, "conditions": kinds}
 
 
-# ---- hazards (6.3) ---------------------------------------------------------------------------------------------------------------
+# ---- hazards ---------------------------------------------------------------------------------------------------------------------
 
 KEY_WORDS = {"glare_on_wet_road": r"glare|low sun|dazzl", "bulky_object": r"bulky|unusual object", "worksite_crossing": r"work ?site|road ?works|construction site"}
 
@@ -374,7 +374,7 @@ def _named(text: str) -> int:
 @lru_cache
 def _hazard_reach(method: str) -> dict:
     """Which hazardous events and triggering conditions the documented analysis leads to, and how much true serious harm they carry."""
-    wp, tcs = world.read_yaml(world.WORKPRODUCTS / "cl06_hazards.yaml"), world.read_yaml(world.WORKPRODUCTS / "cl07_triggers.yaml")["triggering_conditions"]
+    wp, tcs = world.read_yaml(world.WORKPRODUCTS / "s2_hazards.yaml"), world.read_yaml(world.WORKPRODUCTS / "s3_triggers.yaml")["triggering_conditions"]
     he_of = {ls: d["he"] for ls, d in world.load_ls().items()}
     findings = wp["hazop"] if method == "hazop" else wp["stpa"]["unsafe_control_actions"]
     links = [x for f in findings.values() for x in f.get("leads_to", [])]
@@ -398,7 +398,7 @@ def _hazard_reach(method: str) -> dict:
 def _hazard_row(method: str, missed: str, use: str) -> dict:
     n = _hazard_reach(method)
     hidden = n["share_of_true_pedestrian_harm_from_hidden_conditions"]["R1.1"]
-    return _row("Analysis documented in cl06_hazards, read against the truth: which hazardous events that carry harm does it reach, and does it "
+    return _row("Analysis documented in s2_hazards, read against the truth: which hazardous events that carry harm does it reach, and does it "
         "name a hidden condition?", n,
                 _finds(("hazardous events with harm", n["active_events_reached"], n["active_events"]), ("topics of both analyses", n["topics_found"], n["topics"]),
                        ("hidden conditions named", n["hidden_conditions_named"], n["hidden_conditions"])),
@@ -434,11 +434,11 @@ def stpa(quick: bool) -> dict:
         f"correctly and carried out wrongly, "
                        f"{len(n['topics_missed'])} of {n['topics']} topics in all. Conditions of the pedestrian scenarios that only our HAZOP reaches: "
                        + ("; ".join(f"{tc} with {100 * by_tc[tc]:.0f} % of the true pedestrian harm of R1.0 in its region" for tc in lost) or "none") + ".",
-                       "Second, on the control structure with people and measures, with the step on loss scenarios; again after every Clause 8 measure, because a "
+                       "Second, on the control structure with people and measures, with the step on loss scenarios; again after every stage 4 measure, because a "
                        "measure is a new control action.")
 
 
-# ---- triggering conditions (7) ---------------------------------------------------------------------------------------------------
+# ---- triggering conditions (stage 3) ---------------------------------------------------------------------------------------------
 
 @route("triggering_conditions.inductive")
 def inductive(quick: bool) -> dict:
@@ -448,7 +448,7 @@ def inductive(quick: bool) -> dict:
     before, after = 100 * a["hidden"], 100 * b["hidden"]
     of_known = {r: v["by_kind"]["inductive"] / (1 - v["hidden"]) for r, v in numbers.items()}
     listed = {r: v["all_listed"] / (1 - v["hidden"]) for r, v in numbers.items()}
-    text = (world.WORKPRODUCTS / "cl07_triggers.yaml").read_text(encoding="utf-8")
+    text = (world.WORKPRODUCTS / "s3_triggers.yaml").read_text(encoding="utf-8")
     kinds = len({k for k, _ in _hidden("R1.1", True)})
     numbers |= {"share_of_known_harm_in_inductive_regions": of_known, "share_of_known_harm_in_all_listed_regions": listed, "hidden_conditions_named": _named(text)}
     return _row("True serious harm at crossings (LS-01, LS-02) inside the regions of the conditions that this route found.", numbers,
@@ -508,7 +508,7 @@ def falsification(quick: bool) -> dict:
                 f"{fails.mean() / q:,.0f} times the true probability of a contact. That comes from the uniform box, whose limits we set. A search that moves "
                 f"towards likely failures ends, after {g['runs']:,.0f} runs in the median, at a case "
                 f"whose most unusual value is {g['largest_value_in_sigma']:.1f} standard deviations out.",
-                "To find regions and side effects of a measure early, best with a search that prefers likely failures; every find goes to Clause 7 as a region, "
+                "To find regions and side effects of a measure early, best with a search that prefers likely failures; every find goes to stage 3 as a region, "
                 "and its frequency is estimated separately.",
                 runs=size, effort="one campaign", silent={"D5": "an optimistic detector moves the failing region; the search shows a region, "
                     "not that it is misplaced"},
@@ -558,7 +558,7 @@ def causal_2x2(quick: bool) -> dict:
                 insight="For this pair the sign of the interaction survived a wrong twin, its size did not.")
 
 
-# ---- acceptance criterion (6.5) --------------------------------------------------------------------------------------------------
+# ---- acceptance criterion --------------------------------------------------------------------------------------------------------
 
 INVENTED = "RX-1's limits are invented (SPEC 4), so the comparison says which rule is stricter, not which is right."
 
@@ -600,7 +600,7 @@ def positive_risk_balance(quick: bool) -> dict:
                 silent={"D4": "exposure from another route mix changes both sides, and not by the same factor", "D11": "swapped curves act on both sides of the "
                     "ratio and nearly cancel"},
                 insight=f"Which human? Two invented but plausible drivers differ by a factor of {risk[AC] / other[AC]:.0f} in pedestrian risk; the measures of "
-                    f"Clause 8 change it by {_risk('R1.0') / _risk('R1.1'):.0f}.")
+                    f"Stage 4 change it by {_risk('R1.0') / _risk('R1.1'):.0f}.")
 
 
 @route("acceptance_criterion.mem")
@@ -718,7 +718,7 @@ def reference_driver(quick: bool) -> dict:
                 insight="Two choices decide the result: whether the reference driver picks his own speed, and whether one searches or samples.")
 
 
-# ---- validation target (9): all on serious harm of pedestrians, hidden conditions included -----------------------------------------
+# ---- validation target (stage 5): all on serious harm of pedestrians, hidden conditions included ---------------------------------
 
 def _rates() -> dict:
     return {r: _risk(r) for r in RELEASES}
@@ -908,8 +908,8 @@ def conservative_bayes(quick: bool) -> dict:
                 insight=f"Belief buys hours: theta = 0.9 instead of 0.5 cuts them by {needs[0.5] / needs[0.9]:.1f}, whether the belief is true or not.")
 
 
-@route("validation_target.c2_chain")
-def c2_chain(quick: bool) -> dict:
+@route("validation_target.single_chain")
+def single_chain(quick: bool) -> dict:
     """R_HB = A / P(harm | HB) with one value over both crossing scenarios, against the sum over scenarios; both with values of the same release."""
     a, table, crossing = _limit(), {r: _table(r) for r in RELEASES}, ("LS-01", "LS-02")
     given = {r: {ls: t[ls]["q_serious"] / t[ls]["q_hb"] for ls in PED} for r, t in table.items()}
@@ -980,7 +980,7 @@ def tc_union(quick: bool) -> dict:
                     "known risk, and only on that.")
 
 
-# ---- small probabilities (10, 11) ------------------------------------------------------------------------------------------------
+# ---- small probabilities (stages 6, 7) -------------------------------------------------------------------------------------------
 
 PLAIN, TRAPS = ("linear_d2", "four_branch"), ("two_sided", "hidden_island", "bimodal")
 NAMES = {"linear_d2": "one plain region", "four_branch": "four regions", "two_sided": "a second side", "hidden_island": "a hidden island",
@@ -1286,7 +1286,7 @@ def defensive_is_betting(quick: bool) -> dict:
                         "for the known region.", favours="The proposal sits exactly on the edge of the failure region, as after a perfect pilot.")
 
 
-# ---- structure of the known risk (10, 11) -----------------------------------------------------------------------------------------
+# ---- structure of the known risk (stages 6, 7) -----------------------------------------------------------------------------------
 
 STRUCTURE = "Known serious risk of pedestrians (LS-01, LS-02, LS-07); conditions that nobody listed have their own step. The simulator is taken as right. "
 PERFECT_TWIN = "The simulator is taken as right for known conditions and the scenarios of this world are exactly the listed ones. Both help every route of this step."
@@ -1424,7 +1424,7 @@ def modular(quick: bool) -> dict:
                                          * sum(bounds.clopper_pearson_upper(rng.binomial(tests, v, reps), tests, conf) for v in share.values()) for ls, (share,
                                              h) in outside.items())
     cover, accept, ratio = _claim(up)
-    # perception alone: the detection distance suffices for planning values (cl05: 0.5 s, 5.0 / 3.5 m/s²) at 50 km/h, and there is a contact all the same
+    # perception alone: the detection distance suffices for planning values (s1: 0.5 s, 5.0 / 3.5 m/s²) at 50 km/h, and there is a contact all the same
     alone, perfect = {}, {}
     for r in ("R1.0", "R1.1"):
         kept = hidden_view = driven_on = total = broken = 0.0
@@ -1504,7 +1504,7 @@ def _condition_cells(release: str, quick: bool) -> dict:
     """Known serious harm per hour and encounters per hour in the region of every triggering condition of the pedestrian scenarios.
 
     A region may overlap others. Also the parts in no region, in exactly one, and in two or more."""
-    tcs = world.read_yaml(world.WORKPRODUCTS / "cl07_triggers.yaml")["triggering_conditions"]
+    tcs = world.read_yaml(world.WORKPRODUCTS / "s3_triggers.yaml")["triggering_conditions"]
     out = {"cells": {}, "alone": {}, "none": {}, "one": 0.0, "several": 0.0}
     for ls in PED:
         s = _harm_sample(release, ls, _sample_size(release, quick) if ls != "LS-07" else 500_000 if quick else 2_000_000)
@@ -1575,7 +1575,7 @@ def tc_sum(quick: bool) -> dict:
                     favours=PERFECT_TWIN)
 
 
-# ---- dependence (9, Annex C.5): speed and time gap of the follower in LS-05 ------------------------------------------------------
+# ---- dependence (stage 5): speed and time gap of the follower in LS-05 -----------------------------------------------------------
 
 def _contact(kind: str, rho: float, nu: float, n: int) -> float:
     """P(contact) in LS-05 if speed (0) and time gap (1) are joined with `rho` by an independent, Gaussian or t copula; marginals unchanged.
@@ -1680,7 +1680,7 @@ def tail_copula(quick: bool) -> dict:
                 silent={"D4": "as independent"}, insight="How variables depend in the tail can be known only as well as rare events are counted.")
 
 
-# ---- budget split (6.5, 9) -------------------------------------------------------------------------------------------------------
+# ---- budget split ----------------------------------------------------------------------------------------------------------------
 
 @lru_cache
 def _budget(rule: str, quick: bool, event_rate: float = HUMAN_EVENT_RATE) -> dict:
@@ -1764,7 +1764,7 @@ ROUTES["budget_split.equal_split"] = _budget_row(
     "The list of scenarios, not the exposure of people, decides who is protected.", LISTS)
 
 
-# ---- unknown conditions (11) -----------------------------------------------------------------------------------------------------
+# ---- unknown conditions (stage 7) ------------------------------------------------------------------------------------------------
 
 @lru_cache
 def _drive(quick: bool) -> dict:
@@ -1788,7 +1788,7 @@ def _hidden_risk(ac: str) -> float:
 def surprise_rate(quick: bool) -> dict:
     """The process route: deviations from the twin, reviewed, bounded."""
     d, reps, rng = _drive(quick), 20_000, np.random.default_rng(15)
-    s, hours, review = d["surprise"], HOURS, world.read_yaml(world.WORKPRODUCTS / "cl09_strategy.yaml")["surprise_test"]["review_power"]["value"]
+    s, hours, review = d["surprise"], HOURS, world.read_yaml(world.WORKPRODUCTS / "s5_strategy.yaml")["surprise_test"]["review_power"]["value"]
     rate = sum(v["rate"] for v in _hidden("R1.1", quick).values())
     terms = {t: s["terms"][f"pedestrian, {t}"] for t in TIERS}
     counts, cover, accept, ratio = rng.poisson(rate * review * hours, reps), {}, {}, {}
@@ -1895,7 +1895,7 @@ def good_turing(quick: bool) -> dict:
 @route("unknowns.chao1")
 def chao1(quick: bool) -> dict:
     """Number of unlisted conditions from those seen once and twice."""
-    reps, rng, review = 20_000, np.random.default_rng(17), world.read_yaml(world.WORKPRODUCTS / "cl09_strategy.yaml")["surprise_test"]["review_power"]["value"]
+    reps, rng, review = 20_000, np.random.default_rng(17), world.read_yaml(world.WORKPRODUCTS / "s5_strategy.yaml")["surprise_test"]["review_power"]["value"]
     rates: dict = {}
     for (key, _), v in _hidden("R1.1", quick).items():
         rates[key] = rates.get(key, 0.0) + v["rate"]
@@ -1924,7 +1924,7 @@ def chao1(quick: bool) -> dict:
 @route("unknowns.capture_recapture")
 def capture_recapture(quick: bool) -> dict:
     """HAZOP and STPA as two catches; and two simulated teams with and without a shared checklist."""
-    wp = world.read_yaml(world.WORKPRODUCTS / "cl06_hazards.yaml")["comparison"]
+    wp = world.read_yaml(world.WORKPRODUCTS / "s2_hazards.yaml")["comparison"]
     by = [t["found_by"] for t in wp["findings"]]
     m = by.count("both")
     n1, n2 = m + by.count("only HAZOP"), m + by.count("only STPA")
@@ -1938,7 +1938,7 @@ def capture_recapture(quick: bool) -> dict:
         out[name] = {"true_number": items, "estimate_mean": float(e.mean()), "standard_error": float(e.std() / np.sqrt(reps)),
             "share_below_the_truth": float(np.mean(e < items)), "found_by_either": float((a | b).sum(1).mean())}
     free, shared = out["independent teams"], out["teams with the same checklist"]
-    return _row(f"Hazard topics found by HAZOP and STPA in cl06_hazards; and {items} simulated items, each found with probability {chance:g} by each of two teams. "
+    return _row(f"Hazard topics found by HAZOP and STPA in s2_hazards; and {items} simulated items, each found with probability {chance:g} by each of two teams. "
         f"It is a point estimate and promises no bound.",
                 {"hazop": n1, "stpa": n2, "both": m, "found_by_either": len(by), "estimated_total": est, "topics_known_to_be_missed_by_both": missed,
                     "simulation": out},
@@ -1954,7 +1954,7 @@ def capture_recapture(quick: bool) -> dict:
                     "not how much both have missed.")
 
 
-# ---- simulator credibility (Annex C.1) -------------------------------------------------------------------------------------------
+# ---- simulator credibility (stage 5) ---------------------------------------------------------------------------------------------
 
 @route("simulator_credibility.naive")
 def naive(quick: bool) -> dict:
@@ -2127,7 +2127,7 @@ def control_variate(quick: bool) -> dict:
                     f"it will be lower, and the gain smaller.")
 
 
-# ---- coverage (10, 11) -----------------------------------------------------------------------------------------------------------
+# ---- coverage (stages 6, 7) ------------------------------------------------------------------------------------------------------
 
 ATTRIBUTES = {"light": ("day", "night"), "road": ("dry", "wet"), "person": ("adult", "child"), "clothing": ("normal", "low contrast"), "group": ("one", "several"),
               "occlusion": ("none", "parked cars", "van"), "speed": (-1.645, 0.0, 1.645), "arrival": (-1.0, 0.0, 1.0)}
@@ -2287,7 +2287,7 @@ def data_coverage(quick: bool) -> dict:
                 favours="The labels are perfect, and the recording comes from the same use as the later driving.")
 
 
-# ---- evidence after a change (8, 13) ---------------------------------------------------------------------------------------------
+# ---- evidence after a change (stages 4, 9) ---------------------------------------------------------------------------------------
 
 BELIEF = (0.9, 0.1)              # theta = P(rate <= eps), eps in units of A: as in the route conservative Bayesian
 
@@ -2302,7 +2302,7 @@ def _side_effects(old: str, new: str) -> dict:
     factor = {ls: risk[new][ls] / risk[old][ls] for ls in scenarios}
     moved = [ls for ls, v in factor.items() if abs(v - 1) > 0.02]
     traced = [ls for ls in scenarios if world.speed_policy(old, ls) != world.speed_policy(new, ls)]
-    listed = [m for m in world.read_yaml(world.WORKPRODUCTS / "cl08_measures.yaml")["measures"].values() if m["release"] == new]
+    listed = [m for m in world.read_yaml(world.WORKPRODUCTS / "s4_measures.yaml")["measures"].values() if m["release"] == new]
     own = sorted({ls for m in listed for ls in re.findall(r"LS-\d\d", json.dumps([m["acts_on"], m["side_effects"]]))})
     side = [ls for ls in moved if ls not in traced]
     return {"traced_by_changed_parameters": traced, "traced_by_the_work_products": own, "risk_changed_by_more_than_2_percent": moved, "side_effects": side,
@@ -2385,7 +2385,7 @@ def impact_analysis(quick: bool) -> dict:
     found = {"changed parameters": len([ls for ls in a["side_effects"] if ls in a["traced_by_changed_parameters"]]),
         "work products": len(a["side_effects_in_the_work_products"])}
     total = len(a["side_effects"])
-    return _row("Two ways to trace the change from R1.0 to R1.1: from the numbers of the speed policy that changed, and as the work products of Clause 8 do it, "
+    return _row("Two ways to trace the change from R1.0 to R1.1: from the numbers of the speed policy that changed, and as the work products of stage 4 do it, "
         "along the side effects of each measure. Against the scenarios whose true risk "
                 "changed.", out | {"share_of_runs_kept": kept, "side_effects_found_by": found},
                 _watch(("side effects found by the trace of the work products", found["work products"], total), ("side effects found by a trace of changed "
@@ -2405,7 +2405,7 @@ def impact_analysis(quick: bool) -> dict:
                 favours="The work products were written by the authors of this world, who knew that the caps change the rate of hard braking.")
 
 
-# ---- field monitoring (13) -------------------------------------------------------------------------------------------------------
+# ---- field monitoring (stage 9) --------------------------------------------------------------------------------------------------
 
 WEEK = FLEET_HOURS / 52
 
@@ -2521,16 +2521,16 @@ def e_process(quick: bool) -> dict:
                     f"the median.", favours="RX-1 uses it, in the form per drive.")
 
 
-# ---- release argument (12) -------------------------------------------------------------------------------------------------------
+# ---- release argument (stage 8) --------------------------------------------------------------------------------------------------
 
 @route("release_argument.claims_defeaters")
 def claims_defeaters(quick: bool) -> dict:
     """The argument of the work products, with the list of doubts and without it, and against what is really wrong in nature."""
     wp = trace.load_all()
-    doubts = wp["cl12_argument"]["defeaters"]
+    doubts = wp["s8_argument"]["defeaters"]
     first = next(iter(doubts))
     tidy = json.loads(re.sub(r"DF-\d\d", first, json.dumps(wp, default=str)), object_pairs_hook=dict)
-    tidy["cl12_argument"]["defeaters"] = {first: doubts[first]}
+    tidy["s8_argument"]["defeaters"] = {first: doubts[first]}
     bare = trace.coverage(copy.deepcopy(tidy))["M1"]
     whole = trace.coverage(copy.deepcopy(wp))["M1"]
     # what is wrong in the twin or missing in the list (nature.yaml), and the doubt that names it; judged by reading the texts
@@ -2570,20 +2570,20 @@ def claims_defeaters(quick: bool) -> dict:
 
 
 def _without_criterion(wp: dict) -> None:
-    for ac in wp["cl06_hazards"]["acceptance_criteria"].values():
+    for ac in wp["s2_hazards"]["acceptance_criteria"].values():
         ac["he"] = [h for h in ac["he"] if h != "HE-3.1"]
 
 
 def _double_row(wp: dict) -> None:
-    rows = wp["cl06_scenarios"]["encounter_rule"]["table"]
+    rows = wp["s2_scenarios"]["encounter_rule"]["table"]
     rows.append(dict(rows[0], result="LS-02"))
 
 
 def _missing_row(wp: dict) -> None:
-    del wp["cl06_scenarios"]["encounter_rule"]["table"][0]
+    del wp["s2_scenarios"]["encounter_rule"]["table"][0]
 
 
-# ---- measures (8) ----------------------------------------------------------------------------------------------------------------
+# ---- measures (stage 4) ----------------------------------------------------------------------------------------------------------
 
 def _odd_and_novelty(release: str, quick: bool) -> dict:
     """{measure: {known, hidden}}: pedestrian risk in A if one measure is added to `release`, without listing any find."""
@@ -2628,7 +2628,7 @@ def _two(v: dict) -> str:
     return f"{v['known']:.2f} A known and {v['hidden']:.2f} A hidden"
 
 
-@route("clause8_measures.fixed_cap")
+@route("measures.fixed_cap")
 def fixed_cap(quick: bool) -> dict:
     """Lower speed at hidden and wet crossings (R1.0 to R1.1)."""
     side = {ac: _risk("R1.1", False, ac) / _risk("R1.0", False, ac) for ac in T.criteria()}
@@ -2646,7 +2646,7 @@ def fixed_cap(quick: bool) -> dict:
                             f"{_pct(k['known'])} of the known risk stay.", quick, **{"R1.1_over_R1.0_by_criterion": side})
 
 
-@route("clause8_measures.novelty_cap")
+@route("measures.novelty_cap")
 def novelty_cap(quick: bool) -> dict:
     """Lower speed when the novelty monitor recognises something unlisted; no find is listed, so nothing else changes."""
     chance = {h["key"]: h["p_novelty"] for h in nature_params.load_world()["ls"]["LS-02"]["hidden"].values()}
@@ -2664,7 +2664,7 @@ def novelty_cap(quick: bool) -> dict:
                         recognition_by_the_novelty_monitor=chance)
 
 
-@route("clause8_measures.odd_restriction")
+@route("measures.odd_restriction")
 def odd_restriction(quick: bool) -> dict:
     """No driving on wet roads."""
     wet = float(T.block("R1.0", "LS-01").p_on[1])

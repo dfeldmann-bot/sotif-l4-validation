@@ -20,7 +20,7 @@ QUESTIONS = [
     ("What does EU 2022/1426 say about fatalities per hour?", "contradictions.yaml|sources.yaml|edges.tsv"),
     ("StVG technical supervision releases manoeuvres", "contradictions.yaml|edges.tsv"),
     ("triggering conditions 2x2 interaction contrast", "routes.yaml|SPEC.md"),
-    ("Annex C.2 critique one triple per harm Putze", "contradictions.yaml|12-literature|routes.yaml|sources.yaml"),
+    ("critique one triple per harm Putze", "contradictions.yaml|12-literature|routes.yaml|sources.yaml"),
     ("importance sampling effective sample size dimension", "corrections.yaml|11-feasibility"),
     ("Gaussian copula dependence between scenario parameters", "03-gaussian|routes.yaml"),
     ("kernel K1 crossing occlusion visible distance", "SPEC.md"),

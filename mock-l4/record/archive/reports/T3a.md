@@ -82,14 +82,14 @@ With nu >= 6 the sums of R1.1 stay below 0.3 A (about 0.28 pedestrian, 0.17 occu
 1. `build` takes the policy from `releases.yaml` unless it is passed in. With a passed policy it is a pure function; routes such as "fixed cap" can use that.
 2. **New optional key `p_cap` in a factor** (estimates and nature): replaces the design recognition rate, because R-09 wants a lower bound for it. Design values: map 0.99, stopped vehicle 0.97, wet road 0.97.
 3. Findings: the key links nature and list, the index comes from `findings.yaml`; if nature holds another hidden condition at that index, that one moves. A finding that a world does not contain never occurs there (needed for replicate worlds), so a **typo in a key is not reported**. Without `p_cap` in the estimates the twin takes no credit for the finding's cap.
-4. `finding_measure.cap` = 5.0 m/s for LS-01 to LS-04, LS-08, LS-09. `cl08_measures` has no design range for it.
+4. `finding_measure.cap` = 5.0 m/s for LS-01 to LS-04, LS-08, LS-09. `s4_measures` has no design range for it.
 5. Proving ground: a commanded factor counts as recognised if the release has a cap for it; otherwise the pairs would differ by an unlogged event. Twin side: `world.final_x(p, case, F, F & (p.p_cap > 0))`. Only LS-01 to LS-04, LS-07 and LS-09 can be staged; the others raise an error. `t_sys_real` is NaN for LS-07.
 6. The same seed gives the same random numbers for every release. Drives that must be independent need different seeds.
 7. LS-05 and LS-06 share the counts, but speed, deceleration and duration of the same HB-2 event are drawn separately in the two logs.
 8. `reviewed` has an entry for every row of `extremes` and is a lookup. The process must use only the rows beyond its frozen level (docstring).
 
 ## Problems found elsewhere
-- `cl06_scenarios`: t_arr has lo = 0 in LS-01 to LS-04, but `kernels.py` wants lo > 0. `world.build` uses 1 ms there. Either file may be changed; the code works with both.
+- `s2_scenarios`: t_arr has lo = 0 in LS-01 to LS-04, but `kernels.py` wants lo > 0. `world.build` uses 1 ms there. Either file may be changed; the code works with both.
 - TC-10 (oncoming vehicle from 19.4 m/s): under the prior only about one in a thousand speeding vehicles is that fast, a handful in the whole drive. Its corner tests are fine; the drive will hardly show the region.
 
 ## Tuning script (scratch, not in the repository)

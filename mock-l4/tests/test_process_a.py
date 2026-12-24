@@ -1,4 +1,4 @@
-"""Clause 9 and Annex C.1: frozen plan, estimation from the drive, line integration, parameter factor, paired runs. Toy worlds only."""
+"""Stage 5 with the model: frozen plan, estimation from the drive, line integration, parameter factor, paired runs. Toy worlds only."""
 import copy
 import dataclasses
 import math
@@ -48,7 +48,7 @@ def toy_logs(plan):
 # ---- plan ----------------------------------------------------------------------------------------------------------------------
 
 def test_budgets_and_errors_follow_the_work_products(plan):
-    rules, shares = world.read_yaml(world.WORKPRODUCTS / "cl09_strategy.yaml"), world.read_yaml(world.WORKPRODUCTS / "cl06_scenarios.yaml")["budget_shares"]
+    rules, shares = world.read_yaml(world.WORKPRODUCTS / "s5_strategy.yaml"), world.read_yaml(world.WORKPRODUCTS / "s2_scenarios.yaml")["budget_shares"]
     for ls, s in plan["scenarios"].items():
         assert s["share"] == pytest.approx(shares[ls]["share"], abs=1e-4)
         a = next(c["limit"] for c in plan["criteria"].values() if (c["group"], c["tier"]) == (s["group"], "serious"))
@@ -74,7 +74,7 @@ def test_a_changed_plan_or_input_file_is_noticed(plan, monkeypatch):
     changed["surprise"]["levels"]["LS-01"]["x9"] -= 0.5
     with pytest.raises(strategy.PlanChanged):
         strategy.require_frozen(changed, h)
-    monkeypatch.setattr(strategy, "input_hashes", lambda real=strategy.input_hashes(): {**real, "workproducts/cl09_strategy.yaml": "0"})
+    monkeypatch.setattr(strategy, "input_hashes", lambda real=strategy.input_hashes(): {**real, "workproducts/s5_strategy.yaml": "0"})
     with pytest.raises(strategy.PlanChanged):
         strategy.require_frozen(plan, h)
 

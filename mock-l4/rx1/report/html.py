@@ -205,7 +205,7 @@ def js_data(x) -> str:
     return json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
-SITE = (("index.html", "RX-1 from Clause 5 to 13"), ("sotif-map.html", "Every route to a SOTIF argument"), ("journal.html", "What the build taught"))
+SITE = (("index.html", "RX-1 from stages 1 to 9"), ("sotif-map.html", "Every route to a SOTIF argument"), ("journal.html", "What the build taught"))
 
 
 def document(page: Page, title: str, description: str, nav: list[tuple[str, str]], body: str, css: list[str], js: list[str], data: dict) -> str:

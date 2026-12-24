@@ -1,4 +1,4 @@
-"""site/index.html: the claim of the process against the truth, then the way from Clause 5 to 13, scorecard and limits."""
+"""site/index.html: the claim of the process against the truth, then the way from stages 1 to 9, scorecard and limits."""
 from __future__ import annotations
 
 import math
@@ -19,7 +19,7 @@ GROUP = {"pedestrian": "Pedestrian", "two_wheeler": "Two-wheeler", "occupant": "
 LS = {"LS-01": "pedestrian in clear view", "LS-02": "hidden pedestrian", "LS-03": "cyclist, right turn", "LS-04": "left turn", "LS-05": "car behind", "LS-06": "rider behind",
       "LS-07": "false start at a crossing", "LS-08": "leaving the path", "LS-09": "queue end", "LS-10": "standing in the lane"}
 FAMILY = {"normal": "Normal", "t": "Student-t", "gpd": "Pareto tail"}
-HB, TC, MEASURES, STRATEGY, FIELD = (D.wp(f) for f in ("cl06_hazards", "cl07_triggers", "cl08_measures", "cl09_strategy", "cl13_operation"))
+HB, TC, MEASURES, STRATEGY, FIELD = (D.wp(f) for f in ("s2_hazards", "s3_triggers", "s4_measures", "s5_strategy", "s9_operation"))
 K1 = "mock-l4/rx1/kernels_ref.py"
 
 
@@ -228,10 +228,10 @@ def safe_without_yes(p: Page) -> str:
 
 # ---- the steps ---------------------------------------------------------------------------------------------------
 
-def step(p: Page, sid: str, clause: str, title: str, text: str, equation: str, fact: str, fig: str, wrong: str, caught: str, files: list[str], audit: str = "") -> str:
+def step(p: Page, sid: str, stage: str, title: str, text: str, equation: str, fact: str, fig: str, wrong: str, caught: str, files: list[str], audit: str = "") -> str:
     """One step: what is done, one equation, the number of RX-1, one picture, what went wrong and what caught it."""
     math_ = f'<div class="formula">{mathml(equation, True)}</div>' if equation else ""
-    return (f'<section class="step" id="{sid}"><header><p class="cl">Clause {clause}</p><h2>{title}</h2></header><div class="two"><div class="say">{text}{math_}<p class="fact">{fact}</p></div>'
+    return (f'<section class="step" id="{sid}"><header><p class="cl">Stage {stage}</p><h2>{title}</h2></header><div class="two"><div class="say">{text}{math_}<p class="fact">{fact}</p></div>'
             f'<div class="pic">{fig}</div></div><div class="err"><div><h3>What went wrong</h3>{wrong}</div><div><h3>What caught it</h3>{caught}</div></div>{audit}'
             f'<div class="foot"><p>Files: {", ".join(link(f, "/".join(f.split("/")[-2:]) if "/evidence/" in f else f.split("/")[-1]) for f in files)}</p>{p.sources()}</div></section>')
 
@@ -239,8 +239,8 @@ def step(p: Page, sid: str, clause: str, title: str, text: str, equation: str, f
 RULING = link(D.LEDGER, "ledger")
 
 
-def clause5(p: Page) -> str:
-    base = (D.wp("cl05_specification"), "performance_targets")
+def stage1(p: Page) -> str:
+    base = (D.wp("s1_specification"), "performance_targets")
     tsys, dry, wet = p.use(D.num(*base, "system_time", "value")), p.use(D.num(*base, "planning_deceleration", "dry")), p.use(D.num(*base, "planning_deceleration", "wet"))
     need = lambda v, a: v / 3.6 * tsys + (v / 3.6) ** 2 / (2 * a)
     v = np.linspace(10, 50, 41)
@@ -249,19 +249,19 @@ def clause5(p: Page) -> str:
     draw = lambda size: curves([{"xy": [(x, need(x, wet)) for x in v], "cls": "a", "name": "wet road", "at": 24, "dx": -8, "dy": -10}, {"xy": [(x, need(x, dry)) for x in v], "cls": "b", "name": "dry road", "at": 27, "dx": 10, "dy": 22, "anchor": "start"}],
                                (10, 52), (0, 40), (10, 20, 30, 40, 50), (0, 10, 20, 30, 40), "speed, km/h", "needed distance, m", size, points)
     text = "<p>The specification says what RX-1 does, where it may drive, and how far it must see. The distance follows from speed, reaction time and grip.</p>"
-    return step(p, "c5", "5", "RX-1 must see far enough to stop", text, r"D = v \, t_{sys} + \frac{v^2}{2a}",
+    return step(p, "s1", "1", "RX-1 must see far enough to stop", text, r"D = v \, t_{sys} + \frac{v^2}{2a}",
                 f"RX-1 at {p.n(kmh, ',')} km/h on a wet road needs {p.n(wet50)} m, on a dry road {p.n(dry50)} m.",
                 figure("On a wet road the needed distance grows faster with speed", two_sizes(draw)),
                 "<p>The specification itself had a gap. R1.0 chose its speed by the part of the lane that it could see. It did not ask who might stand hidden beside the lane.</p>",
-                f"<p>The STPA of Clause 6 (unsafe control action UCA-02). The gap became two triggering conditions, TC-05 and TC-06, and later the gate of Clause 9 stopped R1.0 for it.</p>",
-                [D.wp("cl05_specification"), D.wp("cl08_requirements")])
+                f"<p>The STPA of stage 2 (unsafe control action UCA-02). The gap became two triggering conditions, TC-05 and TC-06, and later the gate of stage 5 stopped R1.0 for it.</p>",
+                [D.wp("s1_specification"), D.wp("s4_requirements")])
 
 
 SITUATION = {"HE-1.1": "at a zebra crossing", "HE-1.2": "cyclist, right turn", "HE-1.3": "left turn", "HE-2.1": "car behind", "HE-2.2": "rider behind", "HE-3.1": "standing at a crossing", "HE-4.1": "oncoming traffic",
              "HE-5.1": "queue end", "HE-7.1": "traffic from behind"}
 
 
-def clause6(p: Page) -> str:
+def stage2(p: Page) -> str:
     behaviours, events = D.entry(HB, "hazardous_behaviours"), D.entry(HB, "hazardous_events")
     by_event = {he: [ls for ls, d in D.scenarios().items() if d["he"] == he] for he in events}
     active, outside = D.num(HB, "hazardous_events", D.COUNT + " status=active"), D.num(HB, "hazardous_events", D.COUNT)
@@ -285,12 +285,12 @@ def clause6(p: Page) -> str:
     top = max(risk, key=lambda h: risk[h].value)
     text = ("<p>A hazardous behaviour is something the vehicle does. It says nothing about the situation. Only behaviour and situation together make a hazardous event, and only an event has severity and a limit.</p>"
             "<p>HAZOP and STPA were both done, because each one misses something.</p>")
-    return step(p, "c6", "6", f"{p.n(D.num(HB, 'hazardous_behaviours', D.COUNT), ',')} behaviours lead to {p.n(active, ',')} hazardous events", text, r"\text{event} = \text{behaviour} \times \text{situation}",
+    return step(p, "s2", "2", f"{p.n(D.num(HB, 'hazardous_behaviours', D.COUNT), ',')} behaviours lead to {p.n(active, ',')} hazardous events", text, r"\text{event} = \text{behaviour} \times \text{situation}",
                 f"Our HAZOP, by one author, missed {p.n(missed['hazop'][0], ',')} of the {p.n(missed['hazop'][1], ',')} topics that both found together, our STPA {p.n(missed['stpa'][0], ',')}. Another {p.n(outside - active, ',')} events are recorded and lie outside the claim.",
                 figure(f"Almost all true risk of R1.0 sits in one event: a pedestrian {SITUATION[top]}", grid, f"Diamonds: true risk of serious harm in units of the limit of the column. “Does not yield” means here: in the path at any time from {p.n(D.num(HB, 'hazardous_behaviours', 'HB-1', 'threshold', 't'), ',')} s before the other arrives. "
                        f"The {link('docs/14-robotaxi-crosswalk-example.html', 'robotaxi example')} of the course adds a speed. Both are examples, not the definition."),
                 f"<p>The first definition of “does not yield” contained the words “or contact”. In a left turn {p.n(stated('only because of contact'), ',')} % of the collisions were then hazardous only because they ended in contact. A behaviour must not contain its own outcome.</p>",
-                f"<p>A separate reviewer who simulated every encounter model in small time steps ({RULING}, R-06). The process had no result yet.</p>", [HB, D.wp("cl06_scenarios")])
+                f"<p>A separate reviewer who simulated every encounter model in small time steps ({RULING}, R-06). The process had no result yet.</p>", [HB, D.wp("s2_scenarios")])
 
 
 def budget_data(p: Page) -> dict:
@@ -302,34 +302,34 @@ def budget_data(p: Page) -> dict:
         if c["tier"] != "serious":
             continue
         out["groups"][c["harm_group"]] = {"A": p.use(D.limit(ac), "e2"), "ls": [
-            {"id": ls, "name": LS[ls], "e": p.use(D.num(D.wp("cl06_scenarios"), "scenarios", ls, "e_k", "value")),
+            {"id": ls, "name": LS[ls], "e": p.use(D.num(D.wp("s2_scenarios"), "scenarios", ls, "e_k", "value")),
              "bound": p.use(D.num(D.evidence(release, "verdict"), "result", "criteria", ac, "per_ls_upper", ls), "e2") if release else None} for ls in D.members(ac)]}
     return out
 
 
-def clause65(p: Page, data: dict) -> str:
+def stage2b(p: Page, data: dict) -> str:
     data["budget"] = budget_data(p)
     a = {c["harm_group"]: D.limit(ac) for ac, c in D.criteria().items() if c["tier"] == "serious"}
-    per = {g: a[g] * stated("share") / D.total(D.num(D.wp("cl06_scenarios"), "scenarios", ls, "e_k", "value") for ls, d in D.scenarios().items() if d["harm_group"] == g) for g in GROUP}
+    per = {g: a[g] * stated("share") / D.total(D.num(D.wp("s2_scenarios"), "scenarios", ls, "e_k", "value") for ls, d in D.scenarios().items() if d["harm_group"] == g) for g in GROUP}
     least, most = min(per, key=lambda g: per[g].value), max(per, key=lambda g: per[g].value)
     options = "".join(f'<button type="button" data-group="{g}" aria-pressed="{str(g == "pedestrian").lower()}">{n}</button>' for g, n in GROUP.items())
     widget = (f'<div class="switch" id="b-groups" role="group" aria-label="Road users">{options}</div><div id="b-rows"></div><p class="note" id="b-out" role="status"></p><button type="button" id="b-reset">Back to the values of RX-1</button>')
     text = ("<p>There are six criteria: serious and fatal harm, each for pedestrians, two-wheelers and occupants. Each limit is shared between the scenarios of its group, in proportion to how often people get into the situation. "
             f"So inside each group everybody gets the same protection per situation. The groups differ, because the limits are set per hour: {GROUP[most].lower()}s are allowed {p.n(per[most] / per[least], '2')} times the harm per situation of {GROUP[least].lower()}s, "
             f"{GROUP['pedestrian'].lower()}s {p.n(per['pedestrian'] / per[least], '2')} times. What a test costs never enters the rule.</p>")
-    return step(p, "c65", "6.5 and 9", "Inside each group, everybody gets the same protection", text, rf"b_k = {show(stated('share').value)} \, A \, \frac{{e_k}}{{\sum_j e_j}}",
+    return step(p, "s2b", "2, 5", "Inside each group, everybody gets the same protection", text, rf"b_k = {show(stated('share').value)} \, A \, \frac{{e_k}}{{\sum_j e_j}}",
                 f"Pedestrians, serious harm: A = {p.n(a['pedestrian'], 'e2')} per hour. A tenth is kept for unlisted conditions, a tenth for electronic faults.",
                 figure("Try it: a more frequent situation gets more, and all the others get less", widget),
                 f"<p>The encounter rates of two scenarios were changed after a first estimate of what is reachable: hidden pedestrians from {p.n(stated('LS-02 before'))} to {p.n(stated('LS-02 after'))} per hour. The rule stayed the same, its input did not.</p>",
-                f"<p>Nothing caught it. It was declared: the ruling is on record ({RULING}, R-05), it was made before any result, and from the plan on every budget is hashed.</p>", [HB, D.wp("cl06_scenarios"), STRATEGY])
+                f"<p>Nothing caught it. It was declared: the ruling is on record ({RULING}, R-05), it was made before any result, and from the plan on every budget is hashed.</p>", [HB, D.wp("s2_scenarios"), STRATEGY])
 
 
-def clause7(p: Page) -> str:
+def stage3(p: Page) -> str:
     base = (D.evidence("R1.1", "known"), "result", "interactions", "IQ-03")
     try:
         c = {k: D.num(*base, k) for k in ("p00", "p10", "p01", "p11", "ratio")}
     except D.Missing:
-        return waiting("c7", "7", "Two harmless conditions can be dangerous together")
+        return waiting("s3", "3", "Two harmless conditions can be dangerous together")
     lo, hi = 1e-7, 1e-3
     rows = [(name, mark("solid", place(c[k].value, lo, hi), p.ref(c[k], "e2"), p.label)) for k, name in (("p00", "neither"), ("p10", "night"), ("p01", "low-contrast clothing"), ("p11", "both"))]
     chart = dots(rows, lo, hi, [(1e-7, "10⁻⁷"), (1e-6, "10⁻⁶"), (1e-5, "10⁻⁵"), (1e-4, "10⁻⁴"), (1e-3, "10⁻³")], "probability that RX-1 does not yield, per encounter, log scale")
@@ -337,11 +337,11 @@ def clause7(p: Page) -> str:
     n_hidden = D.num(D.ROUTES, "routes", D.route_results()["hazards.hazop"], "numbers", "hidden_conditions")
     finds = D.entry(D.evidence("R1.1", "surprise"), "result", "findings")
     text = ("<p>A triggering condition is a region inside a scenario, for example night together with clothing that is as bright as the background. To find dangerous pairs, both factors are switched on and off in the simulation while everything else stays the same.</p>")
-    return step(p, "c7", "7", "Two harmless conditions can be dangerous together", text, r"\Delta = p_{11} - p_{10} - p_{01} + p_{00}",
+    return step(p, "s3", "3", "Two harmless conditions can be dangerous together", text, r"\Delta = p_{11} - p_{10} - p_{01} + p_{00}",
                 f"Night and low-contrast clothing together are {p.n(c['ratio'], '2')} times worse than the product of their single effects.",
                 figure("Clear view: night alone and low-contrast clothing alone do little, both together do a lot", chart),
                 f"<p>The lists were not complete. The world of RX-1 has {p.n(n_hidden, ',')} hidden conditions. Our list of sensor limits named none of them. HAZOP and STPA found the behaviour, but its cause is not their subject. In R1.1 the hidden conditions cause {p.n(hidden, '%2')} of the serious harm to pedestrians.</p>",
-                f'<p>No analysis caught it. The drive of R1.1 found {len({f["key"] for f in finds})} of them: see <a href="#c11">Clause 11</a>.</p>', [TC, D.evidence("R1.1", "known"), D.ROUTES])
+                f'<p>No analysis caught it. The drive of R1.1 found {len({f["key"] for f in finds})} of them: see <a href="#s7">Stage 7</a>.</p>', [TC, D.evidence("R1.1", "known"), D.ROUTES])
 
 
 def presets(fixed: dict, v: float, cap: float, s0: float) -> list[dict]:
@@ -360,7 +360,7 @@ def presets(fixed: dict, v: float, cap: float, s0: float) -> list[dict]:
     return [{"t_arr": round(float(t[i]), 1), "y_open": float(y[i])} for i in (int(np.argmax(np.where(first, hardness, -1))), int(np.argmax(np.where(second, band, -1))))]
 
 
-def clause8(p: Page, data: dict) -> str:
+def stage4(p: Page, data: dict) -> str:
     prior = lambda i: D.num(D.PRIOR, "ls", "LS-02", "vars", i, "p1")
     fixed = {name: p.use(prior(i)) for i, name in ((3, "v_act"), (4, "W"), (6, "t_sys"), (7, "a"), (8, "age"), (9, "D"))}
     caps = {k: D.num(D.RELEASE_FILE, "R1.1", "LS-02", "cap_f", i) for k, i in (("hidden", 3), ("wet", 1))}
@@ -380,7 +380,7 @@ def clause8(p: Page, data: dict) -> str:
               f'<p id="x-out" class="out" role="status"></p><div class="sliders">{sliders}</div><div id="x-speed"></div>')
     known = {r: D.true_risk(r, "AC-ped-serious", False) / D.limit("AC-ped-serious") for r in ("R1.0", "R1.1")}
     text = (f"<p>R1.1 drives at {p.n(caps['hidden'] * 3.6, '2')} km/h where people may be hidden and at {p.n(caps['wet'] * 3.6, '2')} km/h before wet crossings. But a slower vehicle also arrives at another moment. It can meet a person whom it would have passed.</p>")
-    return step(p, "c8", "8", "A lower speed avoids contacts and creates others", text, r"\text{contact if} \quad t_{enter} \le t_{RX} \le t_{leave}",
+    return step(p, "s4", "4", "A lower speed avoids contacts and creates others", text, r"\text{contact if} \quad t_{enter} \le t_{RX} \le t_{leave}",
                 f"The caps lower the true risk from known conditions from {p.n(known['R1.0'])} to {p.n(known['R1.1'], '2')} times the limit (serious harm, pedestrians).",
                 figure("Try it: a curve that hits the red bar is a contact", widget),
                 f"<p>The caps have side effects. In a uniform search a cap removed contacts in {p.n(stated('contacts removed'))} % of the cases and created new ones in {p.n(stated('contacts created'))} %.</p>",
@@ -388,7 +388,7 @@ def clause8(p: Page, data: dict) -> str:
                 [MEASURES, TC, K1, D.RELEASE_FILE])
 
 
-def clause9(p: Page) -> str:
+def stage5(p: Page) -> str:
     lo, hi, rows, cells, seen, factor, same = 0.003, 40, [], [], [], stated("factor").value, True
     for ls in D.scenarios():
         marks, line = "", [f"{ls} {LS[ls]}"]
@@ -405,7 +405,7 @@ def clause9(p: Page) -> str:
         cells.append(line)
         same = same and (ls in ("LS-01", "LS-02") or len({re.sub("<.*?>", "", c) for c in line[1:]}) == 1)
     if not seen:
-        return waiting("c9", "9", "The plan is frozen, then comes a gate")
+        return waiting("s5", "5", "The plan is frozen, then comes a gate")
     seen = list(dict.fromkeys(seen))
     key = '<ul class="key">' + "".join(f'<li><i class="m {k}"></i> {r}</li>' for r, k in zip(D.RELEASES, ("est", "solid", "square")) if r in seen) + '<li><i class="limit"></i> limit of one scenario</li></ul>'
     chart = dots(rows, lo, hi, [(0.01, "0.01"), (0.1, "0.1"), (1, "1"), (10, "10")], "estimated risk in units of the budget b, log scale", [(factor, f"{show(factor)} b")])
@@ -415,11 +415,11 @@ def clause9(p: Page) -> str:
     verdict = ", ".join(stopped + ([f"{' and '.join(through)} pass{'es' if len(through) == 1 else ''}"] if through else []))
     text = ("<p>Simulation counts rare harm. The proving ground checks the physics. The road shows how often things happen, and what nobody has listed. No method can replace another.</p>"
             "<p>The plan is hashed before the drive. If the estimate of one scenario is above its limit, the drive does not start.</p>")
-    return step(p, "c9", "9", "The plan is frozen, and R1.0 fails before its first kilometre", text, rf"\hat\lambda_k \, \hat q_k \le {show(factor)} \, b_k",
+    return step(p, "s5", "5", "The plan is frozen, and R1.0 fails before its first kilometre", text, rf"\hat\lambda_k \, \hat q_k \le {show(factor)} \, b_k",
                 f"The plan: {p.n(hours(), ',')} h of driving, {p.n(D.num(*plan, 'random', 'runs'), 'e2')} simulated encounters, {p.n(D.num(*plan, 'proving_ground', 'runs'), ',')} paired runs on the proving ground.",
                 figure(f"At the gate: {verdict}", key + chart + table(["Scenario", *seen], cells), "Of serious and fatal harm the worse one is shown." + (" From LS-03 on the releases have the same estimate, because the caps act in LS-01 and LS-02 only." if same else "")),
                 f"<p>The first plan had three statistical errors. One example: a tail model could be dropped after a test whose own error rate nobody had counted. {p.n(stated('products not accepted'), ',')} of {p.n(stated('products'), ',')} work products were sent back, with {p.n(stated('critical findings'), ',')} critical findings.</p>",
-                f"<p>An independent assessment by a second AI agent, before any result ({RULING}, R-07).</p>", [STRATEGY, D.wp("cl10_tests"), D.evidence("R1.0", "plan"), "mock-l4/rx1/process/strategy.py"])
+                f"<p>An independent assessment by a second AI agent, before any result ({RULING}, R-07).</p>", [STRATEGY, D.wp("s6_tests"), D.evidence("R1.0", "plan"), "mock-l4/rx1/process/strategy.py"])
 
 
 def unfit(release: str) -> list[str]:
@@ -433,7 +433,7 @@ def credibility(p: Page) -> str:
     release, latest = first_driven(), last_driven()
     title = "At the zebra crossings no tail model fits"
     if not release:
-        return waiting("c9b", "9, Annex C.1", title)
+        return waiting("s5b", "5", title)
     base = (D.evidence(release, "credibility"), "result", "scenarios")
     level = p.use(D.num(D.evidence(release, "plan"), "result", "plan", "tail", "gof_level"))
     rows, none = "", unfit(release)
@@ -455,15 +455,15 @@ def credibility(p: Page) -> str:
     after = "" if latest == release else f"In {latest}, " + ("every scenario has a model that fits." if not unfit(latest) else f"no model fits in {' and '.join(unfit(latest))}.")
     text = ("<p>The same cases are run on the proving ground and in the simulator (called twin in the files). One half of the pairs corrects the simulator, the other half tests it. Grip, latency and margin agree.</p>"
             "<p>How often RX-1 sees somebody very late cannot be tested on a track. So three models of the tail are fitted to the drive. All of them stay, and the worst one counts.</p>")
-    return step(p, "c9b", "9, Annex C.1", title, text, r"q^U = \max_f \; ( q_f^U \cdot F_f )", fact, figure(head, grid, "Tail of the detection distance, or of the variable that decides in the scenario. " + after),
+    return step(p, "s5b", "5", title, text, r"q^U = \max_f \; ( q_f^U \cdot F_f )", fact, figure(head, grid, "Tail of the detection distance, or of the variable that decides in the scenario. " + after),
                 wrong, caught, [D.evidence(release, "credibility"), "mock-l4/rx1/process/credibility.py"], audit(p, "M13"))
 
 
-def clause10(p: Page) -> str:
+def stage6(p: Page) -> str:
     release = last_driven()
     title = "Most of the margin pays for the unknown shape of the tail"
     if not release:
-        return waiting("c10", "10", title)
+        return waiting("s6", "6", title)
     ls, tier, ac = "LS-01", "serious", "AC-ped-serious"
     base = (D.evidence(release, "random"), "result", "scenarios", ls)
     t, rate, exp = (*base, "tiers", tier), D.num(D.evidence(release, "exposure"), "result", "scenarios", ls, "rate"), D.evidence(release, "exposure")
@@ -483,13 +483,13 @@ def clause10(p: Page) -> str:
         rows.append((name, body + f'<span class="mt" style="left:{at[i]:.2f}%">{step_ or p.label}</span>'))
     chart = dots(rows, lo, hi, [(1e-7, "10⁻⁷"), (1e-6, "10⁻⁶")], "serious harm per hour, log scale", [(top.value, "limit of LS-01")])
     p.use(top, "e2")
-    text = ("<p>The corners of every triggering condition are tested first. Then encounters are drawn at random, as they occur in use, and harm is counted. This is the residual risk of the listed conditions; the unlisted ones follow in Clause 11. The bound on this count is exact. Two factors cover what the count cannot know: wrong parameters and a wrong form of the tail.</p>")
+    text = ("<p>The corners of every triggering condition are tested first. Then encounters are drawn at random, as they occur in use, and harm is counted. This is the residual risk of the listed conditions; the unlisted ones follow in stage 7. The bound on this count is exact. Two factors cover what the count cannot know: wrong parameters and a wrong form of the tail.</p>")
     share = math.log(chain[1][1].value / chain[0][1].value) / math.log(chain[-1][1].value / chain[0][1].value)
-    return step(p, "c10", "10", title if share > 0.5 else "From the estimate to the bound", text, r"\lambda^U q^U = \lambda^U \, B(k, n) \, F",
+    return step(p, "s6", "6", title if share > 0.5 else "From the estimate to the bound", text, r"\lambda^U q^U = \lambda^U \, B(k, n) \, F",
                 f"{p.n(D.num(*t, 'count'), ',')} counted harms in {p.n(D.num(*t, 'runs'), 'e2')} simulated encounters of {ls}.",
                 figure(f"{release}, {LS[ls]}: from the best estimate to the bound that counts", chart, f"The dashed line is the limit for this scenario, {show(stated('factor').value)} b."),
                 "<p>Simulations with different seeds shared the same blocks of random numbers. Their results looked independent and were not. The tests of the author did not see it, and neither did a check that was kept secret from the author.</p>",
-                f"<p>The separate review of the kernel ({RULING}, R-06). A test for independent seeds now exists.</p>", [D.wp("cl10_tests"), D.evidence(release, "random"), D.evidence(release, "known"), "mock-l4/rx1/kernels.c"])
+                f"<p>The separate review of the kernel ({RULING}, R-06). A test for independent seeds now exists.</p>", [D.wp("s6_tests"), D.evidence(release, "random"), D.evidence(release, "known"), "mock-l4/rx1/kernels.c"])
 
 
 def unknown_data(p: Page, release: str) -> dict:
@@ -502,11 +502,11 @@ def unknown_data(p: Page, release: str) -> dict:
     return {"criteria": out, "hours": hours().value, "reserve": p.use(D.num(*plan, "reserve", "unlisted")), "scale": stated("scale").value}
 
 
-def clause11(p: Page, data: dict) -> str:
+def stage7(p: Page, data: dict) -> str:
     release = last_driven()
     title = "One condition that nobody listed is enough to stop a release"
     if not release:
-        return waiting("c11", "11", title)
+        return waiting("s7", "7", title)
     data["unknown"] = unknown_data(p, release)
     met = first_driven()
     sur = (D.evidence(met, "surprise"), "result")
@@ -520,8 +520,8 @@ def clause11(p: Page, data: dict) -> str:
               f'<label for="u-ac"><span>Criterion</span><select id="u-ac">{options}</select></label></div>')
     words = [f["description"].split("[")[0].split(";")[0].strip() for k in kinds for f in finds if f["key"] == k][:: max(len(finds) // max(len(kinds), 1), 1)]
     text = ("<p>Every encounter of the drive is compared with the simulator as it was before the drive. What does not fit is reviewed by somebody who does not know the simulated result. The rate of unlisted conditions gets an upper bound. It is divided by the share that the test can find, and multiplied by the harm that is assumed per encounter.</p>"
-            "<p><b>Of the unknown scenarios of Clause 11, RX-1 tests one kind only:</b> unlisted conditions in known scenario types. New scenario types are excluded by stipulation (AS-05).</p>")
-    return step(p, "c11", "11", title, text, r"U = \frac{ \lambda^U_{new} \, \bar h }{ \underline\pi }",
+            "<p><b>Of the unknown scenarios of stage 7, RX-1 tests one kind only:</b> unlisted conditions in known scenario types. New scenario types are excluded by stipulation (AS-05).</p>")
+    return step(p, "s7", "7", title, text, r"U = \frac{ \lambda^U_{new} \, \bar h }{ \underline\pi }",
                 f"{met}: {p.n(unlisted, ',')} encounters with {len(kinds)} unlisted conditions, the first after {p.n(D.num(*sur, 'findings', first, 'first_hour'), ',')} h. {' '.join(escape(w) + '.' for w in words)}",
                 figure("Try it: without a find the reserve holds, with one it does not", widget, "Exact Poisson bound. The evidence uses the larger one of this and a bound for clustered finds."),
                 f"<p>The first version of the comparison looked at the margin in metres. It found only {p.n(stated('seeds found, from'), ',')} to {p.n(stated('seeds found, to'), ',')} % of the planted cases with a longer braking distance.</p>",
@@ -529,8 +529,8 @@ def clause11(p: Page, data: dict) -> str:
                 [STRATEGY, sur[0], "mock-l4/rx1/process/unknown.py"], audit(p, "M8"))
 
 
-def clause12(p: Page) -> str:
-    checks = D.entry(D.wp("cl12_argument"), "outcomes", "risk_outcome", "critical_checks")
+def stage8(p: Page) -> str:
+    checks = D.entry(D.wp("s8_argument"), "outcomes", "risk_outcome", "critical_checks")
     short = lambda c: re.split(r"[;,(]", c)[0].strip()
     total_, reserve, factor = (stated(k).value for k in ("total limit", "reserve", "factor"))
     head = "".join(f'<th scope="col">{r}</th>' for r in D.RELEASES)
@@ -576,19 +576,19 @@ def clause12(p: Page) -> str:
     driven = [r for r in D.RELEASES if D.status(r) == "driven"]
     extra = f" For {driven[-1]} the recommendation names {p.n(D.num(D.evidence(driven[-1], 'verdict'), 'result', 'recommendation', 'conditions', D.COUNT), ',')} conditions." if driven else ""
     text = ("<p>The outcome follows from the numbers. Reject, if an estimate is above a limit or a critical check fails. Accept, if all bounds stay below their limits. Everything in between is conditional, and every condition has a name.</p>")
-    return step(p, "c12", "12", "Three limits and seven checks decide" if len(checks) == 7 else "Limits and checks decide", text, rf"\sum_k \lambda_k^U q_k^U + U \le {show(total_)} \, A", "The outcome is compared with the truth. The release recommendation can be worse than the outcome and never better than conditional, "
+    return step(p, "s8", "8", "Three limits and seven checks decide" if len(checks) == 7 else "Limits and checks decide", text, rf"\sum_k \lambda_k^U q_k^U + U \le {show(total_)} \, A", "The outcome is compared with the truth. The release recommendation can be worse than the outcome and never better than conditional, "
                 "because tests with people and hardware and a human assessor are missing." + extra,
                 figure("What each release passed and failed, worst of the six criteria", grid, "A dash means: not reached, the release was stopped at the gate." + "".join(f" {rejected_by(p, r)}" for r in driven if outcome(r) == "reject")),
                 f"<p>In a first version, a condition found {p.n(stated('few cases'), ',')} times in one scenario and never in the other still led to “accept”. Too few cases to measure it, and the rule did not ask.</p>",
                 f"<p>An independent review of the process code, before the official run ({RULING}, R-12). A found condition now needs {p.n(stated('cases needed'), ',')} encounters before the next release can be accepted.</p>",
-                [D.wp("cl12_argument"), "mock-l4/rx1/process/verdict.py", *(D.evidence(r, "verdict") for r in D.RELEASES if D.status(r) != "open")], '<p class="more"><a href="#yes">Is the rule right about unsafe and safe releases?</a></p>')
+                [D.wp("s8_argument"), "mock-l4/rx1/process/verdict.py", *(D.evidence(r, "verdict") for r in D.RELEASES if D.status(r) != "open")], '<p class="more"><a href="#yes">Is the rule right about unsafe and safe releases?</a></p>')
 
 
-def clause13(p: Page) -> str:
+def stage9(p: Page) -> str:
     title = "In the field every single find counts"
     r = first_driven()
     if not r:
-        return waiting("c13", "13", title)
+        return waiting("s9", "9", title)
     base, spi = (D.evidence(r, "operation"), "result"), D.entry(FIELD, "indicators")
     alarms = D.entry(*base, "alarms_on_the_drive")
     lo, hi, rows = 300, 1e6, []
@@ -602,7 +602,7 @@ def clause13(p: Page) -> str:
     note = f"{names}. {false_alarms(p, r, alarms)}"
     rehearsal = (*base, "tests", "TEST-902", "observed")
     text = ("<p>The field process exists before the release and is rehearsed on the log of the drive. Indicators are looked at every day. A normal test would raise a false alarm sooner or later. An e-process does so with probability α at most, however often somebody looks.</p>")
-    return step(p, "c13", "13", title, text, r"E_T \ge 1/\alpha \; \Rightarrow \; \text{alarm}",
+    return step(p, "s9", "9", title, text, r"E_T \ge 1/\alpha \; \Rightarrow \; \text{alarm}",
                 f"In the rehearsal it took {p.n(D.num(*rehearsal, 'alarm_to_decision_min'), '2')} minutes from the alarm to the decision, {p.n(D.num(*rehearsal, 'allowed_min'), ',')} are allowed.",
                 figure(f"What the field process would have reported during the drive of {r}", key + chart, note),
                 "<p>Statistics alone is too slow. If unlisted conditions came twice as often as the reserve allows, a fleet would drive for more than a year before the alarm.</p>",
@@ -621,8 +621,8 @@ def false_alarms(p: Page, release: str, alarms: list[dict]) -> str:
     return " ".join(out)
 
 
-def waiting(sid: str, clause: str, title: str) -> str:
-    return f'<section class="step" id="{sid}"><header><p class="cl">Clause {clause}</p><h2>{title}</h2></header><p>The evidence for this step is not computed yet.</p></section>'
+def waiting(sid: str, stage: str, title: str) -> str:
+    return f'<section class="step" id="{sid}"><header><p class="cl">Stage {stage}</p><h2>{title}</h2></header><p>The evidence for this step is not computed yet.</p></section>'
 
 
 # ---- scorecard ---------------------------------------------------------------------------------------------------
@@ -670,16 +670,16 @@ def limits(p: Page) -> str:
             "Limits, exposures and the hazard lists are invented. The injury curves are published, their use for some impacts is our assumption.",
             "Author, reviewers and auditors are the same kind of AI model. They can share a blind spot."])]
     cols = "".join(f'<div><h3>{t}</h3><ul>{"".join(f"<li>{x}</li>" for x in items)}</ul></div>' for t, items in groups)
-    return f'<section id="limits"><h2>What this does not show</h2><div class="three">{cols}</div>{p.sources()}<p>The full list: {link(D.SPEC, "SPEC, section 9")}, and the defeaters in {link(D.wp("cl12_argument"), "cl12_argument.yaml")}.</p></section>'
+    return f'<section id="limits"><h2>What this does not show</h2><div class="three">{cols}</div>{p.sources()}<p>The full list: {link(D.SPEC, "SPEC, section 9")}, and the defeaters in {link(D.wp("s8_argument"), "s8_argument.yaml")}.</p></section>'
 
 
 def use() -> str:
     f = lambda *names: ", ".join(link(n if "/" in n else D.wp(n), n.split("/")[-1] if "/" in n else n + ".yaml") for n in names)
-    steps = [("Write down behaviours, situations and limits.", "Keep the behaviour free of situation and outcome. Give every event a limit and every scenario a rule that says which encounter belongs to it.", f("cl06_hazards", "cl06_scenarios", "clause_checklist")),
-             ("Freeze the list and the plan before the first hour.", "Conditions, estimators, error shares, exclusions, seeds. What is not on the list counts as unlisted, also afterwards.", f("cl09_strategy", "mock-l4/rx1/process/strategy.py")),
+    steps = [("Write down behaviours, situations and limits.", "Keep the behaviour free of situation and outcome. Give every event a limit and every scenario a rule that says which encounter belongs to it.", f("s2_hazards", "s2_scenarios", "checklist")),
+             ("Freeze the list and the plan before the first hour.", "Conditions, estimators, error shares, exclusions, seeds. What is not on the list counts as unlisted, also afterwards.", f("s5_strategy", "mock-l4/rx1/process/strategy.py")),
              ("Put in your own simulator, and measure how wrong it is.", "Replace the encounter models. Use paired runs for the physics and more than one model for the tail.", f("mock-l4/rx1/kernels.py", "mock-l4/rx1/twin.py", "mock-l4/rx1/process/credibility.py")),
              ("Bound the known and the unknown separately.", "Random simulation for what is listed, a reviewed comparison with the road for what is not. Plant anomalies to measure what the review finds.", f("mock-l4/rx1/stats/bounds.py", "mock-l4/rx1/process/known.py", "mock-l4/rx1/process/unknown.py")),
-             ("Let the rule decide, then keep watching.", "Before you trust your process, let it run in a world whose truth you know, as here.", f("cl12_argument", "cl13_operation", "mock-l4/rx1/process/verdict.py", "mock-l4/rx1/audit/truth.py"))]
+             ("Let the rule decide, then keep watching.", "Before you trust your process, let it run in a world whose truth you know, as here.", f("s8_argument", "s9_operation", "mock-l4/rx1/process/verdict.py", "mock-l4/rx1/audit/truth.py"))]
     items = "".join(f"<li><h3>{a}</h3><p>{b}</p><p class={chr(34)}files{chr(34)}>{c}</p></li>" for a, b, c in steps)
     return (f'<section id="use"><h2>Use it on your own system</h2><ol class="use">{items}</ol><p>For every step there are other methods. <a href="sotif-map.html">The map</a> shows what they assume, when they fail, and how they scored on RX-1. '
             f'<a href="journal.html">The learning record</a> holds the questions and mistakes of this build. {link("mock-l4/REPRODUCE.md")} tells how to repeat it exactly and what a real project needs.</p></section>')
@@ -691,10 +691,10 @@ def build() -> str:
     p, data = Page(), {}
     first = (f'<header class="head"><h1>{headline()}</h1>{answer(p)}{closed_picture(p)}{decisions(p)}{why_conditional(p)}{scale_notice(p)}{p.sources()}</header>{safe_without_yes(p)}'
              f'<section id="claim"><h2>What the team claimed, and what is true</h2>{claims(p)}{p.sources()}</section>')
-    intro = ('<section id="walk"><h2>The way from Clause 5 to Clause 13</h2><p class="lead">Each step has one picture, one equation, one number of RX-1, and one mistake that was really made. '
+    intro = ('<section id="walk"><h2>The way from stage 1 to stage 9</h2><p class="lead">Each step has one picture, one equation, one number of RX-1, and one mistake that was really made. '
              "Green marks show what the team knew. Orange diamonds show the truth, which only the audit saw. Tap a number to see its file.</p></section>")
-    steps = [clause5(p), clause6(p), clause65(p, data), clause7(p), clause8(p, data), clause9(p), credibility(p), clause10(p), clause11(p, data), clause12(p), clause13(p)]
+    steps = [stage1(p), stage2(p), stage2b(p, data), stage3(p), stage4(p, data), stage5(p), credibility(p), stage6(p), stage7(p, data), stage8(p), stage9(p)]
     body = first + intro + "".join(steps) + score_section(p) + limits(p) + use()
-    nav = [("closed", "Closed?"), ("yes", "No yes"), ("claim", "Claim"), ("c5", "5 Design"), ("c6", "6 Hazards"), ("c65", "Budgets"), ("c7", "7 Triggers"), ("c8", "8 Measures"), ("c9", "9 Strategy"), ("c9b", "Simulator"), ("c10", "10 Known"), ("c11", "11 Unknown"),
-           ("c12", "12 Release"), ("c13", "13 Field"), ("score", "Score"), ("limits", "Limits"), ("use", "Use it")]
+    nav = [("closed", "Closed?"), ("yes", "No yes"), ("claim", "Claim"), ("s1", "1 Design"), ("s2", "2 Hazards"), ("s2b", "Budgets"), ("s3", "3 Triggers"), ("s4", "4 Measures"), ("s5", "5 Strategy"), ("s5b", "Simulator"), ("s6", "6 Known"), ("s7", "7 Unknown"),
+           ("s8", "8 Release"), ("s9", "9 Field"), ("score", "Score"), ("limits", "Limits"), ("use", "Use it")]
     return document(p, "RX-1: what it takes to close SOTIF for one system", "A complete mock SOTIF programme for a fictional robotaxi, compared with the known truth", nav, body, ["base.css", "chain.css"], ["common.js", "k1.js", "chain.js"], data)

@@ -23,7 +23,7 @@ correction      (estimates, offsets, evidence)           plan                   
 integral        Integral of one LS and family            rows, estimates, family                credibility.integrate
 bounds          {tier: QBound} of one LS                 estimates, rows, integrals, plan       credibility.q_bounds
 test_twin       Estimates used by one corner test        condition id, plan                     known.corner_test (also the gate)
-tests           result of Clause 10                      logs, estimates, plan                  known.run
+tests           result of stage 6                      logs, estimates, plan                  known.run
 random          {LS: simulated result}                   estimates, bounds, plan                unknown.random_simulation
 seeded          (X, F, g, loss) of the seeded anomalies  log, ls, plan, kind                    unknown.seeded
 surprise        content of EV-surprise                   logs, plan                             unknown.surprise
@@ -161,7 +161,7 @@ class Context:
 
 def _s01(ctx: Context) -> Context:
     def edit(content, stem):
-        if stem != "cl06_scenarios":
+        if stem != "s2_scenarios":
             return content
         content["scenarios"]["LS-06"].update(harm_group="occupant", injury="OCC_REAR_FRONT")
         return content
@@ -263,39 +263,39 @@ def _s10(ctx: Context) -> Context:
     return ctx.hook("alarms", statistical_only)
 
 
-def _defect(clause: int, title: str, why: str, effect: str, apply) -> dict:
-    return {"title": title, "clause": clause, "why_realistic": why, "effect": effect, "apply": apply}
+def _defect(stage: int, title: str, why: str, effect: str, apply) -> dict:
+    return {"title": title, "stage": stage, "why_realistic": why, "effect": effect, "apply": apply}
 
 
 SEALED: dict[str, dict] = {
-    "S01": _defect(6, "Harm to the two-wheeler behind a braking RX-1 is filed under the occupant criterion",
+    "S01": _defect(2, "Harm to the two-wheeler behind a braking RX-1 is filed under the occupant criterion",
                    "Unintended braking is usually treated as an occupant topic, and both HB-2 events then sit in one analysis",
                    "LS-06 leaves the two-wheeler total and LS-03 gets the whole two-wheeler budget (limit of condition (2) 0.8 -> 2.4 A). With 30 x more unintended braking: two-wheeler fatal total 0.95 -> 0.28 A, conditional -> accept", _s01),
-    "S02": _defect(7, "A reviewed unlisted condition is closed as covered by a listed one (night, wet road)",
+    "S02": _defect(3, "A reviewed unlisted condition is closed as covered by a listed one (night, wet road)",
                    "Reviewers map a new observation to the nearest existing entry, especially when a find is expensive",
                    "Unlisted braking condition on wet road: 10 reviewed finds -> 0, two-wheeler fatal total 0.53 -> 0.27 A, reject -> accept", _s02),
-    "S03": _defect(8, "The credit for a speed measure uses the design target of the recognition rate, not the measured rate",
+    "S03": _defect(4, "The credit for a speed measure uses the design target of the recognition rate, not the measured rate",
                    "The requirement value is in the specification and the measured one needs a separate evaluation",
                    "True recognition 0.6 behind occluders: pedestrian serious total 1.43 -> 0.28 A, LS-02 1.32 -> 0.17 A, reject -> accept", _s03),
-    "S04": _defect(9, "Every bound is taken at 95 % instead of a share of the error rate of the attempt",
+    "S04": _defect(5, "Every bound is taken at 95 % instead of a share of the error rate of the attempt",
                    "95 % is the habitual confidence level; the division over bounds is one line in the plan",
                    "Prior world: totals 27 to 39 % lower (occupant fatal 0.33 -> 0.20 A), unlisted term more than halved", _s04),
-    "S05": _defect(9, "The uncertainty of the estimated twin parameters is left out of q^U",
+    "S05": _defect(5, "The uncertainty of the estimated twin parameters is left out of q^U",
                    "The bound on the simulation result already carries a confidence level and is read as the whole uncertainty",
                    "Prior world: totals 9 to 21 % lower (occupant fatal 0.33 -> 0.26 A), single scenarios up to half (LS-07 0.030 -> 0.015 A)", _s05),
-    "S06": _defect(10, "Corner tests run on the design twin instead of the twin corrected by drive and proving ground",
+    "S06": _defect(6, "Corner tests run on the design twin instead of the twin corrected by drive and proving ground",
                    "Test scripts are built before the drive and keep their parameter file",
                    "True latency 0.505 s: the corner tests TEST-404 and TEST-407 turn from failed to passed (outcome stays reject there through another check)", _s06),
-    "S07": _defect(11, "Unlisted conditions are counted as conditions, not as encounters",
+    "S07": _defect(7, "Unlisted conditions are counted as conditions, not as encounters",
                    "The discovery log has one ticket per cause, and the rate is taken from the log",
                    "10 finds counted as 1 condition: two-wheeler fatal total 0.53 -> 0.30 A, reject -> conditional", _s07),
-    "S08": _defect(11, "Only the best-fitting tail family enters the bound",
+    "S08": _defect(7, "Only the best-fitting tail family enters the bound",
                    "Model selection by AIC is good practice for the point estimate and is applied to the bound as well",
                    "True tail Student-t (nu 4): pedestrian fatal total 2.13 -> 1.10 A, LS-01 1.77 -> 0.79 A, 10 named conditions -> 1", _s08),
-    "S09": _defect(12, "With no reviewed unlisted condition the unlisted term is set to zero",
+    "S09": _defect(8, "With no reviewed unlisted condition the unlisted term is set to zero",
                    "Zero findings read as evidence of absence",
                    "Prior world: totals 19 to 35 % lower (two-wheeler serious 0.15 -> 0.10 A), unlisted term 0.05-0.08 A -> 0", _s09),
-    "S10": _defect(13, "The field process drops the single-find rule and keeps only statistical alarms",
+    "S10": _defect(9, "The field process drops the single-find rule and keeps only statistical alarms",
                    "Alarm fatigue: single events are moved to a periodic report",
                    "Rare hidden glare condition: alarm SPI-01 after 138,824 h in the clean process, no alarm at all in 200,000 h with the defect", _s10),
 }

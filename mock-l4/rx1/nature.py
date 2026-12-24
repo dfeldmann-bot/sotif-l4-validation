@@ -114,13 +114,13 @@ def drive(release: str, hours: float, seed: int, world=None) -> dict[str, Encoun
     the twin prior: fixed before the drive, and the process can compute them again from the rows.
     `combos` are the first 100 encounters of every combination of listed factors; they need no random number, so nothing else changes.
     `reviewed` is a lookup, one entry per row of `extremes`: what the review WOULD say about this case. A review sees an
-    unlisted condition with probability 0.95 (cl09_strategy). The process may use only the rows beyond its frozen level.
+    unlisted condition with probability 0.95 (s5_strategy). The process may use only the rows beyond its frozen level.
     Rows of unlisted conditions are not marked anywhere else. The same seed gives the same random numbers for every release,
     so independent drives need different seeds."""
     if not (np.isfinite(hours) and hours > 0):
         raise ValueError("hours must be > 0")
     lam, blocks = _nature.nature_rates(release, world), definitions.load_ls()
-    rule = definitions.read_yaml(definitions.WORKPRODUCTS / "cl09_strategy.yaml")["surprise_test"]
+    rule = definitions.read_yaml(definitions.WORKPRODUCTS / "s5_strategy.yaml")["surprise_test"]
     length, out = _drive_hours(hours), {}
     for ls, d in blocks.items():
         side = 1.0 if ls in rule["dangerous_side"]["x9_large"] else -1.0

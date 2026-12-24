@@ -1,5 +1,5 @@
-# Speed policy per release (measures: workproducts/cl08_measures.yaml). RX-1 is fictional. Speeds in m/s.
-# cap: always; null = no cap, the upper limit of the speed in cl06_scenarios holds.
+# Speed policy per release (measures: workproducts/s4_measures.yaml). RX-1 is fictional. Speeds in m/s.
+# cap: always; null = no cap, the upper limit of the speed in s2_scenarios holds.
 # cap_f, p_cap: per factor index, the cap and the probability that RX-1 recognises the factor when it is present.
 # novelty_cap: cap if the novelty monitor recognises a condition that nobody has listed (MOD-03). Acts in nature only; the twin
 #   takes no credit for it (SPEC 4).

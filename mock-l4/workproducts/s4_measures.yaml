@@ -1,5 +1,5 @@
 # RX-1 is fictional. The numbers of the caps and recognition rates belong to the release (rx1/params) and are frozen with it.
-meta: {title: Measures to improve the SOTIF, clause: "8.5", owner: system architect, version: 2, date: "2026-12-22"}
+meta: {title: Measures to improve the SOTIF, stage: "4", owner: system architect, version: 2, date: "2026-12-22"}
 
 order_of_choice:
   - Avoid the situation (route, ODD restriction)
@@ -29,12 +29,12 @@ measures:
       (age 45). What remains: closer appearance, occluders that are not recognised (more often vehicles than parked cars; recognition is taken as independent of D, DF-05),
       and the new cases of TC-07. Computed as q of LS-02 for R1.1 against R1.0, same random numbers.
     side_effects:
-      - {what: More HB-2 events when the cap starts late, goes_to: "Clause 6 and 7, LS-05 LS-06", as: [TC-13], limited_by: [REQ-004]}
-      - {what: "Changed time of arrival; some passes become conflicts", goes_to: "Clause 7, LS-02 computed again", as: [TC-07], limited_by: [TEST-407]}
-      - {what: "Drivers behind get closer or overtake at the crossing", goes_to: "Clause 6, LS-05; overtaking is stipulated as absent", as: [TC-12, HE-7.4], limited_by: [SPI-04]}
-      - {what: "People learn that RX-1 crawls and step out", goes_to: "Clause 7, exposure of TC-04", as: [TC-04], limited_by: [SPI-03]}
+      - {what: More HB-2 events when the cap starts late, goes_to: "Stages 2 and 3, LS-05 LS-06", as: [TC-13], limited_by: [REQ-004]}
+      - {what: "Changed time of arrival; some passes become conflicts", goes_to: "Stage 3, LS-02 computed again", as: [TC-07], limited_by: [TEST-407]}
+      - {what: "Drivers behind get closer or overtake at the crossing", goes_to: "Stage 2, LS-05; overtaking is stipulated as absent", as: [TC-12, HE-7.4], limited_by: [SPI-04]}
+      - {what: "People learn that RX-1 crawls and step out", goes_to: "Stage 3, exposure of TC-04", as: [TC-04], limited_by: [SPI-03]}
     test: [TEST-405, TEST-406, TEST-407, TEST-203, TEST-901]
-    label: "derived (cl06_scenarios view_limit; 1.4 m/s, 5 and 3.5 m/s², 0.5 s; curves of lubbe2022)"
+    label: "derived (s2_scenarios view_limit; 1.4 m/s, 5 and 3.5 m/s², 0.5 s; curves of lubbe2022)"
   MOD-02:
     name: Wet-crossing cap
     release: R1.1
@@ -52,9 +52,9 @@ measures:
       Stopping distance returns to about the value on a dry road. What remains: a road that is wet but not recognised as wet, and markings that are more slippery than
       those on the proving ground. Computed as q of LS-01 and LS-02 for wet_road = 1.
     side_effects:
-      - {what: More HB-2 events when the cap starts late, goes_to: "Clause 6 and 7, LS-05 LS-06", as: [TC-13], limited_by: [REQ-004]}
-      - {what: "Changed time of arrival in LS-01 and LS-02", goes_to: "Clause 7, both computed again", as: [TC-07, TC-22], limited_by: [TEST-901]}
-      - {what: Following drivers get closer behind a slow vehicle, goes_to: "Clause 6, controllability in LS-05", as: [TC-12], limited_by: [REQ-004]}
+      - {what: More HB-2 events when the cap starts late, goes_to: "Stages 2 and 3, LS-05 LS-06", as: [TC-13], limited_by: [REQ-004]}
+      - {what: "Changed time of arrival in LS-01 and LS-02", goes_to: "Stage 3, both computed again", as: [TC-07, TC-22], limited_by: [TEST-901]}
+      - {what: Following drivers get closer behind a slow vehicle, goes_to: "Stage 2, controllability in LS-05", as: [TC-12], limited_by: [REQ-004]}
     test: [TEST-402, TEST-302, TEST-203, TEST-211, TEST-901]
   MOD-03:
     name: Novelty-triggered cap
@@ -74,9 +74,9 @@ measures:
       Not lowered in the verdict. The monitor can fail in the same moment as the detector (DF-05), so q of LS-01 to LS-03 is computed as if MOD-03 did not exist.
       The benefit is reported beside it, for independent failures, as an upper limit.
     side_effects:
-      - {what: More HB-2 events through false alarms of the monitor, goes_to: "Clause 6 and 7, LS-05 LS-06", as: [TC-13], limited_by: [REQ-004]}
-      - {what: "Changed time of arrival in LS-01 to LS-03", goes_to: "Clause 7, reported with and without the cap", as: [TC-07, TC-22], limited_by: [TEST-901]}
-      - {what: "Encounters under the cap have larger margins, so the residual of g loses power", goes_to: "Clause 9, power is measured again with the release", as: [DF-04], limited_by: [TEST-207]}
+      - {what: More HB-2 events through false alarms of the monitor, goes_to: "Stages 2 and 3, LS-05 LS-06", as: [TC-13], limited_by: [REQ-004]}
+      - {what: "Changed time of arrival in LS-01 to LS-03", goes_to: "Stage 3, reported with and without the cap", as: [TC-07, TC-22], limited_by: [TEST-901]}
+      - {what: "Encounters under the cap have larger margins, so the residual of g loses power", goes_to: "Stage 5, power is measured again with the release", as: [DF-04], limited_by: [TEST-207]}
     test: [TEST-204, TEST-203, TEST-210, TEST-408, TEST-901]
 
 # Filled in when the confirmatory drive or the field shows an unlisted condition. No measure without all lines.
@@ -84,12 +84,12 @@ template_for_r1_2:
   trigger: A reviewed surprise with an unlisted condition, or an alarm of SPI-01 to SPI-08
   steps:
     - {line: finding, content: "Encounter numbers, raw data, wording of the condition in one sentence, reviewer"}
-    - {line: new factor or region, content: "New TC with LS, FI, HB, region and route 'field'; use a free factor index; add it to cl06_scenarios and cl07_triggers"}
+    - {line: new factor or region, content: "New TC with LS, FI, HB, region and route 'field'; use a free factor index; add it to s2_scenarios and s3_triggers"}
     - {line: size, content: "Frequency per hour with bound, P(HB) and P(harm) in the region with bounds, contribution in units of each criterion"}
     - {line: measure, content: "First ODD or speed restriction, then detection; cap value, recognition rate from data that did not lead to the finding"}
     - {line: residual risk, content: "q of the scenario with and without the measure, same random numbers; remaining cases in words"}
     - {line: side effects, content: "New HB-2 events, shifted arrival times, less power of the surprise test; HAZOP and STPA for the new control action"}
-    - {line: verification, content: "Corner test of the new region, regression of all known scenarios (TEST-901), new confirmatory drive (cl13_operation, change_impact)"}
+    - {line: verification, content: "Corner test of the new region, regression of all known scenarios (TEST-901), new confirmatory drive (s9_operation, change_impact)"}
     - {line: carry-over, content: "None for the verdict: every release has its own drive. The new condition joins the list that is frozen before that drive; hours driven before the freeze never count for the rate of unlisted conditions"}
 
 considered_not_chosen:
@@ -98,15 +98,15 @@ considered_not_chosen:
   - {option: Dynamic risk assessment that sets the speed all the time, why_not: "Promising, but its own network and its probabilities would need the same evidence as the function it protects", sources: [reich2026]}
   - {option: Handing over to supervision before every critical crossing, why_not: Reaction time of people is far above the time to a conflict}
 
-# 8.4 and the loop back to Clauses 5 to 7. One line per release step.
+# The loop back to stages 1 to 3. One line per release step.
 feedback:
   R1.1:
-    clause_5: "EL-06 and EL-07 changed; caps added to the driving policy"
-    clause_6: "No new hazardous behaviour. HB-2 events become more frequent; LS-05 and LS-06 are computed again. Time of arrival changes in LS-01 and LS-02"
-    clause_7: "TC-07 and TC-13 added, FI-16 added"
-    clause_9: "Own plan, own drive, all rates estimated again; nothing is carried over"
+    stage_1: "EL-06 and EL-07 changed; caps added to the driving policy"
+    stage_2: "No new hazardous behaviour. HB-2 events become more frequent; LS-05 and LS-06 are computed again. Time of arrival changes in LS-01 and LS-02"
+    stage_3: "TC-07 and TC-13 added, FI-16 added"
+    stage_5: "Own plan, own drive, all rates estimated again; nothing is carried over"
   R1.2:
-    clause_5: EL-13 becomes active
-    clause_6: "HB-2 events again more frequent"
-    clause_7: "New TC from the template, if the drive showed any"
-    clause_9: "Own plan with the longer list, own drive, power measured again"
+    stage_1: EL-13 becomes active
+    stage_2: "HB-2 events again more frequent"
+    stage_3: "New TC from the template, if the drive showed any"
+    stage_5: "Own plan with the longer list, own drive, power measured again"

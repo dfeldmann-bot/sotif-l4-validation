@@ -5,7 +5,7 @@ Paths are relative to mock-l4/.
 ## 1
 Answer: The drive met conditions that nobody had listed (bound on them 10.8 A, allowed 0.1 A; total 11.1 A), and the critical tail-fit check failed. The high two-wheeler and occupant bounds do not show that these groups are at unacceptable risk: their true risk was far below the limit, the unlisted conditions were met by pedestrians only, but their one rate counts for every group.
 Must contain: (a) the unlisted conditions found in the drive, or the failed tail check, as reason for rejection; (b) that those groups were in truth not above the limit (or that the bounds are inflated by pedestrian finds counted for all groups).
-Where: site/index.html, "What the team claimed, and what is true" (R1.1), Clause 11, Clause 12 table.
+Where: site/index.html, "What the team claimed, and what is true" (R1.1), stage 7, stage 8 table.
 
 ## 2
 Answer: No. R1.2 as it is was accepted in 0 of 60 programmes, but other safe systems are often accepted: RX-1 without its two frequent hidden conditions, at 0.3 of the limit, in 86 to 96 %, and 24 other invented worlds in 63 to 79 % on average, which for the other worlds is below the 80 % asked for.
@@ -20,17 +20,17 @@ Where: README.md "The result: not closed"; SCORECARD.md M5a, M5b.
 ## 4
 Answer: The gate: if the estimate (from simulation) of any scenario is above its limit, the drive does not start. The plan (with budgets) is frozen and hashed before. R1.0 failed there, in the hidden-pedestrian scenario LS-02, and was rejected with 0 h driven.
 Must contain: an estimate per scenario above its limit stops the drive; the plan is frozen beforehand; R1.0 was rejected there without driving, because of the hidden / occluded pedestrian (LS-02).
-Where: site/index.html Clause 9 "The plan is frozen, and R1.0 fails before its first kilometre".
+Where: site/index.html stage 5 "The plan is frozen, and R1.0 fails before its first kilometre".
 
 ## 5
 Answer: The same cases are run on the proving ground and in the simulator; one half of the pairs corrects the simulator, the other half tests it. For the tail, three tail models are fitted to the drive, all are kept and the worst counts; if none fits, a critical check fails and the release is rejected.
 Must contain: paired runs, with separate parts for correcting and testing; several tail models fitted to the drive data with the worst one counting. (The fit check is not required.)
-Where: site/index.html Clause 9, Annex C.1.
+Where: site/index.html stage 5.
 
 ## 6
 Answer: Every single find is examined within 7 days and leads to a restriction at once. The statistical alarm is too slow: at twice the allowed rate a fleet would drive for more than a year before it fires.
 Must contain: each single find is acted on (review and/or restriction) without waiting for statistics; reason: the statistical test takes too long.
-Where: site/index.html Clause 13; workproducts/cl13_operation.yaml SPI-01.
+Where: site/index.html stage 9; workproducts/s9_operation.yaml SPI-01.
 
 ## 7
 Answer: Its bound holds and it accepts no unsafe release, but it accepts nothing at all, not even the safe R1.2: the bound is thousands of times (26,845) the known risk, because nearly all encounters in which some component is outside its limit end without contact, yet each is counted as harm (impact).

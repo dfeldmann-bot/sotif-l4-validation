@@ -27,7 +27,7 @@
   "real": 24,
   "real_share": 0.96,
   "open": [
-   "CL-12.1a"
+   "OB-25"
   ],
   "without_anything": [],
   "pass": true
@@ -35,16 +35,16 @@
  "closer_look": {
   "release": "R1.2",
   "rehearsed": {
-   "CL-13.1b": "The process is carried out during operation and keeps the SOTIF achieved"
+   "OB-29": "The process is carried out during operation and keeps the SOTIF achieved"
   },
   "partly_shown": {
-   "CL-10.1b": [
+   "OB-20": [
     "TEST-601",
     "TEST-602",
     "TEST-603",
     "TEST-604"
    ],
-   "CL-10.1e": [
+   "OB-23": [
     "TEST-701",
     "TEST-702"
    ]

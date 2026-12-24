@@ -37,7 +37,7 @@ Only the second and third are needed after T8b's files oc.json, blindzone.json a
 | False alarms | **1 of 200** clean programmes (0.5 %, 95 % upper limit 2.3 %): `a_tail_family_fits`, LS-09, seed 880100 | <= 5 % |
 
 M7 is met, with no reserve: 10 is the threshold. Every defect found was found in 3 of 3 seeds, every miss in 0 of 3. None was found by the verdict's own critical checks alone.
-The table with checks, clauses and effects is in SCORECARD.md, all messages in `evidence/audit/defects.json`.
+The table with checks, stages and effects is in SCORECARD.md, all messages in `evidence/audit/defects.json`.
 Of the 200 clean programmes 182 end with accept, 17 conditional, 1 reject (the false alarm; the process has the same check itself).
 
 Official evidence: R1.0 10 of 38 pass, 28 do not apply (gate). R1.1 37 of 38, `a_tail_family_fits` fails for LS-01 and LS-02. R1.2 38 of 38. With the frozen `unknown.py`; in the present tree `plan_hash_unchanged` fails for all three.

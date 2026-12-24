@@ -19,11 +19,11 @@ Counts: 9 critical, 20 major, 12 minor.
 
 ### C1. validation_target.sprt: a number from an older R1.2
 - Where: `routes.py:623` ("R1.2 (0.59 A, safe)" is typed into the text); JSON `validation_target.sprt.failure_case`, line 1003.
-- Wrong: R1.2 is now at 0.27 A (JSON `clause8_measures.novelty_cap.numbers.risk_in_A.R1.2` = 0.2734; the zero-failure card on the same page says 0.27 A). The shown failure is "Between the two rates there is no statement: R1.2 (0.59 A, safe) ...". The two rates are 0.3 A and A. 0.27 A is not between them, so the example no longer shows the failure.
+- Wrong: R1.2 is now at 0.27 A (JSON `measures.novelty_cap.numbers.risk_in_A.R1.2` = 0.2734; the zero-failure card on the same page says 0.27 A). The shown failure is "Between the two rates there is no statement: R1.2 (0.59 A, safe) ...". The two rates are 0.3 A and A. 0.27 A is not between them, so the example no longer shows the failure.
 - Evidence: commit 59b4aa6 had 0.59 A and a share of 38 %. The share was recomputed (89 %), the text was not.
 - Correction: use a fixed rate between the two, for example 0.6 A, and compute its share; or print the value with `_risk('R1.2') / _limit()` and choose another example.
 
-### C2. clause8_measures.novelty_cap: credits the cap with the effect of the listing
+### C2. measures.novelty_cap: credits the cap with the effect of the listing
 - Where: `routes.py:2111-2121`; JSON `why`, `insight` (line 2591), `problem`.
 - Wrong: the card says "R1.2 without any listed find: only the cap triggered by the novelty monitor differs from R1.1", "The hidden part falls from 1.00 to -0.00 A" and "it removes 100 % of the hidden risk".
 - Evidence: `mock-l4/rx1/params/findings.yaml` lists `bulky_object` and `glare_on_wet_road` for R1.2, and `releases.yaml` gives them their own cap (`finding_measure`). "Hidden" now means only the third condition. Before the finds were listed the same card gave 1.00 to 0.36 A, total 0.59 A, 64 % (commit 59b4aa6). The negative risk is a visible sign of the mix-up.
@@ -62,7 +62,7 @@ Counts: 9 critical, 20 major, 12 minor.
 ### C8. hazards.hazop: "Timing or interaction effects have no guideword"
 - Where: `knowledge/routes.yaml:8`, `breaks_when`; shown on the HAZOP card.
 - Wrong: HAZOP has guide words for time and order.
-- Evidence: IEC 61882:2016 has "Table 2 – Example of guide words relating to clock time and order or sequence" with EARLY, LATE, BEFORE, AFTER ([preview](https://standards.iteh.ai/catalog/standards/iec/a77032db-bbf0-4270-9eb3-4ee5863317ee/iec-61882-2016)). The project's own HAZOP uses "late" four times, "early" and "longer" (`cl06_hazards.yaml:61, 68, 69, 72, 76`). The source is marked "not read".
+- Evidence: IEC 61882:2016 has "Table 2 – Example of guide words relating to clock time and order or sequence" with EARLY, LATE, BEFORE, AFTER ([preview](https://standards.iteh.ai/catalog/standards/iec/a77032db-bbf0-4270-9eb3-4ee5863317ee/iec-61882-2016)). The project's own HAZOP uses "late" four times, "early" and "longer" (`s2_hazards.yaml:61, 68, 69, 72, 76`). The source is marked "not read".
 - Correction: "Effects that arise between several controllers or after a measure are easily missed."
 
 ### C9. small_probability.stratified_is, subset, evt: "in full mode also LS-02 of R1.0 in the twin"
@@ -83,10 +83,10 @@ Counts: 9 critical, 20 major, 12 minor.
 ### M2. Some methods are scored on correct use, others on misuse, and the published rule does not cover it
 - Where: score text `routemap.py:191`; routes named below.
 - Unfair: scored on a misuse, marked wrong: `bootstrap` (family chosen wrong; 94.6 % coverage with the right one), `t_wise` ("no contact in the pair suite" as a release rule, which its own card calls "not a probability"), `not_worse` (judged only on the case that the belief phi = 0.99 gives 1 %). Scored on correct use, with the misuse shown separately, marked right: `k_failure` (24 % with peeking), `fixed_poisson` (22 % with weekly looks), `zero_failure` (16 % with double counting), `e_process` (45 % with bursts).
-- Further evidence: the published rule is "right if it accepts an unsafe release in at most 5 % of the cases". `modular`, `good_turing` and `c2_chain` never accept one and are marked wrong. `zero_failure` rejects the safe R1.2 in 56 % and is marked right. For inductive list, measures, dependence, credibility and impact analysis the page states no rule. The t-wise card also omits that with 1,000 runs per test the triple suite does show contacts for R1.0 in 6 of 33 tests (JSON `coverage.t_wise.numbers`).
+- Further evidence: the published rule is "right if it accepts an unsafe release in at most 5 % of the cases". `modular`, `good_turing` and `single_chain` never accept one and are marked wrong. `zero_failure` rejects the safe R1.2 in 56 % and is marked right. For inductive list, measures, dependence, credibility and impact analysis the page states no rule. The t-wise card also omits that with 1,000 runs per test the triple suite does show contacts for R1.0 in 6 of 33 tests (JSON `coverage.t_wise.numbers`).
 - Correction: score every method in its correct use and show the misuse as the failure case; publish one rule per kind of route, including what happens to safe releases.
 
-### M3. validation_target.c2_chain: handicapped input, and two variants mixed into one mark
+### M3. validation_target.single_chain: handicapped input, and two variants mixed into one mark
 - Where: `routes.py:690-700` and the `_row` that follows.
 - Unfair: the chain gets P(harm | HB) of R1.0 for all releases, the "sum over scenarios" it is compared with gets each release's own values. "Wrong" comes from the pooled variant (it rejects safe R1.2), "bound fails, 13.5 %" from another variant (LS-02 value). The pooled variant has coverage 1.0.
 - Evidence (l.py): with the pooled value of the same release the chain is 1.00 of the truth for all three releases, accepts R1.2, and its bound covers R1.1 in 95.3 %. With R1.0's values the sum over scenarios also rejects R1.2 (4.63 times the truth, 1.22 A).
@@ -151,11 +151,11 @@ Counts: 9 critical, 20 major, 12 minor.
 
 ### M14. update_carry_over.impact_analysis: weaker than the project's own impact analysis
 - Where: `routes.py:1888` (trace = scenarios whose speed policy number changed).
-- Straw man: impact analysis follows effects, not only changed numbers. The project's own does: `cl08_measures.yaml:32, 55` traces "More HB-2 events when the cap starts late" to LS-05 and LS-06, and `:105` says both "are computed again". These are the two scenarios the route calls "missed". The missed effect is 0.0010 A.
+- Straw man: impact analysis follows effects, not only changed numbers. The project's own does: `s4_measures.yaml:32, 55` traces "More HB-2 events when the cap starts late" to LS-05 and LS-06, and `:105` says both "are computed again". These are the two scenarios the route calls "missed". The missed effect is 0.0010 A.
 - Correction: name the route "trace by changed parameters only" and add that the impact analysis of the work products finds both.
 
 ### M15. hazards.stpa: "Misses ... execution errors" because step 4 was not done
-- Where: `routes.py:311`; `cl06_hazards.yaml`, topic "Rolling back, or more drive than commanded".
+- Where: `routes.py:311`; `s2_hazards.yaml`, topic "Rolling back, or more drive than commanded".
 - Straw man: STPA has a step for loss scenarios, which includes actions that are commanded correctly and not carried out ([Thomas, STPA introduction](https://psas.scripts.mit.edu/home/wp-content/uploads/2020/07/JThomas-STPA-Introduction.pdf), "Control actions not executed or not followed properly"). The route's own idea text names loss scenarios. The work product stops at the table of unsafe control actions.
 - Correction: "Our STPA stopped at the unsafe control actions; without the step on loss scenarios it misses execution errors."
 
@@ -174,7 +174,7 @@ Counts: 9 critical, 20 major, 12 minor.
 - Unfair in favour of RX-1's own route: "the only route here that finds a condition nobody listed" is shown on conditions chosen to be found. The card does not say so. The third, rare condition was not found.
 - Correction: add "Two of the three conditions were placed inside the range that this test claims to see; M5b and M8 report what happens outside."
 
-### M19. clause8_measures: three measures are scored from different starting points
+### M19. measures: three measures are scored from different starting points
 - Where: `routes.py:2093, 2111, 2132`; ODD restriction is judged on `out["R1.0"]`.
 - Unfair: the novelty cap is applied to R1.1 (1.23 A) and is "right". The ODD restriction is judged on R1.0 (9.61 to 2.91 A) and is "wrong", although on R1.1 it gives 0.54 A, acceptable by the same limit. The fixed cap is "wrong" after dividing the known risk by 29. The page gives no rule for measures.
 - Correction: no right/wrong for measures; show the factor on known and hidden risk from the same release.

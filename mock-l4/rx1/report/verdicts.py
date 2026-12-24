@@ -52,7 +52,7 @@ def size_text(rows: list[dict]) -> str:
 
 
 def _missed_operation(p: Page) -> tuple[str, str]:
-    return "Clause 13 in operation was only rehearsed by calculation, and nobody declared that as open.", ""
+    return "Stage 9 in operation was only rehearsed by calculation, and nobody declared that as open.", ""
 
 
 def _false_release(p: Page) -> tuple[str, str]:
@@ -177,7 +177,7 @@ def closed_picture(p: Page) -> str:
 HEAD_YES = "The process accepted no unsafe release, but not the safe R1.2 either"
 CURVES = {"AC-ped-serious": "pedestrians", "AC-two-fatal": "two-wheelers", "AC-occ-fatal": "occupants"}      # the tier with the larger ratio in each group
 HOURS = {"as planned": "800,000 h", "3 times the hours": "2,400,000 h, log grown with the hours", "10 times the hours": "8,000,000 h, log grown with the hours"}
-TESTS = "mock-l4/workproducts/cl10_tests.yaml"
+TESTS = "mock-l4/workproducts/s6_tests.yaml"
 
 
 def asked() -> D.Num:

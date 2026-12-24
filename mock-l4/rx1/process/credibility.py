@@ -1,11 +1,11 @@
-"""Annex C.1 step: from the drive and the proving ground to the numbers of the twin, with their uncertainty.
+"""The model step of stage 5: from the drive and the proving ground to the numbers of the twin, with their uncertainty.
 
 estimate       every number of the twin that the log can show, with covariance; three tail families for variable 9
 paired_runs    offset of the twin from 120 runs, equivalence test with the 120 others
 rows, integrate   encounters placed where harm happens, with their outcome as a function of variable 9, and q from them
 q_bounds       parameter factor on q: delta method for ln q, exact bounds for rare frequencies and recognition rates
 
-Everything follows the frozen rules of cl09_strategy. SI units; probabilities per encounter or HB event.
+Everything follows the frozen rules of s5_strategy. SI units; probabilities per encounter or HB event.
 """
 from __future__ import annotations
 
@@ -222,7 +222,7 @@ def planning_estimates(plan: dict, ls: str) -> Estimates:
 
 @functools.lru_cache(maxsize=1)
 def _high_side() -> tuple:
-    return tuple(world.read_yaml(world.WORKPRODUCTS / "cl09_strategy.yaml")["surprise_test"]["dangerous_side"]["x9_large"])
+    return tuple(world.read_yaml(world.WORKPRODUCTS / "s5_strategy.yaml")["surprise_test"]["dangerous_side"]["x9_large"])
 
 
 def side_of(ls: str) -> int:
@@ -422,7 +422,7 @@ def _share(hits: int, trials: int) -> float:
 
 
 def estimate(log: EncounterLog, ls: str, release: str, plan: dict) -> Estimates:
-    """All numbers of the twin that the log of one LS shows (frozen estimators of cl09_strategy).
+    """All numbers of the twin that the log of one LS shows (frozen estimators of s5_strategy).
 
     Caps and clipping censor a value. Factors: relative frequency given the parent. Dependence: correlation of normal scores for the
     pairs of the prior and for every other pair that is five standard errors away from zero."""

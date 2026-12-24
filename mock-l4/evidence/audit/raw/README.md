@@ -1,6 +1,6 @@
 # Raw rows of the audits
 
-One line per computed drive, programme or condition, compressed. The results in the folder above are computed from them.
+One line per computed drive, programme or condition, compressed. The results in the folder above are computed from them. The rows of the `verdict_*` files and of `false_alarms` were computed before the files of the process got their present names; the programme is the same (LEDGER R-20).
 
 | Files | Study | Result |
 |---|---|---|

@@ -10,7 +10,7 @@ Status: code and tests of FINAL part A done, 2026-12-24 (dc4f9e8, with mock-l4 a
 |---|---|---|
 | **RX-1** | **not closed** | S1 fails (M2), S2 fails (M6, M13), S3 holds (M7), S4 fails (M8) |
 | M1 | met, narrow reading stated | 772 of 772 links, 0 orphans |
-| M2 | missed | 23 of 25 real (92 %), CL-13.1b only rehearsed by calculation and not declared as open |
+| M2 | missed | 23 of 25 real (92 %), OB-29 only rehearsed by calculation and not declared as open |
 | M3 | met | 30 of 30 cells, 14 of them different |
 | M4 | met | 54 of 54 simulations of single bounds; composite q^U covers in every replicate of 20 cells |
 | M5a | met | 0 of 80 independent sets of drives per criterion accepted; at most 3.7 % at 95 % |
@@ -75,7 +75,7 @@ the largest of them, encounters with unlisted conditions and the conditions foun
 I had written three of these readings myself (M9, M2 by trusting the file count, the sentence of M13) without marking them as a choice. That is the real fault: a reading that decides a metric has to be written down beside it, before the result.
 
 ## Contested, with a computation
-1. **MA-3, "with all three open it is 22 of 25, 88 %".** It is 21 of 25, 84 %. Real by the file count are 24 (all but CL-12.1a). Without CL-13.1b 23, without CL-10.1b and CL-10.1e 21. The conclusion does not change.
+1. **MA-3, "with all three open it is 22 of 25, 88 %".** It is 21 of 25, 84 %. Real by the file count are 24 (all but OB-25). Without OB-29 23, without OB-20 and OB-23 21. The conclusion does not change.
 2. **MA-5 and C1 of the T8b review, "worlds in which none of the three models is right".** That holds for one of the six worlds, the Pareto tail from the 1 % quantile (coverage 20 %). For the other five I built the twin block from
    nature's own numbers: identical to nature in every field and in all five encounter scenarios, and their parameters lie inside the ranges that the process fits (1/nu 0.25 and 0.33 of at most 0.45; xi 0.3 of at most 0.45, tail from the 5 % quantile as in the plan;
    the speed effect is free). So the 87 % at xi 0.3 is a limit of the fit with a drive of this length, not a wrong model form. The card shows both groups apart (`can_be_fitted`, with a test). T8b's name `outside_the_family` means the ranges from which its worlds are drawn.

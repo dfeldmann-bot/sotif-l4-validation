@@ -1,4 +1,4 @@
-"""Clause 11 (and the exposure of Clause 9): rates from the drive, random simulation, surprise test with review, discovery log.
+"""Stage 7 (and the exposure of stage 5): rates from the drive, random simulation, surprise test with review, discovery log.
 
 exposure            rate of every scenario with its bound; the drive is the independent unit
 random_simulation   q^U = scaled Clopper-Pearson bound on thinned counts x parameter factor of the deciding tail family
@@ -266,7 +266,7 @@ def blind_harm(plan: dict) -> dict:
 
 
 def size_of(find: dict, log: EncounterLog, e: Estimates) -> dict:
-    """Planning numbers of a condition found in this drive (cl08 template, line 'size'): frequency per encounter, multipliers, parent.
+    """Planning numbers of a condition found in this drive (s4 template, line 'size'): frequency per encounter, multipliers, parent.
 
     Compared with the twin as estimated from the same drive. A multiplier is kept for variable 9 and for every other variable that
     moves by more than four standard errors; the parent is a listed factor that was present every time although it is not common."""

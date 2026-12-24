@@ -1,7 +1,7 @@
 # The only source for logical scenarios, their variables, ranges and factors. Read by rx1/world.py and by the process.
 # No distributions here: medians, spreads, factor probabilities and multipliers are in rx1/params.
 # RX-1 is fictional. All rates are 100 times larger than the realistic order of magnitude (SPEC 4).
-meta: {title: "Logical scenarios, encounter rule, planning exposure", clause: "6.6.2, 7.3, 9.1", owner: SOTIF engineer, version: 3, date: "2026-12-22"}
+meta: {title: "Logical scenarios, encounter rule, planning exposure", stage: "2, 3, 5", owner: SOTIF engineer, version: 3, date: "2026-12-22"}
 
 changes_in_version_2:
   label: synthetic
@@ -96,7 +96,7 @@ encounter_rule:
     - {event: HB-7, partner: two_wheeler, manoeuvre: standing, result: absent, reason: "Stipulated: riders do not hit the standing vehicle (HE-7.3)"}
     - {event: HB-7, partner: [pedestrian, fixed_object], manoeuvre: standing, result: absent, reason: Not endangered by the standing vehicle}
     - {event: HB-7, partner: passenger, manoeuvre: standing, result: absent, reason: "Stipulated: nobody gets out into a live lane (HE-7.5)"}
-    - {event: HB-7, manoeuvre: [straight, right_turn, left_turn, pull_out], result: absent, reason: "ODD left without an MRM; covered by the ODD-exit tests of cl10_tests"}
+    - {event: HB-7, manoeuvre: [straight, right_turn, left_turn, pull_out], result: absent, reason: "ODD left without an MRM; covered by the ODD-exit tests of s6_tests"}
 
 scenarios:
   LS-01:

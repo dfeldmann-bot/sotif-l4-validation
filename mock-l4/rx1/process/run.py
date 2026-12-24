@@ -27,7 +27,7 @@ from rx1.stats.bounds import thinned_upper
 
 EVIDENCE = definitions.WORKPRODUCTS.parent / "evidence"
 SISTERS = ({"LS-01", "LS-02"},)      # same road user, same sensors: a condition found in one is listed in both
-LABELS = {"plan": "derived (cl09_strategy)", "exposure": "synthetic (drive in the mock world)", "credibility": "synthetic (drive and proving ground in the mock world)",
+LABELS = {"plan": "derived (s5_strategy)", "exposure": "synthetic (drive in the mock world)", "credibility": "synthetic (drive and proving ground in the mock world)",
           "known": "derived (twin)", "random": "derived (twin)", "surprise": "synthetic (drive in the mock world); harm cap and review power are ASSUMPTION",
           "verdict": "derived", "operation": "derived; fleet and process times synthetic"}
 WORK_PRODUCTS = {"plan": ["WP-08"], "exposure": ["WP-08", "WP-10"], "credibility": ["WP-08"], "known": ["WP-06", "WP-09"], "random": ["WP-10"],
@@ -38,7 +38,7 @@ ASSUMPTIONS = {
     "credibility": ["variables 0 to 8 follow the families of the prior with a Gaussian copula", "recognition is independent of the detection distance (DF-05)",
                     "uncertainty of the ends of uniform ranges and between marginals and correlations is neglected", "delta method for ln q",
                     "numbers in not_learned stay at the plan value and carry no uncertainty", "the offset of the margin has no term in q"],
-    "known": ["a point of a corner test is judged on its median run", "the twin has no gap rule, no ODD monitor, no speed adapted to sight (cl10, what_the_twin_shows)"],
+    "known": ["a point of a corner test is judged on its median run", "the twin has no gap rule, no ODD monitor, no speed adapted to sight (s6, what_the_twin_shows)"],
     "random": ["only front impacts count for pedestrians and cyclists (AS-01)", "the twin is right in form; three tail families are the only alternative that is looked at"],
     "surprise": ["harm per unlisted encounter stays below the cap (AS-02)", "a review sees an unlisted condition with probability 0.95 (AS-06)", "seeds are like real unlisted conditions"],
     "verdict": ["errors of the bounds add up to at most the error rate of the attempt (union bound)"],
@@ -83,14 +83,14 @@ class _Book:
 # ---- steps ------------------------------------------------------------------------------------------------------------------------------
 
 def gate(plan: dict) -> dict:
-    """Before the drive: no scenario fails with the point estimate of the planning twin, and no requirement fails in a corner test (cl07, cl09)."""
+    """Before the drive: no scenario fails with the point estimate of the planning twin, and no requirement fails in a corner test (s3, s5)."""
     q, over, broken = {}, [], []
     for ls, s in plan["scenarios"].items():
         e = credibility.planning_estimates(plan, ls)
         integral = credibility.integrate(credibility.rows(plan, ls), e, "normal")
         q[ls] = {t: s["lam_plan"] * integral.q[f"p_{t}"] for t in TIERS}
         over += [f"{ls} {t}: {q[ls][t] / s['b'][t]:.1f} b, limit 3 b" for t in TIERS if q[ls][t] > s["limit"][t]]
-    for tc, d in definitions.read_yaml(definitions.WORKPRODUCTS / "cl07_triggers.yaml")["triggering_conditions"].items():
+    for tc, d in definitions.read_yaml(definitions.WORKPRODUCTS / "s3_triggers.yaml")["triggering_conditions"].items():
         r = known.corner_test(tc, d, credibility.planning_estimates(plan, d["ls"]), plan["scenarios"][d["ls"]], plan["seeds"]["corners"], plan["release"])
         if known.judge(tc, r)[0] == "failed":
             broken.append(f"TEST-4{tc[3:]}")
@@ -180,7 +180,7 @@ def _run(release: str, seed: int, attempt: int, mode: str, world, hours: float, 
 
 
 def _next_list(found: list, logs: dict, est: dict, plan: dict) -> tuple:
-    """Entries for the next list of conditions (template of cl08_measures): key, scenarios, free factor index, planning size per scenario."""
+    """Entries for the next list of conditions (template of s4_measures): key, scenarios, free factor index, planning size per scenario."""
     out, keys = [], {}
     for f in found:
         keys.setdefault(f["key"], []).append(f)
@@ -231,21 +231,21 @@ def programme(release: str, seed: int, attempt: int = 1, mode: str = "full", wor
 
 
 def way_on(run: Run, listed: list) -> tuple[str | None, list, str]:
-    """(next release or None, its list of findings, reason) after one release: the rules of cl07, cl08 and cl12."""
+    """(next release or None, its list of findings, reason) after one release: the rules of s3, s4 and s8."""
     release, v = run.result.release, run.evidence["verdict"]["result"]
     if run.result.verdict == Verdict.ACCEPT:
         return None, listed, "risk outcome accept: no further release"
     if run.result.attempt == max(strategy.ALPHA_PER_ATTEMPT) or release == definitions.RELEASES[-1]:
         return None, listed, "no attempt left: the programme ends"
     following = definitions.RELEASES[definitions.RELEASES.index(release) + 1]
-    measures = definitions.read_yaml(definitions.WORKPRODUCTS / "cl08_measures.yaml")["measures"]
+    measures = definitions.read_yaml(definitions.WORKPRODUCTS / "s4_measures.yaml")["measures"]
     fitting = [k for k, m in measures.items() if m["release"] == following and {a["ls"] for a in m["acts_on"] if a["policy"] == "cap_f"} & set(v["failing_scenarios"])]
     new = [f for f in run.findings if f["key"] not in {x["key"] for x in listed}]
     if new:
-        return following, [*listed, *new], f"Clause 7: {len(new)} unlisted conditions join the list, with the measure of the template; Clause 8: {fitting or 'nothing else'}"
+        return following, [*listed, *new], f"Stage 3: {len(new)} unlisted conditions join the list, with the measure of the template; stage 4: {fitting or 'nothing else'}"
     if fitting:
-        return following, listed, f"Clause 8: {', '.join(fitting)} act on {', '.join(v['failing_scenarios'])}"
-    return None, listed, "no finding and no measure in cl08_measures that acts on the failing scenarios: the programme ends without acceptance"
+        return following, listed, f"Stage 4: {', '.join(fitting)} act on {', '.join(v['failing_scenarios'])}"
+    return None, listed, "no finding and no measure in s4_measures that acts on the failing scenarios: the programme ends without acceptance"
 
 
 def loop_runs(seed: int, mode: str = "full", world=None, hours: float = strategy.HOURS, out=None) -> list[Run]:

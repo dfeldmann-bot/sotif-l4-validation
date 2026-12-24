@@ -4,7 +4,7 @@
 - id: J-001
   when: "2026-10-26"
   kind: question
-  clause: [6, 11]
+  stage: [2, 7]
   step: course
   title: "Risk is a sum over scenarios without overlap"
   question: "How does one risk number come out of a hazard analysis with thousands of logical scenarios?"
@@ -26,7 +26,7 @@
 - id: J-002
   when: "2026-10-26"
   kind: question
-  clause: [10, 11, method]
+  stage: [6, 7, method]
   step: course
   title: "A share of failed runs is no probability"
   question: "Many scenarios are run and some are critical, so how does one probability come out of them?"
@@ -46,7 +46,7 @@
 - id: J-003
   when: "2026-10-26"
   kind: question
-  clause: [13]
+  stage: [9]
   step: course
   title: "Lagging indicators are too slow to steer"
   question: "What do field data tell, and which indicators are leading and which lagging?"
@@ -59,14 +59,14 @@
     - {value: 9.1, unit: "expected events to detect a doubled rate", source: "docs/02-field-data-and-spis.html"}
   sources:
     - "docs/02-field-data-and-spis.html"
-    - "mock-l4/workproducts/cl13_operation.yaml"
+    - "mock-l4/workproducts/s9_operation.yaml"
     - "mock-l4/record/archive/briefs/overseer_input.md"
     - "mock-l4/REPRODUCE.md"
   links: [J-056, J-166, J-260]
 - id: J-004
   when: "2026-10-26"
   kind: question
-  clause: [7, 10, 11]
+  stage: [3, 6, 7]
   step: course
   title: "Full coverage found none of the hidden conditions"
   question: "How do coverage and granularity of ODD elements enter the argument?"
@@ -86,7 +86,7 @@
 - id: J-005
   when: "2026-10-30"
   kind: question
-  clause: [6]
+  stage: [2]
   step: course
   title: "Hazardous events share criteria, they own none"
   question: "Does each hazardous event have its own validation target, or does each contribute to one?"
@@ -105,7 +105,7 @@
 - id: J-006
   when: "2026-10-30"
   kind: question
-  clause: [6]
+  stage: [2]
   step: course
   title: "The strictest severity class sets the target"
   question: "Do harms of different severity need different criteria?"
@@ -124,7 +124,7 @@
 - id: J-007
   when: "2026-10-30"
   kind: question
-  clause: [6, 10, Annex C]
+  stage: [2, 6, model]
   step: course
   title: "The rating becomes a chain of measured probabilities"
   question: "How do I get from the hazard analysis to a probability of harm and an injury-risk curve?"
@@ -144,7 +144,7 @@
 - id: J-008
   when: "2026-10-30"
   kind: question
-  clause: [9, 11, Annex C]
+  stage: [5, 7, model]
   step: course
   title: "Importance sampling saves runs, not kilometres"
   question: "Do I need to drive less if I use importance sampling?"
@@ -163,7 +163,7 @@
 - id: J-009
   when: "2026-10-30"
   kind: question
-  clause: [9, 11]
+  stage: [5, 7]
   step: course
   title: "At Level 4 scale driving evidence is the bottleneck"
   question: "How does the method scale to an L4 system with dozens of behaviours and hundreds of events?"
@@ -183,7 +183,7 @@
 - id: J-010
   when: "2026-10-30"
   kind: question
-  clause: [9, 11, method]
+  stage: [5, 7, method]
   step: course
   title: "The drive is the sample, not the frame"
   question: "What counts as one independent sample?"
@@ -203,7 +203,7 @@
 - id: J-011
   when: "2026-10-30"
   kind: limit
-  clause: [11, Annex C]
+  stage: [7, model]
   step: course
   title: "More runs do not repair a wrong density"
   question: "Which error stays when the number of simulation runs grows?"
@@ -221,7 +221,7 @@
 - id: J-012
   when: "2026-10-30"
   kind: question
-  clause: [9, 11]
+  stage: [5, 7]
   step: course
   title: "No published approach replaces field testing completely"
   question: "Can simulation or a formal model replace statistical evidence from the road?"
@@ -237,7 +237,7 @@
 - id: J-013
   when: "2026-11-02"
   kind: decision
-  clause: [6, 9]
+  stage: [2, 5]
   step: course
   title: "The risk split never follows test cost"
   question: "How is the validation target split among the risks, and what decides the split?"
@@ -255,7 +255,7 @@
 - id: J-014
   when: "2026-12-22 16:14"
   kind: decision
-  clause: [12, workflow]
+  stage: [8, workflow]
   step: plan
   title: "Closed means four checkable conditions, not zero risk"
   question: "What can \"solve SOTIF\" mean for one system?"
@@ -272,7 +272,7 @@
 - id: J-015
   when: "2026-12-22 16:14"
   kind: decision
-  clause: [9, workflow]
+  stage: [5, workflow]
   step: plan
   title: "Metrics and thresholds were fixed before any result"
   question: "When may a metric or its threshold still change?"
@@ -290,7 +290,7 @@
 - id: J-016
   when: "2026-12-22 16:14"
   kind: decision
-  clause: [12, workflow]
+  stage: [8, workflow]
   step: plan
   title: "Roles were separated by what they may know"
   question: "How can a team test its own process without tuning it to the answer?"
@@ -309,7 +309,7 @@
 - id: J-017
   when: "2026-12-22 16:14"
   kind: question
-  clause: [6]
+  stage: [2]
   step: plan
   title: "A hazardous behaviour carries no situation"
   question: "Is \"does not yield at night\" a hazardous behaviour?"
@@ -326,7 +326,7 @@
 - id: J-018
   when: "2026-12-22 16:14"
   kind: decision
-  clause: [workflow]
+  stage: [workflow]
   step: plan
   title: "\"This is impossible\" was a valid result"
   question: "What does an author do if the task itself is wrong?"
@@ -345,7 +345,7 @@
 - id: J-019
   when: "2026-12-22 16:34"
   kind: error
-  clause: [6, 9, 11, method]
+  stage: [2, 5, 7, method]
   step: plan
   title: "The first plan rejected every system, however safe"
   question: "Can the planned hours and runs meet the criteria for any system at all?"
@@ -364,7 +364,7 @@
 - id: J-020
   when: "2026-12-22 16:34"
   kind: error
-  clause: [12, 11]
+  stage: [8, 7]
   step: plan
   title: "The plan demanded a false release and hid it"
   question: "Would the first plan have noticed that it releases an unsafe system?"
@@ -381,7 +381,7 @@
 - id: J-021
   when: "2026-12-22 16:34"
   kind: error
-  clause: [10, Annex C]
+  stage: [6, model]
   step: plan
   title: "The first crossing model had no vehicle length"
   question: "Does the crossing model contain the crash types that matter?"
@@ -400,7 +400,7 @@
 - id: J-022
   when: "2026-12-22 16:34"
   kind: error
-  clause: [Annex C, 11, method]
+  stage: [model, 7, method]
   step: plan
   title: "Truth and simulator shared the same equations"
   question: "Does a correct verdict show that the simulator is credible?"
@@ -420,7 +420,7 @@
 - id: J-023
   when: "2026-12-22 16:34"
   kind: error
-  clause: [10, method]
+  stage: [6, method]
   step: plan
   title: "Safety margins jumped where the vehicle just stops"
   question: "Is the distance to a collision a smooth number in all encounter models?"
@@ -438,7 +438,7 @@
 - id: J-024
   when: "2026-12-22 16:34"
   kind: error
-  clause: [11, method]
+  stage: [7, method]
   step: plan
   title: "The planned truth had four gaps"
   question: "Would the planned reference value have been true?"
@@ -457,26 +457,26 @@
 - id: J-025
   when: "2026-12-22 16:34"
   kind: error
-  clause: [6, 7, 8, 9, 10, 11, 12, 13]
+  stage: [2, 3, 4, 5, 6, 7, 8, 9]
   step: plan
-  title: "Nine clause topics were missing in the first plan"
-  question: "Does the plan cover every activity of Clauses 5 to 13?"
+  title: "Nine topics were missing in the first plan"
+  question: "Does the plan cover every activity of stages 1 to 9?"
   answer: "Version 1 did not. Missing were foreseeable misuse, the minimal-risk condition, the second acceptance condition for single road-user groups, screening of severity and controllability, side effects of measures, conditional acceptance, the review of work products, a field process before release and the reason for the split between simulation, track and road."
   why: "The risk formula does not contain these topics, so a check of the numbers does not find them."
   found_by: independent reader
   cost_if_missed: "The argument would have had no answer for a passenger who opens a door or a vehicle that stops in a live lane."
-  in_a_real_project: "Walk through the objectives of each clause with a checklist after the technical plan is written. The quantitative part hides the qualitative gaps."
+  in_a_real_project: "Walk through the objectives of each stage with a checklist after the technical plan is written. The quantitative part hides the qualitative gaps."
   numbers:
     - {value: 9, unit: "missing topics in the table of the review", source: "mock-l4/record/archive/reviews/plan-review.md"}
   sources:
     - "mock-l4/record/archive/reviews/plan-review.md#F8"
-    - "mock-l4/workproducts/clause_checklist.yaml"
+    - "mock-l4/workproducts/checklist.yaml"
     - "mock-l4/LEDGER.md#R-01"
   links: [J-095, J-097]
 - id: J-026
   when: "2026-12-22 16:34"
   kind: error
-  clause: [11, 12, method]
+  stage: [7, 8, method]
   step: plan
   title: "The verdict formula was valid but incomplete"
   question: "Does the sum of upper bounds contain everything that it needs?"
@@ -495,7 +495,7 @@
 - id: J-027
   when: "2026-12-22 16:34"
   kind: error
-  clause: [12, workflow]
+  stage: [8, workflow]
   step: plan
   title: "Eight of twelve metrics were too easy to pass"
   question: "Can a metric be met although the work is poor?"
@@ -513,7 +513,7 @@
 - id: J-028
   when: "2026-12-22 16:34"
   kind: error
-  clause: [12, workflow]
+  stage: [8, workflow]
   step: plan
   title: "An import ban does not stop a file read"
   question: "Can the process see the true parameters although it may not import them?"
@@ -531,7 +531,7 @@
 - id: J-029
   when: "2026-12-22 16:34"
   kind: error
-  clause: [workflow]
+  stage: [workflow]
   step: plan
   title: "Tasks were to start before their interfaces existed"
   question: "Can the tasks run in parallel as planned?"
@@ -549,11 +549,11 @@
 - id: J-030
   when: "2026-12-22 16:34"
   kind: error
-  clause: [6, 7, 9, 10, 12, 13]
+  stage: [2, 3, 5, 6, 8, 9]
   step: plan
   title: "Alternatives were planned only for the calculable steps"
   question: "Does every step of the process have a comparison with other ways?"
-  answer: "Five steps had none: hazards, triggering conditions, dependence, release argument and monitoring. They were added, also the chain of Annex C.2 of the standard itself. In return three scenarios were merged and side work was cut."
+  answer: "Five steps had none: hazards, triggering conditions, dependence, release argument and monitoring. They were added, also the chain that the standard itself uses as an example. In return three scenarios were merged and side work was cut."
   why: "The section listed only routes that are executed. The metric demanded three routes for every step."
   found_by: independent reader
   cost_if_missed: "The default method would have had no competitor exactly where the choice is a matter of judgement."
@@ -566,7 +566,7 @@
 - id: J-031
   when: "2026-12-22 16:37"
   kind: decision
-  clause: [6, 11]
+  stage: [2, 7]
   step: plan
   title: "Rates are 100 times larger than realistic"
   question: "How can exact bounds be shown if no pre-release programme can drive enough?"
@@ -586,7 +586,7 @@
 - id: J-032
   when: "2026-12-22 16:37"
   kind: decision
-  clause: [6]
+  stage: [2]
   step: plan
   title: "\"Does not yield\" stayed as its own behaviour"
   question: "Are \"does not yield\" and \"insufficient deceleration\" the same behaviour in two situations?"
@@ -604,7 +604,7 @@
 - id: J-033
   when: "2026-12-22 16:43"
   kind: error
-  clause: [12]
+  stage: [8]
   step: plan
   title: "No rule said when a release is accepted"
   question: "When is the outcome accept, conditional or reject?"
@@ -621,7 +621,7 @@
 - id: J-034
   when: "2026-12-22 16:43"
   kind: error
-  clause: [12, method]
+  stage: [8, method]
   step: plan
   title: "The power metric counted systems that must fail"
   question: "Which safe systems must the process accept?"
@@ -637,7 +637,7 @@
 - id: J-035
   when: "2026-12-22 16:43"
   kind: question
-  clause: [9, Annex C]
+  stage: [5, model]
   step: plan
   title: "The pilot plans, the confirmatory drive estimates"
   question: "Which data may set the numbers of the simulator that carries the verdict?"
@@ -657,7 +657,7 @@
 - id: J-036
   when: "2026-12-22 16:43"
   kind: error
-  clause: [5, 6]
+  stage: [1, 2]
   step: plan
   title: "Cutting scenarios left a hole in the scope"
   question: "What happens to the hazardous events whose scenarios were removed?"
@@ -674,7 +674,7 @@
 - id: J-037
   when: "2026-12-22 16:43"
   kind: error
-  clause: [6, 8]
+  stage: [2, 4]
   step: plan
   title: "A speed cap would have slowed the other driver"
   question: "Whose speed is variable 0 in the scenario with the standing vehicle?"
@@ -692,7 +692,7 @@
 - id: J-038
   when: "2026-12-22 16:43"
   kind: error
-  clause: [method, workflow]
+  stage: [method, workflow]
   step: plan
   title: "The reviewer corrected his own number"
   question: "Are the numbers that a reviewer proposes right?"
@@ -710,7 +710,7 @@
 - id: J-039
   when: "2026-12-22 16:43"
   kind: error
-  clause: [11]
+  stage: [7]
   step: plan
   title: "The surprise test watched the harmless side"
   question: "Which extreme residuals are the dangerous ones?"
@@ -727,11 +727,11 @@
 - id: J-040
   when: "2026-12-22 16:44"
   kind: limit
-  clause: [11, 12]
+  stage: [7, 8]
   step: plan
   title: "One unlisted condition sends the programme back"
   question: "How many unknown conditions may the confirmatory drive find?"
-  answer: "None. With 800,000 h and the reserve of 10 %, already one reviewed find breaks the fatal criteria at the required power. The rule is written openly: one find means back to Clause 7."
+  answer: "None. With 800,000 h and the reserve of 10 %, already one reviewed find breaks the fatal criteria at the required power. The rule is written openly: one find means back to stage 3."
   why: "One find would be tolerable only with about 940,000 h or with a review that never misses. The team chose the strict rule and says so."
   found_by: independent reader
   cost_if_missed: "The team would have discussed the meaning of a find after it happened."
@@ -746,7 +746,7 @@
 - id: J-041
   when: "2026-12-22 16:48"
   kind: question
-  clause: [method, workflow]
+  stage: [method, workflow]
   step: T9
   title: "Five published statements of the course were wrong"
   question: "Are the formulas of the course right?"
@@ -754,7 +754,7 @@
   why: "The errors were in the argument around the formulas: which term is covered, what is proven, what a pilot can show. An arithmetic check had not found them."
   found_by: independent reader
   cost_if_missed: "In the worked robotaxi example one of the five errors hides a factor of about 19 in simulation runs."
-  in_a_real_project: "Check clause, page and formula against the original source, also when a published paper cites them. Let somebody read your method documents against new literature and log every correction with the numbers that it changes."
+  in_a_real_project: "Check statement and formula against the original source, also when a published paper cites them. Let somebody read your method documents against new literature and log every correction with the numbers that it changes."
   sources:
     - "knowledge/corrections.yaml#COR-1,COR-2,COR-3,COR-4,COR-5"
     - "report/VERIFICATION.md#Corrections found later"
@@ -766,7 +766,7 @@
 - id: J-042
   when: "2026-12-22 16:48"
   kind: error
-  clause: [11, method]
+  stage: [7, method]
   step: T9
   title: "The bound on unseen scenario types lacked a term"
   question: "How much unseen probability mass is possible after 200,000 encounters?"
@@ -786,7 +786,7 @@
 - id: J-043
   when: "2026-12-22 16:48"
   kind: error
-  clause: [Annex C, method]
+  stage: [model, method]
   step: T9
   title: "Dimension alone does not break importance sampling"
   question: "Does a fixed sampling proposal fail above about 15 parameters?"
@@ -803,7 +803,7 @@
 - id: J-044
   when: "2026-12-22 16:48"
   kind: error
-  clause: [Annex C, method]
+  stage: [model, method]
   step: T9
   title: "Subset simulation is not conservative by itself"
   question: "Is an estimate on the safe side if a study found it 3 to 4 times too high?"
@@ -822,7 +822,7 @@
 - id: J-045
   when: "2026-12-22 16:48"
   kind: error
-  clause: [9, Annex C, method]
+  stage: [5, model, method]
   step: T9
   title: "A pilot cannot justify credit for importance weights"
   question: "Do n failure-free weighted runs count like more than n runs from real use?"
@@ -843,7 +843,7 @@
 - id: J-046
   when: "2026-12-22 16:48"
   kind: limit
-  clause: [12, workflow]
+  stage: [8, workflow]
   step: T9
   title: "Seven of 113 sources were read in full"
   question: "How well are the cited sources known?"
@@ -863,7 +863,7 @@
 - id: J-047
   when: "2026-12-22 16:48"
   kind: question
-  clause: [6, 10]
+  stage: [2, 6]
   step: T9
   title: "The injury curve moves the verdict eightfold"
   question: "Which injury-risk curve is the right one for pedestrians?"
@@ -883,7 +883,7 @@
 - id: J-048
   when: "2026-12-22 16:48"
   kind: question
-  clause: [6]
+  stage: [2]
   step: T9
   title: "\"Better than a human\" is three different bars"
   question: "Which human, or which other reference, sets the acceptance criterion?"
@@ -902,10 +902,10 @@
 - id: J-049
   when: "2026-12-22 16:48"
   kind: question
-  clause: [6, 11, Annex C]
+  stage: [2, 7, model]
   step: T9
   title: "One chain per harm is not enough"
-  question: "Is the decomposition example of Annex C.2 a template for a whole system?"
+  question: "Is the decomposition example in the standard a template for a whole system?"
   answer: "Only for one trigger, one behaviour and one event. With several, every combination needs its own upper bound, budgets must add up, and functions that act on demand need a probability per encounter. RX-1 marks each scenario as encounter or behaviour event and uses upper bounds, not mean values."
   why: "Exposure depends on the ODD and on the driving strategy. A budget that the mean meets can still be missed by the bound."
   found_by: author
@@ -918,7 +918,7 @@
 - id: J-050
   when: "2026-12-22 16:48"
   kind: question
-  clause: [11, 12]
+  stage: [7, 8]
   step: T9
   title: "The standard gives no number for the unknown part"
   question: "How large may the risk from unknown scenarios be?"
@@ -936,7 +936,7 @@
 - id: J-051
   when: "2026-12-22 16:48"
   kind: question
-  clause: [9, 13, method]
+  stage: [5, 9, method]
   step: T9
   title: "Reuse of old evidence stands on one belief"
   question: "May evidence from the last release count for the next one?"
@@ -954,7 +954,7 @@
 - id: J-052
   when: "2026-12-22 16:48"
   kind: question
-  clause: [12]
+  stage: [8]
   step: T9
   title: "One confidence score does not carry a release"
   question: "Can the strength of a safety argument be expressed as one number?"
@@ -965,12 +965,12 @@
   in_a_real_project: "List the doubts against each claim and close them one by one. Let any open critical doubt block the release."
   sources:
     - "knowledge/contradictions.yaml#C14,C15"
-    - "mock-l4/workproducts/cl12_argument.yaml"
+    - "mock-l4/workproducts/s8_argument.yaml"
   links: [J-095, J-109]
 - id: J-053
   when: "2026-12-22 16:48"
   kind: question
-  clause: [6, 9]
+  stage: [2, 5]
   step: T9
   title: "Regulation wants simulation and physical tests"
   question: "What do approval rules demand that the standard leaves open?"
@@ -986,7 +986,7 @@
 - id: J-054
   when: "2026-12-22 16:54"
   kind: error
-  clause: [Annex C, method]
+  stage: [model, method]
   step: T4
   title: "The simulator margin ignored the error of the mean"
   question: "Does the margin \"mean error plus z times upper spread\" cover the simulator error at the stated confidence?"
@@ -1006,7 +1006,7 @@
 - id: J-055
   when: "2026-12-22 16:54"
   kind: surprise
-  clause: [11, method]
+  stage: [7, method]
   step: T4
   title: "A wrong proof did not mean a failing bound"
   question: "Does the course bound on unseen types fail in practice, now that its proof is wrong?"
@@ -1025,7 +1025,7 @@
 - id: J-056
   when: "2026-12-22 16:54"
   kind: surprise
-  clause: [13, method]
+  stage: [9, method]
   step: T4
   title: "Repeated looks turn 5 % into 21 %"
   question: "What happens if a field indicator is tested again every month?"
@@ -1039,12 +1039,12 @@
     - {value: 0.0418, unit: "false alarm, sequential test", source: "mock-l4/record/archive/reports/T4.md"}
   sources:
     - "mock-l4/record/archive/reports/T4.md#fixed Poisson test"
-    - "mock-l4/workproducts/cl13_operation.yaml"
+    - "mock-l4/workproducts/s9_operation.yaml"
   links: [J-003, J-146, J-166]
 - id: J-057
   when: "2026-12-22 17:17"
   kind: decision
-  clause: [method, workflow]
+  stage: [method, workflow]
   step: plan
   title: "Replicates draw the count instead of simulating it"
   question: "How can 200 programmes with 3.5 billion runs each be repeated?"
@@ -1061,7 +1061,7 @@
 - id: J-058
   when: "2026-12-22 17:17"
   kind: decision
-  clause: [7, 11, 13]
+  stage: [3, 7, 9]
   step: plan
   title: "A find becomes a listed factor by one file"
   question: "How does a condition from the field enter the next release?"
@@ -1080,7 +1080,7 @@
 - id: J-059
   when: "2026-12-22 17:17"
   kind: decision
-  clause: [5, 10]
+  stage: [1, 6]
   step: T2
   title: "In a left turn RX-1 clears the zone"
   question: "What does the vehicle do if it still brakes when it is already in the conflict zone?"
@@ -1100,7 +1100,7 @@
 - id: J-060
   when: "2026-12-22 17:17"
   kind: error
-  clause: [Annex C, method]
+  stage: [model, method]
   step: T4
   title: "The bootstrap was asked for impossible confidence"
   question: "How many bootstrap samples does a 99.97 % bound need?"
@@ -1119,7 +1119,7 @@
 - id: J-061
   when: "2026-12-22 17:17"
   kind: error
-  clause: [Annex C, method]
+  stage: [model, method]
   step: T4
   title: "A correction by simulation returned zero risk"
   question: "Can paired simulator and track runs bound a rare yes-or-no outcome?"
@@ -1137,7 +1137,7 @@
 - id: J-062
   when: "2026-12-22 17:17"
   kind: error
-  clause: [9, 11, method]
+  stage: [5, 7, method]
   step: T4
   title: "Clustered events break the usual rate bound"
   question: "Is the common Poisson bound valid for events from a fleet?"
@@ -1156,7 +1156,7 @@
 - id: J-063
   when: "2026-12-22 17:17"
   kind: error
-  clause: [method]
+  stage: [method]
   step: T4
   title: "Invalid input gave plausible small bounds"
   question: "What did the review of the statistics rate as minor?"
@@ -1172,7 +1172,7 @@
 - id: J-064
   when: "2026-12-22 17:17"
   kind: decision
-  clause: [6, 9]
+  stage: [2, 5]
   step: T6
   title: "Two exposure rates were changed to keep goals reachable"
   question: "Why does the fictional town have more hidden crossings than planned?"
@@ -1190,7 +1190,7 @@
 - id: J-065
   when: "2026-12-22 17:17"
   kind: error
-  clause: [workflow]
+  stage: [workflow]
   step: T6
   title: "One changed rate broke numbers typed elsewhere"
   question: "What breaks if one input number changes?"
@@ -1207,7 +1207,7 @@
 - id: J-066
   when: "2026-12-22 17:18"
   kind: surprise
-  clause: [method, workflow]
+  stage: [method, workflow]
   step: T4
   title: "Tests caught one of three planted errors"
   question: "Does a green test suite show that the statistics are right?"
@@ -1230,7 +1230,7 @@
 - id: J-067
   when: "2026-12-22 17:20"
   kind: surprise
-  clause: [10, Annex C, workflow]
+  stage: [6, model, workflow]
   step: T1
   title: "Two implementations agreed on the same wrong specification"
   question: "Does a second independent implementation show that the simulator is right?"
@@ -1250,7 +1250,7 @@
 - id: J-068
   when: "2026-12-22 17:20"
   kind: error
-  clause: [11, method]
+  stage: [7, method]
   step: T1
   title: "Different seeds shared the same random numbers"
   question: "Are runs with different seeds independent?"
@@ -1271,7 +1271,7 @@
 - id: J-069
   when: "2026-12-22 17:20"
   kind: error
-  clause: [6, 10]
+  stage: [2, 6]
   step: T1
   title: "The behaviour \"does not yield\" contained the collision"
   question: "Does the flag for a hazardous behaviour describe behaviour or outcome?"
@@ -1291,7 +1291,7 @@
 - id: J-070
   when: "2026-12-22 17:20"
   kind: error
-  clause: [6, 11]
+  stage: [2, 7]
   step: T1
   title: "Rate and harm counted different events"
   question: "Do the rate of a behaviour and its harm probability refer to the same event?"
@@ -1309,7 +1309,7 @@
 - id: J-071
   when: "2026-12-22 17:20"
   kind: surprise
-  clause: [8, 10, method]
+  stage: [4, 6, method]
   step: T1
   title: "Earlier detection sometimes causes the collision"
   question: "Is the smallest detection distance the worst case?"
@@ -1330,7 +1330,7 @@
 - id: J-072
   when: "2026-12-22 17:20"
   kind: error
-  clause: [10, workflow]
+  stage: [6, workflow]
   step: T1
   title: "Minor model points, two with large factors"
   question: "What else did the kernel review find?"
@@ -1351,7 +1351,7 @@
 - id: J-073
   when: "2026-12-22 17:29"
   kind: error
-  clause: [5, 6, 7, 8, 9, 10, 11, 12, 13]
+  stage: [1, 2, 3, 4, 5, 6, 7, 8, 9]
   step: T6
   title: "Eleven of fifteen work products were sent back"
   question: "Does the first complete set of work products pass an independent assessment?"
@@ -1371,7 +1371,7 @@
 - id: J-074
   when: "2026-12-22 17:29"
   kind: error
-  clause: [6, 7]
+  stage: [2, 3]
   step: T6
   title: "Unintended acceleration excluded the wrong plan"
   question: "Is a false start hazardous if the vehicle does exactly what it planned?"
@@ -1388,7 +1388,7 @@
 - id: J-075
   when: "2026-12-22 17:29"
   kind: error
-  clause: [5, 6]
+  stage: [1, 2]
   step: T6
   title: "Possible hazardous events were missing or wrongly excluded"
   question: "Are all hazardous events that the described town allows in the list?"
@@ -1408,7 +1408,7 @@
 - id: J-076
   when: "2026-12-22 17:29"
   kind: limit
-  clause: [6, 12]
+  stage: [2, 8]
   step: T6
   title: "The main right-turn crash is not covered"
   question: "Does the claim for cyclists include the cyclist who hits the side of the vehicle?"
@@ -1429,7 +1429,7 @@
 - id: J-077
   when: "2026-12-22 17:29"
   kind: limit
-  clause: [11, 12]
+  stage: [7, 8]
   step: T6
   title: "The cap on unknown harm is an assumption"
   question: "How bad can an encounter with an unknown condition be?"
@@ -1449,7 +1449,7 @@
 - id: J-078
   when: "2026-12-22 17:29"
   kind: error
-  clause: [11, 12]
+  stage: [7, 8]
   step: T6
   title: "The search for unknowns claimed more than it sees"
   question: "Which unknown conditions can the surprise test find?"
@@ -1467,7 +1467,7 @@
 - id: J-079
   when: "2026-12-22 17:29"
   kind: decision
-  clause: [8, 12]
+  stage: [4, 8]
   step: T6
   title: "The novelty monitor gets no credit"
   question: "May the benefit of a monitor that slows the vehicle count in the verdict?"
@@ -1484,7 +1484,7 @@
 - id: J-080
   when: "2026-12-22 17:29"
   kind: error
-  clause: [Annex C, 9]
+  stage: [model, 5]
   step: T6
   title: "The simulator was tested with its own tuning runs"
   question: "Do 240 paired runs on the proving ground show that the simulator is right?"
@@ -1504,7 +1504,7 @@
 - id: J-081
   when: "2026-12-22 17:29"
   kind: error
-  clause: [9, 11, method]
+  stage: [5, 7, method]
   step: T6
   title: "Dropping a tail model cost confidence nobody counted"
   question: "May a goodness-of-fit test remove a distribution family?"
@@ -1524,7 +1524,7 @@
 - id: J-082
   when: "2026-12-22 17:29"
   kind: error
-  clause: [9, 11, 13]
+  stage: [5, 7, 9]
   step: T6
   title: "A found condition could vanish by being listed"
   question: "What happens to a condition that the confirmatory drive finds?"
@@ -1541,7 +1541,7 @@
 - id: J-083
   when: "2026-12-22 17:29"
   kind: error
-  clause: [5, 10, 13]
+  stage: [1, 6, 9]
   step: T6
   title: "The ODD monitor could not see its own limit"
   question: "Does the vehicle notice that the road has become too slippery or the rain too strong?"
@@ -1560,7 +1560,7 @@
 - id: J-084
   when: "2026-12-22 17:29"
   kind: limit
-  clause: [6, 7, 12]
+  stage: [2, 3, 8]
   step: T6
   title: "Braking alone can hurt passengers, uncounted"
   question: "Who is harmed by unintended braking if nobody collides?"
@@ -1578,7 +1578,7 @@
 - id: J-085
   when: "2026-12-22 17:29"
   kind: error
-  clause: [5, 7]
+  stage: [1, 3]
   step: T6
   title: "The specification already contained the later fixes"
   question: "Which design does the first release really have?"
@@ -1597,7 +1597,7 @@
 - id: J-086
   when: "2026-12-22 17:29"
   kind: error
-  clause: [6]
+  stage: [2]
   step: T6
   title: "A service target was used as a hazard threshold"
   question: "From when on is a standstill in a live lane hazardous?"
@@ -1614,7 +1614,7 @@
 - id: J-087
   when: "2026-12-22 17:29"
   kind: error
-  clause: [6]
+  stage: [2]
   step: T6
   title: "A severity of zero rested on a wrong speed"
   question: "May an event be screened out because contact stays below 5 km/h?"
@@ -1631,7 +1631,7 @@
 - id: J-088
   when: "2026-12-22 17:29"
   kind: error
-  clause: [6, 7]
+  stage: [2, 3]
   step: T6
   title: "Analysis results led nowhere and nobody noticed"
   question: "Are the results of the hazard analyses used?"
@@ -1650,7 +1650,7 @@
 - id: J-089
   when: "2026-12-22 17:29"
   kind: error
-  clause: [6, 9]
+  stage: [2, 5]
   step: T6
   title: "A hesitant vehicle would have earned more budget"
   question: "Is the exposure that sets the risk budget independent of the vehicle?"
@@ -1668,7 +1668,7 @@
 - id: J-090
   when: "2026-12-22 17:29"
   kind: error
-  clause: [5, 6, 9, workflow]
+  stage: [1, 2, 5, workflow]
   step: T6
   title: "Rulings changed the model but not the documents"
   question: "Do the work products contain what was decided?"
@@ -1685,7 +1685,7 @@
 - id: J-091
   when: "2026-12-22 17:29"
   kind: error
-  clause: [6, 11]
+  stage: [2, 7]
   step: T6
   title: "Parameter ranges cut off the dangerous end"
   question: "Do the limits of the scenario parameters contain the hard cases?"
@@ -1703,7 +1703,7 @@
 - id: J-092
   when: "2026-12-22 17:29"
   kind: error
-  clause: [5, 6, 8]
+  stage: [1, 2, 4]
   step: T6
   title: "A view of four metres counted as clear"
   question: "From which view on is a crossing not hidden?"
@@ -1721,7 +1721,7 @@
 - id: J-093
   when: "2026-12-22 17:29"
   kind: error
-  clause: [7, 10]
+  stage: [3, 6]
   step: T6
   title: "Trigger regions described the symptom, or missed the ridge"
   question: "Do the regions of the triggering conditions describe conditions and find failures?"
@@ -1740,7 +1740,7 @@
 - id: J-094
   when: "2026-12-22 17:29"
   kind: error
-  clause: [7, workflow]
+  stage: [3, workflow]
   step: T6
   title: "The safeguard named the secret in clear text"
   question: "How did the process tool make sure that hidden conditions stay hidden?"
@@ -1756,7 +1756,7 @@
 - id: J-095
   when: "2026-12-22 17:29"
   kind: error
-  clause: [6, 7, 10]
+  stage: [2, 3, 6]
   step: T6
   title: "The scenario average hid the risk of children"
   question: "Can one group of road users carry much more risk than the scenario shows?"
@@ -1776,7 +1776,7 @@
 - id: J-096
   when: "2026-12-22 17:29"
   kind: error
-  clause: [8]
+  stage: [4]
   step: T6
   title: "The measure promised a stop that physics forbids"
   question: "What does the lower speed at hidden crossings achieve?"
@@ -1793,7 +1793,7 @@
 - id: J-097
   when: "2026-12-22 17:29"
   kind: error
-  clause: [8]
+  stage: [4]
   step: T6
   title: "Side effects of the speed caps were incomplete"
   question: "Whom does a lower speed endanger?"
@@ -1812,7 +1812,7 @@
 - id: J-098
   when: "2026-12-22 17:29"
   kind: error
-  clause: [10]
+  stage: [6]
   step: T6
   title: "Some tests could not fail, others could not pass"
   question: "Has each test a pass rule that depends on the vehicle?"
@@ -1830,7 +1830,7 @@
 - id: J-099
   when: "2026-12-22 17:29"
   kind: error
-  clause: [10]
+  stage: [6]
   step: T6
   title: "\"Unavoidable\" excused the wrong speed"
   question: "When is a collision in a test not a failure?"
@@ -1846,7 +1846,7 @@
 - id: J-100
   when: "2026-12-22 17:29"
   kind: error
-  clause: [10, method]
+  stage: [6, method]
   step: T6
   title: "Zero failures in ten trials proves little"
   question: "What do ten refused wrong releases by an operator show?"
@@ -1864,12 +1864,12 @@
 - id: J-101
   when: "2026-12-22 17:29"
   kind: error
-  clause: [9, 10, 11]
+  stage: [5, 6, 7]
   step: T6
   title: "The road drive came before the safety tests"
   question: "In which order do track, simulation and public road follow?"
   answer: "The plan had 800,000 h on public roads as step 2 and the tests of ODD exit, misuse and minimal-risk manoeuvre as step 4. Now a gate with these tests comes first, and a safety monitor outside the analysis team can stop the drive."
-  why: "Clause 11 builds on the results of Clause 10. The rule that nobody looks at harm results before the end also forbade to stop after an injury."
+  why: "Stage 7 builds on the results of stage 6. The rule that nobody looks at harm results before the end also forbade to stop after an injury."
   found_by: independent reader
   cost_if_missed: "People would have been exposed to a vehicle whose fallback had not been tested."
   in_a_real_project: "Plan the validation drive as an operation with its own safety case. Give a person outside the analysis the right to look and to stop."
@@ -1881,7 +1881,7 @@
 - id: J-102
   when: "2026-12-22 17:29"
   kind: limit
-  clause: [9, 11, 13]
+  stage: [5, 7, 9]
   step: T6
   title: "A person never detected leaves no trace"
   question: "What can the confirmatory drive not show, however long it is?"
@@ -1892,14 +1892,14 @@
   in_a_real_project: "Label a random sample of raw data without the output of the vehicle. Bound the rates that depend on passengers and operators in separate trials."
   sources:
     - "mock-l4/record/archive/reviews/T6-review.md#MA-25,MA-26,MA-28,MA-30"
-    - "mock-l4/workproducts/cl12_argument.yaml#DF-17"
+    - "mock-l4/workproducts/s8_argument.yaml#DF-17"
     - "mock-l4/record/archive/reports/T6.md#the mock does not model them"
     - "mock-l4/REPRODUCE.md"
   links: [J-046, J-077]
 - id: J-103
   when: "2026-12-22 17:29"
   kind: error
-  clause: [12, workflow]
+  stage: [8, workflow]
   step: T6
   title: "The assessor owned the argument he should judge"
   question: "Who owns the safety argument, the checklist and the open doubts?"
@@ -1915,7 +1915,7 @@
 - id: J-104
   when: "2026-12-22 17:29"
   kind: error
-  clause: [12]
+  stage: [8]
   step: T6
   title: "The trace tool passed with empty evidence files"
   question: "Does a closed trace mean that evidence exists?"
@@ -1931,7 +1931,7 @@
 - id: J-105
   when: "2026-12-22 17:29"
   kind: error
-  clause: [6, 7, 9, 10, 12, 13]
+  stage: [2, 3, 5, 6, 8, 9]
   step: T6
   title: "Minor findings were mostly two places that disagreed"
   question: "What did the two assessments rate as minor?"
@@ -1949,7 +1949,7 @@
 - id: J-106
   when: "2026-12-22 21:07"
   kind: surprise
-  clause: [method, workflow]
+  stage: [method, workflow]
   step: T11
   title: "The self-test protected the wrong rule"
   question: "Why had the self-test of the workbook not found the error?"
@@ -1967,7 +1967,7 @@
 - id: J-107
   when: "2026-12-22 21:09"
   kind: error
-  clause: [6, 9, workflow]
+  stage: [2, 5, workflow]
   step: T11
   title: "A withdrawn rule stayed in the documents for weeks"
   question: "Did the correction of 2 November reach every document?"
@@ -1987,7 +1987,7 @@
 - id: J-108
   when: "unknown"
   kind: decision
-  clause: [workflow]
+  stage: [workflow]
   step: plan
   title: "What must not be public must never go in"
   question: "How does a public project protect material that is not public?"
@@ -2003,7 +2003,7 @@
 - id: J-109
   when: "2026-12-22 21:28"
   kind: decision
-  clause: [10, 12]
+  stage: [6, 8]
   step: T6
   title: "Risk outcome and release recommendation were separated"
   question: "How can a programme decide if half of its tests cannot be run?"
@@ -2024,7 +2024,7 @@
 - id: J-110
   when: "2026-12-22 21:40"
   kind: error
-  clause: [11, method]
+  stage: [7, method]
   step: T6
   title: "Pooled power hid a blind scenario"
   question: "Is the search for unknown conditions strong enough in every scenario?"
@@ -2043,7 +2043,7 @@
 - id: J-111
   when: "2026-12-22 21:40"
   kind: error
-  clause: [11, workflow]
+  stage: [7, workflow]
   step: T6
   title: "A correction proposed by the assessor broke the plan"
   question: "Can the advice of a reviewer bring in a new error?"
@@ -2061,7 +2061,7 @@
 - id: J-112
   when: "2026-12-22 21:40"
   kind: error
-  clause: [8, 9, 11]
+  stage: [4, 5, 7]
   step: T6
   title: "A measured share replaced its lower bound"
   question: "Which recognition rate may the risk of a speed cap assume?"
@@ -2079,7 +2079,7 @@
 - id: J-113
   when: "2026-12-22 21:45"
   kind: limit
-  clause: [12]
+  stage: [8]
   step: T6
   title: "No human has assessed the material"
   question: "How independent is the independent assessment?"
@@ -2098,7 +2098,7 @@
 - id: J-114
   when: "2026-12-22 21:49"
   kind: surprise
-  clause: [8]
+  stage: [4]
   step: T3a
   title: "A lower speed also creates collisions"
   question: "Does a speed cap only remove collisions?"
@@ -2118,7 +2118,7 @@
 - id: J-115
   when: "2026-12-22 21:54"
   kind: decision
-  clause: [12, workflow]
+  stage: [8, workflow]
   step: T6
   title: "The last eight points got a third checker"
   question: "Who closes a review: the author, the reviewer or somebody else?"
@@ -2135,7 +2135,7 @@
 - id: J-116
   when: "2026-12-22 22:21"
   kind: error
-  clause: [6]
+  stage: [2]
   step: T3a
   title: "Fatal risk cannot be set apart from serious risk"
   question: "Can a world have 3.5 times the serious criterion and only 0.25 of the fatal one?"
@@ -2153,7 +2153,7 @@
 - id: J-117
   when: "2026-12-22 22:21"
   kind: surprise
-  clause: [9, 11, Annex C]
+  stage: [5, 7, model]
   step: T3a
   title: "The tail of one variable decides the release"
   question: "Which assumption about the detection distance matters most?"
@@ -2171,7 +2171,7 @@
 - id: J-118
   when: "2026-12-22 22:36"
   kind: error
-  clause: [11]
+  stage: [7]
   step: T7
   title: "A surprise measured in metres found almost nothing"
   question: "How is a surprising loss of safety margin recognised?"
@@ -2189,7 +2189,7 @@
 - id: J-119
   when: "2026-12-22 22:36"
   kind: error
-  clause: [workflow]
+  stage: [workflow]
   step: T7
   title: "A commit went in while four tests failed"
   question: "Who makes sure that nothing broken is merged?"
@@ -2208,7 +2208,7 @@
 - id: J-120
   when: "2026-12-23 02:01"
   kind: error
-  clause: [Annex C, 11, method]
+  stage: [model, 7, method]
   step: T7
   title: "Half a percent shift lost half of the harm"
   question: "How can the risk be recomputed for many parameter sets quickly?"
@@ -2226,7 +2226,7 @@
 - id: J-121
   when: "2026-12-23 02:16"
   kind: decision
-  clause: [7, 8, 11]
+  stage: [3, 4, 7]
   step: T7
   title: "A find in one crossing counts for both"
   question: "Where does a condition apply that was found in only one scenario?"
@@ -2244,7 +2244,7 @@
 - id: J-122
   when: "2026-12-23 02:20"
   kind: surprise
-  clause: [11, Annex C, method]
+  stage: [7, model, method]
   step: T5
   title: "No provable bound beat plain simulation"
   question: "Which method gives the smallest valid upper bound for a small probability?"
@@ -2267,7 +2267,7 @@
 - id: J-123
   when: "2026-12-23 02:20"
   kind: surprise
-  clause: [11, Annex C, method]
+  stage: [7, model, method]
   step: T5
   title: "Shifted sampling reported a bound below the truth"
   question: "Can importance sampling with one design point be trusted if its interval is narrow?"
@@ -2287,7 +2287,7 @@
 - id: J-124
   when: "2026-12-23 02:20"
   kind: limit
-  clause: [11, 13, method]
+  stage: [7, 9, method]
   step: T5
   title: "Near misses predicted zero for another mechanism"
   question: "Can crash risk be extrapolated from near misses?"
@@ -2305,7 +2305,7 @@
 - id: J-125
   when: "2026-12-23 02:20"
   kind: surprise
-  clause: [method]
+  stage: [method]
   step: T5
   title: "Methods failed at other places than expected"
   question: "Did the methods fail where the task had predicted it?"
@@ -2325,7 +2325,7 @@
 - id: J-126
   when: "2026-12-23 02:22"
   kind: question
-  clause: [10, 12]
+  stage: [6, 8]
   step: T7
   title: "A deterministic legal rule meets a probabilistic system"
   question: "Must the time gap of 3 s hold in every single encounter?"
@@ -2338,13 +2338,13 @@
     - {value: 0.9, unit: "% of encounters below 3 s, cyclist scenario", source: "mock-l4/LEDGER.md"}
   sources:
     - "mock-l4/LEDGER.md#R-11"
-    - "mock-l4/workproducts/cl10_tests.yaml#TEST-801"
+    - "mock-l4/workproducts/s6_tests.yaml#TEST-801"
     - "7b3eb9b"
   links: [J-053, J-109]
 - id: J-127
   when: "2026-12-23 02:22"
   kind: decision
-  clause: [9, 10, 12]
+  stage: [5, 6, 8]
   step: T7
   title: "A release that fails in simulation is not driven"
   question: "Should R1.0 drive 800,000 h although it already fails in the planning simulation?"
@@ -2362,7 +2362,7 @@
 - id: J-128
   when: "2026-12-23 02:22"
   kind: decision
-  clause: [10, 12]
+  stage: [6, 8]
   step: T7
   title: "A missing function gives \"not decided\", not \"passed\""
   question: "What is the result of a test for a function that the simulator does not contain?"
@@ -2373,13 +2373,13 @@
   in_a_real_project: "Allow three test results and count the third one separately. Ask for each test whether the test environment contains the function at all."
   sources:
     - "mock-l4/LEDGER.md#R-11"
-    - "mock-l4/workproducts/cl10_tests.yaml#TEST-417"
+    - "mock-l4/workproducts/s6_tests.yaml#TEST-417"
     - "mock-l4/REPRODUCE.md"
   links: [J-098, J-109]
 - id: J-129
   when: "2026-12-23 02:45"
   kind: decision
-  clause: [9, workflow]
+  stage: [5, workflow]
   step: T3b
   title: "The world was frozen before the process saw it"
   question: "How can nobody say that the truth was fitted to the process?"
@@ -2398,7 +2398,7 @@
 - id: J-130
   when: "2026-12-23 02:49"
   kind: limit
-  clause: [8, 9, 12]
+  stage: [4, 5, 8]
   step: T7
   title: "One independence assumption carries much of the result"
   question: "What if RX-1 fails to notice the wet road exactly when it sees worst?"
@@ -2413,14 +2413,14 @@
   sources:
     - "mock-l4/record/archive/reports/T7.md#by a factor of 11.6"
     - "mock-l4/evidence/R1.2/verdict.json#total_upper_if_recognition_fails_with_detection"
-    - "mock-l4/workproducts/cl12_argument.yaml#DF-05"
+    - "mock-l4/workproducts/s8_argument.yaml#DF-05"
     - "ecb73c5"
     - "mock-l4/REPRODUCE.md"
   links: [J-079, J-112, J-167, J-268]
 - id: J-131
   when: "2026-12-23 02:59"
   kind: error
-  clause: [11, method]
+  stage: [7, method]
   step: T3b
   title: "The reference value was wrong 3.5-fold with small error"
   question: "Is a reference value with a small error bar right?"
@@ -2440,7 +2440,7 @@
 - id: J-132
   when: "2026-12-23 02:59"
   kind: limit
-  clause: [7, 11]
+  stage: [3, 7]
   step: T3b
   title: "The hidden conditions of the showcase are easy finds"
   question: "Does the showcase test the hard case of an unknown condition?"
@@ -2458,7 +2458,7 @@
 - id: J-133
   when: "2026-12-23 02:59"
   kind: decision
-  clause: [9, 11, method]
+  stage: [5, 7, method]
   step: T3b
   title: "Simulation runs follow the need of each scenario"
   question: "Should every scenario get the same number of simulation runs?"
@@ -2477,7 +2477,7 @@
 - id: J-134
   when: "2026-12-23 04:24"
   kind: limit
-  clause: [method, workflow]
+  stage: [method, workflow]
   step: T3b
   title: "A metric did not say what it measures"
   question: "In which quantity must truth and brute force agree?"
@@ -2498,10 +2498,10 @@
 - id: J-135
   when: "2026-12-23 04:24"
   kind: surprise
-  clause: [10, 12]
+  stage: [6, 8]
   step: T7
   title: "The unsafe release passed almost all scenario tests"
-  question: "Do the scenario tests of Clause 10 separate a safe from an unsafe release?"
+  question: "Do the scenario tests of stage 6 separate a safe from an unsafe release?"
   answer: "Hardly: R1.0 passed all tests of the triggering conditions except one that could not be decided, although its known risk is 4.2 times the criterion in the simulator. At median values the person has left before RX-1 arrives. The evidence now says so, and the claim does not lean on these tests."
   why: "The tests follow the rule of the work product; there is no error in the code. Fixed points in a region do not hit a ridge."
   found_by: independent reader
@@ -2516,7 +2516,7 @@
 - id: J-136
   when: "2026-12-23 04:24"
   kind: error
-  clause: [11, 12]
+  stage: [7, 8]
   step: T7
   title: "A field find escaped the minimum of 100 encounters"
   question: "How much evidence does the next release need for a condition found in the field?"
@@ -2535,7 +2535,7 @@
 - id: J-137
   when: "2026-12-23 04:24"
   kind: error
-  clause: [9, 11, 12]
+  stage: [5, 7, 8]
   step: T7
   title: "Wrong routes were recorded but not judged"
   question: "What happens if the validation drive has less night and rain than real use?"
@@ -2554,7 +2554,7 @@
 - id: J-138
   when: "2026-12-23 04:24"
   kind: error
-  clause: [12, workflow]
+  stage: [8, workflow]
   step: T7
   title: "A missing number passed as safe"
   question: "What does the verdict do if a value is not a number?"
@@ -2573,7 +2573,7 @@
 - id: J-139
   when: "2026-12-23 04:24"
   kind: error
-  clause: [9, 12]
+  stage: [5, 8]
   step: T7
   title: "The frozen plan left out the decision rules"
   question: "Does the fingerprint of the plan cover everything that can change the verdict?"
@@ -2593,7 +2593,7 @@
 - id: J-140
   when: "2026-12-23 04:24"
   kind: error
-  clause: [11, Annex C, method]
+  stage: [7, model, method]
   step: T7
   title: "The fast method was low without knowing it"
   question: "May the fast risk calculation decide the verdict?"
@@ -2613,7 +2613,7 @@
 - id: J-141
   when: "2026-12-23 04:24"
   kind: error
-  clause: [7, 10]
+  stage: [3, 6]
   step: T7
   title: "New triggering conditions got no test"
   question: "What follows when the analysis shows that two conditions reinforce each other?"
@@ -2632,7 +2632,7 @@
 - id: J-142
   when: "2026-12-23 04:24"
   kind: error
-  clause: [11, 12]
+  stage: [7, 8]
   step: T7
   title: "Constants were reported as measured results"
   question: "Was \"encounters without a scenario = 0\" counted?"
@@ -2651,7 +2651,7 @@
 - id: J-143
   when: "2026-12-23 04:24"
   kind: surprise
-  clause: [11, 12]
+  stage: [7, 8]
   step: T7
   title: "The statistics held, the rules around them did not"
   question: "Where are the errors in a finished release calculation?"
@@ -2669,7 +2669,7 @@
 - id: J-144
   when: "2026-12-23 04:28"
   kind: surprise
-  clause: [6, 7, 8, 9, 10, 11, 12, 13]
+  stage: [2, 3, 4, 5, 6, 7, 8, 9]
   step: T8s
   title: "One plausible shortcut can turn reject into accept"
   question: "How much does a typical mistake of a real team change the verdict?"
@@ -2687,7 +2687,7 @@
 - id: J-145
   when: "2026-12-23 04:58"
   kind: decision
-  clause: [9, 10, 11]
+  stage: [5, 6, 7]
   step: T7
   title: "The log threw away the most dangerous combinations"
   question: "Is there enough data for rare combinations of night, rain and an unlit queue?"
@@ -2708,7 +2708,7 @@
 - id: J-146
   when: "2026-12-23 05:17"
   kind: surprise
-  clause: [9, 13, method]
+  stage: [5, 9, method]
   step: T8a
   title: "Textbook limits of the sequential test exceed 5 %"
   question: "Do the usual limits of a sequential test keep the release error?"
@@ -2726,7 +2726,7 @@
 - id: J-147
   when: "2026-12-23 05:17"
   kind: surprise
-  clause: [6, 11, Annex C]
+  stage: [2, 7, model]
   step: T8a
   title: "Close followers collide more at low speed"
   question: "What does it cost to treat speed and time gap of a follower as independent?"
@@ -2745,7 +2745,7 @@
 - id: J-148
   when: "2026-12-23 07:19"
   kind: error
-  clause: [9, 11, 12]
+  stage: [5, 7, 8]
   step: T7
   title: "A full list rejected the release, not the risk"
   question: "Can a release fail although its risk is acceptable and all rules were followed?"
@@ -2767,7 +2767,7 @@
 - id: J-149
   when: "2026-12-23 07:19"
   kind: error
-  clause: [9, 10, 11, 12, 13, workflow]
+  stage: [5, 6, 7, 8, 9, workflow]
   step: T7
   title: "Fourteen minor points in the process code"
   question: "What did the two looks at the process code rate as minor?"
@@ -2784,7 +2784,7 @@
 - id: J-150
   when: "2026-12-23 07:26"
   kind: error
-  clause: [method, workflow]
+  stage: [method, workflow]
   step: T8a
   title: "A limit chosen after the result was withdrawn"
   question: "From which deviation on is an estimator called biased?"
@@ -2801,7 +2801,7 @@
 - id: J-151
   when: "2026-12-23 07:26"
   kind: limit
-  clause: [6, 7]
+  stage: [2, 3]
   step: T8a
   title: "Complete hazard analyses missed the decisive conditions"
   question: "How good are HAZOP and STPA at finding what later causes harm?"
@@ -2819,7 +2819,7 @@
 - id: J-152
   when: "2026-12-23 07:26"
   kind: surprise
-  clause: [6, 11, Annex C]
+  stage: [2, 7, model]
   step: T8a
   title: "Harm per behaviour differs 27-fold between scenarios"
   question: "Can one value for the probability of harm per hazardous behaviour be reused?"
@@ -2837,7 +2837,7 @@
 - id: J-153
   when: "2026-12-23 07:26"
   kind: limit
-  clause: [6, 12]
+  stage: [2, 8]
   step: T8a
   title: "The scenario limit does not act for frequent scenarios"
   question: "Does the second acceptance condition protect in every scenario?"
@@ -2856,7 +2856,7 @@
 - id: J-154
   when: "2026-12-23 07:35"
   kind: limit
-  clause: [12, workflow]
+  stage: [8, workflow]
   step: T7
   title: "The overseer learned part of the result too early"
   question: "What if somebody with authority over the process knows the outcome before the official run?"
@@ -2874,7 +2874,7 @@
 - id: J-155
   when: "2026-12-23 08:37"
   kind: error
-  clause: [Annex C, 12]
+  stage: [model, 8]
   step: T7c
   title: "A check forgot that the simulator is noisy too"
   question: "Does a new check ever fire on a clean programme?"
@@ -2892,7 +2892,7 @@
 - id: J-156
   when: "2026-12-23 08:56"
   kind: limit
-  clause: [9, 12]
+  stage: [5, 8]
   step: T7c
   title: "A consistently rewritten evidence chain passes"
   question: "Can the checks prove that the plan came before the data?"
@@ -2907,7 +2907,7 @@
 - id: J-157
   when: "2026-12-23 09:11"
   kind: decision
-  clause: [12, workflow]
+  stage: [8, workflow]
   step: T7c
   title: "The checks were frozen before the defects were opened"
   question: "How can the detection of planted errors be a fair test?"
@@ -2931,7 +2931,7 @@
 - id: J-158
   when: "2026-12-23 12:10"
   kind: surprise
-  clause: [12, workflow]
+  stage: [8, workflow]
   step: official run
   title: "A cut-off run repeated itself byte by byte"
   question: "Is a second start of the official run a second attempt?"
@@ -2950,7 +2950,7 @@
 - id: J-159
   when: "2026-12-23 13:47"
   kind: error
-  clause: [10, 11, Annex C]
+  stage: [6, 7, model]
   step: T8d
   title: "One whole process step had no alternatives"
   question: "Are all steps of the specification compared with other methods?"
@@ -2970,7 +2970,7 @@
 - id: J-160
   when: "2026-12-23 13:47"
   kind: question
-  clause: [7, 10, 11]
+  stage: [3, 6, 7]
   step: T8d
   title: "Summing over conditions counts harm twice"
   question: "Should the known risk be added over scenarios or over triggering conditions?"
@@ -2991,7 +2991,7 @@
 - id: J-161
   when: "2026-12-23 13:47"
   kind: surprise
-  clause: [10, Annex C]
+  stage: [6, model]
   step: T8d
   title: "Component limits alone were 27,000 times too strict"
   question: "Can sufficient conditions per component replace the scenario statistics?"
@@ -3012,7 +3012,7 @@
 - id: J-162
   when: "2026-12-23 14:47"
   kind: surprise
-  clause: [7, 11, 12]
+  stage: [3, 7, 8]
   step: official run
   title: "Better known risk, rejected for unknown conditions"
   question: "Was R1.1 safe after its measures had cut the known risk by a factor of 29?"
@@ -3034,7 +3034,7 @@
 - id: J-163
   when: "2026-12-23 14:47"
   kind: surprise
-  clause: [11, 12]
+  stage: [7, 8]
   step: official run
   title: "Six criteria failed, only two were broken"
   question: "Are the reasons of a right verdict also right?"
@@ -3054,7 +3054,7 @@
 - id: J-164
   when: "2026-12-23 14:47"
   kind: surprise
-  clause: [9, 11, 12, Annex C]
+  stage: [5, 7, 8, model]
   step: official run
   title: "Frequent unknown conditions break the tail model too"
   question: "Why did the check of the tail model fail for R1.1?"
@@ -3072,7 +3072,7 @@
 - id: J-165
   when: "2026-12-23 14:47"
   kind: surprise
-  clause: [11, 13]
+  stage: [7, 9]
   step: official run
   title: "The assumed cap on harm broke within the drive"
   question: "Did the assumption hold that unknown conditions leave part of the detection?"
@@ -3086,7 +3086,7 @@
   sources:
     - "mock-l4/evidence/R1.1/operation.json#SPI-13"
     - "mock-l4/record/archive/reviews/T6-review-2.md#N-07"
-    - "mock-l4/workproducts/cl13_operation.yaml#SPI-13"
+    - "mock-l4/workproducts/s9_operation.yaml#SPI-13"
     - "mock-l4/evidence/R1.2/verdict.json#U_blind_detection"
     - "mock-l4/LEDGER.md#R-15"
     - "mock-l4/REPRODUCE.md"
@@ -3094,7 +3094,7 @@
 - id: J-166
   when: "2026-12-23 14:47"
   kind: surprise
-  clause: [13]
+  stage: [9]
   step: official run
   title: "An indicator with 0.25 % error fired falsely"
   question: "Was the encounter rate of the cyclist scenario above its limit?"
@@ -3113,7 +3113,7 @@
 - id: J-167
   when: "2026-12-23 14:47"
   kind: surprise
-  clause: [9, 10, 12]
+  stage: [5, 6, 8]
   step: official run
   title: "A safe release stayed conditional because of its finds"
   question: "Why was R1.2 not accepted although it is safe in truth?"
@@ -3137,7 +3137,7 @@
 - id: J-168
   when: "2026-12-23 14:47"
   kind: limit
-  clause: [9, 12]
+  stage: [5, 8]
   step: official run
   title: "The programme ended without an accepted release"
   question: "What happens after the third attempt?"
@@ -3156,7 +3156,7 @@
 - id: J-169
   when: "2026-12-23 14:47"
   kind: surprise
-  clause: [6, 10, 12]
+  stage: [2, 6, 8]
   step: official run
   title: "Children carry eight times the average risk"
   question: "Is the risk of R1.2 spread evenly over the people it meets?"
@@ -3177,7 +3177,7 @@
 - id: J-170
   when: "2026-12-23 14:47"
   kind: surprise
-  clause: [11, 13]
+  stage: [7, 9]
   step: official run
   title: "Nine hundred thirty-one surprises reviewed, none was real"
   question: "How much work is the review of surprises in a drive of 800,000 h?"
@@ -3199,7 +3199,7 @@
 - id: J-171
   when: "2026-12-23 14:47"
   kind: limit
-  clause: [9, 11]
+  stage: [5, 7]
   step: official run
   title: "Three billion runs fit formulas, not a real simulator"
   question: "How many simulation runs does the verdict of one release need?"
@@ -3220,7 +3220,7 @@
 - id: J-172
   when: "2026-12-23 14:47"
   kind: limit
-  clause: [13]
+  stage: [9]
   step: official run
   title: "Seven of fifteen field indicators had no data"
   question: "Can all field indicators of the argument be computed?"
@@ -3233,14 +3233,14 @@
     - {value: 7, unit: "of 15 indicators without data", source: "mock-l4/evidence/R1.2/operation.json"}
   sources:
     - "mock-l4/evidence/R1.2/operation.json#not_in_the_mock_log"
-    - "mock-l4/workproducts/cl13_operation.yaml#SPI-08"
+    - "mock-l4/workproducts/s9_operation.yaml#SPI-08"
     - "mock-l4/record/archive/reviews/T6-review.md#MA-28"
     - "mock-l4/REPRODUCE.md"
   links: [J-003, J-102, J-165]
 - id: J-173
   when: "2026-12-23 14:47"
   kind: limit
-  clause: [9, Annex C]
+  stage: [5, model]
   step: official run
   title: "What the drive cannot teach stays an assumption"
   question: "What happens to simulator numbers that the drive cannot show?"
@@ -3261,7 +3261,7 @@
 - id: J-174
   when: "2026-12-23 17:28"
   kind: error
-  clause: [8, 12, workflow]
+  stage: [4, 8, workflow]
   step: T10
   title: "One release name stood for two systems"
   question: "Which R1.2 do the numbers describe?"
@@ -3282,7 +3282,7 @@
 - id: J-175
   when: "2026-12-23 17:28"
   kind: error
-  clause: [11, workflow]
+  stage: [7, workflow]
   step: T3b
   title: "The new truth of R1.2 lacked its brute-force check"
   question: "Is the final truth of R1.2 confirmed by the second method?"
@@ -3305,7 +3305,7 @@
 - id: J-176
   when: "2026-12-23 18:20"
   kind: error
-  clause: [workflow]
+  stage: [workflow]
   step: T8e
   title: "Typed numbers in sentences outlived the computation"
   question: "Why did a card show 0.59 when the computed value was 0.27?"
@@ -3322,7 +3322,7 @@
 - id: J-177
   when: "2026-12-23 18:20"
   kind: error
-  clause: [8]
+  stage: [4]
   step: T8e
   title: "A measure got the credit of another one"
   question: "How much of the hidden risk does the novelty cap remove?"
@@ -3340,7 +3340,7 @@
 - id: J-178
   when: "2026-12-23 18:20"
   kind: error
-  clause: [method]
+  stage: [method]
   step: T8e
   title: "An unbiased method was called wrong by bad luck"
   question: "How often must a rare-event method be repeated before it can be judged?"
@@ -3358,7 +3358,7 @@
 - id: J-179
   when: "2026-12-23 18:20"
   kind: error
-  clause: [method, Annex C]
+  stage: [method, model]
   step: T8e
   title: "Three sentences said more than their numbers"
   question: "Do the explanations on the cards follow from the computed values?"
@@ -3374,7 +3374,7 @@
 - id: J-180
   when: "2026-12-23 18:20"
   kind: error
-  clause: [11, method]
+  stage: [7, method]
   step: T8e
   title: "Methods failed a promise they never made"
   question: "Did 11 of 32 confidence bounds fail?"
@@ -3392,7 +3392,7 @@
 - id: J-181
   when: "2026-12-23 18:20"
   kind: error
-  clause: [6, 7, Annex C]
+  stage: [2, 3, model]
   step: T8e
   title: "Three statements were not covered by their sources"
   question: "Do the cited sources say what the cards say?"
@@ -3408,7 +3408,7 @@
 - id: J-182
   when: "2026-12-23 18:20"
   kind: error
-  clause: [12, workflow]
+  stage: [8, workflow]
   step: T8e
   title: "Twenty-one of 49 verdicts were typed constants"
   question: "Did the runs decide which method is right?"
@@ -3427,7 +3427,7 @@
 - id: J-183
   when: "2026-12-23 18:20"
   kind: error
-  clause: [method]
+  stage: [method]
   step: T8e
   title: "Some methods were judged by use, others by misuse"
   question: "Was every method scored in its correct use?"
@@ -3445,7 +3445,7 @@
 - id: J-184
   when: "2026-12-23 18:20"
   kind: error
-  clause: [6, 8, 11]
+  stage: [2, 4, 7]
   step: T8e
   title: "Compared methods got different inputs and yardsticks"
   question: "Did all methods start from the same data?"
@@ -3463,7 +3463,7 @@
 - id: J-185
   when: "2026-12-23 18:20"
   kind: error
-  clause: [9, 11, method]
+  stage: [5, 7, method]
   step: T8e
   title: "The prior weighed more than the whole drive"
   question: "Why did the Bayesian route accept an unsafe release?"
@@ -3482,7 +3482,7 @@
 - id: J-186
   when: "2026-12-23 18:20"
   kind: error
-  clause: [6]
+  stage: [2]
   step: T8e
   title: "An invented limit was used to refute other criteria"
   question: "Can an acceptance criterion be wrong?"
@@ -3498,7 +3498,7 @@
 - id: J-187
   when: "2026-12-23 18:20"
   kind: error
-  clause: [6]
+  stage: [2]
   step: T8e
   title: "A real limit met rates 100 times too large"
   question: "From which fleet size on does R1.0 exceed the limit from general mortality?"
@@ -3517,7 +3517,7 @@
 - id: J-188
   when: "2026-12-23 18:20"
   kind: error
-  clause: [6, 10]
+  stage: [2, 6]
   step: T8e
   title: "The reference driver excused what he copied"
   question: "Does a reference driver excuse the errors that he shares with the system?"
@@ -3535,7 +3535,7 @@
 - id: J-189
   when: "2026-12-23 18:20"
   kind: error
-  clause: [method]
+  stage: [method]
   step: T8e
   title: "Sampling methods were tested only on traps"
   question: "On which problems were the methods for small probabilities compared?"
@@ -3553,7 +3553,7 @@
 - id: J-190
   when: "2026-12-23 18:20"
   kind: error
-  clause: [11, method]
+  stage: [7, method]
   step: T8e
   title: "The inequality was weak, not the method"
   question: "Is the count of types seen once useless as evidence for unknown scenarios?"
@@ -3574,7 +3574,7 @@
 - id: J-191
   when: "2026-12-23 18:20"
   kind: error
-  clause: [6, 11]
+  stage: [2, 7]
   step: T8e
   title: "The own method was tested on friendly cases"
   question: "Was the surprise test of RX-1 judged like its competitors?"
@@ -3590,7 +3590,7 @@
 - id: J-192
   when: "2026-12-23 18:20"
   kind: error
-  clause: [6, 7, 13]
+  stage: [2, 3, 9]
   step: T8e
   title: "Three methods were judged in a weaker form"
   question: "Were the losing methods run as their users run them?"
@@ -3602,12 +3602,12 @@
   sources:
     - "mock-l4/record/archive/reviews/routes-review.md#M14,M15,M16"
     - "mock-l4/LEDGER.md#R-14"
-    - "mock-l4/workproducts/cl08_measures.yaml#computed again"
+    - "mock-l4/workproducts/s4_measures.yaml#computed again"
   links: [J-002, J-097, J-189]
 - id: J-193
   when: "2026-12-23 18:20"
   kind: error
-  clause: [11, method]
+  stage: [7, method]
   step: T8e
   title: "Finer scenarios cost only if each is bounded"
   question: "Does every further scenario make the total bound worse?"
@@ -3626,7 +3626,7 @@
 - id: J-194
   when: "2026-12-23 18:20"
   kind: error
-  clause: [6, 7, 10, 11, 13, method]
+  stage: [2, 3, 6, 7, 9, method]
   step: T8e
   title: "Twelve minor points: mostly one case called general"
   question: "What did the review of the comparison rate as minor?"
@@ -3644,7 +3644,7 @@
 - id: J-195
   when: "2026-12-23 18:26"
   kind: decision
-  clause: [12, workflow]
+  stage: [8, workflow]
   step: T8e
   title: "A comparison needs a reader who defends the losers"
   question: "Who had read the comparison of 52 methods before it went into the branch?"
@@ -3666,7 +3666,7 @@
 - id: J-196
   when: "2026-12-23 18:46"
   kind: error
-  clause: [workflow]
+  stage: [workflow]
   step: T12
   title: "The stated Python version cannot install the packages"
   question: "Do the written requirements suffice to repeat the calculation?"
@@ -3685,7 +3685,7 @@
 - id: J-197
   when: "2026-12-23 18:55"
   kind: error
-  clause: [12, workflow]
+  stage: [8, workflow]
   step: T12
   title: "The official run itself turned eight tests red"
   question: "Is the repository still correct after the official run has written its results?"
@@ -3709,7 +3709,7 @@
 - id: J-198
   when: "2026-12-23 18:58"
   kind: question
-  clause: [workflow]
+  stage: [workflow]
   step: T12
   title: "The calculation repeats exactly, the build does not"
   question: "Can the work be repeated exactly, and what does it need?"
@@ -3717,7 +3717,7 @@
   why: "The guide REPRODUCE.md keeps the three apart. \"Reproducible\" without this distinction promises too much."
   found_by: unknown
   cost_if_missed: "Somebody would take the 25 hours of this build as an estimate for a real programme."
-  in_a_real_project: "Say for each result which of the three kinds of repetition you mean. Use the guide as a list of what must exist before each clause starts."
+  in_a_real_project: "Say for each result which of the three kinds of repetition you mean. Use the guide as a list of what must exist before each stage starts."
   numbers:
     - {value: 25, unit: "h from the first draft of the specification to the merged official evidence", source: "116676f"}
   sources:
@@ -3729,7 +3729,7 @@
 - id: J-199
   when: "2026-12-23 19:06"
   kind: decision
-  clause: [workflow]
+  stage: [workflow]
   step: official run
   title: "Waiting for a computation costs working time"
   question: "Who watches a computation that runs for hours?"
@@ -3748,7 +3748,7 @@
 - id: J-200
   when: "2026-12-23 19:15"
   kind: error
-  clause: [method, workflow]
+  stage: [method, workflow]
   step: T11
   title: "A reported error got lost between two tasks"
   question: "Was every error corrected that somebody had reported?"
@@ -3768,7 +3768,7 @@
 - id: J-201
   when: "2026-12-23 19:21"
   kind: error
-  clause: [workflow]
+  stage: [workflow]
   step: T13
   title: "The overseer again committed with a red test"
   question: "Did the script that blocks red commits prevent a second one?"
@@ -3784,7 +3784,7 @@
 - id: J-202
   when: "2026-12-23 20:12"
   kind: error
-  clause: [workflow]
+  stage: [workflow]
   step: T12
   title: "The repair fixed the red tests, not their cause"
   question: "Were all tests green after the first repair?"
@@ -3805,7 +3805,7 @@
 - id: J-203
   when: "2026-12-23 20:12"
   kind: error
-  clause: [workflow]
+  stage: [workflow]
   step: T14
   title: "Green tests did not see a broken page"
   question: "Is a report correct when all its tests pass?"
@@ -3820,7 +3820,7 @@
 - id: J-204
   when: "2026-12-23 20:26"
   kind: surprise
-  clause: [11, Annex C, method]
+  stage: [7, model, method]
   step: T8e
   title: "Several design points also miss on the hidden pedestrian"
   question: "Do several design points repair what importance sampling with one point misses?"
@@ -3840,7 +3840,7 @@
 - id: J-205
   when: "2026-12-23 20:48"
   kind: surprise
-  clause: [6, 7, 8, 9, 10, 11, 12, 13]
+  stage: [2, 3, 4, 5, 6, 7, 8, 9]
   step: T8c
   title: "The checks found 17 of 22 planted mistakes"
   question: "How many planted mistakes do 38 automatic checks find?"
@@ -3861,7 +3861,7 @@
 - id: J-206
   when: "2026-12-23 20:48"
   kind: error
-  clause: [11, 12]
+  stage: [7, 8]
   step: T8c
   title: "\"Reviewed\" meant counted, not decided"
   question: "Does the evidence show that somebody decided on every surprise?"
@@ -3879,7 +3879,7 @@
 - id: J-207
   when: "2026-12-23 20:48"
   kind: error
-  clause: [7, 11]
+  stage: [3, 7]
   step: T8c
   title: "Closing a find as known was never questioned"
   question: "Who checks the decision that a surprise is covered by a known condition?"
@@ -3898,7 +3898,7 @@
 - id: J-208
   when: "2026-12-23 20:48"
   kind: error
-  clause: [9]
+  stage: [5]
   step: T8c
   title: "Half the encounters passed a limit of three"
   question: "Would a test route with too few crossings be noticed?"
@@ -3918,7 +3918,7 @@
 - id: J-209
   when: "2026-12-23 20:48"
   kind: error
-  clause: [9, 11, Annex C]
+  stage: [5, 7, model]
   step: T8c
   title: "Nobody recomputed the margin for uncertain simulator parameters"
   question: "Would a forgotten uncertainty of the simulator be noticed?"
@@ -3937,7 +3937,7 @@
 - id: J-210
   when: "2026-12-23 20:48"
   kind: error
-  clause: [10, Annex C]
+  stage: [6, model]
   step: T8c
   title: "A failed test that disappears raises no alarm"
   question: "Would the checks notice corner tests on the wrong simulator?"
@@ -3956,7 +3956,7 @@
 - id: J-211
   when: "2026-12-23 20:48"
   kind: limit
-  clause: [11, method]
+  stage: [7, method]
   step: T8c
   title: "Fast replicates cannot see a missed failure region"
   question: "Can the fast copies of the programme show every kind of mistake?"
@@ -3973,7 +3973,7 @@
 - id: J-212
   when: "2026-12-23 20:48"
   kind: limit
-  clause: [method, workflow]
+  stage: [method, workflow]
   step: T8c
   title: "The wording of a mistake decides whether it counts"
   question: "Is \"ten of twelve\" a property of the checks?"
@@ -3990,7 +3990,7 @@
 - id: J-213
   when: "2026-12-23 20:48"
   kind: question
-  clause: [12, method]
+  stage: [8, method]
   step: T8c
   title: "One false alarm in 200 clean programmes"
   question: "How often do 38 checks raise an alarm without a mistake?"
@@ -4009,7 +4009,7 @@
 - id: J-214
   when: "2026-12-23 20:48"
   kind: question
-  clause: [11, method]
+  stage: [7, method]
   step: T8c
   title: "The bound of the chain is safe, not tight"
   question: "Does the bound hold for the whole calculation and not only for each formula?"
@@ -4028,7 +4028,7 @@
 - id: J-215
   when: "2026-12-23 20:48"
   kind: error
-  clause: [9, 12, workflow]
+  stage: [5, 8, workflow]
   step: T8e
   title: "A correction changed a file of the frozen plan"
   question: "Did the corrections after the official run leave the frozen process alone?"
@@ -4048,7 +4048,7 @@
 - id: J-216
   when: "2026-12-23 21:12"
   kind: error
-  clause: [workflow]
+  stage: [workflow]
   step: source check
   title: "Twenty-nine of 115 sources were cited wrongly"
   question: "Are title, author, year and address of each source right?"
@@ -4069,7 +4069,7 @@
 - id: J-217
   when: "2026-12-23 21:12"
   kind: limit
-  clause: [workflow]
+  stage: [workflow]
   step: source check
   title: "The source check saw pages, not server answers"
   question: "What does \"115 of 115 identifiers answer\" mean?"
@@ -4088,7 +4088,7 @@
 - id: J-218
   when: "2026-12-23 21:12"
   kind: surprise
-  clause: [workflow]
+  stage: [workflow]
   step: source check
   title: "Many cited preprints had meanwhile been published"
   question: "Does the list cite the current version of each paper?"
@@ -4106,7 +4106,7 @@
 - id: J-219
   when: "2026-12-23 21:48"
   kind: question
-  clause: [12]
+  stage: [8]
   step: T8b
   title: "Two verdicts were right, the third too strict"
   question: "Do the three official verdicts fit the true risk?"
@@ -4125,7 +4125,7 @@
 - id: J-220
   when: "2026-12-23 21:48"
   kind: question
-  clause: [11, 12]
+  stage: [7, 8]
   step: T8b
   title: "No unsafe release was accepted, by a wide margin"
   question: "How often does the process accept a release that breaks a criterion?"
@@ -4146,7 +4146,7 @@
 - id: J-221
   when: "2026-12-23 21:48"
   kind: limit
-  clause: [9, 11, 12]
+  stage: [5, 7, 8]
   step: T8b
   title: "One rule alone blocks every programme of R1.2"
   question: "Why is the safe R1.2 never accepted?"
@@ -4161,14 +4161,14 @@
   sources:
     - "mock-l4/evidence/audit/oc.json#diagnosis_of_R1.2"
     - "mock-l4/evidence/R1.2/exposure.json#finding bulky_object"
-    - "mock-l4/workproducts/cl10_tests.yaml#TEST-101"
+    - "mock-l4/workproducts/s6_tests.yaml#TEST-101"
     - "mock-l4/record/archive/reports/T8b.md"
     - "mock-l4/record/archive/reviews/T8b-review.md#M6,M7"
   links: [J-040, J-145, J-167, J-234]
 - id: J-222
   when: "2026-12-23 21:48"
   kind: limit
-  clause: [9, 11, 12]
+  stage: [5, 7, 8]
   step: T8b
   title: "Rare listed conditions block safe releases in other worlds"
   question: "Is the missing yes a peculiarity of R1.2?"
@@ -4189,7 +4189,7 @@
 - id: J-223
   when: "2026-12-23 21:48"
   kind: error
-  clause: [9, 11, 13]
+  stage: [5, 7, 9]
   step: T8b
   title: "More hours help, but the rule still blocks"
   question: "Would a longer drive have brought the yes for R1.2?"
@@ -4210,7 +4210,7 @@
 - id: J-224
   when: "2026-12-23 21:48"
   kind: surprise
-  clause: [9, 11, Annex C]
+  stage: [5, 7, model]
   step: T8b
   title: "More simulation runs tighten bounds without a road hour"
   question: "Where is power lost that costs no kilometre?"
@@ -4230,7 +4230,7 @@
 - id: J-225
   when: "2026-12-23 21:48"
   kind: surprise
-  clause: [9, 11, 12]
+  stage: [5, 7, 8]
   step: T8b
   title: "Lower risk does not mean more power"
   question: "Is a safer system always easier to accept?"
@@ -4251,7 +4251,7 @@
 - id: J-226
   when: "2026-12-23 21:48"
   kind: error
-  clause: [9, 11, Annex C]
+  stage: [5, 7, model]
   step: T8b
   title: "The parameter margin carried the coverage, not three models"
   question: "Does the worst of three tail models cover the true probability?"
@@ -4275,7 +4275,7 @@
 - id: J-227
   when: "2026-12-23 21:48"
   kind: limit
-  clause: [9, 11, Annex C]
+  stage: [5, 7, model]
   step: T8b
   title: "A tail that starts late escapes all models"
   question: "What happens if the true tail belongs to none of the three models?"
@@ -4294,7 +4294,7 @@
 - id: J-228
   when: "2026-12-23 21:48"
   kind: limit
-  clause: [method, workflow]
+  stage: [method, workflow]
   step: T8b
   title: "The fast audit was adjusted after its first comparison"
   question: "How independent is the check of the fast programmes against the full ones?"
@@ -4315,7 +4315,7 @@
 - id: J-229
   when: "2026-12-23 21:48"
   kind: error
-  clause: [method]
+  stage: [method]
   step: T8b
   title: "Five thousand programmes come from 80 or 240 drives"
   question: "How many independent cases stand behind \"0 of 5,000\"?"
@@ -4336,7 +4336,7 @@
 - id: J-230
   when: "2026-12-23 21:48"
   kind: decision
-  clause: [12, workflow]
+  stage: [8, workflow]
   step: T8b
   title: "One reading was made harder after first results"
   question: "May the reading of a metric change after the first results?"
@@ -4355,7 +4355,7 @@
 - id: J-231
   when: "2026-12-23 21:48"
   kind: limit
-  clause: [7, 11, 13]
+  stage: [3, 7, 9]
   step: T8b
   title: "The claimed size of unknown conditions has no edge"
   question: "Do the two hidden conditions lie inside the claim of the harm cap?"
@@ -4376,7 +4376,7 @@
 - id: J-232
   when: "2026-12-23 21:48"
   kind: error
-  clause: [method]
+  stage: [method]
   step: T8b
   title: "Two random worlds had a wrong reference value"
   question: "Is the computed truth of the random worlds right?"
@@ -4394,7 +4394,7 @@
 - id: J-233
   when: "2026-12-23 21:48"
   kind: question
-  clause: [9, 10, 11, 12]
+  stage: [5, 6, 7, 8]
   step: T8b
   title: "Six changes are proposed, none was made"
   question: "What would the process need to accept a safe release like R1.2?"
@@ -4412,7 +4412,7 @@
 - id: J-234
   when: "2026-12-23 22:03"
   kind: limit
-  clause: [12]
+  stage: [8]
   step: T8b
   title: "It accepted no unsafe release, nor the safe one"
   question: "Is SOTIF closed for RX-1 by our own definition?"
@@ -4436,7 +4436,7 @@
 - id: J-235
   when: "2026-12-23 22:09"
   kind: question
-  clause: [workflow]
+  stage: [workflow]
   step: T12
   title: "Another compiler setting changed three of 18,462 values"
   question: "Do the results depend on the compiler settings of one machine?"
@@ -4456,7 +4456,7 @@
 - id: J-236
   when: "2026-12-24 00:04"
   kind: error
-  clause: [workflow]
+  stage: [workflow]
   step: T8b
   title: "Two reviews had been started but did not exist"
   question: "Had an independent reader checked the audit before it was merged?"
@@ -4475,7 +4475,7 @@
 - id: J-237
   when: "2026-12-24 00:10"
   kind: error
-  clause: [9, 12, workflow]
+  stage: [5, 8, workflow]
   step: T7
   title: "The warning stood in a report before the run"
   question: "Could the missing yes have been known before the official run?"
@@ -4495,11 +4495,11 @@
 - id: J-238
   when: "2026-12-24 00:35"
   kind: error
-  clause: [9, 11, 12, method]
+  stage: [5, 7, 8, method]
   step: T8b
   title: "Two results marked as met were not"
   question: "Do the audit and its scorecard survive an independent reader?"
-  answer: "Partly. That no unsafe release was accepted survived every attack. Two metrics marked as met did not: three tail models cover the truth in 67.8 % of the cells, not in 90 %, and one activity of Clause 13 was only a calculated rehearsal."
+  answer: "Partly. That no unsafe release was accepted survived every attack. Two metrics marked as met did not: three tail models cover the truth in 67.8 % of the cells, not in 90 %, and one activity of stage 9 was only a calculated rehearsal."
   why: "5,000 programmes were put together from 80 independent sets of drives, so the limit for a false release is 3.7 % and not 0.06 %. Both reviewers found independently that one of the three tail models is the true one, although the card said none is."
   found_by: independent reader
   cost_if_missed: "A public scorecard with nine metrics met instead of seven or eight, and a limit that is 60 times too good."
@@ -4512,7 +4512,7 @@
 - id: J-239
   when: "2026-12-24 00:35"
   kind: error
-  clause: [9, 11, Annex C]
+  stage: [5, 7, model]
   step: T8b
   title: "One of three tail models is the true one"
   question: "Is each of the three tail models wrong, as the scorecard said?"
@@ -4533,7 +4533,7 @@
 - id: J-240
   when: "2026-12-24 00:35"
   kind: error
-  clause: [12, method]
+  stage: [8, method]
   step: T8b
   title: "A stored point of the power curve was false"
   question: "Is every stored point of the power curve right?"
@@ -4553,7 +4553,7 @@
 - id: J-241
   when: "2026-12-24 00:35"
   kind: limit
-  clause: [12, method]
+  stage: [8, method]
   step: T8b
   title: "Most complete programmes tested only safe systems"
   question: "What do the complete programmes say about false releases?"
@@ -4574,7 +4574,7 @@
 - id: J-242
   when: "2026-12-24 00:35"
   kind: error
-  clause: [11, 12]
+  stage: [7, 8]
   step: T8c
   title: "Cells were counted twice and a condition was missing"
   question: "How many separate results stand behind \"60 cells\" and \"30 cells\"?"
@@ -4594,7 +4594,7 @@
 - id: J-243
   when: "2026-12-24 00:35"
   kind: error
-  clause: [11, 12, method]
+  stage: [7, 8, method]
   step: T8b
   title: "Eight minor points in the study of the verdicts"
   question: "What did the minor findings on the study of the verdicts have in common?"
@@ -4610,7 +4610,7 @@
 - id: J-244
   when: "2026-12-24 00:35"
   kind: error
-  clause: [12]
+  stage: [8]
   step: T8c
   title: "The first lines said nine met, not \"not closed\""
   question: "Does the head of the scorecard say whether the goal was reached?"
@@ -4627,7 +4627,7 @@
 - id: J-245
   when: "2026-12-24 00:35"
   kind: error
-  clause: [7, 10, workflow]
+  stage: [3, 6, workflow]
   step: T8c
   title: "One method was counted as two"
   question: "Was every calculated step compared with at least two methods?"
@@ -4645,10 +4645,10 @@
 - id: J-246
   when: "2026-12-24 00:35"
   kind: error
-  clause: [12, 13]
+  stage: [8, 9]
   step: T8c
   title: "A rehearsal by calculation counted as an activity"
-  question: "Has every activity of Clauses 5 to 13 a real result?"
+  question: "Has every activity of stages 1 to 9 a real result?"
   answer: "Two of 25 have not, and one of them was counted as real: carrying out the process in operation. There was no operation, only a calculation in which an invented officer decides after 20 minutes in the median, against a limit of 60, and can hardly fail. The metric is missed, because this activity was not declared as open either."
   why: "The program counted an activity as real if the named file existed. Two more, misuse and the fallback to a safe stop, are only partly shown; without them 84 % would be real, where 90 % is required."
   found_by: independent reader
@@ -4658,14 +4658,14 @@
     - {value: 23, unit: "of 25 activities with a real result", source: "mock-l4/evidence/audit/trace.json"}
   sources:
     - "mock-l4/record/archive/reviews/T8c-review.md#MA-3"
-    - "mock-l4/SCORECARD.md#M2,CL-13.1b"
-    - "mock-l4/workproducts/clause_checklist.yaml#CL-13.1b"
+    - "mock-l4/SCORECARD.md#M2,OB-29"
+    - "mock-l4/workproducts/checklist.yaml#OB-29"
     - "mock-l4/rx1/process/operation.py#median 20 min"
   links: [J-025, J-104, J-142, J-238, J-271]
 - id: J-247
   when: "2026-12-24 00:35"
   kind: limit
-  clause: [12]
+  stage: [8]
   step: T8c
   title: "Three undecided doubts were missing from the count"
   question: "How many open points does the safety argument have?"
@@ -4683,7 +4683,7 @@
 - id: J-248
   when: "2026-12-24 00:35"
   kind: error
-  clause: [12, method, workflow]
+  stage: [8, method, workflow]
   step: T7c
   title: "The author of the checks knew the open list"
   question: "Do ten of twelve found mistakes show that the checks find unknown ones?"
@@ -4701,7 +4701,7 @@
 - id: J-249
   when: "2026-12-24 00:35"
   kind: limit
-  clause: [12, method]
+  stage: [8, method]
   step: T8c
   title: "The deciding check was idle in the clean programmes"
   question: "Were false alarms measured under the conditions in which mistakes were found?"
@@ -4719,7 +4719,7 @@
 - id: J-250
   when: "2026-12-24 00:35"
   kind: error
-  clause: [12, method, workflow]
+  stage: [8, method, workflow]
   step: T8c
   title: "Ten minor points: remarks missing beside a mark"
   question: "What was missing beside marks that are right?"
@@ -4735,7 +4735,7 @@
 - id: J-251
   when: "2026-12-24 00:35"
   kind: error
-  clause: [12, workflow]
+  stage: [8, workflow]
   step: T13
   title: "Unreviewed results had already reached the safety engineer"
   question: "Who had used the results before their review was finished?"
@@ -4754,7 +4754,7 @@
 - id: J-252
   when: "2026-12-24 00:38"
   kind: question
-  clause: [workflow]
+  stage: [workflow]
   step: T13
   title: "The guard refused a commit without a record entry"
   question: "Does a rule help that a machine enforces?"
@@ -4771,7 +4771,7 @@
 - id: J-253
   when: "2026-12-24 00:44"
   kind: surprise
-  clause: [7, 9, 10]
+  stage: [3, 5, 6]
   step: T8a
   title: "All triples covered, but 9.5 % of the driving"
   question: "How much of real driving does a complete test suite contain?"
@@ -4791,7 +4791,7 @@
 - id: J-254
   when: "2026-12-24 00:45"
   kind: error
-  clause: [12, method, workflow]
+  stage: [8, method, workflow]
   step: T8c
   title: "The thresholds were fixed, the readings were not"
   question: "Is it enough to fix metrics and thresholds before the first result?"
@@ -4809,7 +4809,7 @@
 - id: J-255
   when: "2026-12-24 01:27"
   kind: error
-  clause: [13, method]
+  stage: [9, method]
   step: T8b
   title: "A field limit took an estimate for exact"
   question: "Why does the indicator for friction on wet crossings alarm without a reason?"
@@ -4823,14 +4823,14 @@
     - {value: 32, unit: "false alarms in 60 computed fleet years, all from this indicator", source: "mock-l4/evidence/audit/field.json"}
   sources:
     - "mock-l4/evidence/audit/field.json#SPI-11_over_many_plans"
-    - "mock-l4/workproducts/cl13_operation.yaml#SPI-11"
+    - "mock-l4/workproducts/s9_operation.yaml#SPI-11"
     - "mock-l4/record/archive/reports/T8b.md#False alarms"
     - "1a1b8de"
   links: [J-054, J-056, J-155, J-166]
 - id: J-256
   when: "2026-12-24 02:20"
   kind: surprise
-  clause: [11, 12]
+  stage: [7, 8]
   step: T8b
   title: "The blind spot was predicted, the metric still missed"
   question: "Does the process know how often it overlooks a hidden condition?"
@@ -4850,7 +4850,7 @@
 - id: J-257
   when: "2026-12-24 02:20"
   kind: question
-  clause: [11, 12]
+  stage: [7, 8]
   step: T8b
   title: "Outside the claim nothing was released either"
   question: "What happens with a hidden condition that the process does not claim to find?"
@@ -4869,7 +4869,7 @@
 - id: J-258
   when: "2026-12-24 02:20"
   kind: question
-  clause: [11, 13]
+  stage: [7, 9]
   step: T8b
   title: "The field alarm suffices because the drive came first"
   question: "Does a fleet notice a hidden condition before it does much harm?"
@@ -4889,7 +4889,7 @@
 - id: J-259
   when: "2026-12-24 02:38"
   kind: error
-  clause: [workflow]
+  stage: [workflow]
   step: T12
   title: "A comparison of bytes would have raised false alarm"
   question: "How does one see that a repeated calculation gives the same result?"
@@ -4909,7 +4909,7 @@
 - id: J-260
   when: "2026-12-24 02:52"
   kind: limit
-  clause: [13]
+  stage: [9]
   step: T8b
   title: "Not yielding barely shows a slower reaction"
   question: "How fast does the fleet notice that the vehicle has become worse?"
@@ -4922,13 +4922,13 @@
     - {value: 0, unit: "of 12 computed fleets notice 20 % more latency in 24 months", source: "mock-l4/evidence/audit/field.json"}
   sources:
     - "mock-l4/evidence/audit/field.json#step_in_HB-1"
-    - "mock-l4/workproducts/cl13_operation.yaml#SPI-03"
+    - "mock-l4/workproducts/s9_operation.yaml#SPI-03"
     - "mock-l4/record/archive/reports/T8b.md#A step after the release"
   links: [J-003, J-056, J-255]
 - id: J-261
   when: "2026-12-24 02:52"
   kind: error
-  clause: [7, 11]
+  stage: [3, 7]
   step: T8b
   title: "At the edge of the claim the cap fails"
   question: "Does the cap on unknown harm hold for the strongest condition that it claims?"
@@ -4947,7 +4947,7 @@
 - id: J-262
   when: "2026-12-24 02:52"
   kind: surprise
-  clause: [9, 12, Annex C]
+  stage: [5, 8, model]
   step: T8b
   title: "The fit test protects where the numbers would accept"
   question: "What stops a release when all three tail models are wrong?"
@@ -4967,7 +4967,7 @@
 - id: J-263
   when: "2026-12-24 03:08"
   kind: question
-  clause: [12, workflow]
+  stage: [8, workflow]
   step: T12
   title: "The audit results follow from the stored rows"
   question: "Can a reader check the audit without repeating hours of simulation?"
@@ -4986,7 +4986,7 @@
 - id: J-264
   when: "2026-12-24 05:15"
   kind: error
-  clause: [workflow]
+  stage: [workflow]
   step: T12
   title: "The longest calculation could not be resumed"
   question: "Does a complete programme go on after the machine has stopped?"
@@ -5005,7 +5005,7 @@
 - id: J-265
   when: "2026-12-24 05:45"
   kind: error
-  clause: [12, workflow]
+  stage: [8, workflow]
   step: T12
   title: "The summaries claimed more than the results"
   question: "Does the whole package say the same as its evidence?"
@@ -5020,7 +5020,7 @@
 - id: J-266
   when: "2026-12-24 05:45"
   kind: question
-  clause: [12, workflow]
+  stage: [8, workflow]
   step: T12
   title: "Eighteen major points after reviews of every part"
   question: "What does a review of the whole still find when each part was reviewed?"
@@ -5038,7 +5038,7 @@
 - id: J-267
   when: "2026-12-24 05:45"
   kind: error
-  clause: [11, 12]
+  stage: [7, 8]
   step: T12
   title: "The headline said too much in both halves"
   question: "What may the one sentence about the result say?"
@@ -5056,7 +5056,7 @@
 - id: J-268
   when: "2026-12-24 05:45"
   kind: error
-  clause: [8, 12]
+  stage: [4, 8]
   step: T12
   title: "The larger doubt was missing beside the verdict"
   question: "Which doubts belong beside the verdict on R1.2?"
@@ -5076,25 +5076,25 @@
 - id: J-269
   when: "2026-12-24 05:45"
   kind: limit
-  clause: [7, 11]
+  stage: [3, 7]
   step: T12
   title: "Only one kind of unknown scenario was tested"
-  question: "Which unknown scenarios of Clause 11 does RX-1 cover?"
+  question: "Which unknown scenarios of stage 7 does RX-1 cover?"
   answer: "One kind: unlisted conditions in scenario types that the team already knows. A type of scenario that nobody listed cannot occur, because the invented world excludes it by assumption. World and simulator also share the same equations, so true verdicts show that the statistics are consistent and not that the method finds what a real team did not think of."
-  why: "The evidence calls this point \"stipulated, not observable\". The first pages had not said it in the words of the clause."
+  why: "The evidence calls this point \"stipulated, not observable\". The first pages had not said it in these words."
   found_by: independent reader
   cost_if_missed: "\"The unknown risk is bounded\" would be read as a statement about everything unknown."
   in_a_real_project: "Write for each unknown that you claim to cover which kind it is: a new condition, a new scenario type or a new behaviour. Look for new types in encounters that your rule could not sort, not in those that it sorted."
   sources:
     - "mock-l4/LEDGER.md#R-18"
     - "mock-l4/README.md#New scenario types are excluded by stipulation"
-    - "mock-l4/workproducts/cl12_argument.yaml#AS-05"
+    - "mock-l4/workproducts/s8_argument.yaml#AS-05"
     - "mock-l4/evidence/R1.2/exposure.json#stipulated"
   links: [J-022, J-036, J-132, J-151]
 - id: J-270
   when: "2026-12-24 05:45"
   kind: error
-  clause: [6]
+  stage: [2]
   step: T12
   title: "Equal protection holds only inside each group"
   question: "Does everybody get the same protection per situation?"
@@ -5104,17 +5104,17 @@
   cost_if_missed: "The text would promise a principle that its own numbers do not follow."
   in_a_real_project: "Divide the limit of each group by its situations per hour and show the result as allowed harm per situation. Let the person who signs the limits see this table."
   numbers:
-    - {value: 31, unit: "times as much allowed serious harm per situation, two-wheeler against occupant", source: "mock-l4/workproducts/cl06_scenarios.yaml"}
-    - {value: 12, unit: "times as much, pedestrian against occupant", source: "mock-l4/workproducts/cl06_scenarios.yaml"}
+    - {value: 31, unit: "times as much allowed serious harm per situation, two-wheeler against occupant", source: "mock-l4/workproducts/s2_scenarios.yaml"}
+    - {value: 12, unit: "times as much, pedestrian against occupant", source: "mock-l4/workproducts/s2_scenarios.yaml"}
   sources:
     - "mock-l4/LEDGER.md#R-18"
-    - "mock-l4/workproducts/cl06_scenarios.yaml#budget_shares"
-    - "mock-l4/workproducts/cl06_hazards.yaml#acceptance_criteria"
+    - "mock-l4/workproducts/s2_scenarios.yaml#budget_shares"
+    - "mock-l4/workproducts/s2_hazards.yaml#acceptance_criteria"
   links: [J-013, J-064, J-186]
 - id: J-271
   when: "2026-12-24 05:45"
   kind: error
-  clause: [12, workflow]
+  stage: [8, workflow]
   step: T12
   title: "Two outputs gave two answers to one question"
   question: "Do all outputs of the package state the same result?"
@@ -5132,7 +5132,7 @@
 - id: J-272
   when: "2026-12-24 05:45"
   kind: error
-  clause: [6, 8, 9, 11]
+  stage: [2, 4, 5, 7]
   step: T12
   title: "Older pages still taught what was withdrawn"
   question: "Do the older documents follow what the new work found?"
@@ -5145,14 +5145,14 @@
     - {value: 39, unit: "% of the hidden risk of R1.0 left with the cap", source: "mock-l4/evidence/audit/routes.json"}
   sources:
     - "mock-l4/LEDGER.md#R-18"
-    - "mock-l4/evidence/audit/routes.json#clause8_measures.novelty_cap"
+    - "mock-l4/evidence/audit/routes.json#measures.novelty_cap"
     - "knowledge/corrections.yaml#COR-4"
-    - "mock-l4/workproducts/cl08_measures.yaml#MOD-03"
+    - "mock-l4/workproducts/s4_measures.yaml#MOD-03"
   links: [J-079, J-090, J-107, J-200]
 - id: J-273
   when: "2026-12-24 05:45"
   kind: error
-  clause: [workflow]
+  stage: [workflow]
   step: T12
   title: "The guide failed at its second command"
   question: "Can a stranger follow the guide from its first line?"
@@ -5169,7 +5169,7 @@
 - id: J-274
   when: "2026-12-24 05:45"
   kind: surprise
-  clause: [12, workflow]
+  stage: [8, workflow]
   step: T12
   title: "Two of three readers named the wrong cause"
   question: "Do readers who have only the documents understand them?"
@@ -5189,7 +5189,7 @@
 - id: J-275
   when: "2026-12-24 05:45"
   kind: limit
-  clause: [12, method]
+  stage: [8, method]
   step: T12
   title: "One decision of the grader turned the reading metric"
   question: "How firm is the result of the reading test?"
@@ -5208,7 +5208,7 @@
 - id: J-276
   when: "2026-12-24 05:45"
   kind: limit
-  clause: [9, 12, 13]
+  stage: [5, 8, 9]
   step: T12
   title: "The way for a real release was not tried"
   question: "What remains of the method for a real vehicle?"
@@ -5225,7 +5225,7 @@
 - id: J-277
   when: "2026-12-24 05:55"
   kind: decision
-  clause: [workflow]
+  stage: [workflow]
   step: T12
   title: "A key is not changed after the answers"
   question: "May a reading test pass because the grader drops an unfair item of the key?"
@@ -5241,7 +5241,7 @@
 - id: J-278
   when: "2026-12-24 06:00"
   kind: limit
-  clause: [12, workflow]
+  stage: [8, workflow]
   step: T12
   title: "Fresh readers did not understand enough"
   question: "Can somebody who has only the documents answer twelve questions about them?"
@@ -5257,7 +5257,7 @@
 - id: J-279
   when: "2026-12-24 07:25"
   kind: error
-  clause: [workflow]
+  stage: [workflow]
   step: T12
   title: "The command for strangers failed on the final state"
   question: "Can a stranger repeat the check from a fresh copy?"
@@ -5273,7 +5273,7 @@
 - id: J-280
   when: "2026-12-24 11:50"
   kind: error
-  clause: [workflow]
+  stage: [workflow]
   step: T12
   title: "On another processor the build stopped at once"
   question: "Does the guide work on a computer that nobody of the team has used?"
@@ -5289,7 +5289,7 @@
 - id: J-281
   when: "2026-12-24 12:10"
   kind: surprise
-  clause: [method, workflow]
+  stage: [method, workflow]
   step: T12
   title: "A test had passed by luck for a day"
   question: "Is one failed test of 836 on another computer an error of the calculation?"
@@ -5304,10 +5304,10 @@
 - id: J-282
   when: "2026-12-24 14:20"
   kind: error
-  clause: [workflow]
+  stage: [workflow]
   step: T12
   title: "Own words can still copy the standard"
-  question: "Does a text infringe the copyright of a standard if it cites every clause and page?"
+  question: "Does a text infringe the copyright of a standard if it cites every place?"
   answer: "It can: a citation does not make copied sentences your own. A comparison of all texts with the standard found no copied paragraph, table or figure, but about ten sentences of the report followed its wording too closely; they were rewritten."
   why: "The sentences came from the step that checked citations against the original. Whoever has the original open takes over its words."
   found_by: test
@@ -5317,3 +5317,36 @@
     - "THIRD-PARTY.md"
     - "report/sotif_residual_risk_report.tex#SOTIF deals with harm"
   links: [J-108]
+- id: J-283
+  when: "2026-12-24 14:40"
+  kind: decision
+  stage: [workflow]
+  step: T12
+  title: "The nine stages carry names of our own"
+  question: "Does the argument need the numbering of the standard?"
+  answer: "No. It needs an order of the work: design, hazards, triggers, measures, strategy, known scenarios, unknown scenarios, release, field. ISO 21448 is cited as a whole, and the frozen files got the new names too, so the official run was repeated: every value is the same."
+  why: "The structure of a standard belongs to the standard. Names stand in the plan hash, so even a new file name asks for a new run."
+  found_by: safety engineer
+  cost_if_missed: "A public document that only makes sense beside one certain edition of a book that the reader may not have."
+  in_a_real_project: "Keep a private table from your stages to the places in the standard, because an assessor will ask for it. Choose the names before you freeze the plan; afterwards every rename costs a full run."
+  sources:
+    - "mock-l4/LEDGER.md#R-20"
+    - "mock-l4/tests/test_references.py"
+    - "THIRD-PARTY.md"
+  links: [J-282]
+- id: J-284
+  when: "2026-12-24 14:45"
+  kind: error
+  stage: [method, workflow]
+  step: T12
+  title: "A new name had switched off two checks"
+  question: "What can go wrong if only names change?"
+  answer: "A check can go silent. Two rules of the trace tool still asked for the old kind of object, found none and reported no problem. A trial with the mistake put back shows that none of the older tests notices it; a new test now demands that every rule names a kind that exists."
+  why: "A rule that finds nothing to check looks like a rule that is met."
+  found_by: author
+  cost_if_missed: "An objective without any evidence would have passed the check from then on."
+  in_a_real_project: "Let every automatic check also report how many objects it looked at, and treat zero as a failure. After each rename put one known mistake into the files and see whether it is found."
+  sources:
+    - "mock-l4/rx1/trace.py#NEEDS"
+    - "mock-l4/tests/test_trace.py#test_every_rule_names_a_kind_that_exists"
+  links: [J-283, J-212]

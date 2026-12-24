@@ -1,4 +1,4 @@
-"""site/journal.html: the learning record (record/journal.yaml) as lessons, clauses, mistakes that came back, time line, entries and questions."""
+"""site/journal.html: the learning record (record/journal.yaml) as lessons, stages, mistakes that came back, time line, entries and questions."""
 from __future__ import annotations
 
 import collections
@@ -12,8 +12,8 @@ from rx1.report.verdicts import OC, asked, cover_asked
 
 J, README = D.JOURNAL, D.RECORD
 KINDS = ("error", "surprise", "limit", "decision", "question")
-CLAUSES = {"5": "Design", "6": "Hazards, criteria", "7": "Triggers", "8": "Measures", "9": "Strategy", "10": "Known scenarios", "11": "Unknown scenarios", "12": "Release", "13": "Field",
-           "Annex C": "Simulator, numbers", "method": "Statistics", "workflow": "How we worked"}
+STAGES = {"1": "Design", "2": "Hazards, criteria", "3": "Triggers", "4": "Measures", "5": "Strategy", "6": "Known scenarios", "7": "Unknown scenarios", "8": "Release", "9": "Field",
+           "model": "Simulator, numbers", "method": "Statistics", "workflow": "How we worked"}
 FINDERS = {"independent reader": "disc", "author": "square", "overseer": "triangle", "safety engineer": "diamond", "official run": "star", "test": "cross", "metric": "plus", "nobody until later": "ring", "unknown": "dash"}
 SHAPES = {"disc": '<circle cx="6" cy="6" r="4.8"/>', "square": '<rect x="1.6" y="1.6" width="8.8" height="8.8"/>', "triangle": '<path d="M6 1L11.2 10.6H.8z"/>', "diamond": '<path d="M6 .3L11.7 6L6 11.7L.3 6z"/>',
           "star": '<path d="M6 .2L7.6 4.2L11.9 4.5L8.6 7.2L9.7 11.4L6 9.1L2.3 11.4L3.4 7.2L.1 4.5L4.4 4.2z"/>', "cross": '<path d="M2 .4L6 4.4L10 .4L11.6 2L7.6 6L11.6 10L10 11.6L6 7.6L2 11.6L.4 10L4.4 6L.4 2z"/>',
@@ -211,10 +211,10 @@ def number(n: dict) -> str:
     return f'<li><b>{prose(show(v, "3" if v == 0 or 1e-3 <= abs(v) < 1e6 else "e2"))}</b> {prose(n["unit"])}</li>'
 
 
-def clause_words(e: dict) -> str:
-    c = [str(x) for x in e["clause"]]
-    numbers, others = [x for x in c if x.isdigit()], [CLAUSES[x] if x in ("method", "workflow") else x for x in c if not x.isdigit()]
-    return ", ".join((["Clause" + ("s" if len(numbers) > 1 else "") + " " + ", ".join(numbers)] if numbers else []) + others)
+def stage_words(e: dict) -> str:
+    c = [str(x) for x in e["stage"]]
+    numbers, others = [x for x in c if x.isdigit()], [STAGES[x]  for x in c if not x.isdigit()]
+    return ", ".join((["Stage" + ("s" if len(numbers) > 1 else "") + " " + ", ".join(numbers)] if numbers else []) + others)
 
 
 def card(e: dict, names: dict) -> str:
@@ -224,11 +224,11 @@ def card(e: dict, names: dict) -> str:
     verb = {"question": "raised", "decision": "taken"}.get(e["kind"], "found")
     by = {"nobody until later": f"{verb} by nobody until later", "unknown": "origin not recorded", "safety engineer": f"{verb} by the safety engineer", "independent reader": f"{verb} by an independent reader",
           "test": f"{verb} by a test", "metric": f"{verb} by a metric"}.get(e["found_by"], f"{verb} by the {e['found_by']}")
-    return (f'<details class="entry" id="{e["id"]}" data-clause="{escape("|".join(map(str, e["clause"])))}" data-kind="{e["kind"]}" data-found="{escape(e["found_by"])}" data-step="{escape(names[e["step"]])}">'
-            f'<summary><span class="qq">{prose(e["question"])}</span><span class="sit">{clause_words(e)}. Step: {escape(names[e["step"]]).lower()}.</span><span class="et">{shape(e)}<span>{prose(e["title"])}</span></span>'
+    return (f'<details class="entry" id="{e["id"]}" data-stage="{escape("|".join(map(str, e["stage"])))}" data-kind="{e["kind"]}" data-found="{escape(e["found_by"])}" data-step="{escape(names[e["step"]])}">'
+            f'<summary><span class="qq">{prose(e["question"])}</span><span class="sit">{stage_words(e)}. Step: {escape(names[e["step"]]).lower()}.</span><span class="et">{shape(e)}<span>{prose(e["title"])}</span></span>'
             f'<span class="adv"><small>In a real project</small>{prose(e["in_a_real_project"])}</span></summary>'
             f'<div class="eb"><div><p class="an">{prose(e["answer"])}</p><p>{prose(e["why"])}</p><p><b>If nobody had seen it:</b> {prose(e["cost_if_missed"])}</p></div>'
-            f'<div class="side">{f"<ul class={chr(34)}nums{chr(34)}>{figures}</ul>" if figures else ""}<p class="meta"><a href="#{e["id"]}">{e["id"]}</a>, {escape(e["when"])}. {e["kind"].capitalize()}, {escape(by)}. {clause_words(e)}. Step: {escape(names[e["step"]]).lower()}.</p>'
+            f'<div class="side">{f"<ul class={chr(34)}nums{chr(34)}>{figures}</ul>" if figures else ""}<p class="meta"><a href="#{e["id"]}">{e["id"]}</a>, {escape(e["when"])}. {e["kind"].capitalize()}, {escape(by)}. {stage_words(e)}. Step: {escape(names[e["step"]]).lower()}.</p>'
             f'<h4>Linked entries</h4><ul class="behind">{linked}</ul><details class="so"><summary>{len(e["sources"])} sources</summary><ul>{"".join(f"<li>{source(s)}</li>" for s in e["sources"])}</ul></details></div></div></details>')
 
 
@@ -236,12 +236,12 @@ def kinds_key() -> str:
     return '<ul class="key">' + "".join(f'<li>{glyph("disc", k)} {k} {sum(e["kind"] == k for e in entries())}</li>' for k in KINDS) + "</ul>"
 
 
-def clause_grid() -> str:
+def stage_grid() -> str:
     out = ""
-    for c, name in CLAUSES.items():
-        here = [e for e in entries() if c in map(str, e["clause"])]
+    for c, name in STAGES.items():
+        here = [e for e in entries() if c in map(str, e["stage"])]
         parts = "".join(f'<i class="k-{k}" style="flex:{n}"></i>' for k in KINDS if (n := sum(e["kind"] == k for e in here)))
-        out += f'<a class="cb" id="clause-{c.replace(" ", "-")}" href="#clause-{c.replace(" ", "-")}" data-set="clause" data-value="{c}"><b>{f"Clause {c}" if c.isdigit() else c if c.startswith("Annex") else name}</b><span>{name if c.isdigit() or c.startswith("Annex") else "all clauses"}</span><span class="cc">{len(here)}</span><span class="sb">{parts}</span></a>'
+        out += f'<a class="cb" id="stage-{c.replace(" ", "-")}" href="#stage-{c.replace(" ", "-")}" data-set="stage" data-value="{c}"><b>{f"Stage {c}" if c.isdigit() else name}</b><span>{name if c.isdigit() or c.startswith("Annex") else "all stages"}</span><span class="cc">{len(here)}</span><span class="sb">{parts}</span></a>'
     return f'{kinds_key()}<div class="cbs">{out}</div>'
 
 
@@ -249,7 +249,7 @@ def filters(names: dict) -> str:
     choose = lambda key, label, options: f'<label>{label} <select id="f-{key}"><option value="">all</option>{"".join(f"<option value={chr(34)}{escape(v)}{chr(34)}>{escape(t)}</option>" for v, t in options)}</select></label>'
     found = [f for f, _ in collections.Counter(e["found_by"] for e in entries()).most_common()]
     return ('<form class="filters" role="search" onsubmit="return false"><label class="find">Search <input type="search" id="f-q" placeholder="for example: tail, exposure, J-131" autocomplete="off"></label>'
-            + choose("clause", "Clause", [(c, c if c.isdigit() or c.startswith("Annex") else n) for c, n in CLAUSES.items()]) + choose("kind", "Kind", [(k, k) for k in KINDS])
+            + choose("stage", "Stage", [(c, c if c.isdigit() else n) for c, n in STAGES.items()]) + choose("kind", "Kind", [(k, k) for k in KINDS])
             + choose("found", "Found by", [(f, f) for f in found]) + choose("step", "Step", [(s, s) for s in dict.fromkeys(names.values())])
             + '<div class="fr"><p id="hits" role="status"></p><button type="button" id="f-clear" hidden>Clear filters</button><button type="button" id="test" aria-pressed="false">Test yourself</button></div></form>')
 
@@ -271,11 +271,11 @@ def build() -> str:
 <header class="head"><h1>What the build of RX-1 taught</h1>
 <p class="lead">{p.n(count(), ",")} entries: every question, decision, error and surprise of the work, wrong turns included. RX-1 is invented, its rates are {p.n(scale, ",")} times larger than realistic, and all reviewers were AI agents.</p></header>
 <section id="lessons"><h2>{len(lessons())} things to do differently in a real project</h2><ol class="lessons">{"".join(lesson(p, x) for x in lessons())}</ol></section>
-<section id="clauses"><h2>Work on a clause</h2>{clause_grid()}</section>
+<section id="stages"><h2>Work on a stage</h2>{stage_grid()}</section>
 <section id="mistakes"><h2>Mistakes that came back</h2><p class="soft">Colour: kind of entry. Shape: who found it, as in the time line below.</p>{"".join(chain(c, names) for c in back if len(c["ids"]) > 3)}{fold}<details class="how"><summary>How a chain is found</summary><p>From the links between the entries: a lesson, or a group in which every entry belongs to three that all link to one another. At least two thirds must be errors, from more than one step.</p></details></section>
 <section id="time"><h2>The build, and who saw what</h2>{timeline(p, names)}</section>
 <section id="entries"><h2>All entries</h2>{filters(names)}{terms()}<div id="list">{"".join(card(e, names) for e in entries())}</div>
 <p id="none" hidden>No entry fits. Change or clear the filters.</p><p id="again" hidden><button type="button" id="next">Next question</button></p>
 <p class="soft">The record: {link(J, "journal.yaml")}, {link(README, "README.md")}, {link("mock-l4/record/archive", "archive")}.</p>{p.sources()}</section>"""
-    nav = [("lessons", "Lessons"), ("clauses", "Clauses"), ("mistakes", "Mistakes"), ("time", "Time line"), ("entries", "Entries")]
+    nav = [("lessons", "Lessons"), ("stages", "Stages"), ("mistakes", "Mistakes"), ("time", "Time line"), ("entries", "Entries")]
     return document(p, "What the build of RX-1 taught", "Questions, answers and mistakes from the build of a mock SOTIF programme", nav, body, ["base.css", "journal.css"], ["common.js", "journal.js"], {})

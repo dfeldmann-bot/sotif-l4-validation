@@ -331,7 +331,7 @@ def truth(release: str, hidden: bool = True, world=None, rows: int | None = None
 
 def criteria() -> dict[str, dict]:
     """{AC id: harm_group, tier, limit in 1/h, ...} from the work products."""
-    return definitions.read_yaml(definitions.WORKPRODUCTS / "cl06_hazards.yaml")["acceptance_criteria"]
+    return definitions.read_yaml(definitions.WORKPRODUCTS / "s2_hazards.yaml")["acceptance_criteria"]
 
 
 def total(table: dict[str, dict]) -> dict[str, float]:
@@ -379,7 +379,7 @@ def input_hashes() -> dict[str, str]:
     """sha256 of the files behind the real world, by path relative to mock-l4/."""
     root = definitions.PARAMS.parents[1]
     files = [_nature.NATURE, definitions.PARAMS / "twin_prior.yaml", definitions.PARAMS / "releases.yaml",
-             definitions.WORKPRODUCTS / "cl06_scenarios.yaml", kernels._SRC]
+             definitions.WORKPRODUCTS / "s2_scenarios.yaml", kernels._SRC]
     return {str(f.relative_to(root)): _sha(f) for f in files}
 
 

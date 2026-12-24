@@ -1,4 +1,4 @@
-"""Clauses 10 to 13 and the loop, on toy worlds only (never the world of RX-1)."""
+"""Stages 6 to 9 and the loop, on toy worlds only (never the world of RX-1)."""
 import ast
 import copy
 import dataclasses
@@ -52,7 +52,7 @@ def test_process_code_does_not_reach_the_audit():
             assert "nature" not in names and "audit" not in names and "rx1.nature" not in names, f.name
 
 
-# ---- Clause 10 -----------------------------------------------------------------------------------------------------------------------
+# ---- Stage 6 -----------------------------------------------------------------------------------------------------------------------
 
 def test_motion_of_k1_is_the_kernel():
     for ls in ("LS-02", "LS-04"):
@@ -62,7 +62,7 @@ def test_motion_of_k1_is_the_kernel():
 
 
 def test_points_and_test_ids_follow_the_catalogue(plan):
-    tests, conditions = (world.read_yaml(world.WORKPRODUCTS / f"{f}.yaml")[k] for f, k in (("cl10_tests", "tests"), ("cl07_triggers", "triggering_conditions")))
+    tests, conditions = (world.read_yaml(world.WORKPRODUCTS / f"{f}.yaml")[k] for f, k in (("s6_tests", "tests"), ("s3_triggers", "triggering_conditions")))
     for tc, d in conditions.items():
         t = tests[f"TEST-4{tc[3:]}"]
         assert t["tc"] == [tc] and len(known.points(twin.params("R1.1", d["ls"]), d["region"])) == t["points"]
@@ -70,13 +70,13 @@ def test_points_and_test_ids_follow_the_catalogue(plan):
 
 
 def test_a_contact_without_the_function_in_the_twin_is_not_judged(plan):
-    d = world.read_yaml(world.WORKPRODUCTS / "cl07_triggers.yaml")["triggering_conditions"]["TC-17"]
+    d = world.read_yaml(world.WORKPRODUCTS / "s3_triggers.yaml")["triggering_conditions"]["TC-17"]
     r = known.corner_test("TC-17", d, cr.planning_estimates(plan, "LS-09"), plan["scenarios"]["LS-09"], 1, "R1.1")
     assert known.judge("TC-17", r)[0] == known.NOT_DECIDED and known.judge("TC-05", r)[0] == known.judge("TC-18", r)[0] == "failed"
     assert all(set(q) >= {"p_hb", "p_contact", "p_serious", "p_fatal", "margin_m"} for q in r["points"])
 
 
-# ---- Clause 11 -----------------------------------------------------------------------------------------------------------------------
+# ---- Stage 7 -----------------------------------------------------------------------------------------------------------------------
 
 def test_rates_use_the_drive_as_unit(plan, logs):
     e = unknown.exposure(logs, plan)
@@ -118,7 +118,7 @@ def test_combinations_without_enough_rows_are_named(small_pools, plan, logs):
     less = known.detection_per_combination(bare, est, pools, integrals, plan)["observed"]
     assert less["LS-04"]["share_of_fewer_rows"] > r["observed"]["LS-04"]["share_of_fewer_rows"] and less["LS-09"]["with_own_estimate"] < r["observed"]["LS-09"]["with_own_estimate"]
     new = known.new_conditions(est, {"IQ-02": {"ls": "LS-02", "factors": [1, 4], "own_condition": True}, "IQ-03": {"ls": "LS-01", "factors": [0, 3], "own_condition": True},
-                                     "IQ-01": {"ls": "LS-02", "factors": [2, 3], "own_condition": False}}, world.read_yaml(world.WORKPRODUCTS / "cl07_triggers.yaml")["triggering_conditions"], plan)
+                                     "IQ-01": {"ls": "LS-02", "factors": [2, 3], "own_condition": False}}, world.read_yaml(world.WORKPRODUCTS / "s3_triggers.yaml")["triggering_conditions"], plan)
     assert set(new) == {"IQ-02", "IQ-03"} and new["IQ-03"]["result"] == "covered" and len(new["IQ-02"]["points"]) == 5
 
 
@@ -181,7 +181,7 @@ def test_size_of_a_finding(plan, logs):
     assert s["parent"] == 1 and s["p_off"] == 0 and s["mult"][9] == pytest.approx(0.22, rel=0.15) and s["p_on"] == pytest.approx(6e-4, rel=0.6)
 
 
-# ---- Clause 12 ---------------------------------------------------------------------------------------------------------------------------
+# ---- Stage 8 ---------------------------------------------------------------------------------------------------------------------------
 
 def inputs(plan, level=0.1, spread=1.5, k=0, unknown_share=0.05):
     """Exposure, random and surprise results in which every criterion is used to `level` by point estimates and `spread` times that by bounds."""
@@ -265,7 +265,7 @@ def test_condition_two_acts_on_one_scenario(plan):
     assert [r.passed for r in verdict.ac_results(d)].count(False) == 1
 
 
-# ---- Clause 13 ------------------------------------------------------------------------------------------------------------------------------
+# ---- Stage 9 ------------------------------------------------------------------------------------------------------------------------------
 
 def test_the_e_process_keeps_its_error_rate_with_clusters():
     rng, hours, alarms = np.random.default_rng(3), np.full(4_000, 8.0), 0
@@ -305,7 +305,7 @@ def test_a_plan_changed_after_the_drive_stops_the_programme(small_pools, monkeyp
     def tampering(release, hours, seed, w):
         out = real(release, 2_000, seed, w)
         monkeypatch.setattr(strategy, "GOF_LEVEL", 0.0)
-        monkeypatch.setattr(strategy, "input_hashes", lambda h=strategy.input_hashes(): {**h, "workproducts/cl06_hazards.yaml": "changed"})
+        monkeypatch.setattr(strategy, "input_hashes", lambda h=strategy.input_hashes(): {**h, "workproducts/s2_hazards.yaml": "changed"})
         return out
 
     monkeypatch.setattr(run, "drive", tampering)

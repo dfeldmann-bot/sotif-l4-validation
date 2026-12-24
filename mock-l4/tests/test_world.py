@@ -63,7 +63,7 @@ def test_prior_follows_the_work_product(ls):
 
 
 def test_policy_values_are_inside_the_design_ranges():
-    measures = world.read_yaml(world.WORKPRODUCTS / "cl08_measures.yaml")["measures"]
+    measures = world.read_yaml(world.WORKPRODUCTS / "s4_measures.yaml")["measures"]
     kmh = {m: [v / 3.6 for v in measures[m]["design_range"]["cap_kmh"]] for m in measures}
     allowed = {}
     for m, e in measures.items():

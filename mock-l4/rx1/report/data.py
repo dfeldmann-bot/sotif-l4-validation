@@ -148,16 +148,16 @@ def status(release: str) -> str:
 
 def criteria() -> dict:
     """{AC id: harm_group, tier, limit ..} from the hazard work product."""
-    return entry(wp("cl06_hazards"), "acceptance_criteria")
+    return entry(wp("s2_hazards"), "acceptance_criteria")
 
 
 def scenarios() -> dict:
-    return entry(wp("cl06_scenarios"), "scenarios")
+    return entry(wp("s2_scenarios"), "scenarios")
 
 
 def limit(ac: str) -> Num:
     """A in 1/h."""
-    return num(wp("cl06_hazards"), "acceptance_criteria", ac, "limit")
+    return num(wp("s2_hazards"), "acceptance_criteria", ac, "limit")
 
 
 def members(ac: str) -> list[str]:

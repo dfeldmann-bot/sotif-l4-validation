@@ -6,7 +6,7 @@
 
 ### Werling, Faller, Betz, Straub (2025). Safety Integrity Framework for Automated Driving (SIFAD). arXiv:2503.20544 (57 pp., preprint)
 - RAC per injury level I1+ (AIS ≥ 1), I2+ (AIS ≥ 3), I3 (AIS ≥ 5) with safety factor k_s > 1 against human drivers (Sec. 2, Table 1, Eq. 2). Note: Ex. 2.2 calls I2+ "slight injuries and higher", inconsistent with Table 1.
-- Two operating modes (Sec. 3.2): discrete λ_i,s = λ_s·p_b·p_c·p_i (Eq. 3), evidence per demand; continuous λ_i,s = p_s·λ_b·p_c·p_i (Eq. 4), evidence per hour. ISO 21448 Formula (C.2) covers only the continuous case.
+- Two operating modes (Sec. 3.2): discrete λ_i,s = λ_s·p_b·p_c·p_i (Eq. 3), evidence per demand; continuous λ_i,s = p_s·λ_b·p_c·p_i (Eq. 4), evidence per hour. ISO 21448 covers only the continuous case.
 - Provisional budget per hazard scenario as fraction of the RAC, shifted as performance becomes known (Sec. 3.3, Remark 3.7, Fig. 7). Three options per hazard: accept, modify the product definition, or formulate a top-level safety requirement (Fig. 6).
 - Ex. 3.3: λ_s = 2·10⁻²/h, p_c = 1, p_i = 0.1, budget 10⁻⁹/h → p_b ≤ 5·10⁻⁷ → redundancy required.
 - Redundancy (2oo3) reduces data ~100× under independence (Ex. 1.3); scenario is a common cause, so channel performance is conditioned on the scenario (Remark 6.2, Ex. 6.1–6.3).
@@ -15,7 +15,7 @@
 - Sec. 8: ISO 26262's implicit RAC is the same for every hazard regardless of their number; with PRB only the sum counts → individual budgets per scenario.
 
 ### Putze, Westhofen, Koopmann, Böde, Neurohr (2023). On Quantification for SOTIF Validation of Automated Driving Systems. arXiv:2304.10170
-- Critique of ISO 21448 Annex C.2: assumes one triple (triggering condition, hazardous behaviour, hazardous event) per harm and system-independent probabilities (Sec. IV-B).
+- Critique of ISO 21448: assumes one triple (triggering condition, hazardous behaviour, hazardous event) per harm and system-independent probabilities (Sec. IV-B).
 - Bonferroni upper bound over all triples: P(H, S) ≤ Σ_{E,B,T} P(T)·P(B|T)·P(E|B,T)·P(H|E,B,T)·P(S|H,E,B,T) (Ineq. 2–3); inclusion–exclusion if too loose.
 - "It is not sufficient to derive a single validation target"; every summand needs its own upper bound.
 - Exposure P(E|B) depends on ODD and driving strategy (ice-plate example), so it must be justified for the system.

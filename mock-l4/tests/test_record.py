@@ -17,7 +17,7 @@ FOUND_BY = {"author", "test", "independent reader", "overseer", "safety engineer
 STEPS = {"course", "plan", "official run", "T1", "T2", "T3a", "T3b", "T4", "T5", "T6", "T7", "T7c", "T8a", "T8b", "T8c", "T8d", "T8e", "T8s",
          "T9", "T10", "T11", "T12", "T13", "T14", "source check"}
 TEXT = {"title": None, "question": 1, "answer": 3, "why": 2, "cost_if_missed": 1, "in_a_real_project": 2}   # field: most sentences
-REQUIRED = {"id", "when", "kind", "clause", "step", "found_by", "sources", "links", *TEXT}
+REQUIRED = {"id", "when", "kind", "stage", "step", "found_by", "sources", "links", *TEXT}
 COMMIT = re.compile(r"[0-9a-f]{7,40}")
 # Findings that a review calls critical (or blocker) or major. Every one must be cited by at least one entry.
 FINDINGS = {
@@ -68,8 +68,8 @@ def test_schema(journal):
     for e in journal:
         bad += [f"{e.get('id')}: fields {sorted(set(e) ^ REQUIRED - {'numbers'})}"] if set(e) - {"numbers"} != REQUIRED else []
         bad += [f"{e['id']}: {f} = {e[f]}" for f, ok in (("kind", KINDS), ("found_by", FOUND_BY), ("step", STEPS)) if e[f] not in ok]
-        bad += [f"{e['id']}: clause {c}" for c in e["clause"] if c not in {*range(5, 14), "Annex C", "method", "workflow"}]
-        bad += [] if e["clause"] and e["sources"] else [f"{e['id']}: no clause or no source"]
+        bad += [f"{e['id']}: stage {c}" for c in e["stage"] if c not in {*range(1, 10), "model", "method", "workflow"}]
+        bad += [] if e["stage"] and e["sources"] else [f"{e['id']}: no stage or no source"]
         bad += [] if re.fullmatch(r"unknown|\d{4}-\d\d-\d\d( \d\d:\d\d)?", e["when"]) else [f"{e['id']}: when {e['when']}"]
         bad += [f"{e['id']}: {f} is empty or too long" for f, most in TEXT.items() if not e[f].strip() or most and sentences(e[f]) > most]
         bad += [f"{e['id']}: title"] if len(e["title"].split()) > 9 or e["title"][-1] in ".?" else []

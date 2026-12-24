@@ -2,14 +2,14 @@
 
 ## Knowledge
 
-- Standard: ISO 21448:2022 *Road vehicles — Safety of the intended functionality*, Clause 6 (acceptance criteria), Clause 9 (V&V strategy, validation targets), Annex C.2–C.6 (validation-target derivation, worked examples). https://www.iso.org/standard/77490.html
-  The normative source. Use for: the exact wording of acceptance criteria, validation targets and the Annex C formulas. A licensed copy is needed.
+- Standard: ISO 21448:2022 *Road vehicles — Safety of the intended functionality*. https://www.iso.org/standard/77490.html
+  The standard itself. A licensed copy is needed.
 - Standard: ISO/TS 5083:2025 *Safety for automated driving systems — Design, verification and validation*. Preview: https://webstore.ansi.org/preview-pages/ISO/preview_ISO+TS+5083-2025.pdf
   The ADS-level complement to 21448 (positive risk balance, L3+). Use for: how L4 acceptance criteria are framed beyond SOTIF.
 - [Putze, Westhofen, Koopmann, Böde, Neurohr (DLR), "On Quantification for SOTIF Validation of Automated Driving Systems", arXiv:2304.10170 (2023)](https://arxiv.org/abs/2304.10170)
-  Rigorous critique of Annex C.2: notation, missing aggregation, system-dependence of field-data factors; Bonferroni bound over (trigger, behaviour, event) triples. Use for: lessons 1 and 3.
+  Rigorous critique of the usual decomposition: notation, missing aggregation, system-dependence of field-data factors; Bonferroni bound over (trigger, behaviour, event) triples. Use for: lessons 1 and 3.
 - [Betschinske et al., "Towards more efficient quantitative safety validation of residual risk for assisted and automated driving", arXiv:2506.10363 (2025)](https://arxiv.org/abs/2506.10363)
-  Survey of every route for reducing the validation effort (decomposition, SPRT, Bayesian, importance sampling, EVA, SBT), with the Annex C base model written out as a hypothesis test. Use for: lessons 1–3, 6.
+  Survey of every route for reducing the validation effort (decomposition, SPRT, Bayesian, importance sampling, EVA, SBT), with the base model written out as a hypothesis test. Use for: lessons 1–3, 6.
 - [Kalra & Paddock, *Driving to Safety*, RAND RR-1478-RC (2016)](https://www.rand.org/pubs/research_reports/RR1478.html)
   The canonical "275 million failure-free miles" calculation. Use for: the feasibility argument against pure mileage testing.
 - [Wachenfeld & Winner, "The Release of Autonomous Vehicles", in Maurer et al. (eds.), *Autonomous Driving* (Springer, open access, 2016)](https://doi.org/10.1007/978-3-662-48847-8)
@@ -21,10 +21,9 @@
 - Reich, *SINADRA: Situation-Aware Dynamic Risk Assessment for Safe and Permissive Autonomous Systems*, Dr.-Ing. thesis, RPTU Kaiserslautern-Landau / Fraunhofer IESE (2026).
   SEM → CBCT → BN chain; §2.5 survey of risk-based runtime approaches (QRN, µODDs, DRM); §5.2.5 intent-weighted risk aggregation. Use for: lesson 7.
 - [Schaller et al., "Addressing SOTIF with a runtime monitor ensemble for AI-based perception systems", *Discover Artificial Intelligence* 6:1172 (2026)](https://doi.org/10.1007/s44163-026-02186-z)
-  Maps a monitor ensemble onto SOTIF clauses 6–13; monitors as proxy evidence when 10⁻⁹/h targets are untestable. Use for: lessons 1 (motivation) and 7.
+  Maps a monitor ensemble onto the SOTIF work; monitors as proxy evidence when 10⁻⁹/h targets are untestable. Use for: lessons 1 (motivation) and 7.
 
 ### Added 2026-10-27 (post-2022 methods; verification)
-- ISO 21448:2022(E), used directly. Pinpoint pages in `report/VERIFICATION.md` (printed page = PDF page − 8).
 - Ramdas, Grünwald, Vovk, Shafer (2023). *Game-theoretic statistics and safe anytime-valid inference*. Statistical Science 38(4). arXiv:2210.01948. Use for: continuous field monitoring with valid error control at any stopping time.
 - Feng et al. (2023). *Dense reinforcement learning for safety validation of autonomous vehicles*. Nature 615:620–627. Use for: accelerated testing of rare events.
 - Delecki, Katz, Kochenderfer (2024). State-dependent importance sampling proposals. arXiv:2412.02154. Use for: adaptive IS in sequential scenarios.
@@ -67,5 +66,4 @@ Perception evidence per triggering condition:
 - Conferences: SAFECOMP + WAISE workshop; IEEE IV.
 
 ## Gaps
-- ~~No free text of the Annex C worked examples~~: resolved: checked against ISO 21448:2022(E).
 - Copula-based scenario modelling in the AV context: a good tutorial-grade source is still needed (search before lesson 5). Interim: Joe (2014), *Dependence Modeling with Copulas*; doc 03.

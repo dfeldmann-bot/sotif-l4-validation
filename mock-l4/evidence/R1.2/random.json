@@ -18,15 +18,15 @@
   "LS-10": 20000000
  },
  "input_hashes": {
-  "credibility": "8cd1ad38acc24cb672cf02f06e0c5f0bd86b20d1bd914e311694797f2884fa03",
-  "exposure": "5daa6d957dbcffa232395c0eab8ce13a522dee4ff634935d76607a957f99d39b",
-  "known": "4ae3d6f056f1edbbd8b742df61715b90b064c308b9941781f8bab22b5ea41fbd",
-  "plan": "cb4500f8af8461c4d490cbf61729762669036890e4f7745fad88f1c0f4394b9f"
+  "credibility": "b6cf3465302be33fe6c1887108e8cf94bc046412432c1b53463d82336142c4b8",
+  "exposure": "0359756a5d7f555b6213b17dc7a1764e8371618ad901eebcc9ca9b44729262ed",
+  "known": "574f1d6b807a35bdfabb5e36949b8fd80d58a1535539b3e8eb10fa0e381c8f11",
+  "plan": "417bd86f9b0fa24dca630b2e7f173590311d24f2852008fe86b3c128998bf4c3"
  },
  "labels": {
   "result": "derived (twin)"
  },
- "plan_hash": "767f6f361a710e8419f9e42f23306c3a439c6ed6cd92373b3953b8e3d2574d0d",
+ "plan_hash": "c024b8e858b202b18dcefa7d2f68528f2edbc3bf6d2cb13a9a662f7a1d8566bc",
  "release": "R1.2",
  "result": {
   "MOD-03": "no credit: it acts on unlisted conditions only, so q of the known scenarios is the same with and without it",

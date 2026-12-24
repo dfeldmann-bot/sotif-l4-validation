@@ -10,7 +10,7 @@ The course follows the chain from an acceptance criterion to validation targets 
 - Defend or attack each of the above in front of an assessor or peer reviewer.
 
 ## Assumed knowledge
-ISO 26262 and ISO 21448 at clause level, HARA and the general concepts. The mathematics is written compactly; the effort goes into applied statistics and SOTIF-specific quantification.
+ISO 26262 and ISO 21448, HARA and the general concepts. The mathematics is written compactly; the effort goes into applied statistics and SOTIF-specific quantification.
 
 ## Anchor documents
 Reich, *SINADRA* (PhD thesis, RPTU 2026); Schaller et al., *Addressing SOTIF with a runtime monitor ensemble…* (Discover AI 2026).

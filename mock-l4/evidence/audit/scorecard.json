@@ -10,7 +10,7 @@
  "closure": {
   "closed": false,
   "sentence": "RX-1 is not closed.",
-  "reason": "SPEC 1 calls SOTIF closed only if S1 to S4 all hold. S1 (complete argument) fails: M2: CL-13.1b was only rehearsed by calculation and is not declared as open. S2 (true verdicts) fails: M6: R1.2 is safe (true risk 0.27 A) and was accepted in 0 of 60 programmes; M13: the largest of three tail models alone covers the truth in 67.8% of the replicates, 90% are asked for. S4 (limits are numbers) fails: M8: prediction holds in 4 of 5 bins, 240 worlds.",
+  "reason": "SPEC 1 calls SOTIF closed only if S1 to S4 all hold. S1 (complete argument) fails: M2: OB-29 was only rehearsed by calculation and is not declared as open. S2 (true verdicts) fails: M6: R1.2 is safe (true risk 0.27 A) and was accepted in 0 of 60 programmes; M13: the largest of three tail models alone covers the truth in 67.8% of the replicates, 90% are asked for. S4 (limits are numbers) fails: M8: prediction holds in 4 of 5 bins, 240 worlds.",
   "parts": [
    {
     "id": "S1",
@@ -20,7 +20,7 @@
      "M2": "missed"
     },
     "state": "fails",
-    "why": "M2: CL-13.1b was only rehearsed by calculation and is not declared as open"
+    "why": "M2: OB-29 was only rehearsed by calculation and is not declared as open"
    },
    {
     "id": "S2",
@@ -59,7 +59,7 @@
   "note": "SPEC 1 names no metrics for S1 to S4. This assignment was made after the results, along its words (R-17). M5b has no threshold: it is shown with S4 and carries nothing. M9 to M12 say how the work was done; they carry none of the four."
  },
  "summary": "The process accepted no unsafe release, but not the safe R1.2 either. Unsafe systems: 0 of 80 independent sets of drives per criterion accepted; at most 3.7 % at 95 %; with a condition outside the claim 0 of 16 to 18, at most 15 to 17 %. Safe systems: RX-1 without its two frequent hidden conditions and one group of road users at 0.3 of the limit is accepted in 86 to 96 % of the programmes, other invented worlds in 63 to 79 % (mean per group of road users; M6 asks for 80 %).",
- "scope": "Nature and simulator share the same equations; only parameters and hidden conditions differ. So true verdicts show that the statistics are consistent, not that the approach finds what a real team did not think of. Of the unknown scenarios of Clause 11, RX-1 tests one kind only: unlisted conditions in known scenario types. New scenario types are excluded by stipulation (AS-05).",
+ "scope": "Nature and simulator share the same equations; only parameters and hidden conditions differ. So true verdicts show that the statistics are consistent, not that the approach finds what a real team did not think of. Of the unknown scenarios of stage 7, RX-1 tests one kind only: unlisted conditions in known scenario types. New scenario types are excluded by stipulation (AS-05).",
  "readings": "The metrics and their thresholds were fixed before the first result; how they are read was not, in three cases. M6: R1.2 itself was moved into the decision after its first three programmes, which made it harder. M9: a reading made after the routes had run counted one route twice; it is withdrawn. M2 and M13: read more strictly after the reviews of 2026-12-24.",
  "remarks": {
   "R1.2": "Two doubts stand beside the verdict of R1.2; neither caused it. (1) AS-02 broke once, the cap on harm per encounter with an unlisted condition: in the drive of R1.1 unlisted conditions left 14.6% (LS-01) and 14.5% (LS-02) of the usual detection distance, and the cap is argued down to 15% only (the audit shows that in the worst case it fails already at that edge). With the value for blind detection the bound for fatal harm to pedestrians is 1.03 A instead of 0.81 A, limit 0.9 A (ruling R-15). Listed since then: bulky object, glare on wet road. (2) DF-05: the bound takes the recognition of wet road and occluders as independent of the detection distance, and no test shows it. If both fail together, it is 3.5 A for fatal and 2.7 A for serious harm to pedestrians"
@@ -78,15 +78,15 @@
   },
   {
    "id": "M2",
-   "sentence": "Has every activity that the standard asks for in Clauses 5 to 13 a real result, or is it declared as open?",
+   "sentence": "Has every activity that the standard asks for in stages 1 to 9 a real result, or is it declared as open?",
    "threshold": "≥ 90 % real, the rest open items as in M1",
    "value": "23 of 25 objectives (92%) have a real result; 1 of the others not declared as open",
    "status": "missed",
    "evidence": [
     "evidence/audit/trace.json"
    ],
-   "reason": "Open and declared: CL-12.1a. Not real and not declared as open: CL-13.1b (“The process is carried out during operation and keeps the SOTIF achieved”). Its only evidence is a rehearsal by calculation: the times are drawn from invented distributions, and there was no operation. Only partly shown, but counted: CL-10.1b (TEST-601 to TEST-604 not executed), CL-10.1e (TEST-701 to TEST-702 not executed). Without them 21 of 25 (84%) would be real. The work products belong to the official run, so the missing declaration is not added afterwards. The command `python3 -m rx1.trace` prints “M2: pass” with 24 of 25: it only asks whether a file with results exists, and it is frozen with the plan. This row looks at the content, and this row counts",
-   "in_short": "CL-13.1b was only rehearsed by calculation and is not declared as open"
+   "reason": "Open and declared: OB-25. Not real and not declared as open: OB-29 (“The process is carried out during operation and keeps the SOTIF achieved”). Its only evidence is a rehearsal by calculation: the times are drawn from invented distributions, and there was no operation. Only partly shown, but counted: OB-20 (TEST-601 to TEST-604 not executed), OB-23 (TEST-701 to TEST-702 not executed). Without them 21 of 25 (84%) would be real. The work products belong to the official run, so the missing declaration is not added afterwards. The command `python3 -m rx1.trace` prints “M2: pass” with 24 of 25: it only asks whether a file with results exists, and it is frozen with the plan. This row looks at the content, and this row counts",
+   "in_short": "OB-29 was only rehearsed by calculation and is not declared as open"
   },
   {
    "id": "M3",

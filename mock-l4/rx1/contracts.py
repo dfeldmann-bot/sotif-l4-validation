@@ -179,7 +179,7 @@ ID_PATTERNS = {
     "HB": r"HB-\d", "HE": r"HE-\d\.\d", "AC": r"AC-(ped|two|occ)-(serious|fatal)", "LS": r"LS-\d\d",
     "TC": r"TC-\d\d", "FI": r"FI-\d\d", "MOD": r"MOD-\d\d", "REQ": r"REQ-\d\d\d", "VT": r"VT-\d\d",
     "TEST": r"TEST-\d\d\d", "EV": r"EV-[a-z0-9-]+", "CLAIM": r"C-\d+(\.\d+)*", "DEF": r"DF-\d\d", "SPI": r"SPI-\d\d",
-    "OPEN": r"OPEN-\d\d", "CL": r"CL-\d+\.\d+[a-z]?",
+    "OPEN": r"OPEN-\d\d", "OB": r"OB-\d\d",
 }
 ALPHA_PER_ATTEMPT = {1: 0.01, 2: 0.02, 3: 0.02}   # error rate per AC and release attempt (SPEC 4)
 

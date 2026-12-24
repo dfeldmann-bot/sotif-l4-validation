@@ -23,7 +23,7 @@ commit	date	subject
 5b61fb7	2026-12-22 20:56	Kernel: SPEC 2.3 (R-06), independent streams per seed and block, shifted line grid
 5ddae99	2026-12-22 21:03	stats: corrections after review (tolerance margin, clustered rates, bootstrap, yes/no transfer), tests that catch 36 wrong versions
 68be381	2026-12-24 00:38	Ledger: R-17, both reviews accepted; M2 and M13 are missed. Reviews and entry J-238 in the record
-698c4be	2026-10-27 08:57	Verify all citations against ISO 21448:2022 and sources; corrections
+698c4be	2026-10-27 08:57	Verify all citations against the sources; corrections
 6b789d6	2026-12-23 08:37	T7c: the outcome check carries the sampling noise of the twin
 6f94dba	2026-12-24 03:02	Raw rows of the audits, 0.5 MB, so that the results can be checked without the simulation
 718d72c	2026-12-23 20:32	Four more tests made independent of the finds of the official run

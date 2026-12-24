@@ -21,15 +21,15 @@
   consequence_for_practice: "The pass mark depends on the chosen model."
   how_rx1_treats_it: "Treats the model as one route with a shown failure case, not as the truth."
 - id: C04
-  topic: Annex C.2 decomposition
-  side_a: "The Annex C.2 example uses one triple of trigger, behaviour and event per harm, with probabilities that do not depend on the system."
+  topic: Decomposition along one chain
+  side_a: "The example in ISO 21448 uses one triple of trigger, behaviour and event per harm, with probabilities that do not depend on the system."
   side_b: "Every combination needs its own upper bound, and exposure depends on the ODD and the driving strategy."
   sources: [iso21448, putze2023]
   consequence_for_practice: "One validation target per harm can be too optimistic."
-  how_rx1_treats_it: "Runs both the C.2 chain and the TC-wise union bound."
+  how_rx1_treats_it: "Runs both the single chain and the TC-wise union bound."
 - id: C05
   topic: Per hour or per demand
-  side_a: "ISO 21448 Formula (C.2) is written for behaviour rates in continuous operation."
+  side_a: "The formula in ISO 21448 is written for behaviour rates in continuous operation."
   side_b: "Some functions act on demand and need a probability per encounter as well."
   sources: [iso21448, werling2025]
   consequence_for_practice: "Choose the unit per hazard before setting a target."

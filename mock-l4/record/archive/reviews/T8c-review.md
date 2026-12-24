@@ -9,7 +9,7 @@ Reviewer: independent AI agent, wrote none of this. State reviewed: branch `mock
 | Metric | Card | My mark | Why |
 |---|---|---|---|
 | M1 | met | met, with a narrow reading that must be stated | MA-4 |
-| M2 | met | **missed** until CL-13.1b is an open item; then at most 23 of 25 | MA-3 |
+| M2 | met | **missed** until OB-29 is an open item; then at most 23 of 25 | MA-3 |
 | M3 | met | met | rule fixed before the deciding cell existed |
 | M4 | met | met | clean |
 | M5a | met | met; the quoted limit is not a limit from real programmes | MA-9 |
@@ -40,11 +40,11 @@ Reviewer: independent AI agent, wrote none of this. State reviewed: branch `mock
 - SPEC 7 lists "2-wise and 3-wise ODD coverage" as one route. The reading entered with commit 8a3139f (2026-12-23 12:18), after the routes had been run (af12d22, 07:26). It stands in the code and in T8c.md, not on the card.
 - Correction: mark M9 missed (14 of 15), or execute a second coverage route.
 
-**MA-3. M2 counts an activity that did not take place.** `workproducts/clause_checklist.yaml:33`, `rx1/trace.py:475-481`.
-- CL-13.1b: "The process is carried out during operation and keeps the SOTIF achieved". Its evidence is `evidence/R1.2/operation.json`: a plan with limits, no alarms, and TEST-902. TEST-902 draws the duty officer's decision from a lognormal with median 20 min against a limit of 60 min (`rx1/process/operation.py:141`), so it can hardly fail. There was no operation, and M14 is not measured.
-- Without it 23 of 25 (92 %) are real. But SPEC wants the rest to be open items, and CL-13.1b is none, so the condition fails as the files stand.
-- "Real" in the code means that one named file exists. Two more objectives are only partly shown: CL-10.1b (misuse; TEST-601 to 604 not executed, three misuse conditions run in the twin only) and CL-10.1e (fallback and minimal-risk condition; TEST-701, 702 not executed). The verdict's own readiness list says "no" for them (RC-03, RC-05). With all three open it is 22 of 25, 88 %, below the threshold.
-- Correction: enter CL-13.1b as an open item and say on the card that 27 of 59 tests were not executed.
+**MA-3. M2 counts an activity that did not take place.** `workproducts/checklist.yaml:33`, `rx1/trace.py:475-481`.
+- OB-29: "The process is carried out during operation and keeps the SOTIF achieved". Its evidence is `evidence/R1.2/operation.json`: a plan with limits, no alarms, and TEST-902. TEST-902 draws the duty officer's decision from a lognormal with median 20 min against a limit of 60 min (`rx1/process/operation.py:141`), so it can hardly fail. There was no operation, and M14 is not measured.
+- Without it 23 of 25 (92 %) are real. But SPEC wants the rest to be open items, and OB-29 is none, so the condition fails as the files stand.
+- "Real" in the code means that one named file exists. Two more objectives are only partly shown: OB-20 (misuse; TEST-601 to 604 not executed, three misuse conditions run in the twin only) and OB-23 (fallback and minimal-risk condition; TEST-701, 702 not executed). The verdict's own readiness list says "no" for them (RC-03, RC-05). With all three open it is 22 of 25, 88 %, below the threshold.
+- Correction: enter OB-29 as an open item and say on the card that 27 of 59 tests were not executed.
 
 **MA-4. M1 reports "1 open item"; the programme lists more.** `rx1/trace.py:460, 467`, `evidence/audit/trace.json` M1.open_items.
 - Three doubts have the status "not decided in the mock": DF-09, DF-12, DF-20. DF-12 and DF-20 attach to C-1.5.2 and C-1.5.3, the claims that carry the verdict. SPEC: "no open item supports the verdict". The code looks for the status "open" only, so these three are never seen. The recommendation of R1.2 names all three as conditions.
@@ -117,7 +117,7 @@ I repeated D10 (seed 88001): same checks, same messages. D4 took the harder read
 
 **5. Sources.** Sample of 12, drawn with seed 20261224: bengal2026, iso21448, werling2025, stvg1f, koopman_widen2024, nist_acts, kroger2025, eu_ai_act, aghazadeh2026, glasmacher2024, ratiu2024, shalev2017. **First author and year right in 12 of 12, title right in 10.** `nist_acts`: the page is headed "Combinatorial Methods for Trust and Assurance". `eu_ai_act`: the page is "Annex I Explained: AI in Regulated Products Under the EU AI Act". Small: "Aghazadeh-Chakherlou" is written without a hyphen on arXiv. Also looked at `natm`, one of the four replaced addresses: the page shows the right document. Most pages were read as stored copies.
 
-**6. Three objectives at random** (same seed). CL-6.1b (risk with scenarios, measurable thresholds): **real**, thresholds for HB-1 to HB-5, ratings with reasons, sources. CL-9.1d (how evidence is produced): **real**, strategy, sequence, hashed plan. CL-13.1b (process carried out in operation): **only a file** (MA-3).
+**6. Three objectives at random** (same seed). OB-08 (risk with scenarios, measurable thresholds): **real**, thresholds for HB-1 to HB-5, ratings with reasons, sources. OB-17 (how evidence is produced): **real**, strategy, sequence, hashed plan. OB-29 (process carried out in operation): **only a file** (MA-3).
 
 **7. Head text.** No (MA-1).
 

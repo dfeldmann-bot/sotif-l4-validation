@@ -1,10 +1,10 @@
 {
  "note": "CONFIDENTIAL: true risk of the fictional RX-1. Not for process authors.",
  "inputs": {
-  "rx1/audit/world/nature.yaml": "7014766d4ff4ebf79332d60d5fc9e9ef719bc67afc4bb2cd1753fd8f355fba2a",
-  "rx1/params/twin_prior.yaml": "99694c316336c645bfdfad53cdef8b99f41643bdf86c0c04aac47b88de4aaf73",
-  "rx1/params/releases.yaml": "449de7a1b9083929fd5ddd7e2377e29a5be075fdc04aa28a10c4f8b54024b9a9",
-  "workproducts/cl06_scenarios.yaml": "5709aef54ba5ffd34836d838b0b69dce37f93f3c3898c41232f7239ac69c9708",
+  "rx1/audit/world/nature.yaml": "cf18c17b5fad2018d6a3496e2024032e931a42496f1e25c712901174fff74080",
+  "rx1/params/twin_prior.yaml": "b29d0b21c1d8cd2b824e80091371dfad01e012a1a1830116a158e76590607ea0",
+  "rx1/params/releases.yaml": "3ee5fd1e67ce41fe46bbfd1f8e2f2d27122c60e77d2a6a3abbaab662c320c36c",
+  "workproducts/s2_scenarios.yaml": "8781a81bfa5a2980695ec6a94e2c0588b5c603ef698122edf107e57cb956c9ae",
   "rx1/kernels.c": "0979b49dfd5f111cbcca1b703381c9b70aadf1007ec5adcc6b65b03cba6d6467"
  },
  "index": {

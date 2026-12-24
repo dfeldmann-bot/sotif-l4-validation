@@ -57,7 +57,7 @@ ul.tight{margin:4px 0 10px;padding-left:22px} ul.tight li{margin-bottom:4px}
 <h1>Feasibility of Quantitative SOTIF Validation Methods When Scaling to an L4 System</h1>
 <div class="meta">Course note · SOTIF risk course · 30 October 2026</div>
 
-<div class="abstract"><b>Abstract.</b> We assess the methods proposed in this course and in the recent literature for deriving and meeting validation targets, at the scale of an assumed L4 robotaxi HARA with 20 hazardous behaviours, 120 hazardous events and 12,000 logical scenarios per event. Five scaling laws decide feasibility. Driving evidence for the rate \(R_{HB}\) at the fatal and serious-injury classes stays in the order of \(10^{7}\) hours even after decomposition and is the binding constraint. Simulation is feasible with rare-event methods and pooled estimators, but not with crude Monte Carlo or with a separate statistical bound per logical scenario. Model uncertainty in the scenario density, parameterization and injury curves does not shrink with more runs and dominates the error budget. All numbers are illustrative and use the notation of ISO 21448 Annex C.</div>
+<div class="abstract"><b>Abstract.</b> We assess the methods proposed in this course and in the recent literature for deriving and meeting validation targets, at the scale of an assumed L4 robotaxi HARA with 20 hazardous behaviours, 120 hazardous events and 12,000 logical scenarios per event. Five scaling laws decide feasibility. Driving evidence for the rate \(R_{HB}\) at the fatal and serious-injury classes stays in the order of \(10^{7}\) hours even after decomposition and is the binding constraint. Simulation is feasible with rare-event methods and pooled estimators, but not with crude Monte Carlo or with a separate statistical bound per logical scenario. Model uncertainty in the scenario density, parameterization and injury curves does not shrink with more runs and dominates the error budget. All numbers are illustrative and use the notation of ISO 21448.</div>
 <div class="claim"><strong>Revision, note added 2026-12-24:</strong> the square-root rule and the equal-rate split (Eq. (2)) minimise or plan test effort. They are statements about effort, not safety rules: a split that follows effort accepts more risk exactly where testing is harder, so it is not the recommendation. The course allocates per logical scenario by equal protection per encounter (<a href="08-risk-budget-split.md">doc 08</a>). Read the two split rows of Table 3 as effort figures only.</div>
 
 
@@ -75,7 +75,7 @@ ul.tight{margin:4px 0 10px;padding-left:22px} ul.tight li{margin-bottom:4px}
 </tbody></table></div>
 
 <h2><span class="n">2</span>Five scaling laws</h2>
-<p><b>S1. Direct testing scales with \(1/A_H\).</b> By [1, Formula (C.7)]</p>
+<p><b>S1. Direct testing scales with \(1/A_H\).</b> By [1]</p>
 <div class="eq"><div>\[ \tau = \frac{-\ln(1-\alpha)}{A_H} \approx \frac{3}{3\cdot10^{-9}\,\mathrm{h^{-1}}} = 10^{9}\ \mathrm{h}. \]</div><div class="no">(1)</div></div>
 
 <p><b>S2. Shared driving hours make the number of hazardous behaviours irrelevant.</b> Representative driving tests all behaviours at once, so the hours needed are the maximum over \(i\), not the sum. Minimising \(\max_i \lambda P_{H|HB,i}/A_{H,i}\) subject to \(\sum_i A_{H,i}=A_H\) gives shares proportional to \(P_{H|HB,i}\), the same tolerable rate for every behaviour, and</p>
@@ -3079,8 +3079,8 @@ L 502.608407 59.006875
 <thead><tr><th>Method</th><th>Delivers</th><th>Cost driver and scaling</th><th>Verdict</th><th>Conditions, source</th></tr></thead>
 <tbody>
 <tr><td colspan="5"><i>Targets and budget</i></td></tr>
-<tr><td>Direct field test of \(A_H\)</td><td>Claim on harm rate</td><td>\(\lambda/A_H\); \(10^{9}\) h</td><td class="v">✗</td><td>[1, C.3]</td></tr>
-<tr><td>Decomposition \(A_H \to R_{HB}\)</td><td>Tolerable rate per HB</td><td>\(\lambda\sum P_{H|HB}/A_H\) with shared hours; independent of the number of HBs</td><td class="v">cond.</td><td>\(\sum P_{H|HB}\) must be small and credible [1, C.2.1; 3; 4]</td></tr>
+<tr><td>Direct field test of \(A_H\)</td><td>Claim on harm rate</td><td>\(\lambda/A_H\); \(10^{9}\) h</td><td class="v">✗</td><td>[1]</td></tr>
+<tr><td>Decomposition \(A_H \to R_{HB}\)</td><td>Tolerable rate per HB</td><td>\(\lambda\sum P_{H|HB}/A_H\) with shared hours; independent of the number of HBs</td><td class="v">cond.</td><td>\(\sum P_{H|HB}\) must be small and credible [1; 3; 4]</td></tr>
 <tr><td>Budget split, square-root rule</td><td>Plan for separate evidence streams</td><td>\((\sum_i\sqrt{\lambda G_i})^2/A\); grows with the number of cells</td><td class="v">✓</td><td>Effort planning only, not a safety rule (see the note above) [doc 08]</td></tr>
 <tr><td>Equal-rate split, Eq. (2)</td><td>Targets for shared driving</td><td>Closed form</td><td class="v">✓</td><td>Follows effort, not a safety rule (see the note above)</td></tr>
 <tr><td>Several harms, convex program</td><td>\(R_{HB,i}\) and binding harm</td><td>20 variables; cost lies in estimating the weights</td><td class="v">✓</td><td>[doc 10]</td></tr>
@@ -3095,7 +3095,7 @@ L 502.608407 59.006875
 <tr><td>Perception targets per condition</td><td>Evidence per triggering condition</td><td>\(\lambda/\varepsilon\) independent sequences per condition</td><td class="v">cond.</td><td>✗ for \(\varepsilon\le10^{-5}\) [11]</td></tr>
 <tr><td colspan="5"><i>Simulation of \(P_{C|E}\) and \(P_{S|C}\)</i></td></tr>
 <tr><td>Crude Monte Carlo</td><td>Unbiased estimate</td><td>\(100/P\) runs per estimate</td><td class="v">✗</td><td>Only model in the loop</td></tr>
-<tr><td>Importance sampling, fixed proposal</td><td>Same, fewer runs</td><td>ESS/N \(=e^{-d\delta^2}\)</td><td class="v">cond.</td><td>Short shift; with a shift in every parameter \(d\lesssim15\) at \(\delta=0.5\) (corrected 2026-12-22, COR-2) [1, C.5; 10]</td></tr>
+<tr><td>Importance sampling, fixed proposal</td><td>Same, fewer runs</td><td>ESS/N \(=e^{-d\delta^2}\)</td><td class="v">cond.</td><td>Short shift; with a shift in every parameter \(d\lesssim15\) at \(\delta=0.5\) (corrected 2026-12-22, COR-2) [1; 10]</td></tr>
 <tr><td>Adaptive, cross-entropy, state-dependent IS</td><td>Same</td><td>Tuning per scenario family</td><td class="v">cond.</td><td>Sequential, higher \(d\) [13]</td></tr>
 <tr><td>Subset simulation</td><td>All severity levels at once</td><td>\(\sim10^{5}\) runs per estimate</td><td class="v">cond.</td><td>Sign of the error not known in advance; not conservative by itself [7]</td></tr>
 <tr><td>Dense reinforcement learning</td><td>Accelerated testing</td><td>Training per scenario family</td><td class="v">cond.</td><td>Weights needed for unbiasedness [14]</td></tr>
@@ -3123,7 +3123,7 @@ L 502.608407 59.006875
 
 <h2>References</h2>
 <ol class="refs">
-<li>ISO 21448:2022, Annex C.2.1 (pp. 126–127), C.3 Formula (C.7) (p. 137), C.5 (pp. 145–152), 13.3 (p. 56).</li>
+<li>ISO 21448.</li>
 <li>Course doc 08, <i>Splitting the SOTIF risk budget</i>; doc 10, <i>From Acceptance Criteria to Test Hours</i>.</li>
 <li>L. Putze et al., arXiv:2304.10170, 2023, Sec. IV-B.</li>
 <li>D. Betschinske et al., arXiv:2506.10363, 2025, Sec. III–VII, Table I.</li>

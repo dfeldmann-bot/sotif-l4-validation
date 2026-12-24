@@ -1,4 +1,4 @@
-"""Clause 13: the field process, ready before release. Limits come from the verdict of the running release; monitor() applies them.
+"""Stage 9: the field process, ready before release. Limits come from the verdict of the running release; monitor() applies them.
 
 Every indicator asks whether a rate or probability that the argument assumed is still true. It is looked at after every drive, so the tests
 are e-processes: an alarm at 1 / alpha is wrong with probability alpha at most, however often somebody looks. Rates per hour.
@@ -13,7 +13,7 @@ from rx1.process.unknown import FACTOR_KEY, _found_by_test
 from rx1.stats.bounds import clopper_pearson_upper
 from rx1.stats.sequential import e_value_mixture
 
-ERROR_RATE = 0.05            # per claim and year, divided over its indicators (cl13_operation)
+ERROR_RATE = 0.05            # per claim and year, divided over its indicators (s9_operation)
 REVIEW_DAYS = 7.0
 SEEN_AT_LEAST = 0.15         # share of the expected detection distance below which the harm cap does not hold (SPI-13)
 FLEET = {"vehicles": 100, "hours_per_year": 4_000}
@@ -28,7 +28,7 @@ HB1 = ("LS-01", "LS-02", "LS-03", "LS-04")
 
 def field_plan(plan: dict, exposure: dict, random: dict, surprise: dict, logs: dict[str, EncounterLog]) -> dict:
     """Limits of all indicators that the log can feed, error rate of each test, planned reaction and expected harm before an alarm."""
-    spi = world.read_yaml(world.WORKPRODUCTS / "cl13_operation.yaml")["indicators"]
+    spi = world.read_yaml(world.WORKPRODUCTS / "s9_operation.yaml")["indicators"]
     per_claim = {c: sum(c in v["claims"] for v in spi.values()) for v in spi.values() for c in v["claims"]}
     share = lambda k, tests: ERROR_RATE / max(per_claim[c] for c in spi[k]["claims"]) / tests
     hit = min(plan["reserve"]["unlisted"] * c["limit"] * surprise["terms"][f"{c['group']}, {c['tier']}"]["power_lower"] / plan["surprise"]["harm_cap"][c["group"]][c["tier"]]
@@ -143,7 +143,7 @@ def rehearsal(plan: dict) -> dict:
 
     Decision of the duty officer: lognormal, median 20 min, spread 0.3; confirmation of a vehicle: lognormal, median 5 s, spread 0.5."""
     rng = np.random.default_rng([plan["seeds"]["field"], 902])
-    levels = world.read_yaml(world.WORKPRODUCTS / "cl13_operation.yaml")["mitigation"]["levels"]
+    levels = world.read_yaml(world.WORKPRODUCTS / "s9_operation.yaml")["mitigation"]["levels"]
     decision, confirm = float(20 * np.exp(0.3 * rng.standard_normal())), 5 * np.exp(0.5 * rng.standard_normal(FLEET["vehicles"]))
     allowed = float(next(v["within"] for v in levels if v["level"] == 1).split()[0])
     return {"result": "passed" if decision <= allowed and confirm.max() <= 60 else "failed", "label": "synthetic",

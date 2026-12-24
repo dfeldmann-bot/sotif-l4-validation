@@ -24,14 +24,14 @@ R = Σ share × HB rate × P(collision | HB) × P(injury)
 - **Scenario frequencies and parameter distributions:** ν = count/hours with a Poisson/Gamma interval; marginals plus copula. For the copula: Kendall τ per pair → ρ = sin(πτ/2), a positive-definiteness check and a tail-dependence check.
 - **Conditional probabilities:** HB per triggering-condition occurrence (binomial, Clopper–Pearson); collision given HB from near-miss surrogates.
 - **Extreme value analysis** on min TTC or similar proximity metrics: extrapolate near-miss frequency to crash frequency (Åsljung et al.; reviewed in Betschinske et al. 2025).
-- **Discovery rate of unknown scenarios** (Clause 11): the rate of occurrences that fit no scenario type. Good–Turing estimate of the probability that the next scenario is new ≈ n₁/N (types seen exactly once ÷ all occurrences). This is a point estimate; for an upper bound with independent draws add (1+√2)·√(ln(2/δ)/N) (Berend & Kontorovich, Theorem 1, for the missing mass; McDiarmid for n₁/N). **Corrected 2026-12-22:** the earlier term √(ln(1/δ)/N) left out the variation of n₁/N; for N = 2·10⁵ and δ = 0.05 it gave 3.9·10⁻³ instead of 1.04·10⁻² (COR-1).
+- **Discovery rate of unknown scenarios** (stage 7): the rate of occurrences that fit no scenario type. Good–Turing estimate of the probability that the next scenario is new ≈ n₁/N (types seen exactly once ÷ all occurrences). This is a point estimate; for an upper bound with independent draws add (1+√2)·√(ln(2/δ)/N) (Berend & Kontorovich, Theorem 1, for the missing mass; McDiarmid for n₁/N). **Corrected 2026-12-22:** the earlier term √(ln(1/δ)/N) left out the variation of n₁/N; for N = 2·10⁵ and δ = 0.05 it gave 3.9·10⁻³ instead of 1.04·10⁻² (COR-1).
 - **Representativeness:** divergence between the tested and target ODD distributions per stratum (χ², Wasserstein).
 - **Change detection:** CUSUM or sequential tests on rates; rate ratios between software versions (exact conditional Poisson test). For continuous monitoring with valid error control at any stopping time, use confidence sequences / e-processes (safe anytime-valid inference, Ramdas et al. 2023).
 - **Benchmarks:** compare against human benchmarks aligned to the same vehicle types, road types and locations, by crash type (Kusano et al. 2025), not a single national statistic.
 
 ## 3. SPIs
 
-ISO 21448:2022 13.3 (p. 56) already asks for this at higher levels of automation: the vehicle should notice a functional insufficiency before it causes an accident. Signs are too little distance, a system reaction that was nearly triggered, a surprising take-over, or the need for a minimal risk condition. These are leading SPIs.
+ISO 21448 already asks for this at higher levels of automation: the vehicle should notice a functional insufficiency before it causes an accident. Signs are too little distance, a system reaction that was nearly triggered, a surprising take-over, or the need for a minimal risk condition. These are leading SPIs.
 
 **UL 4600:** an SPI is *"a metric supported by evidence that uses a threshold comparison to condition a claim in a safety case"*, and *"relying solely on lagging indicators is not acceptable"* (quoted in Ratiu et al. 2024).
 
@@ -75,7 +75,7 @@ Leading SPIs occur 10³–10⁶ times more often. They detect drift within weeks
 - Koopman, *SPI vs KPI*, CMU lecture notes: https://users.ece.cmu.edu/~koopman/lectures/L124_SPI_vs_KPI.pdf
 - Betschinske et al. (2025), arXiv:2506.10363.
 - Schaller et al. (2026), *Discover Artificial Intelligence* 6:1172 (runtime monitors as leading evidence).
-- ISO 21448:2022, 13.3 (pp. 56–57): on-board monitoring for higher automation (minimum-distance violations, near-triggering, take-overs, MRC), DSSAD/EDR, context evolution.
+- ISO 21448: on-board monitoring for higher automation (minimum-distance violations, near-triggering, take-overs, MRC), DSSAD/EDR, context evolution.
 - Ramdas, Grünwald, Vovk, Shafer (2023). Game-theoretic statistics and safe anytime-valid inference. arXiv:2210.01948.
 - Kusano et al. (2024, 2025). Rider-only crash rates vs aligned human benchmarks. arXiv:2312.12675; arXiv:2505.01515.
 - Berend, Kontorovich. On the concentration of the missing mass. arXiv:1210.3248.

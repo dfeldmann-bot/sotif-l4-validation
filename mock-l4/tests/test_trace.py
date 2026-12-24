@@ -14,8 +14,8 @@ from rx1.contracts import EVIDENCE_STEPS, GROUPS, NVAR, Injury, Kernel
 from rx1.stats.bounds import clopper_pearson_lower
 
 FILES = {
-    "cl05_specification", "cl06_hazards", "cl06_scenarios", "cl07_triggers", "cl08_measures", "cl08_requirements",
-    "cl09_strategy", "cl10_tests", "cl12_argument", "cl13_operation", "clause_checklist", "interfaces",
+    "s1_specification", "s2_hazards", "s2_scenarios", "s3_triggers", "s4_measures", "s4_requirements",
+    "s5_strategy", "s6_tests", "s8_argument", "s9_operation", "checklist", "interfaces",
 }
 SPEC_HE = {  # HE: (HB, harm group, LS), SPEC section 4
     "HE-1.1": ("HB-1", "pedestrian", {"LS-01", "LS-02"}),
@@ -64,13 +64,13 @@ def test_all_files_load_and_are_valid(wp):
 def test_word_list_of_the_audit_is_optional_and_not_imported(broken):
     source = (trace.WP_DIR.parent / "rx1" / "trace.py").read_text(encoding="utf-8")
     assert "audit" not in "".join(line for line in source.splitlines() if "import" in line)
-    broken["cl07_triggers"]["triggering_conditions"]["TC-01"]["name"] = "Low sun"
+    broken["s3_triggers"]["triggering_conditions"]["TC-01"]["name"] = "Low sun"
     assert trace.validate(broken) == []                       # allowed after a find
     assert any("TC-01" in p and "forbidden" in p for p in trace.validate(broken, words=HIDDEN_WORDS))
 
 
 def test_condition_from_the_field_can_be_recorded(broken):
-    broken["cl07_triggers"]["triggering_conditions"]["TC-01"]["route"] = "field"
+    broken["s3_triggers"]["triggering_conditions"]["TC-01"]["route"] = "field"
     assert trace.validate(broken) == []
 
 
@@ -81,36 +81,36 @@ def test_duplicate_keys_are_rejected(tmp_path):
 
 
 def test_bad_id_is_found(broken):
-    sec = broken["cl07_triggers"]["triggering_conditions"]
+    sec = broken["s3_triggers"]["triggering_conditions"]
     sec["TC-1"] = sec.pop("TC-01")
     assert any("TC-1" in p and "pattern" in p for p in trace.validate(broken))
 
 
 def test_missing_field_is_found(broken):
-    del broken["cl08_requirements"]["requirements"]["REQ-001"]["test"]
+    del broken["s4_requirements"]["requirements"]["REQ-001"]["test"]
     assert any("REQ-001" in p and "test" in p for p in trace.validate(broken))
 
 
 def test_unlabelled_number_is_found_as_value_and_in_text(broken):
-    del broken["cl06_hazards"]["acceptance_criteria"]["AC-ped-serious"]["label"]
-    broken["cl12_argument"]["claims"]["C-1.1"]["text"] += " Seen within 30 m."     # a claim without a label
+    del broken["s2_hazards"]["acceptance_criteria"]["AC-ped-serious"]["label"]
+    broken["s8_argument"]["claims"]["C-1.1"]["text"] += " Seen within 30 m."     # a claim without a label
     problems = trace.validate(broken)
     assert any("AC-ped-serious" in p and "label" in p for p in problems)
     assert any("C-1.1" in p and "30 m" in p for p in problems)
 
 
 def test_number_written_as_text_is_found(broken):
-    broken["cl06_scenarios"]["scenarios"]["LS-01"]["e_k"]["value"] = "1e-2"
+    broken["s2_scenarios"]["scenarios"]["LS-01"]["e_k"]["value"] = "1e-2"
     assert any("LS-01" in p and "1e-2" in p for p in trace.validate(broken))
 
 
 def test_forbidden_term_is_found(broken):
-    broken["cl07_triggers"]["triggering_conditions"]["TC-01"]["name"] = "TODO"
+    broken["s3_triggers"]["triggering_conditions"]["TC-01"]["name"] = "TODO"
     assert any("TC-01" in p and "forbidden" in p for p in trace.validate(broken))
 
 
 def test_reserved_factors_say_nothing_else(wp):
-    for ls in wp["cl06_scenarios"]["scenarios"].values():
+    for ls in wp["s2_scenarios"]["scenarios"].values():
         assert set(ls["factors"]) == set(range(8))
         assert all(ls["factors"][i] == {"name": "reserved"} for i in (5, 6, 7))
         assert all(ls["factors"][i]["name"] != "reserved" for i in range(5))
@@ -119,10 +119,10 @@ def test_reserved_factors_say_nothing_else(wp):
 # ---- agreement with the SPEC ------------------------------------------------------------------------------
 
 def test_hb_and_he_equal_the_spec(wp):
-    h = wp["cl06_hazards"]
+    h = wp["s2_hazards"]
     assert {k: v["threshold"] for k, v in h["hazardous_behaviours"].items()} == SPEC_HB_THRESHOLD
     active = {k: v for k, v in h["hazardous_events"].items() if v["status"] == "active"}
-    ls = wp["cl06_scenarios"]["scenarios"]
+    ls = wp["s2_scenarios"]["scenarios"]
     assert {k: (v["hb"], v["harm_group"], {i for i, s in ls.items() if s["he"] == k}) for k, v in active.items()} == SPEC_HE
     others = [v for v in h["hazardous_events"].values() if v["status"] != "active"]
     assert others and all(v["status"] in (trace.STIPULATED, "outside the claim") and v["reason"] for v in others)
@@ -130,25 +130,25 @@ def test_hb_and_he_equal_the_spec(wp):
 
 def test_stipulated_events_have_a_row_in_the_encounter_rule(wp):
     """An event that is possible in reality may not vanish: the rule names it where its encounters land (CR-02)."""
-    text = " ".join(r.get("reason", "") for r in wp["cl06_scenarios"]["encounter_rule"]["table"])
-    he = wp["cl06_hazards"]["hazardous_events"]
+    text = " ".join(r.get("reason", "") for r in wp["s2_scenarios"]["encounter_rule"]["table"])
+    he = wp["s2_hazards"]["hazardous_events"]
     named = {k for k in he if k in text}
     assert named == {k for k, v in he.items() if v["status"] != "active"} - {"HE-7.2"}     # HE-7.2 harms nobody by contact
 
 
 def test_acceptance_criteria_equal_the_spec(wp):
-    ac = wp["cl06_hazards"]["acceptance_criteria"]
+    ac = wp["s2_hazards"]["acceptance_criteria"]
     assert {k: v["limit"] for k, v in ac.items()} == SPEC_A
-    he = wp["cl06_hazards"]["hazardous_events"]
+    he = wp["s2_hazards"]["hazardous_events"]
     for k, v in ac.items():
         assert set(v["he"]) == {i for i, e in he.items() if e["status"] == "active" and e["harm_group"] == v["harm_group"]}, k
 
 
 def test_scenarios_equal_the_spec(wp):
-    ls = wp["cl06_scenarios"]["scenarios"]
+    ls = wp["s2_scenarios"]["scenarios"]
     assert {k: (v["kernel"], v["mode"]) for k, v in ls.items()} == SPEC_LS
     for k, v in ls.items():
-        he = wp["cl06_hazards"]["hazardous_events"][v["he"]]
+        he = wp["s2_hazards"]["hazardous_events"][v["he"]]
         assert Kernel(v["kernel"]) and v["injury"] in Injury.__members__ and v["harm_group"] in GROUPS
         assert (v["hb"], v["harm_group"]) == (he["hb"], he["harm_group"]), k
         assert (v["L_e"], v.get("L_p", 0.0)) == ((4.8, 4.5) if k == "LS-04" else (0.0, 0.0)), k
@@ -158,7 +158,7 @@ def test_scenarios_equal_the_spec(wp):
 
 
 def test_variable_ranges_are_physical(wp):
-    for k, v in wp["cl06_scenarios"]["scenarios"].items():
+    for k, v in wp["s2_scenarios"]["scenarios"].items():
         assert set(v["variables"]) == set(range(NVAR)), k
         for i, x in v["variables"].items():
             if i in UNUSED[v["kernel"]] or (i == 8 and v["harm_group"] == "occupant"):   # occupant curves have no age term
@@ -167,20 +167,20 @@ def test_variable_ranges_are_physical(wp):
                 assert x["used"] and x["lo"] < x["hi"], (k, i)
                 assert x["lo"] > 0 or i in MAY_BE_ZERO[v["kernel"]], (k, i)
                 assert x["unit"] and x["meaning"], (k, i)
-    ls = {k: v["variables"] for k, v in wp["cl06_scenarios"]["scenarios"].items()}
+    ls = {k: v["variables"] for k, v in wp["s2_scenarios"]["scenarios"].items()}
     assert ls["LS-08"][1]["lo"] > 0.5 and ls["LS-05"][2]["lo"] >= 4.0                        # HB-4 and HB-2 thresholds
-    assert ls["LS-01"][5]["lo"] == ls["LS-02"][5]["hi"] == wp["cl06_scenarios"]["encounter_rule"]["view_limit"]["value"]
+    assert ls["LS-01"][5]["lo"] == ls["LS-02"][5]["hi"] == wp["s2_scenarios"]["encounter_rule"]["view_limit"]["value"]
 
 
 def test_no_speed_policy_on_the_human_driver(wp):
     """LS-10: variable 0 is the speed of the approaching human driver (SPEC 4)."""
-    assert wp["cl06_scenarios"]["scenarios"]["LS-10"]["speed_policy"] is False
-    for m in wp["cl08_measures"]["measures"].values():
+    assert wp["s2_scenarios"]["scenarios"]["LS-10"]["speed_policy"] is False
+    for m in wp["s4_measures"]["measures"].values():
         assert "LS-10" not in {a["ls"] for a in m.get("acts_on", [])}
 
 
 def test_factor_parents_and_effects_resolve(wp):
-    for k, v in wp["cl06_scenarios"]["scenarios"].items():
+    for k, v in wp["s2_scenarios"]["scenarios"].items():
         for i in range(5):
             f = v["factors"][i]
             assert f["parent"] is None or 0 <= f["parent"] < i, (k, i)
@@ -188,17 +188,17 @@ def test_factor_parents_and_effects_resolve(wp):
 
 
 def test_derived_numbers_are_recomputed(wp):
-    lam10 = wp["cl06_scenarios"]["scenarios"]["LS-10"]["lam_plan"]
+    lam10 = wp["s2_scenarios"]["scenarios"]["LS-10"]["lam_plan"]
     assert lam10["value"] == pytest.approx(lam10["hb_rate"] * lam10["vehicles_per_standstill"])
-    budget = wp["cl05_specification"]["technical_supervision"]["latency_budget_s"]
+    budget = wp["s1_specification"]["technical_supervision"]["latency_budget_s"]
     assert budget["sum"] == sum(budget["parts"].values()) < budget["limit"]
-    assert budget["limit"] == wp["cl06_hazards"]["hazardous_behaviours"]["HB-7"]["service_target"]["t_standstill"] == 60
-    ac, frame = wp["cl06_hazards"]["acceptance_criteria"], wp["cl06_hazards"]["criteria_frame"]
+    assert budget["limit"] == wp["s2_hazards"]["hazardous_behaviours"]["HB-7"]["service_target"]["t_standstill"] == 60
+    ac, frame = wp["s2_hazards"]["acceptance_criteria"], wp["s2_hazards"]["criteria_frame"]
     for tier in ("serious", "fatal"):
         total = sum(v["limit"] for v in ac.values() if v["tier"] == tier)
         assert frame["sums"][tier] == pytest.approx(total)
         assert frame["at_real_scale"][tier] == pytest.approx(total / 100)
-    for row in wp["cl05_specification"]["performance_targets"]["needed_detection_distance"]:
+    for row in wp["s1_specification"]["performance_targets"]["needed_detection_distance"]:
         v = {50: 13.9, 30: 8.33}[row["speed_kmh"]]
         assert (row["dry_m"], row["wet_m"]) == pytest.approx((v * 0.5 + v * v / 10.0, v * 0.5 + v * v / 7.0), abs=0.1)
 
@@ -206,7 +206,7 @@ def test_derived_numbers_are_recomputed(wp):
 # ---- encounter rule -----------------------------------------------------------------------------------------
 
 def test_encounter_rule_is_mece(wp):
-    rule = wp["cl06_scenarios"]["encounter_rule"]
+    rule = wp["s2_scenarios"]["encounter_rule"]
     combos = [dict(zip(rule["attributes"], c)) for c in itertools.product(*rule["attributes"].values())]
     assert len(combos) > 100
     for c in combos:
@@ -216,7 +216,7 @@ def test_encounter_rule_is_mece(wp):
 
 
 def test_gap_and_overlap_in_the_rule_are_found(broken):
-    table = broken["cl06_scenarios"]["encounter_rule"]["table"]
+    table = broken["s2_scenarios"]["encounter_rule"]["table"]
     row = next(r for r in table if r["result"] == "LS-02")
     table.append(dict(row, result="LS-01"))
     assert trace.mece(broken)[1]
@@ -229,8 +229,8 @@ def test_gap_and_overlap_in_the_rule_are_found(broken):
 # ---- triggering conditions ----------------------------------------------------------------------------------
 
 def test_triggering_conditions(wp):
-    ls = wp["cl06_scenarios"]["scenarios"]
-    tc = wp["cl07_triggers"]["triggering_conditions"]
+    ls = wp["s2_scenarios"]["scenarios"]
+    tc = wp["s3_triggers"]["triggering_conditions"]
     assert len(tc) >= 14
     reaction = {1: {6, 9}, 2: {2, 3}, 3: {6, 9}, 4: {2, 3, 9}, 5: {1, 9}}     # what RX-1 does, by kernel (MA-11)
     for k, t in tc.items():
@@ -245,15 +245,15 @@ def test_triggering_conditions(wp):
 
 
 def test_region_outside_the_scenario_and_wrong_share_are_found(broken):
-    broken["cl07_triggers"]["triggering_conditions"]["TC-04"]["region"]["variables"][5] = [4.0, 8.0]
-    broken["cl06_scenarios"]["budget_shares"]["LS-02"]["share"] = 0.5
+    broken["s3_triggers"]["triggering_conditions"]["TC-04"]["region"]["variables"][5] = [4.0, 8.0]
+    broken["s2_scenarios"]["budget_shares"]["LS-02"]["share"] = 0.5
     problems = trace.validate(broken)
     assert any("TC-04" in p and "not inside" in p for p in problems)
     assert any("budget share of LS-02" in p for p in problems)
 
 
 def test_causal_graph_is_acyclic(wp):
-    g = wp["cl07_triggers"]["causal_graph"]
+    g = wp["s3_triggers"]["causal_graph"]
     nodes, edges = set(g["nodes"]), [tuple(e) for e in g["edges"]]
     assert all(a in nodes and b in nodes for a, b in edges)
     left = set(nodes)
@@ -264,15 +264,15 @@ def test_causal_graph_is_acyclic(wp):
 
 
 def test_insufficiencies_and_element_limitations_name_each_other(wp):
-    el = wp["cl05_specification"]["architecture"]
-    for k, f in wp["cl07_triggers"]["functional_insufficiencies"].items():
+    el = wp["s1_specification"]["architecture"]
+    for k, f in wp["s3_triggers"]["functional_insufficiencies"].items():
         assert all(k in el[e]["known_limitation"] for e in f["element"].split()), k
 
 
 # ---- hazards: two methods, misuse ---------------------------------------------------------------------------
 
 def test_method_comparison_covers_every_finding_once(wp):
-    h = wp["cl06_hazards"]
+    h = wp["s2_hazards"]
     assert len(h["stpa"]["unsafe_control_actions"]) >= 12 and len(h["misuse"]) >= 5
     seen = []
     for c in h["comparison"]["findings"]:
@@ -287,7 +287,7 @@ def test_method_comparison_covers_every_finding_once(wp):
 # ---- requirements, strategy, evidence -----------------------------------------------------------------------
 
 def test_requirements_have_the_agreed_form(wp):
-    req = wp["cl08_requirements"]["requirements"]
+    req = wp["s4_requirements"]["requirements"]
     assert len(req) >= 20
     for k, r in req.items():
         assert trace.REQ_FORM.fullmatch(r["text"]), k
@@ -295,14 +295,14 @@ def test_requirements_have_the_agreed_form(wp):
 
 def test_surprise_test_measures_power_per_scenario(wp):
     """R-09: 200 seeds per kind in every encounter scenario; nothing is pooled; the required shares are recomputed."""
-    s = wp["cl09_strategy"]["surprise_test"]
-    ls = wp["cl06_scenarios"]["scenarios"]
+    s = wp["s5_strategy"]["surprise_test"]
+    ls = wp["s2_scenarios"]["scenarios"]
     encounter = {k: v["harm_group"] for k, v in ls.items() if v["mode"] == "encounter"}
     seeds = s["seeds"]
     assert seeds["number"] == seeds["per_kind_and_scenario"] * len(seeds["kinds"]) * len(encounter)
     assert all(k in s["scope"] for k in encounter)
-    bounds = wp["cl09_strategy"]["error_spending"]["bounds_per_criterion"]
-    ac = wp["cl06_hazards"]["acceptance_criteria"]
+    bounds = wp["s5_strategy"]["error_spending"]["bounds_per_criterion"]
+    ac = wp["s2_hazards"]["acceptance_criteria"]
     cap = {("serious", "occupant"): 5e-3, ("fatal", "occupant"): 5e-4}
     for g, share in (("two_wheeler", 0.86), ("pedestrian", 0.84), ("occupant", 0.79)):
         need = max(math.log(bounds[g] / 0.01) / 8e5 * cap.get((a["tier"], g), {"serious": 1e-2, "fatal": 1e-3}[a["tier"]]) / (0.1 * a["limit"])
@@ -310,11 +310,11 @@ def test_surprise_test_measures_power_per_scenario(wp):
         cells = len(seeds["kinds"]) * sum(x == g for x in encounter.values())
         n = seeds["per_kind_and_scenario"]
         assert clopper_pearson_lower(round(share * n), n, 1 - 0.01 / bounds[g] / cells) >= need, g
-        assert str(share) in wp["cl09_strategy"]["validation_targets"]["VT-17"]["rule"]
+        assert str(share) in wp["s5_strategy"]["validation_targets"]["VT-17"]["rule"]
 
 
 def test_children_are_not_hurt_less_and_ice_is_in_range(wp):
-    ls = wp["cl06_scenarios"]["scenarios"]
+    ls = wp["s2_scenarios"]["scenarios"]
     for k, v in ls.items():
         child = [f for f in v["factors"].values() if f["name"] == "child"]
         assert all(8 not in f["affects"] for f in child), k                                   # N-04
@@ -323,22 +323,22 @@ def test_children_are_not_hurt_less_and_ice_is_in_range(wp):
 
 
 def test_open_items_say_what_they_count_for(wp):
-    items = wp["cl12_argument"]["open_items"]
+    items = wp["s8_argument"]["open_items"]
     assert {v["counts_for"] for v in items.values()} == {"risk outcome", "release recommendation"}
-    assert set(wp["cl12_argument"]["outcomes"]) >= {"risk_outcome", "release_recommendation"}
+    assert set(wp["s8_argument"]["outcomes"]) >= {"risk_outcome", "release_recommendation"}
 
 
 def test_evidence_items_match_the_contract(wp):
-    ev = wp["cl09_strategy"]["evidence"]
+    ev = wp["s5_strategy"]["evidence"]
     assert [v["step"] for v in ev.values()] == list(EVIDENCE_STEPS)
     assert list(ev) == [f"EV-{s}" for s in EVIDENCE_STEPS]
 
 
 def test_error_spending_counts(wp):
     """Bounds per criterion = rates + q bounds + parameter regions + unlisted rate + review power."""
-    e = wp["cl09_strategy"]["error_spending"]
+    e = wp["s5_strategy"]["error_spending"]
     assert e["per_attempt"] == {1: 0.01, 2: 0.02, 3: 0.02}
-    ls = wp["cl06_scenarios"]["scenarios"]
+    ls = wp["s2_scenarios"]["scenarios"]
     n = {g: 3 * sum(v["harm_group"] == g for v in ls.values()) + 2 for g in GROUPS}
     assert e["bounds_per_criterion"] == n
 
@@ -357,10 +357,10 @@ def _reach(g, start, forward=True, chain=CHAIN):
 
 def test_chain_closes_forward_and_backward(wp):
     g = trace.graph(wp)
-    for hb, v in wp["cl06_hazards"]["hazardous_behaviours"].items():
+    for hb, v in wp["s2_hazards"]["hazardous_behaviours"].items():
         if v["status"] == "active":
             assert _reach(g, hb), hb
-    assert wp["cl06_hazards"]["hazardous_behaviours"]["HB-6"]["status"] == "interface"
+    assert wp["s2_hazards"]["hazardous_behaviours"]["HB-6"]["status"] == "interface"
     for claim in _reach(g, "HB-1"):
         assert {"HB-1", "HB-5"} <= _reach(g, claim, forward=False)
     # the chain through the validation targets (M1: ... LS -> target -> evidence -> claim)
@@ -368,12 +368,20 @@ def test_chain_closes_forward_and_backward(wp):
         assert _reach(g, ls, chain=("LS", "VT", "EV", "CLAIM")), ls
 
 
+def test_every_rule_names_a_kind_that_exists():
+    """A rule for a kind that no file defines would never fire, for example after a renaming."""
+    kinds = {kind for _, _, kind, _ in trace.SCHEMA}
+    used = {k for k, _ in trace.ALLOWED} | set(trace.NEEDS) | {n for rules in trace.NEEDS.values() for _, ns in rules for n in ns}
+    assert used <= kinds, sorted(used - kinds)
+    assert {(f, s) for f, s, _, _ in trace.LINKS} <= {(f, s) for f, s, _, _ in trace.SCHEMA}
+
+
 def test_no_orphans(wp):
     assert trace.orphans(trace.graph(wp)) == []
 
 
 def test_finding_that_leads_nowhere_is_found(broken):
-    h = broken["cl06_hazards"]
+    h = broken["s2_hazards"]
     h["hazop"]["HZ-12"]["leads_to"], h["stpa"]["unsafe_control_actions"]["UCA-15"]["leads_to"] = [], []
     lost = [o[0] for o in trace.orphans(trace.graph(broken))]
     assert lost == ["HZ-12", "UCA-15"]
@@ -381,14 +389,14 @@ def test_finding_that_leads_nowhere_is_found(broken):
 
 def test_planted_orphan_is_found(broken):
     """D1: a hazardous event that feeds no criterion."""
-    for ac in broken["cl06_hazards"]["acceptance_criteria"].values():
+    for ac in broken["s2_hazards"]["acceptance_criteria"].values():
         ac["he"] = [h for h in ac["he"] if h != "HE-5.1"]
     assert any(o[0] == "HE-5.1" and "AC" in o[1] for o in trace.orphans(trace.graph(broken)))
     assert not trace.coverage(broken)["M1"]["definitions"]
 
 
 def test_missing_link_target_is_found(broken):
-    broken["cl10_tests"]["tests"]["TEST-401"]["tc"] = ["TC-99"]
+    broken["s6_tests"]["tests"]["TEST-401"]["tc"] = ["TC-99"]
     problems = trace.validate(broken)
     assert any("TC-99" in p and "does not exist" in p for p in problems)
     m1 = trace.coverage(broken)["M1"]
@@ -397,18 +405,18 @@ def test_missing_link_target_is_found(broken):
 
 
 def test_malformed_link_target_is_found(broken):
-    broken["cl08_requirements"]["requirements"]["REQ-001"]["tc"] = ["TC-1"]
+    broken["s4_requirements"]["requirements"]["REQ-001"]["tc"] = ["TC-1"]
     assert any("TC-1 does not exist" in p for p in trace.validate(broken))
 
 
 def test_trigger_without_any_test_is_an_orphan(broken):
-    for t in broken["cl10_tests"]["tests"].values():
+    for t in broken["s6_tests"]["tests"].values():
         t["tc"] = [c for c in t.get("tc", []) if c != "TC-01"]
     assert ("TC-01", "no link to TEST") in trace.orphans(trace.graph(broken))
 
 
 def test_open_item_rules(broken):
-    item = next(i for i in broken["cl12_argument"]["open_items"].values() if i["state"] != "closed")
+    item = next(i for i in broken["s8_argument"]["open_items"].values() if i["state"] != "closed")
     item["owner"] = ""
     assert not trace.coverage(broken)["M1"]["definitions"]
     item["owner"], item["release_condition"] = "safety manager", False
@@ -416,14 +424,14 @@ def test_open_item_rules(broken):
 
 
 def test_open_item_may_not_support_the_verdict(broken):
-    for item in broken["cl12_argument"]["open_items"].values():
+    for item in broken["s8_argument"]["open_items"].values():
         item["claims"] = ["C-1.5"]
     m1 = trace.coverage(broken)["M1"]
     assert m1["open_supporting_verdict"] and not m1["definitions"]
 
 
 def test_open_defeater_counts(broken):
-    broken["cl12_argument"]["defeaters"]["DF-01"]["status"] = "open"
+    broken["s8_argument"]["defeaters"]["DF-01"]["status"] = "open"
     m1 = trace.coverage(broken)["M1"]
     assert m1["open_defeaters"] == ["DF-01"] and not m1["definitions"]
 
@@ -433,15 +441,12 @@ def test_m1_and_m2_hold(wp):
     assert c["M1"]["definitions"] and c["M1"]["links_resolved"] == c["M1"]["links_total"] > 300
     assert c["M1"]["orphans"] == 0 and c["M1"]["real_share"] >= 0.9
     assert c["M2"]["pass"] and c["M2"]["real_share"] >= 0.9
-    assert c["M2"]["objectives"] == 25     # Clauses 5 to 13, with the four parts of 9.1 a) counted one by one
+    assert c["M2"]["objectives"] == 25     # stages 1 to 9
 
 
-def test_all_objectives_of_clauses_5_to_13_are_listed(wp):
-    got = {v["objective"] for v in wp["clause_checklist"]["objectives"].values() if v["kind"] == "objective"}
-    assert got == {
-        "5.1 a)", "5.1 b)", "6.1 a)", "6.1 b)", "6.1 c)", "7.1 a)", "7.1 b)", "8.1 a)", "8.1 b)",
-        "9.1 a) 1)", "9.1 a) 2)", "9.1 a) 3)", "9.1 a) 4)", "9.1 b)", "10.1 a)", "10.1 b)", "10.1 c)", "10.1 d)", "10.1 e)",
-        "11.1", "12.1 a)", "12.1 b)", "12.1 c)", "13.1 1)", "13.1 2)"}
+def test_every_stage_has_objectives(wp):
+    rows = [v for v in wp["checklist"]["objectives"].values() if v["kind"] == "objective"]
+    assert {v["stage"] for v in rows} == set(range(1, 10)) and [v["stage"] for v in rows] == sorted(v["stage"] for v in rows)
 
 
 def _write_evidence(folder, name, **over):

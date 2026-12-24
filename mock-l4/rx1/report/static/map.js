@@ -22,14 +22,14 @@
 
   const cards = $$(".route"), chips = new Map($$(".chip[data-key]").map(c => [c.dataset.key, c]));
   const text = new Map([...cards, ...$$(".contra")].map(c => [c, c.textContent.toLowerCase()]));
-  const q = $("#q"), clause = $("#clause"), run = $("#run"), valid = $("#valid"), used = $("#used"), hits = $("#hits"), clear = $("#clear");
+  const q = $("#q"), stage = $("#stage"), run = $("#run"), valid = $("#valid"), used = $("#used"), hits = $("#hits"), clear = $("#clear");
   function filter() {
-    const words = q.value.toLowerCase().split(/\s+/).filter(Boolean), plain = !words.length && !clause.value && !run.checked && !valid.checked && !used.checked;
+    const words = q.value.toLowerCase().split(/\s+/).filter(Boolean), plain = !words.length && !stage.value && !run.checked && !valid.checked && !used.checked;
     const has = c => words.every(w => text.get(c).includes(w));
     let n = 0;
     cards.forEach(c => {
       const d = c.dataset, head = c.parentElement.querySelector("h2").textContent.toLowerCase();
-      const ok = (has(c) || words.length && words.every(w => head.includes(w))) && (!clause.value || d.clause.split(" ").includes(clause.value)) && (!run.checked || d.run === "1") && (!valid.checked || d.bound === "valid") && (!used.checked || d.used === "1");
+      const ok = (has(c) || words.length && words.every(w => head.includes(w))) && (!stage.value || d.stage.split(" ").includes(stage.value)) && (!run.checked || d.run === "1") && (!valid.checked || d.bound === "valid") && (!used.checked || d.used === "1");
       c.hidden = !ok; chips.get(d.key).classList.toggle("dim", !ok); n += ok;
     });
     $$(".step").forEach(s => { s.hidden = !$$(".route", s).some(c => !c.hidden); });
@@ -40,8 +40,8 @@
     hits.textContent = plain ? "" : `${n} of ${cards.length} routes` + (words.length ? `, ${k} contradiction${k === 1 ? "" : "s"}` : "");
     clear.hidden = plain;
   }
-  [q, clause, run, valid, used].forEach(e => e.addEventListener("input", filter));
-  clear.addEventListener("click", () => { q.value = ""; clause.value = ""; run.checked = valid.checked = used.checked = false; filter(); q.focus(); });
+  [q, stage, run, valid, used].forEach(e => e.addEventListener("input", filter));
+  clear.addEventListener("click", () => { q.value = ""; stage.value = ""; run.checked = valid.checked = used.checked = false; filter(); q.focus(); });
 
   function open() {
     let e = null;

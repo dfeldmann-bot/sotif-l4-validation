@@ -7,7 +7,7 @@ Not in any other file. Everything here may be published in this wording or short
 Check every answer against the file before you use it. If a file says something else, the file wins; tell me.
 1. From a HARA with hazardous behaviours and hazardous events, thousands of logical scenarios: how is the risk of all scenarios derived? -> sum over logical scenarios of rate x probability of harm; docs 01, 06, 07; RX-1: SPEC 4.
 2. Many scenarios are run, some critical, some not. How does one number come out of them? -> weights by how often a case occurs in use; a share of failed tests without weights is no probability; docs 01, 04; mean of weights in docs/12.
-3. What do field data tell, and what is leading and lagging? -> docs 02 (SPIs); RX-1: clause 13.
+3. What do field data tell, and what is leading and lagging? -> docs 02 (SPIs); RX-1: Stage 9.
 4. How is the validation target split among the risks, and what decides the split? -> docs 08. Correction by the engineer: the split must never depend on test cost. Equal protection per encounter.
 5. Does each hazardous event have a validation target, or does each contribute to one? -> one acceptance criterion can be shared by several hazardous events; one event can come from different behaviours; docs 08.
 6. Do harms of different severity need different criteria? -> yes, one limit per severity class, and the injury-risk curve links them; docs 08, 09 part on pi.

@@ -1,7 +1,7 @@
 # RX-1 is fictional. A triggering condition is a region in the space of a logical scenario. It holds no risk budget (SPEC 3, rule 3).
-meta: {title: "Functional insufficiencies, triggering conditions, acceptability of the response", clause: "7.5.1, 7.5.2", owner: SOTIF engineer, version: 2, date: "2026-12-22"}
+meta: {title: "Functional insufficiencies, triggering conditions, acceptability of the response", stage: "3", owner: SOTIF engineer, version: 2, date: "2026-12-22"}
 
-# point: single = enough for the hazardous behaviour alone; multiple = another element must miss as well (7.3.1).
+# point: single = enough for the hazardous behaviour alone; multiple = another element must miss as well.
 functional_insufficiencies:
   FI-01: {name: Detection distance of dark or small persons falls at night, kind: performance, element: "EL-01 EL-02", point: multiple}
   FI-02: {name: "Rain and mist shorten the range of camera and lidar at the same time", kind: performance, element: "EL-01 EL-02", point: single, why: Common cause; the two sensors do not back each other up here}
@@ -27,7 +27,7 @@ functional_insufficiencies:
 # region.factors: index -> 1 (present) or 0. region.variables: index -> [from, to], inside the range of the scenario.
 # region.ridge: the variable follows another one: variable = base + offset, offset in [from, to] with `steps` values. Used where failures lie where
 #   two arrival times meet; the corners of a box would miss them.
-# route: inductive, deductive, search, misuse; 'field' for conditions found in the drive or in operation (template in cl08_measures).
+# route: inductive, deductive, search, misuse; 'field' for conditions found in the drive or in operation (template in s4_measures).
 # first_view: engineering judgement for R1.0 before any test. The decision comes from the evidence (acceptability below).
 triggering_conditions:
   TC-01:
@@ -159,7 +159,7 @@ triggering_conditions:
     hb: [HB-2]
     fi: [FI-16]
     route: deductive
-    how_found: STPA of the measures of Clause 8 (UCA-10)
+    how_found: STPA of the measures of stage 4 (UCA-10)
     region: {factors: {3: 1}, variables: {0: [6.0, 13.9], 1: [0.2, 1.0]}}
     label: ASSUMPTION
     first_view: "Side effect of MOD-01 and MOD-02; REQ-004 limits it"
@@ -325,16 +325,16 @@ search_record:
 
 acceptability:
   rule: "The response to the triggering conditions of a scenario k is acceptable if, for each criterion s, the upper bound of rate times harm probability stays within 3 times the budget of the scenario: lam_k^U q_k,s^U <= 3 b_k,s. In addition the sum over all scenarios must meet the criterion (condition 1)"
-  why: "Low total risk is not enough if one kind of road user or one kind of place carries most of it (7.4 and 10.7). The factor allows scenarios to differ, but not to dominate"
+  why: "Low total risk is not enough if one kind of road user or one kind of place carries most of it. The factor allows scenarios to differ, but not to dominate"
   per_condition: "A triggering condition has no limit of its own. P(HB) and P(harm) inside its region are reported so that measures go where the risk is"
   named_groups:
     groups: {children: "factor child in LS-01, LS-02, LS-07", people over 70: "variable 8 above 70 years in LS-01, LS-02, LS-07", riders: "all of LS-03 and LS-06"}
     rule: "P(harm) per encounter is reported for each group. If it is more than 3 times the average of its scenario (for riders: of all scenarios of unprotected people), the safety manager decides in writing, with the reason, before the release recommendation. Children count with the harm of the adults of the scenario"
     places: "Crossings differ in reality; the mock has no single places. In the field SPI-03 looks at each crossing"
-  if_not: "Clause 8. The system does not go to a confirmatory drive with a scenario that already fails with its point estimate"
+  if_not: "Stage 4. The system does not go to a confirmatory drive with a scenario that already fails with its point estimate"
   label: synthetic
 
-limits_of_this_list: "The list comes from catalogues, two analyses and one search. It is not complete and no completeness is claimed. Some categories are held back by the design of the mock, so that there is something to find. What is missing has to show up in the surprise test (Clause 11) and is covered by the reserve, not by this list"
+limits_of_this_list: "The list comes from catalogues, two analyses and one search. It is not complete and no completeness is claimed. Some categories are held back by the design of the mock, so that there is something to find. What is missing has to show up in the surprise test (stage 7) and is covered by the reserve, not by this list"
 
 not_worked_through:
   listed_factors_without_a_condition:

@@ -1,5 +1,5 @@
 # RX-1 is fictional. Labels: sourced:<id> (ids of knowledge/sources.yaml), derived, ASSUMPTION, synthetic.
-meta: {title: Specification and design, clause: "5.5", owner: system architect, version: 2, date: "2026-12-22"}
+meta: {title: Specification and design, stage: "1", owner: system architect, version: 2, date: "2026-12-22"}
 
 function:
   purpose: Driverless passenger transport on demand in Musterstadt, SAE Level 4. Nobody in the vehicle can take over the driving task.
@@ -7,7 +7,7 @@ function:
   authority: Longitudinal and lateral control over the full range of the actuators. Reversing only in the depot.
   driving_policy:
     yield: Priority of others is given by arriving later or by stopping. RX-1 never relies on the other road user to brake.
-    speed: "R1.0: the lowest of traffic limit and stopping distance within the visible part of the lane. What is hidden next to the lane plays no role yet (FI-07). From R1.1 on also the caps of cl08_measures"
+    speed: "R1.0: the lowest of traffic limit and stopping distance within the visible part of the lane. What is hidden next to the lane plays no role yet (FI-07). From R1.1 on also the caps of s4_measures"
     detection: "RX-1 brakes for every person or vehicle in conflict as soon as it is detected. It does not weigh up whether driving on would be safer (FI-18, SPEC 5)"
     turning: "RX-1 starts a turn only if the exit is free. Once its front is in the conflict zone it clears the zone and does not stop inside, even if the exit fills meanwhile (R-04). It then stops before the exit crossing; people on it are encounters of LS-01 or LS-02"
     stopping: A planned stop is always outside a live lane. Every other standstill in a live lane that traffic does not cause is HB-7 and is reported.
@@ -71,7 +71,7 @@ odd:
     label: {limit: synthetic, reaction: "sourced:stvg1e (para. 2 no. 10)"}
   ODD-09:
     attribute: Encounter types
-    limit: Only the encounter types of the rule in cl06_scenarios
+    limit: Only the encounter types of the rule in s2_scenarios
     monitor: Not on board. Every encounter that the rule cannot place, or places in 'absent', is counted in the field (SPI-08)
     at_exit: No reaction in the vehicle; the count falsifies a premise of the argument
     label: ASSUMPTION
@@ -138,7 +138,7 @@ technical_supervision:
   link_loss: See ODD-08. During an MRM the link is not needed
 
 misuse_interface:
-  note: Misuse is analysed in cl06_hazards (MU-01 to MU-08). This is where it enters the design.
+  note: Misuse is analysed in s2_hazards (MU-01 to MU-08). This is where it enters the design.
   points:
     - {interface: Stop request in the cabin, misuse: [MU-01], design: "Deactivation is possible at any time and leads to MRM-A, not to a stop on the spot"}
     - {interface: Belts and seats, misuse: [MU-02], design: Trip starts only when all are belted; gentle braking when somebody stands up}
@@ -149,4 +149,4 @@ misuse_interface:
 data_collection:
   before_release: All encounters of the confirmatory drive with variables, factors, margin and drive number (contracts.EncounterLog)
   in_operation: Surprises, near misses, HB events, MRMs, operator actions and encounter counts, with the raw data around each event
-  remote_restriction: Fleet operations can lower caps, close areas and ground the fleet without a software update (cl13_operation)
+  remote_restriction: Fleet operations can lower caps, close areas and ground the fleet without a software update (s9_operation)

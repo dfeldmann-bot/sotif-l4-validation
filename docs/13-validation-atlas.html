@@ -155,7 +155,7 @@ ul.srcl a{color:var(--c-req)}
 .sst{display:inline-block;font:600 10.5px/1 var(--label);letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:3px 7px;margin-right:7px;vertical-align:1px}
 .sst-v{color:var(--good);border:1px solid var(--good)}
 .sst-n{color:var(--ink-soft);border:1px solid var(--rule)}
-.sst-o{color:var(--c-ex);border:1px solid var(--c-ex)}
+.sst-o{color:var(--c-ex);border:1px solid var(--c-ex)}.sst-i{color:var(--ink-soft);border:1px solid var(--rule)}
 .sfull{display:block;font:500 12px/1.4 var(--label);color:var(--ink-mute);margin-top:2px}
 ol.lsteps{padding-left:1.4rem;margin:6px 0 0}
 ol.lsteps li{margin:0 0 12px}
@@ -180,7 +180,7 @@ ol.lsteps p{margin:0 0 6px}
     <div class="tools">
       <a class="btnlink" href="14-robotaxi-crosswalk-example.html">Example page</a>
       <button id="startBtn" class="solid">Start here</button>
-      <button id="tourBtn">ISO 21448 tour</button>
+      <button id="tourBtn">Tour in nine stages</button>
       <button id="exBtn" aria-pressed="true">Robotaxi values</button>
       <button id="mathBtn" aria-pressed="true">Maths links</button>
       <button id="keyBtn">Colours</button>
@@ -217,7 +217,7 @@ const SYM={
  RH:{t:"R_H",c:"risk",n:"True rate at which the car causes harm H",s:"Never observed, only bounded"},
  hped:{t:R_`h_{\text{ped}}`,c:"world",n:"Rate at which human drivers injure pedestrians in this ODD",s:"Human accident data matched to the ODD (synthetic placeholder here)"},
  AH:{t:"A_H",c:"req",n:"Acceptable rate of harm H, the acceptance criterion",s:"Benchmark × margin × share"},
- RHB:{t:"R_{HB}",c:"req",n:"Tolerable rate of the hazardous behaviour",s:"A_H ÷ chain (ISO 21448 C.2.1)"},
+ RHB:{t:"R_{HB}",c:"req",n:"Tolerable rate of the hazardous behaviour",s:"A_H ÷ chain (ISO 21448)"},
  PE:{t:R_`P(E\mid HB)`,c:"world",n:"Chance the pedestrian steps into the path during the behaviour",s:"Field data"},
  PC:{t:R_`P(\bar C\mid E)`,c:"world",n:"Chance the pedestrian cannot avoid the collision",s:"Field data, studies"},
  PS:{t:R_`P(S\mid \bar C)`,c:"world",n:"Chance the collision causes an injury",s:"Accident data"},
@@ -243,7 +243,7 @@ const SYM={
  n:{t:"n_k",c:"test",n:"Number of simulation runs for logical scenario k",s:"Frozen plan"},
  N:{t:"N_k",c:"world",n:"Encounters of logical scenario k counted in field data",s:"Field driving"},
  tau:{t:R_`\tau`,c:"world",n:"Hours driven in the ODD",s:"Field driving"},
- C:{t:"C",c:"conf",n:"Overall confidence, 0.95",s:"Your choice (ISO 21448 C.3 calls it α)"},
+ C:{t:"C",c:"conf",n:"Overall confidence, 0.95",s:"Your choice"},
  Cb:{t:"C_b",c:"conf",n:"Confidence of each single bound, 1 − 0.05/8 = 99.375 %",s:"Bonferroni over 8 bounds"},
  L:{t:"L",c:"conf",n:"Zero-failure factor ln(1/(1 − C_b)) = 5.08 (3.0 at 95 %)",s:"From C_b"},
  chi:{t:R_`\chi^2_{C_b}`,c:"conf",n:"C_b-quantile of the chi-square distribution",s:"Table lookup"},
@@ -288,14 +288,14 @@ const ZONES={
   sys:{n:"System",d:"How your car behaves when it happens",cls:"z-sys"},
   evi:{n:"Evidence",d:"What you can drive, run and count",cls:"z-evi"},
   inf:{n:"Inference",d:"How evidence becomes a claim",cls:"z-inf"},
-  hara:{n:"Specification and hazard analysis",d:"ISO 21448 Clauses 5–8: function, hazards, triggering conditions, modifications",cls:"z-hara"},
-  scen:{n:"Scenarios and test cases",d:"Parameters, known scenarios (Cl. 10), exploration (Cl. 11)",cls:"z-scen"},
+  hara:{n:"Specification and hazard analysis",d:"ISO 21448: function, hazards, triggering conditions, modifications",cls:"z-hara"},
+  scen:{n:"Scenarios and test cases",d:"Parameters, known scenarios, exploration",cls:"z-scen"},
   math:{n:"Mathematical foundations",d:"The bedrock every step stands on. Dotted lines show where each result is used",cls:"z-math"}
 };
 
 /* ---------- Nodes. ev = robotaxi chip, exT = robotaxi sentence, ex = robotaxi formula, step = section of the example page ---------- */
 const N=[
- /* HARA (ISO 21448 Clauses 6–7) */
+ /* HARA (ISO 21448) */
  {id:"spec",z:"hara",x:-960,y:150,t:"Specification and ODD",q:"What is the function supposed to do, and where?",
   card:R_`\text{function}+\text{ODD}`,
   big:R_`\text{specification}=\{\text{intended behaviour},\ \text{ODD},\ \text{measurable definitions}\}`,
@@ -331,7 +331,7 @@ const N=[
  {id:"mod",z:"hara",x:-960,y:400,t:"Functional modification",q:"What if the response to a trigger is not acceptable?",
   card:R_`\text{restrict}\;\Rightarrow\;${S("pnew")}\downarrow`,
   big:R_`\text{response not acceptable (7.4)}\;\Rightarrow\;\text{modify, restrict or hand over (8.3)}`,
-  words:`Clause 7.4 asks whether the system's response to each triggering condition is acceptable. Where it is not, Clause 8 changes the function: system modification, functional restriction or handing over authority. A good restriction also caps the ${W("pnew","failure probability in situations nobody listed")}.`,
+  words:`Is the reaction of the system to each triggering condition good enough? Where it is not, the function has to change: a better system, a restriction, or a handover. A good restriction also caps the ${W("pnew","failure probability in situations nobody listed")}.`,
   who:["Function owner with the safety lead","Concept and pilot phases"],
   ev:"10 km/h near unclassified objects",exT:"Any unclassified object within 3 m of a crosswalk caps speed at 10 km/h. The restriction is tested on its own and argues p_new ≤ 10⁻⁴ for the reserve. Note added 2026-12-24: this credit is not justified (DF-05: monitor and detector can fail together). Without it the reserve is not shown and the result is conditional.",step:"s06",
   why:"Modifications move risk out of the statistical argument into the design, which is often the only way to handle unknown scenarios.",
@@ -339,7 +339,7 @@ const N=[
  {id:"sevc",z:"hara",x:-360,y:400,t:"Severity and controllability",q:"How bad, and can people still avoid it?",
   card:R_`${S("PC")},\ ${S("PS")}`,
   big:R_`${S("PC")}=P(\text{not avoided}),\qquad ${S("PS")}(v)=\frac{1}{1+e^{-(\beta_0+\beta_1 v)}}`,
-  words:`The HARA ratings become probabilities for the Annex C chain: how often the exposed person ${W("PC","cannot avoid")} the collision, and how often a collision at impact speed v ${W("PS","causes the harm")}. Injury-risk curves give the second as a function of speed.`,
+  words:`The HARA ratings become probabilities for the chain: how often the exposed person ${W("PC","cannot avoid")} the collision, and how often a collision at impact speed v ${W("PS","causes the harm")}. Injury-risk curves give the second as a function of speed.`,
   ex:R_`${S("PC")}=0.5,\quad ${S("PS")}=0.8\ \ (\text{any reported injury})`,
   who:["Accident-data team","Concept phase"],
   ev:"P(C̄|E) = 0.5, P(S|C̄) = 0.8",exT:"For HE-1.1 and any reported injury. For a severity class such as MAIS3+, P(S | C̄) would come from an injury-risk curve over impact speed.",step:"s01",
@@ -379,8 +379,8 @@ const N=[
   ex:R_`${S("RHB")}=\frac{1.0\cdot10^{-7}}{0.5\cdot 0.5\cdot 0.8}=5.0\cdot10^{-7}\ \text{h}^{-1}`,
   who:["Safety lead","Concept phase"],
   ev:"R_HB = 5.0·10⁻⁷ /h (once per 2 M hours)",exT:"In zebra-crossing situations the robotaxi may fail to yield at most once every two million hours of driving.",step:"s03",
-  why:"ISO 21448 Annex C, Formulas (C.1)–(C.2). From here on every number is a behaviour rate.",
-  assume:"The correct chain conditions on everything before: P(S | C̄, E, HB) (C.2.1 Note 5; Putze et al. 2023). If logical scenarios differ in impact speed, give each its own chain; the workbook supports this."},
+  why:"ISO 21448. From here on every number is a behaviour rate.",
+  assume:"The correct chain conditions on everything before: P(S | C̄, E, HB) (Putze et al. 2023). If logical scenarios differ in impact speed, give each its own chain; the workbook supports this."},
  {id:"vt",z:"req",x:1360,y:150,t:"Naive validation target",q:"How long would road testing take?",
   card:R_`${S("tau")}=\dfrac{\ln 20}{${S("RHB")}}\approx\dfrac{3}{${S("RHB")}}`,
   big:R_`e^{-${S("RHB")}\,${S("tau")}}\le 1-${S("C")}\;\Rightarrow\;${S("tau")}=\frac{\ln\big(1/(1-${S("C")})\big)}{${S("RHB")}}`,
@@ -395,7 +395,7 @@ const N=[
   words:`Replace every unknown by its ${W("lamU","pessimistic")} ${W("pU","bound")}. If the sum still fits under the ${W("RHB","tolerable rate")}, the criterion is shown.`,
   ex:R_`3.59+0.46+0.28+0.25=4.57\ (\times10^{-7})\;\le\;5.0\cdot10^{-7}\ \checkmark`,
   who:["Safety lead, reviewed by the assessor","Verdict phase"],
-  ev:"4.57·10⁻⁷ ≤ 5·10⁻⁷ ✓ (91 % of the limit)",exT:"Fresh data from 20,000 fleet hours, zero failures in 171 million runs, all 240 targeted cases passed: release recommended (Cl. 12.4). One failure in LS-1 would give 6.06·10⁻⁷: not shown. Note added 2026-12-24: this credit is not justified (DF-05: monitor and detector can fail together). Without it the reserve is not shown and the result is conditional.",step:"s10",
+  ev:"4.57·10⁻⁷ ≤ 5·10⁻⁷ ✓ (91 % of the limit)",exT:"Fresh data from 20,000 fleet hours, zero failures in 171 million runs, all 240 targeted cases passed: release recommended. One failure in LS-1 would give 6.06·10⁻⁷: not shown. Note added 2026-12-24: this credit is not justified (DF-05: monitor and detector can fail together). Without it the reserve is not shown and the result is conditional.",step:"s10",
   why:"This closes the loop: evidence plus inference make a claim about the unknown rate R, which is compared with the requirement.",
   assume:"All eight bounds must hold together, so each is computed at C_b = 99.375 % (Bonferroni).",
   chart:"stop"},
@@ -405,8 +405,8 @@ const N=[
   words:`Take a ${W("bu","reserve")} off the top for what you have not found. The rest, ${W("B","B")}, is shared among the known logical scenarios.`,
   ex:R_`${S("bu")}=0.1\cdot ${S("RHB")}=5\cdot10^{-8},\quad ${S("B")}=4.5\cdot 10^{-7}\ \text{h}^{-1}`,
   who:["Safety lead","Plan phase"],
-  ev:"B = 4.5·10⁻⁷, reserve 5·10⁻⁸",exT:"10 % reserve, as in course note 08 and ISO 21448 Clause 11.",step:"s07",
-  why:"It turns one impossible test into several smaller, separately testable claims, and keeps room for area 3."},
+  ev:"B = 4.5·10⁻⁷, reserve 5·10⁻⁸",exT:"10 % reserve, as in course note 08 and ISO 21448.",step:"s07",
+  why:"It turns one impossible test into several smaller, separately testable claims, and keeps room for the unknown."},
  {id:"human",z:"req",x:720,y:400,t:"Human baseline cap",q:"Is any situation worse than humans?",
   card:R_`${S("b")}\le ${S("h")}`,
   big:R_`${S("b")}\;\le\;${S("h")}\qquad\text{for every } k`,
@@ -439,7 +439,7 @@ const N=[
   words:`Shares, run counts, driving hours and the simulator margin are written into the plan and approved before any confirmatory data exists.`,
   ex:R_`${S("n")}=57.1,\ 57.1,\ 57.1\ (\times10^{6})\ \text{runs};\ \ 240\ \text{targeted cases};\ \ ${S("tau")}=20\,000\ \text{h};\ \ ${S("delta")}=1.17\ \text{m}`,
   who:["Safety lead, approved by the assessor","Month 4"],
-  ev:"1.71·10⁸ runs, 240 cases, 20,000 h, δ = 1.17 m",exT:"These are the validation targets, the work product of Clause 9. ISO 21448 allows several of them for one acceptance criterion (3.33, Note 3).",step:"s07",
+  ev:"1.71·10⁸ runs, 240 cases, 20,000 h, δ = 1.17 m",exT:"These are the validation targets, the result of the strategy stage. ISO 21448 allows several of them for one acceptance criterion.",step:"s07",
   why:"If budget moved after seeing which types passed, the 95 % would no longer mean anything.",
   assume:"Shares are fixed before the confirmatory campaign and may only move between campaigns, with fresh evidence (Werling et al. 2025, Remark 3.7). All confirmatory evidence must come from one frozen release."},
  /* Risk */
@@ -474,7 +474,7 @@ const N=[
   words:`A triggering condition (low light, wet road, a child, a short time to arrival) activates a functional insufficiency. Inside a logical scenario it is a region of the parameter space with its own ${W("pi","share")} and ${W("pkc","failure rate")}.`,
   who:["Safety lead with perception and planning teams","Concept and pilot phases"],
   ev:"Occlusion, low light, wet, child, short TTA",exT:"TC-1 occlusion defines LS-2. TC-2 to TC-4 apply to all logical scenarios; TC-5 (≤ 1.5 s at ≥ 40 km/h) to LS-1 and LS-2.",step:"s06",
-  why:"They steer the targeted cases (Cl. 10) and the importance sampling (Cl. 11) but hold no budget of their own, so risk is not double-counted.",
+  why:"They steer the targeted cases and the importance sampling but hold no budget of their own, so risk is not double-counted.",
   assume:"The list is never complete; missing conditions fall into the reserve.",
   chart:"is"},
  {id:"dens",z:"world",x:230,y:1210,t:"Variant density",q:"Which variants are common?",
@@ -491,8 +491,8 @@ const N=[
   words:`Uncatalogued situations happen at ${W("lnew","some rate")}. The ${W("pnew","failure probability there")} cannot be tested, only argued from design.`,
   ex:R_`2.5\cdot10^{-4}\times 1.0\cdot10^{-4}=2.5\cdot10^{-8}\;\le\;5\cdot10^{-8}`,
   who:["Safety lead with the data team","Verdict phase"],
-  ev:"2.5·10⁻⁸ ≤ reserve 5·10⁻⁸",exT:"p_new ≤ 10⁻⁴ is argued from the functional restriction of Clause 8: any unclassified object within 3 m of a crosswalk caps speed at 10 km/h, and the restriction is tested on its own. Note added 2026-12-24: this credit is not justified (DF-05: monitor and detector can fail together). Without it the reserve is not shown and the result is conditional.",step:"s10",
-  why:"Every other bound assumes the catalogue is complete. This term is the price of that assumption: SOTIF area 3 as a number."},
+  ev:"2.5·10⁻⁸ ≤ reserve 5·10⁻⁸",exT:"p_new ≤ 10⁻⁴ is argued from the functional restriction: any unclassified object within 3 m of a crosswalk caps speed at 10 km/h, and the restriction is tested on its own. Note added 2026-12-24: this credit is not justified (DF-05: monitor and detector can fail together). Without it the reserve is not shown and the result is conditional.",step:"s10",
+  why:"Every other bound assumes the catalogue is complete. This term is the price of that assumption: the unknown part of the risk as a number."},
  /* System */
  {id:"p",z:"sys",x:1240,y:990,t:"Failure probability",q:"How often does it fail when it happens?",
   card:R_`${S("p")}=\int ${S("px")}\,${S("f")}\,d${S("x")}`,
@@ -515,7 +515,7 @@ const N=[
   big:R_`${S("lam")}\cdot ${S("pc")}\cdot ${S("Pmiss")}\cdot 1`,
   words:`Hazards you cannot mitigate are excluded from the ODD. Risk remains only when the car ${W("Pmiss","does not notice")} it has left.`,
   ev:"Not in the minimal example",exT:"Heavy snow would be outside the ODD. A full case would add this term for it.",step:"s01",
-  why:"It turns an untestable hazard (SOTIF area 2) into a testable detection problem."},
+  why:"It turns an untestable hazard into a testable detection problem."},
  /* Scenarios and test cases */
  {id:"sc_log",z:"scen",x:-660,y:990,t:"Scenario parameters",q:"What varies inside a logical scenario?",
   card:R_`${S("x")}\in\mathcal X_k`,
@@ -528,7 +528,7 @@ const N=[
  {id:"sc_tc",z:"scen",x:-360,y:990,t:"Triggering-condition infusion",q:"Does the car handle the known weak spots?",
   card:R_`\mathcal X_{\text{TC}}\subset\mathcal X`,
   big:R_`\text{pass}\iff ${S("ys")}(${S("x")}_j)\ge ${S("yc")}+${S("delta")}\quad\text{for every targeted case } ${S("x")}_j\in\mathcal X_{\text{TC}}`,
-  words:"Add the known triggering conditions on purpose, alone and in combination, and require every case to pass. This verifies known hazardous scenarios (SOTIF area 2).",
+  words:"Add the known triggering conditions on purpose, alone and in combination, and require every case to pass. This verifies known hazardous scenarios.",
   ex:R_`48+144+48=240\ \text{cases, all pass}`,
   who:["Simulation and proving-ground teams","Pilot phase and before every release"],
   ev:"240 targeted cases",exT:"Light (3) × road (2) × pedestrian (2) × 4 approach speeds = 48 per logical scenario; LS-2 also × 3 occluders = 144. All must clear 1.17 m.",step:"s05s",
@@ -540,14 +540,14 @@ const N=[
   words:`An optimiser or adaptive sampler searches the parameters for the smallest clearance and maps the failure boundary. It finds weak spots nobody listed and tells the statistical tests (${W("q","q")}) where to concentrate.`,
   who:["Simulation team","Pilot phase"],
   ev:"Boundary: night, ≥ 40 km/h, arrival ≤ 1.5 s",exT:"The pilot search found the closest calls at night, with approach speeds of 40 km/h and more and pedestrians reaching the conflict zone within 1.5 s. Wet roads made it worse, which added wet-road reflections to the trigger list.",step:"s05s",
-  why:"It turns unknown hazardous scenarios into known ones (area 3 → area 2) and designs the importance-sampling density.",
+  why:"It turns unknown hazardous scenarios into known ones and designs the importance-sampling density.",
   assume:"Search results are not a risk estimate: they over-represent dangerous cases on purpose and carry no weights."},
  {id:"sc_cat",z:"scen",x:-360,y:1210,t:"Test catalogue",q:"Which test answers which question?",
   card:R_`\text{verify}\ \ |\ \ \text{estimate}`,
   big:R_`\text{verification: } f(${S("x")}_j)=0\ \ \forall j\qquad\text{validation: } \hat p_k=\frac{1}{${S("n")}}\sum_i f(${S("x")}_i)\,${S("w","w(x_i)")}`,
   words:"Targeted cases verify that known weak spots are handled (pass/fail). Sampled cases with weights estimate how often the car fails, which is what the risk budget needs.",
   who:["Safety lead with the simulation team","Plan phase"],
-  ev:"240 targeted + 171 M sampled + 180 pairs",exT:"Targeted cases for area 2 (Clause 10), millions of sampled runs for the rate (Clause 11), and paired real and simulated runs chosen near the failure boundary.",step:"s05s",
+  ev:"240 targeted + 171 M sampled + 180 pairs",exT:"Targeted cases for known hazards, millions of sampled runs for the rate, and paired real and simulated runs chosen near the failure boundary.",step:"s05s",
   why:"Mixing the two up is a common error: counting critical runs from a search is not a risk estimate.",
   assume:"Every sampled case needs a known weight, otherwise it cannot enter the failure bound."},
  /* Evidence */
@@ -604,7 +604,7 @@ const N=[
   ex:R_`0.365\ \text{events per year at the limit};\ \ \text{alarm at } k=5\ (1\ \text{yr}),\ 6\ (2\ \text{yr}),\ 7\ (5\ \text{yr})`,
   who:["Field monitoring team with the safety lead","Operation"],
   ev:"Alarm at 5 events in year one",exT:"730,000 fleet hours a year. A fixed one-year rule alarms at 3 events but is valid for one look per year only. A year without events bounds the rate only at 8× the limit: monitoring can show a violation, not confirm the criterion.",step:"s11",
-  why:"Clause 13 closes the loop: the release claim becomes a hypothesis the fleet keeps testing. Any field event that matches no listed triggering condition counts against the reserve and starts the issue process.",
+  why:"The field stage closes the loop: the release claim becomes a hypothesis the fleet keeps testing. Any field event that matches no listed triggering condition counts against the reserve and starts the issue process.",
   assume:"Field events must be detected and attributed reliably; an undetected hazardous behaviour never enters the count.",
   chart:"eproc"},
  {id:"mon",z:"evi",x:1240,y:1750,t:"ODD-exit tests",q:"Does the car notice?",
@@ -652,8 +652,8 @@ const N=[
   big:R_`P(A\cap B\cap C)=P(A)\;P(B\mid A)\;P(C\mid A,B)`,
   words:"The chance that several things all happen is the chance of the first, times the chance of the second given the first, and so on. Nothing is assumed.",
   ex:R_`${S("AH")}=${S("RHB")}\cdot P(E\mid HB)\,P(\bar C\mid E,HB)\,P(S\mid \bar C,E,HB)`,
-  ev:"5·10⁻⁷ × 0.5 × 0.5 × 0.8 = 10⁻⁷",exT:"Annex C writes the shortened conditions P(C̄ | E) and P(S | C̄). Dropping the earlier events is an independence assumption.",step:"s03",
-  why:"Annex C is exactly this rule applied to harm. Knowing the full form shows which independence you are assuming."},
+  ev:"5·10⁻⁷ × 0.5 × 0.5 × 0.8 = 10⁻⁷",exT:"Often the shortened conditions P(C̄ | E) and P(S | C̄) are written. Dropping the earlier events is an independence assumption.",step:"s03",
+  why:"The chain for harm is exactly this rule. Knowing the full form shows which independence you are assuming."},
  {id:"m_thin",z:"math",x:370,y:2110,t:"Thinning a Poisson process",q:"Why can rates be multiplied by probabilities?",
   card:R_`\text{rate }\lambda,\ \text{keep w.p. } p\;\Rightarrow\;\lambda p`,
   big:R_`N(t)\sim\text{Poisson}(\lambda t),\ \text{each event kept w.p. } p\;\Rightarrow\;N_{\text{kept}}(t)\sim\text{Poisson}(\lambda p\,t)`,
@@ -736,7 +736,7 @@ const N=[
   words:"The share of observations that were the only one of their kind estimates the chance that the next one is a kind never seen before.",
   ex:R_`N_1=0\ \text{in}\ 20\,000\ \text{h}\;\Rightarrow\;\text{use the zero-failure bound }2.5\cdot10^{-4}`,
   ev:"No singletons in the example",exT:"With singletons it would give a direct estimate of the unknown-situation rate.",step:"s10",
-  why:"The only statistics available for unknown situations (SOTIF area 3)."},
+  why:"The only statistics available for unknown situations."},
  {id:"m_eproc",z:"math",x:1390,y:2350,t:"Anytime-valid monitoring",q:"How can you check every day without fooling yourself?",
   card:R_`P\big(\sup_t E(t)\ge 1/\alpha\big)\le\alpha`,
   big:R_`E(t)=\Big(\frac{\lambda_1}{\lambda_0}\Big)^{k(t)}e^{-(\lambda_1-\lambda_0)t},\qquad P_{\lambda_0}\Big(\sup_t E(t)\ge\tfrac{1}{\alpha}\Big)\le\alpha`,
@@ -773,14 +773,14 @@ const E=[
  ["he","sevc",R_`(S,\,C)`,"S2–S3, low C"],["sevc","hb",R_`${S("PC","P(\\bar C)")},\,${S("PS","P(S)")}`,"0.5, 0.8"],["he","bench",R_`\text{harm class}`,"pedestrian injury"],
  ["hz","hbdef",R_`HB`,"HB-1"],["he","hbdef",R_`E`,"HE-1.1"],["fi","tc",R_`\text{TCs}`,"occlusion, low light"],
  ["he","types",R_`\text{derive}`,"LS-1, LS-2, LS-3"],["sc_log","sc_tc",R_`+\ \text{TCs}`,""],["tc","sc_tc",R_`\text{catalogue}`,""],
- ["sc_log","sc_crit",R_`${S("x")}\in\mathcal X`,"7 parameters"],["sc_crit","q",R_`\text{boundary}\to q`,""],["sc_crit","tc",R_`\text{new TCs}`,"area 3 → 2"],
+ ["sc_log","sc_crit",R_`${S("x")}\in\mathcal X`,"7 parameters"],["sc_crit","q",R_`\text{boundary}\to q`,""],["sc_crit","tc",R_`\text{new TCs}`,"new → known"],
  ["sc_crit","pilot",R_`\text{runs}`,"per logical scenario"],["sc_tc","sc_cat",R_`\text{targeted}`,"240 cases"],["sc_crit","sc_cat",R_`\text{boundary}`,""],
  ["sc_cat","sim",R_`\text{sampled}`,"171 M runs"],["sc_cat","pair",R_`\text{near boundary}`,"180 pairs"],["types","sc_log",R_`${S("x")}\in\mathcal X_k`,"parameters"],["sc_log","dens",S("x"),""],
  ["m_chain","sevc",R_`P(\bar C\mid E)`,"",1],["m_is","sc_crit",R_`q\ \text{from search}`,"",1],["m_total","sc_tc",R_`\text{strata}`,"",1],
  ["spec","hz",R_`\text{ODD}`,"urban L4"],["fi","mod",R_`\text{not acceptable}`,"10 km/h rule"],["mod","unk",S("pnew"),"≤ 10⁻⁴"],
  ["stop","ops",R_`\text{release}`,"0.365 per year at limit"],["ops","unk",R_`\text{unlisted event}`,"counts against reserve"],["drv","ops",R_`\text{counts}`,""],
  /* mathematical foundations (dotted) */
- ["m_chain","hb",R_`\text{Annex C}`,"",1],["m_thin","R",R_`\lambda p`,"",1],["m_thin","pstar",R_`b/\lambda`,"",1],["m_thin","hb",R_`\text{chain of rates}`,"",1],
+ ["m_chain","hb",R_`\text{chain}`,"",1],["m_thin","R",R_`\lambda p`,"",1],["m_thin","pstar",R_`b/\lambda`,"",1],["m_thin","hb",R_`\text{chain of rates}`,"",1],
  ["m_total","R",R_`\sum_k`,"",1],["m_total","tc",R_`\sum_c`,"",1],["m_total","types",R_`\text{MECE}`,"",1],
  ["m_expect","p",R_`\int p f`,"",1],["m_expect","dens",R_`\int p=1`,"",1],
  ["m_is","q",R_`p/q`,"",1],["m_is","sim",R_`E_q`,"",1],["m_binom","sim",R_`(1-p)^n`,"",1],["m_binom","m_zero",R_`e^{-np}`,"",1],
@@ -792,10 +792,10 @@ const E=[
  ["m_gt","disc",R_`N_1/N`,"",1],["m_gt","unk",R_`\text{unseen}`,"",1],
  ["m_norm","pair",R_`\Phi(-z)`,"",1],["m_eproc","ops",R_`E(t)\ge 20`,"",1],["m_pois","m_eproc",R_`\text{likelihood}`,"",1],["m_union","alloc",R_`\sum b_k`,"",1]
 ];
-const ISO={spec:"Cl. 5",hz:"Cl. 6.3",he:"Cl. 6.3",sevc:"Cl. 6.4",hbdef:"Cl. 6.3–6.4",bench:"Cl. 6.5",crit:"Cl. 6.5",human:"Cl. 6.5",hb:"Annex C.2.1",vt:"Annex C.3",
- fi:"Cl. 7.3",tc:"Cl. 7.3",mod:"Cl. 7.4 / 8.3",types:"Cl. 9.3",sc_log:"Cl. 9.3",lam:"Cl. 9.3",drv:"Cl. 9.3 / 11.3",dens:"Annex C.5",budget:"Cl. 9.3 / 11",alloc:"Cl. 9.3",pstar:"Cl. 9.4",
- pilot:"Cl. 9.3 / 11.3",q:"Annex C.5",freeze:"Cl. 9.4",pair:"Annex C.1",bonf:"Annex C.6.3.2",sc_tc:"Cl. 10",sc_cat:"Cl. 10 / 11",sc_crit:"Cl. 11.3",sim:"Cl. 11.3",p:"Annex C.5",fmap:"Cl. 10 / 11",
- disc:"Cl. 11.3",unk:"Cl. 11",R:"Annex C.2",stop:"Cl. 12",ops:"Cl. 13",odd:"Cl. 8.3.3 / 9.2",mon:"Cl. 9.2",freq:"Annex C.3"};
+const STAGE={spec:"Stage 1",hz:"Stage 2",he:"Stage 2",sevc:"Stage 2",hbdef:"Stage 2",bench:"Stage 2",crit:"Stage 2",human:"Stage 2",hb:"Stage 2",vt:"Stage 2",
+ fi:"Stage 3",tc:"Stage 3",mod:"Stages 3, 4",types:"Stage 5",sc_log:"Stage 5",lam:"Stage 5",drv:"Stages 5, 7",dens:"Stage 5",budget:"Stages 5, 7",alloc:"Stage 5",pstar:"Stage 5",
+ pilot:"Stages 5, 7",q:"Stage 5",freeze:"Stage 5",pair:"Stage 5",bonf:"Stage 5",sc_tc:"Stage 6",sc_cat:"Stages 6, 7",sc_crit:"Stage 7",sim:"Stage 7",p:"Stage 7",fmap:"Stages 6, 7",
+ disc:"Stage 7",unk:"Stage 7",R:"Stages 6, 7",stop:"Stage 8",ops:"Stage 9",odd:"Stages 4, 5",mon:"Stage 5",freq:"Stage 9"};
 const TOUR=["spec","hz","he","sevc","hbdef","bench","crit","hb","vt","fi","tc","mod","types","sc_log","lam","drv","bonf","budget","alloc","human","pstar","pilot","q","pair","freeze","sc_tc","sc_crit","sim","p","disc","unk","stop","ops","freq","bayes"];
 
 /* ---------- Plain-language layer: [level, everyday explanation without symbols] ---------- */
@@ -874,7 +874,7 @@ const LESSON={
   ["P(B | A) reads “probability of B given A”: among only the cases where A happened, the share in which B also happens.",R_`P(B\mid A)=\frac{P(A\cap B)}{P(A)}`],
   ["Multiply both sides by P(A) to get the chance that both happen. The symbol ∩ means “and”.",R_`P(A\cap B)=P(A)\,P(B\mid A)`],
   ["Apply the same step again for a third event. Each factor is conditioned on everything before it.",R_`P(A\cap B\cap C)=P(A)\,P(B\mid A)\,P(C\mid A\cap B)`],
-  ["Annex C is this rule with A = hazardous behaviour, then event, not avoided, injury.",R_`P(H)=P(HB)\,P(E\mid HB)\,P(\bar C\mid E,HB)\,P(S\mid \bar C,E,HB)`]],
+  ["The chain is this rule with A = hazardous behaviour, then event, not avoided, injury.",R_`P(H)=P(HB)\,P(E\mid HB)\,P(\bar C\mid E,HB)\,P(S\mid \bar C,E,HB)`]],
   check:["Half of the behaviours meet a pedestrian, half of those cannot be avoided, 8 in 10 collisions injure. What fraction of behaviours injure someone?","0.5 × 0.5 × 0.8 = 0.2, one in five. So the behaviour may be five times as frequent as the harm."],
   pitfall:"Writing P(S | C̄) instead of P(S | C̄, E, HB) silently assumes severity does not depend on what happened before. A late, fast failure is more severe than an early, slow one."},
  m_total:{pre:["m_chain"],steps:[
@@ -914,7 +914,7 @@ const LESSON={
   ["Turn counting into waiting. In a Poisson process with rate 1, “at most N events by time μ” is the same statement as “the (N+1)-th event comes after μ”.",R_`P(X\le N\mid\mu)=P\big(T_{N+1}>\mu\big)`],
   ["The wait for the (N+1)-th event is a sum of N+1 independent exponential waits: a Gamma(N+1, 1) variable. Twice such a variable is χ² with 2N+2 degrees of freedom.",R_`T_{N+1}\sim\text{Gamma}(N+1,1)\quad\Rightarrow\quad 2\,T_{N+1}\sim\chi^2_{2N+2}`],
   ["So the condition is a χ² tail, and the bound is a χ² quantile at level C_b.",R_`P\big(\chi^2_{2N+2}>2\mu^{U}\big)=1-C_b\;\Rightarrow\;\mu^{U}=\tfrac12\,\chi^2_{C_b}(2N+2)`],
-  ["Divide by the hours to get a rate. With N = 0, χ² with 2 degrees of freedom is exponential and the bound is the zero-failure formula (ISO 21448 C.7).",R_`\lambda^{U}=\frac{\chi^2_{C_b}(2N+2)}{2\tau},\qquad N=0:\ \tfrac12\chi^2_{C_b}(2)=\ln\frac{1}{1-C_b}=L`]],
+  ["Divide by the hours to get a rate. With N = 0, χ² with 2 degrees of freedom is exponential and the bound is the zero-failure formula (ISO 21448).",R_`\lambda^{U}=\frac{\chi^2_{C_b}(2N+2)}{2\tau},\qquad N=0:\ \tfrac12\chi^2_{C_b}(2)=\ln\frac{1}{1-C_b}=L`]],
   check:["N = 300 encounters in τ = 1,000 h at C_b = 99.375 %. The χ² table gives 692.2 for 602 degrees of freedom. What is λᵁ?","692.2 / 2 = 346.1 encounters; divided by 1,000 h gives 0.346 per hour, against the plain average 0.300. For large N it is close to (N + z·√N)/τ with z = 2.50: 0.343."],
   pitfall:"It assumes a homogeneous Poisson process. Encounters that cluster (the same crossing on a repeated route, rush hour) spread more than Poisson, so the bound is then too optimistic. Stratify by time and route, or use a dispersion-robust bound."},
  m_thin:{pre:["m_pois","m_chain"],steps:[
@@ -977,7 +977,7 @@ const LESSON={
 let ACT=[];
 /* ---------- Sources for every formula. status: v = location checked (course verification log), n = location not checked, o = derived or chosen in this course ---------- */
 const REF={
- ISO:{s:"ISO 21448:2022",f:"ISO 21448:2022(E), Road vehicles — Safety of the intended functionality",u:"https://www.iso.org/standard/77490.html"},
+ ISO:{s:"ISO 21448:2022",f:"ISO 21448:2022, Road vehicles — Safety of the intended functionality",u:"https://www.iso.org/standard/77490.html"},
  TS5083:{s:"ISO/TS 5083:2025",f:"ISO/TS 5083:2025, Safety for automated driving systems — Design, verification and validation",u:"https://webstore.ansi.org/preview-pages/ISO/preview_ISO+TS+5083-2025.pdf"},
  PUTZE:{s:"Putze et al. 2023",f:"Putze, Westhofen, Koopmann, Böde, Neurohr (2023). On Quantification for SOTIF Validation of Automated Driving Systems. arXiv:2304.10170",u:"https://arxiv.org/abs/2304.10170"},
  BETS:{s:"Betschinske et al. 2025",f:"Betschinske et al. (2025). Towards more efficient quantitative safety validation of residual risk for assisted and automated driving. arXiv:2506.10363",u:"https://arxiv.org/abs/2506.10363"},
@@ -1023,65 +1023,65 @@ const REF={
 };
 const SRC={
  m_eproc:["Ramdas et al. 2023",[["RAMDAS","e-processes and Ville's inequality","v"],["WALD","sequential probability ratio test","n"]]],
- ops:["ISO 21448 Cl. 13",[["ISO","13.1, p. 55, and 13.3, pp. 56–57: field monitoring","v"],["ISO","13.4: SOTIF issue evaluation and resolution","n"],["RAMDAS","anytime-valid inference with e-processes","v"],["WALD","sequential probability ratio test","n"],["HERE","alarm thresholds of this example","o"]]],
- mod:["ISO 21448 Cl. 8",[["ISO","7.4: acceptability of the response to triggering conditions; 8.3.3: functional restrictions","n"],["HERE","the 10 km/h restriction and p_new ≤ 10⁻⁴","o"]]],
- spec:["ISO 21448 Cl. 5",[["ISO","Clause 5, 5.2: specification of the functionality","n"],["HERE","measurable definition of “does not yield”","o"]]],
- hz:["ISO 21448 Clause 6",[["ISO","Clause 6: hazard identification and risk evaluation","n"],["ISO","6.5, pp. 30–31: acceptance criterion per hazardous behaviour","v"],["PUTZE","Sec. IV-B(b): several behaviours lead to the same harm","v"]]],
- he:["ISO 21448 C.2.1",[["ISO","C.2.1, pp. 126–127: E, C̄ and S in Formulas (C.1)–(C.2); Note 4: consistency with the ISO 26262 HARA","v"],["I26262","Clause 6: hazard analysis and risk assessment, hazardous event, S, E, C","n"]]],
- fi:["ISO 21448 Clause 7",[["ISO","Clause 7: functional insufficiencies and triggering conditions","n"],["ISO","4.2.2, Figs 5–6, pp. 12–14: scenario areas","v"],["PATEL","Sec. 3.5: performance per triggering condition","n"]]],
- sevc:["ISO 21448 C.2.1",[["ISO","C.2.1, pp. 126–127: P(C̄|E) not controllable, P(S|C̄) after unsuccessful control","v"],["NHTSA","Table 1-1, p. 2: logistic injury-risk curves over Δv","n"],["PUTZE","Sec. IV-B(b): conditioning on E and HB","v"]]],
- sc_log:["Menzel et al. 2018",[["MENZEL","functional, logical and concrete scenarios","n"],["ISO","9.1 a)–b), p. 42: coverage of the relevant scenario space","v"],["DEGELDER","parameterisation changes results","n"]]],
- sc_tc:["ISO 21448 10.7",[["ISO","10.7, pp. 49–50: known hazardous scenarios","v"],["ISO","Clause 7: triggering conditions","n"],["HERE","the 144-case matrix","o"]]],
- sc_crit:["ISO 21448 C.3 Fig. C.4",[["ISO","C.3, Fig. C.4, p. 135: iterative V&V turns area 3 into area 2","v"],["ISO","11.3, Table 11, p. 51: scenario exploration and random scenario simulation","v"],["ZHAO","cross-entropy search for rare events","v"],["FENG","dense reinforcement learning for accelerated testing","v"],["MOSS","Bayesian safety validation","v"]]],
- sc_cat:["ISO 21448 10.7 / 11.1",[["ISO","10.7, pp. 49–50 (verification of known scenarios) and 11.1, p. 50 (residual risk)","v"],["D01","counting critical runs is not a risk estimate","o"]]],
- hbdef:["ISO 21448 C.2.1",[["ISO","C.2.1, Formulas (C.1)–(C.2), pp. 126–127: the chain HB → E → C̄ → S","v"],["ISO","6.5, pp. 30–31: one acceptance criterion per hazardous behaviour","v"]]],
- bench:["ISO 21448 6.5",[["ISO","6.5, pp. 30–31: positive risk balance as a rationale for acceptance criteria","v"],["HERE","synthetic placeholder for the human accident data","o"]]],
- crit:["ISO 21448 6.5",[["ISO","3.1, p. 2 (definition); 6.5, pp. 30–31 (positive risk balance as a rationale)","v"],["KROGER","plausibility: about 3·10⁻⁹ fatalities/h and 4·10⁻⁸ fatal or serious injuries/h","n"],["WARG","Sec. III-B: budgets per incident type add up","n"],["HERE","margin ×0.1 and share 0.2 are choices of the example","o"]]],
- hb:["ISO 21448 (C.1)–(C.2)",[["ISO","C.2.1, Formulas (C.1)–(C.2), pp. 126–127; Note 5 on independence, p. 127","v"],["PUTZE","Sec. IV-B(b): correct conditioning P(S | C̄, E, HB)","v"]]],
- vt:["ISO 21448 (C.7)",[["ISO","C.3, Formula (C.7) and Notes 1–2, p. 137 (Poisson, zero events)","v"],["LW97","original source of Formula (C.7), ISO 21448 Bibliography [31]","v"],["KALRA","p. 3, Eq. 2: the same calculation for 275 M miles","v"],["BETS","no efficiency method fully replaces field testing","v"]]],
- stop:["ISO 21448 12.3",[["ISO","12.3 c), p. 54: methods and criteria for evaluating the SOTIF","v"],["ISO","12.4: recommendation for SOTIF release","n"],["PUTZE","Sec. IV-B(b), Eq. (2): sum of upper bounds over paths","v"],["ISO","11.1, p. 50: residual risk with sufficient confidence","v"]]],
- budget:["Warg et al. Sec. III-B",[["WARG","Sec. III-B: budgets per incident type must add up to the criterion","n"],["ISO","11.1, p. 50: residual risk of unknown scenarios","v"],["N08","step 2: reserve taken off the top (10 % is a choice)","o"]]],
- human:["ISO 21448 6.5",[["ISO","6.5, pp. 30–31: positive risk balance","v"]]],
- alloc:["ISO 21448 3.33",[["ISO","3.33, Note 3, p. 10: several validation targets for one acceptance criterion","v"],["WARG","Sec. III-B: budgets must add up","n"],["HERE","equal protection per encounter as the allocation rule","o"]]],
+ ops:["ISO 21448",[["ISO","field monitoring","i"],["ISO","what happens with a field issue","i"],["RAMDAS","anytime-valid inference with e-processes","v"],["WALD","sequential probability ratio test","n"],["HERE","alarm thresholds of this example","o"]]],
+ mod:["ISO 21448",[["ISO","judging the response to a condition, and restrictions as a measure","i"],["HERE","the 10 km/h restriction and p_new ≤ 10⁻⁴","o"]]],
+ spec:["ISO 21448",[["ISO","what the function is meant to do","i"],["HERE","measurable definition of “does not yield”","o"]]],
+ hz:["ISO 21448",[["ISO","hazards and their risk","i"],["ISO","acceptance criterion per hazardous behaviour","i"],["PUTZE","Sec. IV-B(b): several behaviours lead to the same harm","v"]]],
+ he:["ISO 21448",[["ISO","exposure, control and severity in one chain","i"],["I26262","Clause 6: hazard analysis and risk assessment, hazardous event, S, E, C","n"]]],
+ fi:["ISO 21448",[["ISO","why the function can get it wrong","i"],["ISO","known and unknown scenarios","i"],["PATEL","Sec. 3.5: performance per triggering condition","n"]]],
+ sevc:["ISO 21448",[["ISO","P(C̄|E) not controllable, P(S|C̄) after unsuccessful control","i"],["NHTSA","Table 1-1, p. 2: logistic injury-risk curves over Δv","n"],["PUTZE","Sec. IV-B(b): conditioning on E and HB","v"]]],
+ sc_log:["Menzel et al. 2018",[["MENZEL","functional, logical and concrete scenarios","n"],["ISO","coverage of the relevant scenario space","i"],["DEGELDER","parameterisation changes results","n"]]],
+ sc_tc:["ISO 21448",[["ISO","known hazardous scenarios","i"],["ISO","triggering conditions","i"],["HERE","the 144-case matrix","o"]]],
+ sc_crit:["ISO 21448",[["ISO","testing turns unknown scenarios into known ones","i"],["ISO","search and random simulation","i"],["ZHAO","cross-entropy search for rare events","v"],["FENG","dense reinforcement learning for accelerated testing","v"],["MOSS","Bayesian safety validation","v"]]],
+ sc_cat:["ISO 21448",[["ISO","known scenarios and remaining risk","i"],["D01","counting critical runs is not a risk estimate","o"]]],
+ hbdef:["ISO 21448",[["ISO","the chain from behaviour to harm","i"],["ISO","one acceptance criterion per hazardous behaviour","i"]]],
+ bench:["ISO 21448",[["ISO","positive risk balance as a rationale for acceptance criteria","i"],["HERE","synthetic placeholder for the human accident data","o"]]],
+ crit:["ISO 21448",[["ISO","acceptance criterion; positive risk balance as a rationale","i"],["KROGER","plausibility: about 3·10⁻⁹ fatalities/h and 4·10⁻⁸ fatal or serious injuries/h","n"],["WARG","Sec. III-B: budgets per incident type add up","n"],["HERE","margin ×0.1 and share 0.2 are choices of the example","o"]]],
+ hb:["ISO 21448",[["ISO","the chain, and when its factors may simply be multiplied","i"],["PUTZE","Sec. IV-B(b): correct conditioning P(S | C̄, E, HB)","v"]]],
+ vt:["ISO 21448",[["ISO","Poisson process, zero events","i"],["LW97","original source of the formula","v"],["KALRA","p. 3, Eq. 2: the same calculation for 275 M miles","v"],["BETS","no efficiency method fully replaces field testing","v"]]],
+ stop:["ISO 21448",[["ISO","how the result is judged","i"],["ISO","the release decision","i"],["PUTZE","Sec. IV-B(b), Eq. (2): sum of upper bounds over paths","v"],["ISO","remaining risk, shown with confidence","i"]]],
+ budget:["Warg et al. Sec. III-B",[["WARG","Sec. III-B: budgets per incident type must add up to the criterion","n"],["ISO","residual risk of unknown scenarios","i"],["N08","step 2: reserve taken off the top (10 % is a choice)","o"]]],
+ human:["ISO 21448",[["ISO","positive risk balance","i"]]],
+ alloc:["ISO 21448",[["ISO","several validation targets for one acceptance criterion","i"],["WARG","Sec. III-B: budgets must add up","n"],["HERE","equal protection per encounter as the allocation rule","o"]]],
  pstar:["Course note 08",[["N08","hours needed H_j = λ_k,j / r_j, read backwards","o"],["KINGMAN","thinning of a Poisson process (rate × probability)","n"]]],
- freeze:["ISO 21448 C.3",[["ISO","C.3, p. 136: stopping rule specified before testing","v"],["ISO","3.33, Note 3, p. 10: several validation targets","v"],["WERLING","Sec. 3.3, Remark 3.7: shares move between campaigns, not within","n"],["N08","“Freeze before confirming”","o"]]],
+ freeze:["ISO 21448",[["ISO","stopping rule specified before testing","i"],["ISO","several validation targets","i"],["WERLING","Sec. 3.3, Remark 3.7: shares move between campaigns, not within","n"],["N08","“Freeze before confirming”","o"]]],
  R:["Putze et al. Eq. (2)",[["PUTZE","Sec. IV-B(b), Eq. (2)","v"],["D01","scenario-based risk as exposure × conditional probability","o"]]],
- types:["Menzel et al. 2018",[["MENZEL","functional, logical and concrete scenarios","n"],["WARG","Sec. III-B: categories mutually exclusive and collectively exhaustive","n"],["ISO","9.1 a)–b), p. 42: coverage of the relevant scenario space","v"]]],
+ types:["Menzel et al. 2018",[["MENZEL","functional, logical and concrete scenarios","n"],["WARG","Sec. III-B: categories mutually exclusive and collectively exhaustive","n"],["ISO","coverage of the relevant scenario space","i"]]],
  lam:["Garwood 1936",[["GARWOOD","Sec. 4, p. 441: Poisson limits computed from the χ² table","v"],["PORTER","Sec. 5, Eq. 34 (Poisson–χ² identity); Sec. 6.1, Eq. 38 (Garwood interval)","v"],["PUTZE","Sec. IV-B(c): exposure depends on the system and route","v"]]],
- tc:["ISO 21448 4.2.2",[["ISO","4.2.2, Figs 5–6, pp. 12–14: known and unknown hazardous scenarios","v"],["PATEL","Sec. 3.5, Eq. 5: evidence per triggering condition","n"]]],
- dens:["ISO 21448 C.5",[["ISO","C.5, Figs C.9–C.11, pp. 146–148: parameter distributions from naturalistic data","v"],["D03","dependent parameters with a copula","o"]]],
- unk:["ISO 21448 11.1",[["ISO","11.1, p. 50; 11.3 Note 1, p. 52: unknown scenarios and new ones after changes","v"],["D06","the unknown-scenario term and its SPIs","o"],["HERE","p_new ≤ 10⁻⁴ argued from the 10 km/h fallback","o"]]],
- p:["ISO 21448 C.5",[["ISO","C.5, Figs C.12–C.14, pp. 149–151: risk from simulation over parameter distributions","v"],["D01","p_k as an integral over the scenario space","o"]]],
+ tc:["ISO 21448",[["ISO","known and unknown hazardous scenarios","i"],["PATEL","Sec. 3.5, Eq. 5: evidence per triggering condition","n"]]],
+ dens:["ISO 21448",[["ISO","parameter distributions from naturalistic data","i"],["D03","dependent parameters with a copula","o"]]],
+ unk:["ISO 21448",[["ISO","unknown scenarios and new ones after changes","i"],["D06","the unknown-scenario term and its SPIs","o"],["HERE","p_new ≤ 10⁻⁴ argued from the 10 km/h fallback","o"]]],
+ p:["ISO 21448",[["ISO","risk from simulation over parameter distributions","i"],["D01","p_k as an integral over the scenario space","o"]]],
  fmap:["Course doc 01",[["D01","failure indicator over the scenario space","o"],["HERE","pass criterion with simulator margin δ","o"]]],
- odd:["ISO 21448 9.2",[["ISO","9.2 and Note, p. 43: ODD boundaries are part of the coverage argument","v"],["HERE","the risk term λ·π·P_miss","o"]]],
+ odd:["ISO 21448",[["ISO","ODD boundaries are part of the coverage argument","i"],["HERE","the risk term λ·π·P_miss","o"]]],
  drv:["Garwood 1936",[["GARWOOD","Sec. 4, p. 441: Poisson limits computed from the χ² table","v"],["PORTER","Sec. 6.1, Eq. 38: upper limit ½·χ²(2N+2)","v"],["D02","what field data to record","o"]]],
- disc:["Good 1953",[["GOOD","Good–Turing estimate N₁/N","n"],["BK","Theorem 1: upper bound on the missing mass","v"],["ISO","11.3 Note 1, p. 52: new unknowns arise with changes","v"]]],
- pilot:["Owen 2013 Ch. 9",[["OWEN","Ch. 9: importance sampling","v"],["ISO","C.5, pp. 146–151: importance sampling over parameter distributions","v"],["PATEL","Sec. 3.5: independent evidence units","n"],["HERE","w_k as the largest weight inside the zero-failure bound","o"]]],
- q:["Owen 2013 Ch. 9",[["OWEN","Ch. 9: importance sampling","v"],["ISO","C.5, Figs C.12–C.14, pp. 149–151: importance sampling biased to riskier areas","v"],["ZHAO","Abstract: acceleration factors for lane changes","v"]]],
- sim:["ISO 21448 (C.7)",[["ISO","C.3, Formula (C.7), p. 137: zero-failure logic","v"],["HANLEY","the rule of three","n"],["CP34","binomial confidence limits","n"],["HERE","the factor w_max and the added Φ(−z) term","o"]]],
+ disc:["Good 1953",[["GOOD","Good–Turing estimate N₁/N","n"],["BK","Theorem 1: upper bound on the missing mass","v"],["ISO","new unknowns arise with changes","i"]]],
+ pilot:["Owen 2013 Ch. 9",[["OWEN","Ch. 9: importance sampling","v"],["ISO","importance sampling over parameter distributions","i"],["PATEL","Sec. 3.5: independent evidence units","n"],["HERE","w_k as the largest weight inside the zero-failure bound","o"]]],
+ q:["Owen 2013 Ch. 9",[["OWEN","Ch. 9: importance sampling","v"],["ISO","importance sampling biased to riskier areas","i"],["ZHAO","Abstract: acceleration factors for lane changes","v"]]],
+ sim:["ISO 21448",[["ISO","zero-failure logic","i"],["HANLEY","the rule of three","n"],["CP34","binomial confidence limits","n"],["HERE","the factor w_max and the added Φ(−z) term","o"]]],
  mon:["Hanley & Lippman-Hand",[["HANLEY","the rule of three","n"],["HERE","the miss probability as a separate term","o"]]],
- pair:["ISO 21448 C.1",[["ISO","C.1, p. 125: simulation accuracy is part of the safety argument","v"],["HERE","one-sided tolerance bound δ = μ̂ + k·σ̂ via the noncentral t","o"]]],
+ pair:["ISO 21448",[["ISO","simulation accuracy is part of the safety argument","i"],["HERE","one-sided tolerance bound δ = μ̂ + k·σ̂ via the noncentral t","o"]]],
  freq:["Neyman 1937",[["NEYMAN","confidence intervals","n"],["BETS","Sec. V: frequentist and Bayesian validation compared","v"]]],
  bayes:["Betschinske et al. Sec. V",[["BAYES","Bayes' theorem","n"],["BETS","Sec. V: Bayesian priors; flat prior reproduces the frequentist bound","v"]]],
- bonf:["ISO 21448 C.6.3.2",[["BONF","the inequalities named after him","n"],["ISO","C.6.3.2, Example 1 and footnote 1, p. 156: joint confidence 1 − (α₁ + α₂)","v"],["DUNN","turns the inequality into the α/m correction for multiple confidence statements","n"],["PUTZE","Sec. IV-B(b): Bonferroni over trigger–behaviour–event paths","v"]]],
- m_chain:["Feller Ch. V",[["FELLER","Ch. V: conditional probability","n"],["ISO","C.2.1, p. 127: the chain applied to harm","v"],["PUTZE","Sec. IV-B(b): full conditioning","v"]]],
+ bonf:["ISO 21448",[["BONF","the inequalities named after him","n"],["ISO","joint confidence 1 − (α₁ + α₂)","i"],["DUNN","turns the inequality into the α/m correction for multiple confidence statements","n"],["PUTZE","Sec. IV-B(b): Bonferroni over trigger–behaviour–event paths","v"]]],
+ m_chain:["Feller Ch. V",[["FELLER","Ch. V: conditional probability","n"],["ISO","the chain applied to harm","i"],["PUTZE","Sec. IV-B(b): full conditioning","v"]]],
  m_thin:["Kingman 1993",[["KINGMAN","colouring (thinning) theorem","n"]]],
  m_total:["Feller Ch. V",[["FELLER","Ch. V: conditional probability and total probability","n"]]],
  m_expect:["Casella & Berger Ch. 2",[["CB","Ch. 2: expected values","n"]]],
  m_is:["Owen 2013 Ch. 9",[["OWEN","Ch. 9: importance sampling","v"]]],
  m_binom:["Clopper & Pearson 1934",[["CP34","binomial confidence limits","n"],["FELLER","Ch. VI: the binomial distribution","n"]]],
- m_union:["Dunn 1961",[["BONF","the inequalities named after him","n"],["DUNN","turns the inequality into the α/m correction for multiple confidence statements","n"],["ISO","C.6.3.2, p. 156: joint confidence","v"],["PUTZE","Sec. IV-B(b), Eq. (2)","v"]]],
+ m_union:["Dunn 1961",[["BONF","the inequalities named after him","n"],["DUNN","turns the inequality into the α/m correction for multiple confidence statements","n"],["ISO","joint confidence","i"],["PUTZE","Sec. IV-B(b), Eq. (2)","v"]]],
  m_bayes:["Bayes 1763",[["BAYES","the theorem","n"],["BETS","Sec. V: Bayesian validation","v"]]],
- m_pois:["Feller Ch. VI",[["FELLER","Ch. VI: the Poisson approximation to the binomial","n"],["ISO","C.3, p. 137: Poisson assumption in Formula (C.7)","v"]]],
- m_zero:["ISO 21448 (C.7)",[["ISO","C.3, Formula (C.7), p. 137","v"],["LW97","source of Formula (C.7)","v"],["HANLEY","the rule of three","n"]]],
+ m_pois:["Feller Ch. VI",[["FELLER","Ch. VI: the Poisson approximation to the binomial","n"],["ISO","Poisson assumption","i"]]],
+ m_zero:["ISO 21448",[["ISO","zero events in a Poisson process","i"],["LW97","original source of the formula","v"],["HANLEY","the rule of three","n"]]],
  m_chi:["Garwood 1936",[["GARWOOD","Sec. 4, p. 441: limits from the χ² table","v"],["PORTER","Sec. 5, Eq. 34: P(χ²₂ₙ < 2μ) = P(N ≥ n); Sec. 6.1, Eq. 38","v"],["VTS","χ² factor table","o"]]],
  m_gt:["Good 1953",[["GOOD","Good–Turing estimate","n"],["BK","Theorem 1: upper bound on the missing mass","v"]]],
  m_norm:["Noncentral t tolerance bound",[["HERE","k from the noncentral t distribution","o"]]]
 };
-const STATUS={v:"checked",n:"location not checked",o:"derived or chosen here"};
+const STATUS={v:"checked",n:"location not checked",o:"derived or chosen here",i:"cited as a whole"};
 function srcHTML(id){const S_=SRC[id];if(!S_)return "";
   return `<h3>Where this comes from</h3><ul class="srcl">${S_[1].map(([k,loc,st])=>{const r=REF[k];return `<li><span class="sst sst-${st}">${STATUS[st]}</span><b>${r.u?`<a href="${r.u}">${r.s}</a>`:r.s}</b>, ${loc}<span class="sfull">${r.f}</span></li>`;}).join("")}</ul>
-  <p class="mathlead">“Checked” locations are confirmed in the course verification log. All example values are synthetic.</p>`;}
+  <p class="mathlead">ISO 21448 is cited as a whole. “Checked” locations are confirmed in the course verification log. All example values are synthetic.</p>`;}
 
 /* ---------- numerics ---------- */
 const LN20=Math.log(20),CB=1-0.05/8,ALPHA=0.05/8,LB=Math.log(160);
@@ -1257,7 +1257,7 @@ const world=document.getElementById("world"),stage=document.getElementById("stag
 const byId={};
 for(const z in ZONES){const d=document.createElement("div");d.className="zone "+ZONES[z].cls;d.innerHTML=`<div class="zl">${ZONES[z].n}</div><div class="zd">${ZONES[z].d}</div>`;world.insertBefore(d,svg);ZONES[z].el=d;}
 N.forEach(n=>{const d=document.createElement("div");d.className="node "+ZONES[n.z].cls+(n.risk?" risk":"")+(n.z==="math"?" mathn":"");d.style.left=n.x+"px";d.style.top=n.y+"px";d.dataset.id=n.id;d.tabIndex=0;d.setAttribute("role","button");d.setAttribute("aria-label",n.t+": "+n.q);
-  d.innerHTML=`<div class="kind">${ISO[n.id]?"ISO 21448 "+ISO[n.id]:ZONES[n.z].n}<span class="lv lv-${PLAIN[n.id][0]}">${LV[PLAIN[n.id][0]]}</span></div><div class="nt">${n.t}</div><div class="nq">${n.q}</div><div class="nm">${tex(n.card)}</div><div class="nsrc">Source: ${SRC[n.id][0]}</div>${n.ev?`<div class="chip"><b>Robotaxi</b>${n.ev}</div>`:""}`;world.appendChild(d);n.el=d;byId[n.id]=n;});
+  d.innerHTML=`<div class="kind">${STAGE[n.id]||ZONES[n.z].n}<span class="lv lv-${PLAIN[n.id][0]}">${LV[PLAIN[n.id][0]]}</span></div><div class="nt">${n.t}</div><div class="nq">${n.q}</div><div class="nm">${tex(n.card)}</div><div class="nsrc">Source: ${SRC[n.id][0]}</div>${n.ev?`<div class="chip"><b>Robotaxi</b>${n.ev}</div>`:""}`;world.appendChild(d);n.el=d;byId[n.id]=n;});
 let WB=[0,0,1,1];
 function layout(){
   N.forEach(n=>{n.w=n.el.offsetWidth;n.h=n.el.offsetHeight;n.cx=n.x+n.w/2;n.cy=n.y+n.h/2;});
@@ -1306,7 +1306,7 @@ function select(id,{fly=true}={}){
   selected=id;const n=byId[id];const es=E.filter(e=>e[0]===id||e[1]===id);const nb=new Set([id]);es.forEach(e=>{nb.add(e[0]);nb.add(e[1]);});
   N.forEach(m=>{m.el.classList.toggle("sel",m.id===id);m.el.classList.toggle("dim",!nb.has(m.id));});
   E.forEach(e=>{const hit=e[0]===id||e[1]===id;e.path.classList.toggle("hi",hit);e.path.classList.toggle("dim",!hit);e.lab.classList.toggle("hi",hit);e.lab.classList.toggle("dim",!hit);});
-  const tag=document.getElementById("pTag");tag.textContent=ZONES[n.z].n+(ISO[id]?" · ISO 21448 "+ISO[id]:"");tag.className="tag "+ZONES[n.z].cls;tag.style.color="";
+  const tag=document.getElementById("pTag");tag.textContent=ZONES[n.z].n+(STAGE[id]?" · "+STAGE[id]:"");tag.className="tag "+ZONES[n.z].cls;tag.style.color="";
   document.getElementById("pTitle").textContent=n.t;
   const ids=symsIn(n.big+(n.ex||""));
   const rows=ids.map(s=>`<tr data-s="${s}" style="--rc:var(--c-${SYM[s].c})"><td>${tex(S(s))}</td><td>${SYM[s].n}</td><td class="src">${SYM[s].s}</td></tr>`).join("");
@@ -1363,7 +1363,7 @@ function showPrimer(){
   <div class="idea"><b class="h">4 · You cannot measure “zero”, only bound it</b>Seeing no failures does not prove there are none. It proves they are rare. The <i>rule of three</i>: if nothing happened in a stretch of n tries (or hours), the rate is very likely below 3 ÷ n. Why 3? If you expected 3 events, seeing none happens only 5 % of the time.</div>
   <div class="idea"><b class="h">5 · “95 % confident” and upper bounds</b>Because counts vary by luck, we never use the plain average. We use an <i>upper bound</i>: the most pessimistic value that still fits the data. “95 % confident” means this way of calculating lands above the true value at least 95 times in 100.</div>
   <div class="idea"><b class="h">6 · Test the dangerous cases more, then weigh them less</b>Most crossings are easy. Testing them all wastes effort. So the dangerous ones are tested more often than they happen, and each such result counts for less, like a survey that over-samples a small town and weights its answers down.</div>
-  <h3>How to read the map</h3><p>Every card names the ISO 21448 clause it belongs to, and the guided tour follows the clauses in order, from the specification (Cl. 5) to the operation phase (Cl. 13). Far left, top: the specification and hazard analysis (HARA) that say what can go wrong. Far left, middle: the scenarios that turn hazardous events into tests. Top: what we demand. Centre: the one true rate nobody can see. Below it, left: how often things happen on real roads. Right: how often the car fails when they do. Then the evidence for each, how evidence becomes a claim, and at the very bottom the maths underneath. Each card shows a difficulty label; “basic” cards need nothing beyond these six ideas.</p>
+  <h3>How to read the map</h3><p>Every card names the stage it belongs to, and the guided tour follows the nine stages in order: design, hazards, triggers, measures, strategy, known scenarios, unknown scenarios, release, field. Far left, top: the specification and hazard analysis (HARA) that say what can go wrong. Far left, middle: the scenarios that turn hazardous events into tests. Top: what we demand. Centre: the one true rate nobody can see. Below it, left: how often things happen on real roads. Right: how often the car fails when they do. Then the evidence for each, how evidence becomes a claim, and at the very bottom the maths underneath. Each card shows a difficulty label; “basic” cards need nothing beyond these six ideas.</p>
   <h3>Words used on the map</h3><dl>
   <dt>ODD</dt><dd>Operational design domain: the roads, speeds, times and weather the robotaxi is allowed to drive in.</dd>
   <dt>Hazardous behaviour</dt><dd>What the vehicle does wrong, described without a situation: does not yield, unintended braking, acceleration or steering, loss of braking, steering or propulsion.</dd>

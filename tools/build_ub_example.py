@@ -85,9 +85,9 @@ inp = wb.create_sheet("Inputs")
 title(inp, "Inputs and assumptions", "Edit blue-on-yellow cells. Everything else recalculates.")
 header(inp, 4, ["Parameter", "Value", "Note"], [46, 14, 100])
 params = [
-    ("Acceptance criterion A_H [MAIS2+ injuries / h]", 1e-7, SCI, "Illustrative. In practice from Clause 6 (e.g. GAMAB vs. human rear-end injury rate in the same ODD)."),
+    ("Acceptance criterion A_H [MAIS2+ injuries / h]", 1e-7, SCI, "Illustrative. In practice from the hazard stage (e.g. GAMAB vs. human rear-end injury rate in the same ODD)."),
     ("Confidence C", 0.95, "0.00", "Applies to the overall claim."),
-    ("Reserve for unknown triggers ε (share of A_H)", 0.10, PCT, "Budget held back for HB from triggering conditions not in the taxonomy (Clause 11); bounded by field driving."),
+    ("Reserve for unknown triggers ε (share of A_H)", 0.10, PCT, "Budget held back for HB from triggering conditions not in the taxonomy; bounded by field driving."),
     ("Number of evidence cells (λ bounds)", "=COUNTA('HB Evidence'!A6:A25)", "0", "Formula"),
     ("Number of scenarios (collision-probability bounds)", "=COUNTA(Scenarios!A6:A105)", "0", "Formula"),
     ("Per-bound confidence C_b (Bonferroni)", "=1-(1-B6)/(B8+B9)", "0.000000", "Simultaneous bounds: Σ(1−C_b) = 1−C over all estimated terms."),
@@ -212,9 +212,9 @@ put(sm, "D15", '=IF(B7<=B11,"PASS at confidence C","FAIL — evidence insufficie
 put(sm, "A16", "Bayesian 95% quantile"); put(sm, "B16", "=B8/B11", BLACK, "0.00")
 put(sm, "D16", '=IF(B8<=B11,"PASS at 95% posterior (prior must be justified to the assessor)","FAIL")')
 
-put(sm, "A18", "Link to the Annex C / lesson 1 view", BOLD)
+put(sm, "A18", "Link to the lesson 1 view", BOLD)
 put(sm, "A19", "Average P(harm | HB) = R̂ / Σ share·λ̂"); put(sm, "B19", "=B6/SUMPRODUCT(Scenarios!I6:I105,Scenarios!J6:J105)", BLACK, SCI)
-put(sm, "D19", "This is the scenario-averaged product P(E|HB)·P(C̄|E)·P(S|C̄) of Annex C.2.")
+put(sm, "D19", "This is the scenario-averaged product P(E|HB)·P(C̄|E)·P(S|C̄) of lesson 1.")
 put(sm, "A20", "Tolerable overall HB rate R_HB = budget / avg P(harm|HB)"); put(sm, "B20", "=B11/B19", BLACK, SCI); put(sm, "C20", "1/h")
 put(sm, "A21", "Field-only alternative: failure-free hours τ = −ln(1−C)/R_HB"); put(sm, "B21", "=-LN(1-Inputs!B6)/B20", BLACK, INT); put(sm, "C21", "h")
 put(sm, "D21", "Lesson 1 approach: drive representative hours with zero unintended brakes. Compare with the replay hours in HB Evidence.")

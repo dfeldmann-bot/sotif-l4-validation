@@ -1,5 +1,5 @@
 # RX-1 is fictional. Form: In <condition>, when <trigger>, RX-1 shall <behaviour> with <limit>. release = first release that has it.
-meta: {title: SOTIF requirements, clause: "5.5, 8.5", owner: requirements engineer, version: 2, date: "2026-12-22"}
+meta: {title: SOTIF requirements, stage: "1, 4", owner: requirements engineer, version: 2, date: "2026-12-22"}
 
 requirements:
   REQ-001:
@@ -19,7 +19,7 @@ requirements:
     mod: [MOD-01]
     release: R1.1
     test: [TEST-202, TEST-203, TEST-405, TEST-406]
-    label: "derived (cl06_scenarios view_limit)"
+    label: "derived (s2_scenarios view_limit)"
   REQ-003:
     text: In the approach to a zebra crossing, when a person in conflict is detected, RX-1 shall start to brake with a system time of at most 0.5 s and keep braking until the crossing is free.
     hb: [HB-1]
@@ -61,7 +61,7 @@ requirements:
     tc: [TC-11]
     release: R1.0
     test: [TEST-208, TEST-411]
-    note: "If the exit fills during the turn, RX-1 clears the oncoming lane and stops before the exit crossing (cl05, driving_policy, turning)"
+    note: "If the exit fills during the turn, RX-1 clears the oncoming lane and stops before the exit crossing (s1, driving_policy, turning)"
   REQ-008:
     text: In normal driving, when only one sensor reports an object in the path, RX-1 shall limit its deceleration with 4 m/s² as the maximum until a second sensor confirms or 0.3 s have passed.
     hb: [HB-2]
@@ -203,7 +203,7 @@ requirements:
     mod: [MOD-02]
     release: R1.1
     test: [TEST-203, TEST-211, TEST-402]
-    label: "derived (stopping distance on a wet road from 50 km/h, cl05 performance_targets)"
+    label: "derived (stopping distance on a wet road from 50 km/h, s1 performance_targets)"
     note: Design target for the recognition of a wet road is 95 % of the approaches; the drive gives the bound
   REQ-028:
     text: In a trip on a wet road below 3 °C, when RX-1 drives in the ODD, RX-1 shall limit its speed with the cold cap of 30 km/h.
@@ -214,7 +214,7 @@ requirements:
     test: [TEST-503, TEST-508]
     label: ASSUMPTION
   REQ-029:
-    text: In every encounter, when it ends, RX-1 shall classify it with the encounter rule of cl06_scenarios and store it with full data if the result is 'absent' or no row fits.
+    text: In every encounter, when it ends, RX-1 shall classify it with the encounter rule of s2_scenarios and store it with full data if the result is 'absent' or no row fits.
     hb: [HB-1, HB-2, HB-3, HB-4, HB-5, HB-7]
     release: R1.0
     test: [TEST-206]

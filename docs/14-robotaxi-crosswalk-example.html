@@ -131,21 +131,21 @@ td:first-child:not(.txt){white-space:nowrap}
 <div class="col">
 <nav class="crumbs" aria-label="Course"><a href="../index.html">SOTIF Risk Course</a><span>Worked example</span><a href="13-validation-atlas.html">Open the atlas</a></nav>
 <h1>Robotaxi crosswalk example</h1>
-<p class="dek">One hazardous behaviour of an urban robotaxi, taken through the SOTIF activities of ISO 21448:2022: hazard identification, acceptance criterion, triggering conditions, verification and validation strategy, known and unknown scenarios, release and field monitoring. Every number is computed in the course workbook.</p>
+<p class="dek">One hazardous behaviour of an urban robotaxi, taken through the nine stages of the SOTIF work: design, hazards, triggers, measures, strategy, known scenarios, unknown scenarios, release and field. Every number is computed in the course workbook.</p>
 
 <div class="key">
-  <div class="kt">The ISO 21448 activities on this page</div>
+  <div class="kt">The nine stages on this page</div>
   <ol class="flow">
-    <li><b>Cl. 5</b><a href="#s01">01 · Specification of the function and ODD</a></li>
-    <li><b>Cl. 6.3–6.4</b><a href="#s02">02 · Hazard identification and risk evaluation</a></li>
-    <li><b>Cl. 6.5</b><a href="#s03">03 · Acceptance criterion for the residual risk</a></li>
-    <li><b>Annex C</b><a href="#s04">04–05 · Tolerable behaviour rate and the naive validation target</a></li>
-    <li><b>Cl. 7–8</b><a href="#s06">06 · Functional insufficiencies, triggering conditions, modifications</a></li>
-    <li><b>Cl. 9</b><a href="#s07">07 · Verification and validation strategy, validation targets</a></li>
-    <li><b>Cl. 10</b><a href="#s08">08 · Evaluation of known scenarios</a></li>
-    <li><b>Cl. 11</b><a href="#s09">09 · Evaluation of unknown scenarios</a></li>
-    <li><b>Cl. 12</b><a href="#s10">10 · Evaluation of the achievement of the SOTIF</a></li>
-    <li><b>Cl. 13</b><a href="#s11">11 · Operation phase</a></li>
+    <li><b>Stage 1</b><a href="#s01">01 · What the function does, and where</a></li>
+    <li><b>Stage 2</b><a href="#s02">02 · Hazards and their risk</a></li>
+    <li><b>Stage 2</b><a href="#s03">03 · Acceptance criterion</a></li>
+    <li><b>Stage 2</b><a href="#s04">04–05 · Tolerable behaviour rate and the naive validation target</a></li>
+    <li><b>Stages 3–4</b><a href="#s06">06 · Insufficiencies, triggering conditions, measures</a></li>
+    <li><b>Stage 5</b><a href="#s07">07 · Strategy and validation targets</a></li>
+    <li><b>Stage 6</b><a href="#s08">08 · Known scenarios</a></li>
+    <li><b>Stage 7</b><a href="#s09">09 · Unknown scenarios</a></li>
+    <li><b>Stage 8</b><a href="#s10">10 · Release</a></li>
+    <li><b>Stage 9</b><a href="#s11">11 · Field</a></li>
   </ol>
   <div class="kt" style="margin-top:1.1rem">How to read the equations</div>
   <p style="margin-bottom:.6rem">Each symbol is coloured by what kind of quantity it is. The colour tells you who supplies the number.</p>
@@ -165,10 +165,10 @@ td:first-child:not(.txt){white-space:nowrap}
     <div><div class="k">Allowed per encounter</div><div class="v">1 in 11.3 million</div></div>
     <div><div class="k">Evidence</div><div class="v">240 targeted cases, 1.7·10⁸ sampled runs</div></div>
     <div><div class="k">Fleet driving</div><div class="v">21,000 h</div></div>
-    <div><div class="k">Verdict (Cl. 12)</div><div class="v">4.57·10⁻⁷ ≤ 5·10⁻⁷</div><div class="k">conditional: the reserve credit is not justified (note in 09)</div></div>
+    <div><div class="k">Verdict (stage 8)</div><div class="v">4.57·10⁻⁷ ≤ 5·10⁻⁷</div><div class="k">conditional: the reserve credit is not justified (note in 09)</div></div>
   </div>
 </div>
-<p style="font-size:15px;color:var(--ink-soft)">Every formula has a source line underneath. <b>Checked</b> means the location is confirmed in the course verification log, <b>location not checked</b> means the source is right but the page or section has not been verified, <b>derived here</b> means the step is this course’s own construction. All values are synthetic placeholders, including the human accident data.</p>
+<p style="font-size:15px;color:var(--ink-soft)">Every formula has a source line underneath. ISO 21448 is cited as a whole. <b>Checked</b> means the location is confirmed in the course verification log, <b>location not checked</b> means the source is right but the page or section has not been verified, <b>derived here</b> means the step is this course’s own construction. All values are synthetic placeholders, including the human accident data.</p>
 
 <h2 id="s00"><span class="n">00</span>Before you start: six ideas</h2>
 <p>This page needs no statistics beyond these six ideas. Each takes a minute.</p>
@@ -182,8 +182,8 @@ td:first-child:not(.txt){white-space:nowrap}
 </div>
 <p style="font-size:15px;color:var(--ink-soft)">Every formula has an “In plain words” note beside it (in the margin on wide screens) that redoes it with numbers. Each note links to a step-by-step lesson in the atlas that builds the maths up from school level.</p>
 
-<h2 id="s01"><span class="n">01</span>Specification of the function and ODD<span class="iso">Cl. 5</span></h2>
-<div class="who"><span><b>Who</b>System and safety leads</span><span><b>When</b>Concept phase</span><span><b>Work product</b>Specification of the functionality (5.5)</span></div>
+<h2 id="s01"><span class="n">01</span>What the function does, and where<span class="iso">Stage 1</span></h2>
+<div class="who"><span><b>Who</b>System and safety leads</span><span><b>When</b>Concept phase</span><span><b>Work product</b>Specification</span></div>
 <p>SOTIF starts from what the function is supposed to do and where. Everything later refers back to this specification, so it has to be precise enough to decide whether a behaviour is wrong.</p>
 <div class="tbl-wrap"><table><tbody>
 <tr><td class="txt"><b>Function</b></td><td class="txt">Urban robotaxi, SAE Level 4, no safety driver.</td></tr>
@@ -191,10 +191,10 @@ td:first-child:not(.txt){white-space:nowrap}
 <tr><td class="txt"><b>Relevant intended behaviour</b></td><td class="txt">Yields to every road user with right of way: pedestrians at zebra crossings, cyclists when turning, priority traffic at junctions.</td></tr>
 <tr><td class="txt"><b>Measurable definition</b></td><td class="txt">“Does not yield” = enters a conflict zone above 10 km/h while a road user with right of way is less than 2 s from it. This makes the behaviour countable in logs and in simulation.</td></tr>
 </tbody></table></div>
-<p class="eqsrc"><b>Source</b> ISO 21448:2022, Clause 5, 5.2 Specification of the functionality <span class="nc">location not checked</span>; the measurable definition is this example’s own <span class="oc">derived here</span>.</p>
+<p class="eqsrc"><b>Source</b> ISO 21448; the measurable definition is this example’s own <span class="oc">derived here</span>.</p>
 
-<h2 id="s02"><span class="n">02</span>Hazard identification and risk evaluation<span class="iso">Cl. 6.3–6.4</span></h2>
-<div class="who"><span><b>Who</b>Safety lead with the HARA team</span><span><b>When</b>Concept phase</span><span><b>Work product</b>Hazardous behaviours, hazardous events, S and C (6.6)</span></div>
+<h2 id="s02"><span class="n">02</span>Hazards and their risk<span class="iso">Stage 2</span></h2>
+<div class="who"><span><b>Who</b>Safety lead with the HARA team</span><span><b>When</b>Concept phase</span><span><b>Work product</b>Hazardous behaviours, hazardous events, S and C</span></div>
 <p>ISO 21448 borrows the hazard analysis method of ISO 26262 but asks a different question: not “what if a component fails?” but “what if the intended function is not good enough?”.</p>
 <aside class="plain"><span class="pl">In plain words</span>A hazardous behaviour is what the car does, described without the setting: not yielding, braking for no reason. It becomes dangerous only where someone is exposed, such as a pedestrian stepping onto a zebra crossing. That combination is the hazardous event. One behaviour has several hazardous events, each hurting a different kind of road user.<span class="lk">Maths behind it: <a href="13-validation-atlas.html#m-chain">Chain rule</a> · On the map: <a href="13-validation-atlas.html#hz">Hazard identification</a></span></aside>
 <h3>Hazardous behaviours, at vehicle level</h3>
@@ -219,7 +219,7 @@ td:first-child:not(.txt){white-space:nowrap}
 <tr><td>HE-1.3</td><td class="txt">Oncoming vehicle at an unprotected left turn</td><td class="txt">Occupant injury</td><td>S1–S3</td><td>medium</td><td>0.1</td></tr>
 <tr><td>HE-1.4</td><td class="txt">Vehicle with right of way at an unsignalised junction</td><td class="txt">Occupant injury</td><td>S1–S3</td><td>medium</td><td>0.1</td></tr>
 </tbody></table></div>
-<p>This example follows HE-1.1. Keeping behaviour and situation apart matters: ISO 21448 sets an acceptance criterion per hazardous behaviour, and HB-1 must also be shown safe at turns and junctions, each with its own budget.</p>
+<p>This example follows HE-1.1. Keeping behaviour and situation apart matters: Every hazardous behaviour has its own acceptance criterion, and HB-1 must also be shown safe at turns and junctions, each with its own budget.</p>
 <h3>From ratings to probabilities</h3>
 <p>For the quantitative argument, the HARA ratings become the probabilities of the harm chain. For HE-1.1 and any reported injury:</p>
 <div class="chain" role="img" aria-label="Chain from hazardous behaviour to harm with probabilities 0.5, 0.5 and 0.8">
@@ -229,10 +229,10 @@ td:first-child:not(.txt){white-space:nowrap}
   <div class="st"><div class="t cat-world">Severity</div><div class="d">Collision injures</div><div class="pr">P(S | C̄) = 0.8</div></div><span class="arr" aria-hidden="true">→</span>
   <div class="st"><div class="t cat-req">Harm</div><div class="d">Injured pedestrian</div><div class="pr">rate A<sub>H</sub></div></div>
 </div>
-<p class="eqsrc"><b>Source</b> ISO 21448:2022, 6.3 Hazard identification and 6.4 Risk evaluation <span class="nc">location not checked</span>; chain of Formulas (C.1)–(C.2), C.2.1, pp. 126–127, and Note 4 on consistency with the ISO 26262 HARA <span class="ck">checked</span>; P(S | C̄) from injury-risk curves over impact speed, e.g. Wang 2022, NHTSA DOT HS 813 219, Table 1-1 <span class="nc">location not checked</span>.</p>
+<p class="eqsrc"><b>Source</b> Hazards and the chain from behaviour to harm: ISO 21448; P(S | C̄) from injury-risk curves over impact speed, e.g. Wang 2022, NHTSA DOT HS 813 219, Table 1-1 <span class="nc">location not checked</span>.</p>
 <div class="lit"><div class="lt">From the literature: full conditioning</div><p>Putze et al. (2023, Sec. IV-B(b)) point out that the correct chain is P(S | C̄, E, HB): a fast failure hurts more than a slow one. If the logical scenarios of step 07 differ in impact speed, give each its own chain. The workbook supports this; with one common chain it reduces exactly to the form used here.</p></div>
 
-<h2 id="s03"><span class="n">03</span>Acceptance criterion for the residual risk<span class="iso">Cl. 6.5</span></h2>
+<h2 id="s03"><span class="n">03</span>Acceptance criterion<span class="iso">Stage 2</span></h2>
 <div class="who"><span><b>Who</b>Safety lead with the accident-data team, reviewed by the assessor</span><span><b>When</b>Concept phase, before any testing</span><span><b>Input</b>Human accident data for the harm class, matched to the ODD</span></div>
 <p>The harm class of the hazardous event decides which accident data the criterion is built on: pedestrian injuries for HE-1.1. Three decisions turn the human rate into the criterion.</p>
 <ol class="steps">
@@ -241,30 +241,30 @@ td:first-child:not(.txt){white-space:nowrap}
 <li><b>Share for this hazardous event.</b> Other behaviours and events also injure pedestrians (unintended acceleration near crossings, turning conflicts, low-speed manoeuvres). HE-1.1 gets 20 % of the pedestrian budget. The shares of all hazardous events in a harm class must add up to at most 100 %.</li>
 </ol>
 <div class="mb">\req{A_H} = \text{share}\times\text{margin}\times\wld{h} = 0.2\times 0.1\times 5.0\cdot10^{-6} = \req{1.0\cdot 10^{-7}}\ \text{h}^{-1}</div>
-<p class="eqsrc"><b>Source</b> Acceptance criterion and positive risk balance: ISO 21448:2022, 3.1, p. 2, and 6.5, pp. 30–31 <span class="ck">checked</span>; budgets per incident type must add up: Warg et al. 2020, Sec. III-B <span class="nc">location not checked</span>; human rate, margin and share are inputs of this example <span class="oc">derived here</span>.</p>
+<p class="eqsrc"><b>Source</b> Acceptance criterion and positive risk balance: ISO 21448; budgets per incident type must add up: Warg et al. 2020, Sec. III-B <span class="nc">location not checked</span>; human rate, margin and share are inputs of this example <span class="oc">derived here</span>.</p>
 <aside class="plain"><span class="pl">In plain words</span>Human drivers in this kind of traffic injure a pedestrian about 5 times per million hours (placeholder). We want 10 times better: 5 per 10 million hours. This crossing situation gets one fifth of that, because other mistakes can hurt pedestrians too: 1 per 10 million hours.<span class="lk">On the map: <a href="13-validation-atlas.html#crit">Acceptance criterion</a></span></aside>
 <div class="lit"><div class="lt">From the literature: plausibility check</div><p>Kröger (2025) proposes about 4·10⁻⁸ fatalities or serious injuries per hour for automated vehicles. The pedestrian class budget here, 5·10⁻⁷ per hour for injuries of any severity, is 12.5 times that. It fits only if fewer than 1 in 12.5 of these injuries are serious or fatal, before other harm classes are counted. A full case sets one criterion per severity class (Werling et al. 2025).</p></div>
 <div class="assume"><strong>Assumption to defend</strong>The human reference must be matched to the ODD: road type, speed, time of day, region. An unmatched benchmark is the first thing an assessor will challenge.</div>
 
-<h2 id="s04"><span class="n">04</span>From harm rate to behaviour rate<span class="iso">Annex C.2.1</span></h2>
+<h2 id="s04"><span class="n">04</span>From harm rate to behaviour rate<span class="iso">Stage 2</span></h2>
 <div class="who"><span><b>Who</b>Safety lead</span><span><b>When</b>Concept phase</span><span><b>Input</b>Field studies for each link of the chain</span></div>
 <p>The software only controls whether the behaviour happens. The rest of the chain is the world. Dividing by the chain gives how often the behaviour itself may occur:</p>
 <div class="mb">\req{R_{HB}} = \frac{\req{A_H}}{\wld{P(E\mid HB)}\;\wld{P(\bar C\mid E)}\;\wld{P(S\mid \bar C)}} = \frac{1.0\cdot 10^{-7}}{0.5\cdot 0.5\cdot 0.8} = \req{5.0\cdot 10^{-7}}\ \text{h}^{-1}</div>
-<p class="eqsrc"><b>Source</b> ISO 21448:2022, C.2.1, Formulas (C.1)–(C.2), pp. 126–127 <span class="ck">checked</span>; full conditioning: Putze et al. 2023, Sec. IV-B(b) <span class="ck">checked</span>.</p>
+<p class="eqsrc"><b>Source</b> ISO 21448; full conditioning: Putze et al. 2023, Sec. IV-B(b) <span class="ck">checked</span>.</p>
 <aside class="plain"><span class="pl">In plain words</span>Only 1 mistake in 5 leads to an injury (0.5 × 0.5 × 0.8 = 0.2). If injuries may happen once per 10 million hours, the mistake may happen five times as often: once per 2 million hours.<span class="lk">Maths behind it: <a href="13-validation-atlas.html#m-chain">Chain rule</a> · <a href="13-validation-atlas.html#m-thin">Rates × chances</a></span></aside>
 <p>In words: in zebra-crossing situations the robotaxi may fail to yield at most once every two million hours of driving. Everything from here on is about showing that this holds.</p>
 
-<h2 id="s05"><span class="n">05</span>The naive validation target, and why it fails<span class="iso">Annex C.3</span></h2>
+<h2 id="s05"><span class="n">05</span>The naive validation target, and why it fails<span class="iso">Stage 2</span></h2>
 <p>The simplest validation target: drive until you have seen zero hazardous behaviours for long enough. With confidence <span class="m">\cnf{C}=0.95</span>:</p>
 <div class="mb">\wld{\tau} = \frac{\ln\!\big(1/(1-\cnf{C})\big)}{\req{R_{HB}}} = \frac{\ln 20}{5.0\cdot10^{-7}} = \frac{3.0}{5.0\cdot10^{-7}} = 6.0\cdot 10^{6}\ \text{h}</div>
-<p class="eqsrc"><b>Source</b> ISO 21448:2022, C.3, Formula (C.7), p. 137 <span class="ck">checked</span>, taken from Littlewood &amp; Wright 1997 <span class="ck">checked</span>; the same calculation in Kalra &amp; Paddock 2016, Eq. 2, p. 3 <span class="ck">checked</span>.</p>
+<p class="eqsrc"><b>Source</b> ISO 21448, taken from Littlewood &amp; Wright 1997 <span class="ck">checked</span>; the same calculation in Kalra &amp; Paddock 2016, Eq. 2, p. 3 <span class="ck">checked</span>.</p>
 <aside class="plain"><span class="pl">In plain words</span>If the car really made the mistake once per 2 million hours, then in 6 million hours you would expect 3 mistakes. Seeing none when 3 are expected happens only 5 % of the time. So 6 million mistake-free hours show, with 95 % confidence, that the rate is low enough.<span class="lk">Maths behind it: <a href="13-validation-atlas.html#m-pois">Poisson process</a> · <a href="13-validation-atlas.html#m-zero">Zero-failure bound</a></span></aside>
-<p>A fleet of 100 robotaxis driving 20 hours a day collects 2,000 hours per day. Six million hours is 3,000 days, about <b>8.2 years</b>, and every software release changes the car. ISO 21448 itself notes that this target can be impractical (C.3, Note 1).</p>
+<p>A fleet of 100 robotaxis driving 20 hours a day collects 2,000 hours per day. Six million hours is 3,000 days, about <b>8.2 years</b>, and every software release changes the car. Nobody can wait that long.</p>
 <div class="lit"><div class="lt">From the literature: no shortcut replaces the field entirely</div><p>Betschinske et al. (2025) review the routes to less field testing: decomposition, sequential tests, Bayesian priors, importance sampling, extreme-value analysis and scenario-based testing. Each reduces the effort; none fully removes the need for field data. This example uses decomposition and scenario-based testing (importance sampling gets no credit, see step 07), and keeps field driving for exposure and completeness.</p></div>
 
-<h2 id="s06"><span class="n">06</span>Functional insufficiencies, triggering conditions and modifications<span class="iso">Cl. 7–8</span></h2>
-<div class="who"><span><b>Who</b>Safety lead with perception and planning teams</span><span><b>When</b>Concept phase, revisited after every campaign</span><span><b>Work product</b>Triggering conditions and their evaluation (7.5); modifications (8.5)</span></div>
-<p>Clause 7 asks why the function could get it wrong. A triggering condition activates a functional insufficiency, which shows up at vehicle level as the hazardous behaviour.</p>
+<h2 id="s06"><span class="n">06</span>Insufficiencies, triggering conditions and measures<span class="iso">Stages 3–4</span></h2>
+<div class="who"><span><b>Who</b>Safety lead with perception and planning teams</span><span><b>When</b>Concept phase, revisited after every campaign</span><span><b>Work product</b>Triggering conditions and their evaluation; measures</span></div>
+<p>Stage 3 asks why the function could get it wrong. A triggering condition activates a functional insufficiency, which shows up at vehicle level as the hazardous behaviour.</p>
 <div class="tbl-wrap"><table>
 <thead><tr><th>ID</th><th>Triggering condition</th><th>Functional insufficiency it activates</th><th>Applies to</th></tr></thead>
 <tbody>
@@ -274,14 +274,14 @@ td:first-child:not(.txt){white-space:nowrap}
 <tr><td>TC-4</td><td class="txt">Small pedestrian (child)</td><td class="txt">Lower detection range, intent misjudged</td><td class="txt">all</td></tr>
 <tr><td>TC-5</td><td class="txt">Short time to arrival (≤ 1.5 s) at approach speed ≥ 40 km/h</td><td class="txt">Yield decision too late</td><td class="txt">LS-1, LS-2</td></tr>
 </tbody></table></div>
-<p>Clause 7.4 asks whether the system’s response to each triggering condition is acceptable; where it is not, Clause 8 changes the function. Here one functional restriction (8.3.3) is added: any unclassified object within 3 m of a crosswalk caps speed at 10 km/h. Step 09 uses it to bound the failure probability in situations nobody listed.</p>
-<p class="eqsrc"><b>Source</b> ISO 21448:2022, 7.3 Analysis of potential functional insufficiencies and triggering conditions, 7.4 Estimation of the acceptability of the system’s response, 8.3.3 Functional restrictions <span class="nc">location not checked</span>; triggering conditions per scenario area: 4.2.2, pp. 12–14 <span class="ck">checked</span>.</p>
+<p>Then the reaction of the system to each triggering condition is judged. Where it is not good enough, stage 4 changes the function. Here one restriction is added: any unclassified object within 3 m of a crosswalk caps speed at 10 km/h. Step 09 uses it to bound the failure probability in situations nobody listed.</p>
+<p class="eqsrc"><b>Source</b> ISO 21448.</p>
 <div class="assume"><strong>Note added 2026-12-24</strong>This credit is not justified (DF-05: the monitor and the detector can fail together, so a cap triggered by an unclassified object may not act when it is needed). Without it the reserve is not shown and the result is conditional.</div>
 <div class="assume"><strong>Assumption to defend</strong>The list of triggering conditions is never complete. What is missing ends up in the reserve for unknown scenarios (step 09).</div>
 
-<h2 id="s07"><span class="n">07</span>Verification and validation strategy<span class="iso">Cl. 9</span></h2>
-<div class="who"><span><b>Who</b>Safety lead with the data, scenario and simulation teams; approved by the assessor</span><span><b>When</b>Pilot phase, frozen before confirmatory testing</span><span><b>Work product</b>V&amp;V strategy with validation targets (9.4)</span></div>
-<p>Clause 9 asks for a strategy that covers the relevant scenario space and sets validation targets. Because the naive target is impractical, the strategy splits the claim into parts that can each be shown. ISO 21448 allows several validation targets for one acceptance criterion (3.33, Note 3).</p>
+<h2 id="s07"><span class="n">07</span>Strategy and validation targets<span class="iso">Stage 5</span></h2>
+<div class="who"><span><b>Who</b>Safety lead with the data, scenario and simulation teams; approved by the assessor</span><span><b>When</b>Pilot phase, frozen before confirmatory testing</span><span><b>Work product</b>V&amp;V strategy with validation targets</span></div>
+<p>Stage 5 sets the strategy: which scenarios are covered, and which targets have to be met. Because the naive target is impractical, the strategy splits the claim into parts that can each be shown. ISO 21448 allows several validation targets for one acceptance criterion.</p>
 
 <h3>a · Logical scenarios derived from the hazardous event</h3>
 <p>The hazardous event says what to test. Logical scenarios say how: each is a scenario structure with parameter ranges (Menzel et al. 2018). The logical scenarios of a hazardous event must not overlap and must cover it completely, because each will hold its own share of the budget.</p>
@@ -294,7 +294,7 @@ td:first-child:not(.txt){white-space:nowrap}
 </tbody></table></div>
 <p>Light, road surface and pedestrian size are parameters inside each logical scenario, not separate scenarios. Triggering conditions are regions of this parameter space: they steer the targeted cases (step 08) and the importance sampling (step 09), but they do not hold their own budget.</p>
 <div class="mb">\wld{x}=(v_{\text{ego}},\,v_{\text{ped}},\,t_{\text{arr}},\,\text{light},\,\text{road},\,\text{size},\dots)\in\mathcal X_k</div>
-<p class="eqsrc"><b>Source</b> Functional, logical and concrete scenarios: Menzel et al. 2018 <span class="nc">location not checked</span>; coverage of the relevant scenario space: ISO 21448:2022, 9.1 a)–b), p. 42 <span class="ck">checked</span>; parameterisation changes results: de Gelder &amp; Op den Camp 2024 <span class="nc">location not checked</span>.</p>
+<p class="eqsrc"><b>Source</b> Functional, logical and concrete scenarios: Menzel et al. 2018 <span class="nc">location not checked</span>; coverage of the relevant scenario space: ISO 21448; parameterisation changes results: de Gelder &amp; Op den Camp 2024 <span class="nc">location not checked</span>.</p>
 
 <h3>b · How often each logical scenario occurs</h3>
 <p>The behaviour rate splits into a world factor and a system factor per logical scenario:</p>
@@ -313,19 +313,19 @@ td:first-child:not(.txt){white-space:nowrap}
 <tr><td class="txt">LS-3 · Turning onto the crossing</td><td>300</td><td>0.30</td><td>0.346</td></tr>
 </tbody></table></div>
 <div class="mb">\wld{\lambda_k^{U}} = \frac{\cnf{\chi^2_{C_b}}\big(2\wld{N_k}+2\big)}{2\,\wld{\tau}},\qquad \cnf{C_b}=1-\frac{1-\cnf{C}}{m}=99.375\,\%,\qquad \cnf{L}=\ln\frac{1}{1-\cnf{C_b}}=5.08</div>
-<p class="eqsrc"><b>Source</b> Poisson limits via χ²: Garwood 1936, Sec. 4, p. 441 <span class="ck">checked</span>, stated explicitly in Porter 2025, Sec. 5, Eq. 34 and Sec. 6.1, Eq. 38 <span class="ck">checked</span>; joint confidence 1 − (α₁ + α₂): ISO 21448:2022, C.6.3.2, Example 1, p. 156 <span class="ck">checked</span>; Bonferroni over paths: Putze et al. 2023, Sec. IV-B(b) <span class="ck">checked</span>. Maths: <a href="13-validation-atlas.html#m-chi">Poisson and χ²</a>, <a href="13-validation-atlas.html#m-union">union bound</a>.</p>
+<p class="eqsrc"><b>Source</b> Poisson limits via χ²: Garwood 1936, Sec. 4, p. 441 <span class="ck">checked</span>, stated explicitly in Porter 2025, Sec. 5, Eq. 34 and Sec. 6.1, Eq. 38 <span class="ck">checked</span>; joint confidence 1 − (α₁ + α₂): ISO 21448; Bonferroni over paths: Putze et al. 2023, Sec. IV-B(b) <span class="ck">checked</span>. Maths: <a href="13-validation-atlas.html#m-chi">Poisson and χ²</a>, <a href="13-validation-atlas.html#m-union">union bound</a>.</p>
 <aside class="plain"><span class="pl">In plain words</span>The χ² expression is a number from a table; for 300 encounters in 1,000 hours it gives 0.346 per hour instead of the plain average 0.30, the cautious value from idea 5. The final check rests on eight claims at once (three exposure bounds, three failure bounds, one for unknown situations, one for the simulator), so each is made extra safe: wrong at most 1 time in 160. That turns the rule-of-three number 3 into about 5.<span class="lk">Maths behind it: <a href="13-validation-atlas.html#m-chi">Poisson and χ²</a> · <a href="13-validation-atlas.html#m-union">Union bound</a></span></aside>
 
 <h3>c · Budget per logical scenario</h3>
 <p>The budget split decides how much risk each group of road users carries, and through that the validation targets. It is therefore set by a safety principle, not by test cost or test effort. A cost- or effort-optimal split would accept more risk exactly where testing is harder.</p>
 <ol class="steps">
-<li><b>Reserve for unknown scenarios.</b> Keep 10 % of the tolerable rate for situations nobody has listed (Clause 11): <span class="m">\req{b_{\text{unk}}}=5\cdot10^{-8}</span>, leaving <span class="m">\req{B}=4.5\cdot10^{-7}</span> per hour.</li>
+<li><b>Reserve for unknown scenarios.</b> Keep 10 % of the tolerable rate for situations nobody has listed: <span class="m">\req{b_{\text{unk}}}=5\cdot10^{-8}</span>, leaving <span class="m">\req{B}=4.5\cdot10^{-7}</span> per hour.</li>
 <li><b>Equal protection per encounter.</b> Every pedestrian at this zebra crossing gets the same protection, whichever logical scenario they are in. So every logical scenario gets the same allowed failure probability per encounter, and its budget share follows its exposure.</li>
 <li><b>Human baseline cap.</b> No logical scenario may end up worse than human drivers in that same scenario.</li>
 <li><b>Freeze.</b> Shares are fixed in the V&amp;V plan before the confirmatory campaign and may only move between campaigns, with fresh evidence (Werling et al. 2025, Remark 3.7).</li>
 </ol>
 <div class="mb">\req{b_k}=\req{B}\,\frac{\wld{\lambda_k^U}}{\sum_j\wld{\lambda_j^U}}\quad\Longrightarrow\quad \req{p^{*}}=\frac{\req{b_k}}{\wld{\lambda_k^U}}=\frac{\req{B}}{\sum_j\wld{\lambda_j^U}}=\frac{4.5\cdot10^{-7}}{5.065}=8.88\cdot10^{-8}\quad\text{for every }k</div>
-<p class="eqsrc"><b>Source</b> Several validation targets for one criterion: ISO 21448:2022, 3.33, Note 3, p. 10 <span class="ck">checked</span>; reserve: 11.1, p. 50 <span class="ck">checked</span>; equal protection per encounter as the allocation rule <span class="oc">derived here</span>.</p>
+<p class="eqsrc"><b>Source</b> Several validation targets for one criterion: ISO 21448; reserve: ISO 21448; equal protection per encounter as the allocation rule <span class="oc">derived here</span>.</p>
 <aside class="plain"><span class="pl">In plain words</span>All crossings at this kind of zebra crossing happen about 5 times an hour together and may cause at most 4.5 mistakes per 10 million hours. Dividing one by the other: the robotaxi may fail in at most 1 of 11.3 million encounters, in every logical scenario alike. Clear-view crossings are the most frequent, so they get the biggest share of the budget (82 %), simply because they happen most often.<span class="lk">Maths behind it: <a href="13-validation-atlas.html#m-thin">Rates × chances</a> · On the map: <a href="13-validation-atlas.html#alloc">Budget per logical scenario</a></span></aside>
 <div class="tbl-wrap"><table>
 <thead><tr><th>Rule</th><th>Allowed p* LS-1 / LS-2 / LS-3</th><th>Protection ratio</th><th>Judgement</th></tr></thead>
@@ -349,16 +349,16 @@ td:first-child:not(.txt){white-space:nowrap}
 <h3>d · Validation targets</h3>
 <p>To show <span class="m">\sys{p_k}\le\req{p^*}</span> with zero failures, the number of simulation runs per logical scenario is:</p>
 <div class="mb">\tst{n_k} = \frac{\cnf{L}\,\tst{w_k}}{\req{p^{*}}}:\qquad 57.1\cdot10^{6}\ \text{runs in each of LS-1, LS-2, LS-3}\qquad(\tst{w_k}=1)</div>
-<p class="eqsrc"><b>Source</b> Zero-failure logic: ISO 21448:2022, C.3, Formula (C.7), p. 137 <span class="ck">checked</span>; importance sampling over parameter distributions: C.5, pp. 146–151 <span class="ck">checked</span>, Owen 2013, Ch. 9 <span class="ck">checked</span>; using w<sub>k</sub> inside the zero-failure bound <span class="oc">derived here</span>. Maths: <a href="13-validation-atlas.html#m-zero">zero-failure bound</a>, <a href="13-validation-atlas.html#m-is">change of measure</a>.</p>
+<p class="eqsrc"><b>Source</b> Zero-failure logic: ISO 21448; importance sampling over parameter distributions: ISO 21448, Owen 2013, Ch. 9 <span class="ck">checked</span>; using w<sub>k</sub> inside the zero-failure bound <span class="oc">derived here</span>. Maths: <a href="13-validation-atlas.html#m-zero">zero-failure bound</a>, <a href="13-validation-atlas.html#m-is">change of measure</a>.</p>
 <aside class="plain"><span class="pl">In plain words</span>To show the car fails in at most 1 of 11.3 million turning encounters, you need about 5.08 × 11.3 million ≈ 57 million encounters without a failure. Testing dangerous variants more often than they occur does not lower this number here: each run counts as at most one encounter (w = 1). The three logical scenarios need 171 million runs together.<span class="lk">Maths behind it: <a href="13-validation-atlas.html#m-binom">Bernoulli trials</a> · <a href="13-validation-atlas.html#m-is">Change of measure</a></span></aside>
 <p>The weight limit w<sub>k</sub> is the largest weight p(x)/q(x) in any region where the robotaxi can fail. If the test density is q = a·p + (1 − a)·q<sub>1</sub>, with a share a of the real density p, then p/q ≤ 1/a everywhere, so the safe choice is w<sub>k</sub> = 1/a. That is 1 for plain Monte Carlo (a = 1) and larger than 1 for importance sampling. A limit below 1 needs a separate argument that no failure region exists beyond the ones it covers. This example has no such argument, so w<sub>k</sub> = 1.</p>
 <div class="assume"><strong>Corrected 2026-12-22</strong>Earlier versions took w = 0.01 / 0.05 / 0.10 from a pilot campaign and reported 0.57 / 2.86 / 5.71 million runs (9.1 million in total). A pilot cannot show that no other failure region exists (COR-4). Without that argument the plan needs 57.1 million runs in each logical scenario and 171 million in total: 100, 20 and 10 times more, 19 times in total. With a defensive share of 10 % and plain importance sampling it would be 1.7 billion. The failure bounds, the sum and the verdict below are unchanged, provided the larger number of runs passes without failure.</div>
-<p>The validation targets of the frozen plan, the work product of Clause 9:</p>
+<p>The validation targets of the frozen plan, the result of stage 5:</p>
 <div class="tbl-wrap"><table>
 <thead><tr><th>Target</th><th>Value</th><th>Shows</th></tr></thead>
 <tbody>
-<tr><td class="txt">Targeted cases per logical scenario</td><td>48 / 144 / 48, all pass</td><td class="txt">Known hazardous scenarios handled (Cl. 10)</td></tr>
-<tr><td class="txt">Sampled simulation runs, zero failures</td><td>57.1 M / 57.1 M / 57.1 M</td><td class="txt">p<sub>k</sub> ≤ 1 in 11.3 M (Cl. 11)</td></tr>
+<tr><td class="txt">Targeted cases per logical scenario</td><td>48 / 144 / 48, all pass</td><td class="txt">Known hazardous scenarios handled (stage 6)</td></tr>
+<tr><td class="txt">Sampled simulation runs, zero failures</td><td>57.1 M / 57.1 M / 57.1 M</td><td class="txt">p<sub>k</sub> ≤ 1 in 11.3 M (stage 7)</td></tr>
 <tr><td class="txt">Confirmatory fleet driving</td><td>20,000 h</td><td class="txt">Exposure λ<sub>k</sub>, discovery of new scenarios</td></tr>
 <tr><td class="txt">Paired simulation / proving-ground runs</td><td>180, near the failure boundary</td><td class="txt">Simulator margin δ = 1.17 m</td></tr>
 </tbody></table></div>
@@ -367,43 +367,43 @@ td:first-child:not(.txt){white-space:nowrap}
 <h3>e · Can the simulator be trusted?</h3>
 <p>The same scenario runs on the proving ground with a pedestrian dummy and in simulation. The safety metric <span class="m">\tst{y}</span> is the distance between robotaxi and pedestrian when the pedestrian reaches the conflict zone; the difference is the simulator error.</p>
 <div class="mb">\tst{e} = \tst{y_{\text{sim}}} - \wld{y_{\text{real}}},\qquad \text{pass}\iff \tst{y_{\text{sim}}}\ge\req{y_{\text{crit}}}+\tst{\delta},\qquad \tst{\delta}=\hat\mu+k\,\tst{\hat\sigma}=0.05+7.50\cdot0.15=1.17\ \text{m}</div>
-<p class="eqsrc"><b>Source</b> Simulation accuracy is part of the safety argument: ISO 21448:2022, C.1, p. 125 <span class="ck">checked</span>; one-sided normal tolerance bound, k = t′<sub>m−1, C_b</sub>(z√m)/√m with the noncentral t distribution, m = 180 pairs, z = 6.5 <span class="oc">derived here</span>. Maths: <a href="13-validation-atlas.html#m-norm">normal tails</a>.</p>
+<p class="eqsrc"><b>Source</b> Simulation accuracy is part of the safety argument: ISO 21448; one-sided normal tolerance bound, k = t′<sub>m−1, C_b</sub>(z√m)/√m with the noncentral t distribution, m = 180 pairs, z = 6.5 <span class="oc">derived here</span>. Maths: <a href="13-validation-atlas.html#m-norm">normal tails</a>.</p>
 <aside class="plain"><span class="pl">In plain words</span>The simulator is usually off by about 0.15 m. Requiring a 1.17 m gap means the simulator would have to be wrong by 6.5 times its typical error, plus an allowance for measuring that error with only 180 pairs, before a real collision could hide behind a simulated pass. Under the usual bell curve that happens 4 times in 100 billion, which is 0.05 % of the allowed failure probability.<span class="lk">Maths behind it: <a href="13-validation-atlas.html#m-norm">Normal tails</a></span></aside>
 <div class="assume"><strong>Corrected 2026-12-22</strong>The margin was δ = μ̂ + z·σ<sup>U</sup> with a χ² upper bound σ<sup>U</sup>. That ignores the error of the estimated mean and under-covers, most at small z (at nominal 95 % and 240 pairs the true coverage is 72 %, 84 % and 93 % for z = 0.5, 1 and 3). The tolerance bound above is correct. In this example δ changes from 1.172 m to 1.175 m (COR-5).</div>
 <div class="assume"><strong>Assumption to defend</strong>Nobody can measure a Gaussian tail at 6.5σ with 180 pairs. Place pairs near the failure boundary, check the error does not grow there, and do it for each triggering condition.</div>
 
-<h2 id="s08"><span class="n">08</span>Evaluation of known scenarios<span class="iso">Cl. 10</span></h2>
-<div class="who"><span><b>Who</b>Simulation and proving-ground teams</span><span><b>When</b>Before every release</span><span><b>Work product</b>Verification results (10.8)</span></div>
+<h2 id="s08"><span class="n">08</span>Known scenarios<span class="iso">Stage 6</span></h2>
+<div class="who"><span><b>Who</b>Simulation and proving-ground teams</span><span><b>When</b>Before every release</span><span><b>Work product</b>Verification results</span></div>
 <p>Known hazardous scenarios are verified by infusing the triggering conditions on purpose, alone and combined, and requiring every case to pass with the simulator margin:</p>
 <ul>
 <li>LS-1 and LS-3: light (day, dusk, night) × road (dry, wet) × pedestrian (adult, child) × 4 approach speeds = 48 cases each.</li>
 <li>LS-2: the same × 3 occluders (car, van, bus) = 144 cases.</li>
 </ul>
 <div class="mb">\text{pass} \iff \tst{y_{\text{sim}}}(\wld{x}_j)\ \ge\ \req{y_{\text{crit}}}+\tst{\delta}\quad\text{for all } j=1,\dots,240</div>
-<p class="eqsrc"><b>Source</b> Evaluation of the residual risk due to known hazardous scenarios: ISO 21448:2022, 10.7, pp. 49–50 <span class="ck">checked</span>; sensing, planning, actuation and integrated verification: 10.3–10.6 <span class="nc">location not checked</span>; the 240-case matrix <span class="oc">derived here</span>.</p>
+<p class="eqsrc"><b>Source</b> Risk of known scenarios, tested part by part and as a whole: ISO 21448; the 240-case matrix <span class="oc">derived here</span>.</p>
 <aside class="plain"><span class="pl">In plain words</span>Deliberately turn on every known difficulty, alone and in combination, and require the car to pass every single case. These are targeted pass/fail checks. They show the car copes with each known weak spot, but they cannot say how often it fails, because the cases were chosen, not drawn at random.<span class="lk">On the map: <a href="13-validation-atlas.html#sc-tc">Triggering-condition infusion</a></span></aside>
 <p>All 240 cases pass. The work product records each case, its parameters and its clearance.</p>
 
-<h2 id="s09"><span class="n">09</span>Evaluation of unknown scenarios<span class="iso">Cl. 11</span></h2>
-<div class="who"><span><b>Who</b>Simulation and data teams</span><span><b>When</b>Confirmatory campaign, on the frozen release</span><span><b>Work product</b>Validation results and residual-risk evaluation (11.4)</span></div>
-<p>Clause 11 asks for the residual risk due to scenarios nobody has listed. Three kinds of evidence answer it.</p>
+<h2 id="s09"><span class="n">09</span>Unknown scenarios<span class="iso">Stage 7</span></h2>
+<div class="who"><span><b>Who</b>Simulation and data teams</span><span><b>When</b>Confirmatory campaign, on the frozen release</span><span><b>Work product</b>Validation results and remaining risk</span></div>
+<p>Stage 7 asks for the risk of scenarios nobody has listed. Three kinds of evidence answer it.</p>
 <h3>a · Scenario exploration: where does it nearly fail?</h3>
 <p>An optimiser or adaptive sampler searches each logical scenario for the smallest clearance and maps the failure boundary. In the pilot it found the closest calls at night, at 40 km/h and more, with pedestrians reaching the conflict zone within 1.5 s; wet roads made it worse, which added TC-3 to the list. Exploration turns unknown hazardous scenarios into known ones, and it builds the test density q used for importance sampling. It is not a risk estimate: it over-samples danger on purpose.</p>
 <div class="mb">\wld{x}^{*}=\arg\min_{\wld{x}\in\mathcal X_k}\ \tst{y_{\text{sim}}}(\wld{x}),\qquad \partial F_k=\{\wld{x}:\ \tst{y_{\text{sim}}}(\wld{x})=\req{y_{\text{crit}}}+\tst{\delta}\}</div>
-<p class="eqsrc"><b>Source</b> Iterative V&amp;V turns area 3 into area 2: ISO 21448:2022, C.3, Fig. C.4, p. 135 <span class="ck">checked</span>; scenario exploration and random scenario simulation: 11.3, Table 11, p. 51 <span class="ck">checked</span>; search methods: Zhao et al. 2017 <span class="ck">checked</span>, Feng et al. 2023 <span class="ck">checked</span>, Moss et al. 2023 <span class="ck">checked</span>.</p>
+<p class="eqsrc"><b>Source</b> Testing turns unknown scenarios into known ones, by search and random simulation: ISO 21448; search methods: Zhao et al. 2017 <span class="ck">checked</span>, Feng et al. 2023 <span class="ck">checked</span>, Moss et al. 2023 <span class="ck">checked</span>.</p>
 <h3>b · Random scenario simulation: how often does it fail?</h3>
 <p>Concrete scenarios are drawn from q, weighted by p/q, and run on the frozen release: 171 million runs, zero failures. The bound on the failure probability per encounter, including the simulator miss term:</p>
 <div class="mb">\sys{p_k^U} = \frac{\cnf{L}\,\tst{w_k}}{\tst{n_k}} + \cnf{\Phi}(-\cnf{z}) = 8.88\cdot10^{-8}\quad\text{in every logical scenario}</div>
-<p class="eqsrc"><b>Source</b> Importance-sampling estimate: Owen 2013, Ch. 9 <span class="ck">checked</span>; ISO 21448:2022, C.5, pp. 149–151 <span class="ck">checked</span>; zero-failure logic: C.3, p. 137 <span class="ck">checked</span>; adding Φ(−z) as a miss term <span class="oc">derived here</span>. Maths: <a href="13-validation-atlas.html#m-binom">Bernoulli trials</a>, <a href="13-validation-atlas.html#m-is">change of measure</a>.</p>
+<p class="eqsrc"><b>Source</b> Importance-sampling estimate: Owen 2013, Ch. 9 <span class="ck">checked</span>; zero-failure logic: ISO 21448; adding Φ(−z) as a miss term <span class="oc">derived here</span>. Maths: <a href="13-validation-atlas.html#m-binom">Bernoulli trials</a>, <a href="13-validation-atlas.html#m-is">change of measure</a>.</p>
 <h3>c · Field driving: exposure and discovery</h3>
 <p>20,000 confirmatory fleet hours on the same release give fresh, tighter exposure bounds: 4.04, 0.513 and 0.310 per hour. They also feed the discovery log: no new kind of situation appeared, which bounds how often unlisted situations occur.</p>
 <div class="mb">\wld{\lambda_{\text{new}}^U}=\frac{\cnf{L}}{\wld{\tau}}=\frac{5.08}{20\,000}=2.5\cdot10^{-4}\ \text{h}^{-1},\qquad \wld{\lambda_{\text{new}}^U}\cdot\sys{p_{\text{new}}}=2.5\cdot10^{-8}\le\req{b_{\text{unk}}}=5\cdot10^{-8}</div>
-<p class="eqsrc"><b>Source</b> Residual risk of unknown scenarios: ISO 21448:2022, 11.1, p. 50, and 11.3 Note 1, p. 52 <span class="ck">checked</span>; missing mass: Good 1953 <span class="nc">location not checked</span>, Berend &amp; Kontorovich 2013, Theorem 1 <span class="ck">checked</span>; p<sub>new</sub> ≤ 10⁻⁴ argued from the functional restriction of step 06 <span class="oc">derived here</span>. Maths: <a href="13-validation-atlas.html#m-zero">zero-failure bound</a>, <a href="13-validation-atlas.html#m-gt">Good–Turing</a>.</p>
+<p class="eqsrc"><b>Source</b> Risk of unknown scenarios: ISO 21448; missing mass: Good 1953 <span class="nc">location not checked</span>, Berend &amp; Kontorovich 2013, Theorem 1 <span class="ck">checked</span>; p<sub>new</sub> ≤ 10⁻⁴ argued from the functional restriction of step 06 <span class="oc">derived here</span>. Maths: <a href="13-validation-atlas.html#m-zero">zero-failure bound</a>, <a href="13-validation-atlas.html#m-gt">Good–Turing</a>.</p>
 <div class="assume"><strong>Note added 2026-12-24</strong>This credit is not justified (DF-05: the monitor and the detector can fail together, so a cap triggered by an unclassified object may not act when it is needed). Without it the reserve is not shown and the result is conditional.</div>
 <aside class="plain"><span class="pl">In plain words</span>If 20,000 hours brought nothing new, new kinds of situation must be rare: at most about once in 4,000 hours. The car cannot be tested in situations nobody has thought of, so the design rule of step 06 (slow to 10 km/h near anything unclassified at a crosswalk) argues that it fails in at most 1 of 10,000 of them. That uses half the reserve.<span class="lk">Maths behind it: <a href="13-validation-atlas.html#m-gt">Good–Turing</a></span></aside>
 
-<h2 id="s10"><span class="n">10</span>Evaluation of the achievement of the SOTIF<span class="iso">Cl. 12</span></h2>
-<div class="who"><span><b>Who</b>Safety lead, reviewed by the assessor</span><span><b>When</b>Before release</span><span><b>Work product</b>SOTIF evaluation and release recommendation (12.5)</span></div>
+<h2 id="s10"><span class="n">10</span>Release<span class="iso">Stage 8</span></h2>
+<div class="who"><span><b>Who</b>Safety lead, reviewed by the assessor</span><span><b>When</b>Before release</span><span><b>Work product</b>Evaluation and release recommendation</span></div>
 <p>All terms are computed from the confirmatory data and added up. The criterion is shown if the sum of upper bounds stays under the tolerable rate, every known scenario passed, and no term exceeds its human cap.</p>
 <div class="tbl-wrap"><table>
 <thead><tr><th>Term</th><th>Exposure bound /h</th><th>Failure bound</th><th>Product /h</th><th>Of its budget</th></tr></thead>
@@ -415,35 +415,35 @@ td:first-child:not(.txt){white-space:nowrap}
 <tr class="total"><td class="txt">Sum</td><td></td><td></td><td>4.57·10⁻⁷</td><td>91 % of R<sub>HB</sub></td></tr>
 </tbody></table></div>
 <div class="mb">\sum_k \wld{\lambda_k^U}\,\sys{p_k^U} + \wld{\lambda_{\text{new}}^U}\,\sys{p_{\text{new}}} = 4.57\cdot 10^{-7} \;\le\; \req{R_{HB}} = 5.0\cdot 10^{-7}</div>
-<p class="eqsrc"><b>Source</b> Sum of upper bounds: Putze et al. 2023, Sec. IV-B(b), Eq. (2) <span class="ck">checked</span>; methods and criteria for evaluating the SOTIF: ISO 21448:2022, 12.3 c), p. 54 <span class="ck">checked</span>; recommendation for release: 12.4 <span class="nc">location not checked</span>. Maths: <a href="13-validation-atlas.html#m-union">union bound</a>.</p>
+<p class="eqsrc"><b>Source</b> Sum of upper bounds: Putze et al. 2023, Sec. IV-B(b), Eq. (2) <span class="ck">checked</span>; judging the result and deciding on release: ISO 21448. Maths: <a href="13-validation-atlas.html#m-union">union bound</a>.</p>
 <aside class="plain"><span class="pl">In plain words</span>Add the worst plausible rate from each logical scenario plus the allowance for unknown situations: 3.59 + 0.46 + 0.28 + 0.25 = 4.57 per 10 million hours. The limit is 5. The goal is shown with 9 % to spare, all 240 targeted cases passed, so release is recommended for this hazardous event.<span class="lk">On the map: <a href="13-validation-atlas.html#stop">Stop rule and verdict</a></span></aside>
 <div class="verdict"><div class="vt p">Release recommended for HE-1.1, at 95 % joint confidence, only if the reserve credit holds (see the note below)</div>The robotaxi’s rate of not yielding in zebra-crossing situations is below 5·10⁻⁷ per hour, so its contribution to pedestrian injuries is below 1·10⁻⁷ per hour, provided the assumptions in the ochre boxes hold. HB-1 as a whole still needs the same argument for HE-1.2 to HE-1.4.</div>
 <div class="assume"><strong>Note added 2026-12-24</strong>This credit is not justified (DF-05: the monitor and the detector can fail together, so a cap triggered by an unclassified object may not act when it is needed). Without it the reserve is not shown and the result is conditional.</div>
 <h3>What if one run had failed?</h3>
 <p>One failure in LS-1 multiplies its bound by 1.41: the LS-1 term becomes 5.07·10⁻⁷ and the sum 6.06·10⁻⁷. One failure in LS-2 or LS-3 would still pass (4.76·10⁻⁷ and 4.69·10⁻⁷); they fail at 3 and 5 failures. The most frequent scenario is the most sensitive, because its allowed failure probability is spread over the most encounters.</p>
-<div class="verdict bad"><div class="vt f">With one LS-1 failure: criterion not shown</div>Running extra simulations until the bound fits again is not allowed: the stopping rule would then depend on the result. Analyse the failure, add its cause to the triggering conditions (Clause 7), fix the function (Clause 8), and run a new frozen campaign on the new release.</div>
+<div class="verdict bad"><div class="vt f">With one LS-1 failure: criterion not shown</div>Running extra simulations until the bound fits again is not allowed: the stopping rule would then depend on the result. Analyse the failure, add its cause to the triggering conditions (stage 3), fix the function (stage 4), and run a new frozen campaign on the new release.</div>
 
-<h2 id="s11"><span class="n">11</span>Operation phase<span class="iso">Cl. 13</span></h2>
-<div class="who"><span><b>Who</b>Field monitoring team, safety lead</span><span><b>When</b>After release, continuously</span><span><b>Work product</b>Field monitoring plan (13.5)</span></div>
-<p>After release the fleet keeps counting. At the limit, 730,000 fleet hours a year would show on average 0.365 events of HB-1 in zebra-crossing situations. Two rules decide when that count shows the criterion is violated and triggers the SOTIF issue process (13.4):</p>
+<h2 id="s11"><span class="n">11</span>Field<span class="iso">Stage 9</span></h2>
+<div class="who"><span><b>Who</b>Field monitoring team, safety lead</span><span><b>When</b>After release, continuously</span><span><b>Work product</b>Field monitoring plan</span></div>
+<p>After release the fleet keeps counting. At the limit, 730,000 fleet hours a year would show on average 0.365 events of HB-1 in zebra-crossing situations. Two rules decide when that count shows the criterion is violated and triggers the issue process:</p>
 <ul>
 <li><b>Fixed one-year rule:</b> 3 or more events in one year show a violation at 95 % confidence. It is valid only for one look at the end of the year.</li>
 <li><b>Anytime-valid rule:</b> a likelihood-ratio e-process against twice the limit raises the alarm at 5 events within the first year, 6 within two, 7 within five. It stays valid however often it is checked.</li>
 </ul>
 <div class="mb">E(t)=\Big(\frac{\lambda_1}{\req{R_{HB}}}\Big)^{k(t)}\,e^{-(\lambda_1-\req{R_{HB}})\,t},\qquad \lambda_1=2\,\req{R_{HB}},\qquad \text{alarm when } E(t)\ge\frac{1}{1-\cnf{C}}=20</div>
-<p class="eqsrc"><b>Source</b> Field monitoring and topics for observation: ISO 21448:2022, 13.1, p. 55, and 13.3, pp. 56–57 <span class="ck">checked</span>; issue evaluation and resolution: 13.4 <span class="nc">location not checked</span>; anytime-valid inference: Ramdas, Grünwald, Vovk &amp; Shafer 2023 <span class="ck">checked</span>; sequential probability ratio test: Wald 1945 <span class="nc">location not checked</span>; the monitoring thresholds <span class="oc">derived here</span>.</p>
+<p class="eqsrc"><b>Source</b> Field monitoring and handling of field issues: ISO 21448; anytime-valid inference: Ramdas, Grünwald, Vovk &amp; Shafer 2023 <span class="ck">checked</span>; sequential probability ratio test: Wald 1945 <span class="nc">location not checked</span>; the monitoring thresholds <span class="oc">derived here</span>.</p>
 <aside class="plain"><span class="pl">In plain words</span>Field data cannot prove the car safe enough: a whole year without any event only shows the rate is below 8 times the limit. But it can show the car is not safe enough. Five events within the first year would be very unlikely if the car met its goal, so they raise the alarm. Any field event that matches no listed triggering condition also counts against the reserve and starts the issue process.<span class="lk">Maths behind it: <a href="13-validation-atlas.html#m-eproc">Anytime-valid monitoring</a></span></aside>
 
 <h2 id="s12"><span class="n">12</span>Who does what, and when</h2>
 <p>Read the table across for one team’s work, and down for one phase. The coloured lines are what each cell hands on to the next.</p>
 <div class="lane-wrap"><div class="lanes" role="table" aria-label="Roles by phase">
   <div class="ph"></div>
-  <div class="ph">1 · Concept<small>Cl. 5–7</small></div>
-  <div class="ph">2 · Pilot<small>Cl. 7–9</small></div>
-  <div class="ph">3 · Plan and freeze<small>Cl. 9</small></div>
-  <div class="ph">4 · Confirmatory<small>Cl. 10–11</small></div>
-  <div class="ph">5 · Release<small>Cl. 12</small></div>
-  <div class="ph">6 · Operation<small>Cl. 13</small></div>
+  <div class="ph">1 · Concept<small>Stages 1–3</small></div>
+  <div class="ph">2 · Pilot<small>Stages 3–5</small></div>
+  <div class="ph">3 · Plan and freeze<small>Stage 5</small></div>
+  <div class="ph">4 · Confirmatory<small>Stages 6–7</small></div>
+  <div class="ph">5 · Release<small>Stage 8</small></div>
+  <div class="ph">6 · Operation<small>Stage 9</small></div>
 
   <div class="role" style="--rc:var(--c-req)">Safety lead</div>
   <div style="--rc:var(--c-req)">Specification, HARA, acceptance criterion per behaviour and harm class.<span class="out">A_H, R_HB</span></div>
@@ -520,11 +520,11 @@ td:first-child:not(.txt){white-space:nowrap}
 </dl>
 
 <h3>Calculations</h3>
-<p>Every number on this page is computed in the course workbook <a href="../tools/sotif_validation_workbook.py"><code>course/tools/sotif_validation_workbook.py</code></a>. It follows the same ISO 21448 clauses, runs on the synthetic inputs in <code>mock_inputs_robotaxi.json</code>, and its self-test reproduces this page’s values. Replace the inputs with your own data and rerun.</p>
+<p>Every number on this page is computed in the course workbook <a href="../tools/sotif_validation_workbook.py"><code>course/tools/sotif_validation_workbook.py</code></a>. It follows the same nine stages, runs on the synthetic inputs in <code>mock_inputs_robotaxi.json</code>, and its self-test reproduces this page’s values. Replace the inputs with your own data and rerun.</p>
 
 <h3>Sources</h3>
 <ul class="sources">
-<li>ISO 21448:2022(E), Road vehicles — Safety of the intended functionality: 3.1, 3.33; 4.2.2; Clauses 5–13; Annex C.1, C.2.1, C.3, C.5, C.6.3.2.</li>
+<li>ISO 21448:2022, Road vehicles — Safety of the intended functionality.</li>
 <li>Putze, Westhofen, Koopmann, Böde, Neurohr (2023), <a href="https://arxiv.org/abs/2304.10170">On Quantification for SOTIF Validation of Automated Driving Systems</a>, Sec. IV-B.</li>
 <li>Betschinske et al. (2025), <a href="https://arxiv.org/abs/2506.10363">Towards more efficient quantitative safety validation of residual risk</a>.</li>
 <li>Warg, F. et al. (2020), <a href="https://www.es.mdh.se/pdf_publications/5963.pdf">The Quantitative Risk Norm</a>, Sec. III-B.</li>

@@ -49,16 +49,16 @@ CLOSURE = {"S1": ("M1", "M2"), "S2": ("M3", "M4", "M5a", "M6", "M13"), "S3": ("M
 BESIDE = {"S4": ("M5b",)}                                            # shown with a closure, carries nothing: no threshold
 LIMITS = {"open defects": 10, "sealed defects": 4, "false alarms": 0.05, "make verify": 20 * 60, "make verify-full": 3 * 3600, "cores": 2, "median correct": 11, "readers": 3, "questions": 12,
           "routes per step": 3, "executed per step": 2, "cells covered": 0.9}              # SPEC 2: M7, M11, M12, M9, M13
-PARETO_START = 0.05                                                  # cl09_strategy, tail families: "beyond the 5 % quantile"
+PARETO_START = 0.05                                                  # s5_strategy, tail families: "beyond the 5 % quantile"
 ARGUMENT_STEPS = ("release_argument",)                               # M9: no computation, one executed route is enough
 KNOWN = {"Hazards": "hazards", "Triggering conditions": "triggering_conditions", "Acceptance criterion": "acceptance_criterion", "Validation target": "validation_target",
-         "Small probability": "small_probability", "Known risk, structure": "known_risk_structure", "Measures (Cl. 8)": "clause8_measures", "Dependence": "dependence", "Budget split": "budget_split",
+         "Small probability": "small_probability", "Known risk, structure": "known_risk_structure", "Measures (stage 4)": "measures", "Dependence": "dependence", "Budget split": "budget_split",
          "Unknowns": "unknowns", "Simulator credibility": "simulator_credibility", "Coverage": "coverage", "Update carry-over": "update_carry_over", "Monitoring": "monitoring",
          "Release argument": "release_argument"}                     # row of SPEC 7 -> id in knowledge/routes.yaml
 
 SENTENCES = {
     "M1": "Can every hazardous behaviour be followed without a gap to evidence and to a claim?",
-    "M2": "Has every activity that the standard asks for in Clauses 5 to 13 a real result, or is it declared as open?",
+    "M2": "Has every activity that the standard asks for in stages 1 to 9 a real result, or is it declared as open?",
     "M3": "Do two independent ways to compute the true risk agree?",
     "M4": "Does an upper bound lie above the truth as often as it promises?",
     "M5a": "How often is a release accepted although its true risk, hidden conditions included, breaks a criterion?",
@@ -121,7 +121,7 @@ def trace_evidence() -> dict:
 
 
 CARRIED_OUT = re.compile(r"\b(is|are) carried out\b")                  # an objective that asks for something to happen, not to be written down
-TEST_KINDS = {"misuse": "misuse", "minimal-risk condition": "mrc"}     # words in an objective -> kind of test in cl10_tests
+TEST_KINDS = {"misuse": "misuse", "minimal-risk condition": "mrc"}     # words in an objective -> kind of test in s6_tests
 
 
 def closer_look(wp: dict, releases: list[str]) -> dict:
@@ -132,7 +132,7 @@ def closer_look(wp: dict, releases: list[str]) -> dict:
     partly_shown  objectives that rest on evidence and name a kind of test of which not one was executed: {objective: tests}
     The rest are the items that M1 does not count as open: undecided doubts, tests that were not executed, nodes exempt from the search for orphans."""
     result = {(r, s): (_load(EVIDENCE / r / f"{s}.json") or {"result": {}})["result"] for r in releases for s in trace.EVIDENCE_STEPS}
-    last, checklist, argument, tests = releases[-1], wp["clause_checklist"], wp["cl12_argument"], wp["cl10_tests"]["tests"]
+    last, checklist, argument, tests = releases[-1], wp["checklist"], wp["s8_argument"], wp["s6_tests"]["tests"]
     objectives = {k: v for k, v in checklist["objectives"].items() if v["kind"] == "objective"}
     seen = {t: r["result"] for s in trace.EVIDENCE_STEPS for t, r in result[last, s].get("tests", {}).items()}
     rehearsal = {s for s in trace.EVIDENCE_STEPS if (t := result[last, s].get("tests")) and all(x.get("label") == "synthetic" for x in t.values())}
@@ -625,7 +625,7 @@ def closure(metrics: list[dict]) -> dict:
 READINGS = ("The metrics and their thresholds were fixed before the first result; how they are read was not, in three cases. M6: R1.2 itself was moved into the decision after its first three programmes, which made it harder. "
             "M9: a reading made after the routes had run counted one route twice; it is withdrawn. M2 and M13: read more strictly after the reviews of 2026-12-24.")
 SCOPE = ("Nature and simulator share the same equations; only parameters and hidden conditions differ. So true verdicts show that the statistics are consistent, not that the approach finds what a real team did not think of. "
-         "Of the unknown scenarios of Clause 11, RX-1 tests one kind only: unlisted conditions in known scenario types. New scenario types are excluded by stipulation (AS-05).")
+         "Of the unknown scenarios of stage 7, RX-1 tests one kind only: unlisted conditions in known scenario types. New scenario types are excluded by stipulation (AS-05).")
 
 
 def summary() -> str:
@@ -701,8 +701,8 @@ def _defect_table() -> list[str]:
     d = _load(AUDIT / "defects.json")
     if d is None:
         return []
-    head = ["| ID | Clause | Planted mistake | Found in | Found by (number of seeds) | Verdict by the numbers alone, if nobody notices: clean -> with the defect (number of seeds) |", "|---|---|---|---|---|---|"]
-    rows = lambda part: [f"| {k} | {v['clause']} | {_cell(v['title'])} | {v['detected_in']} of {v['seeds_run']}{'' if v['detected'] or not v['seeds_run'] else ' (**missed**)'} | {_found(v)} | {_cell(v['effect'])} |" for k, v in part.items()]
+    head = ["| ID | Stage | Planted mistake | Found in | Found by (number of seeds) | Verdict by the numbers alone, if nobody notices: clean -> with the defect (number of seeds) |", "|---|---|---|---|---|---|"]
+    rows = lambda part: [f"| {k} | {v['stage']} | {_cell(v['title'])} | {v['detected_in']} of {v['seeds_run']}{'' if v['detected'] or not v['seeds_run'] else ' (**missed**)'} | {_found(v)} | {_cell(v['effect'])} |" for k, v in part.items()]
     return ["", "## M7: planted defects", "", f"A defect counts as found if in at least {d['detected_if_at_least']} of {len(d['seeds'])} seeds a named check fails that passes in the clean programme of the same world. D1 to D12 are the open list of SPEC 8. "
             "S01 to S10 were written by an agent that had not seen the checks. The author of the checks had read the open list, so D1 to D12 show that checks written for these mistakes work; only S01 to S10 "
             "say something about mistakes that nobody had in mind.", "", *head, *rows(d["defects"]), *rows(d["sealed_defects"]), "", *_remarks_on(d), "What a check would have to look at, written after the run (no check was changed):", "",

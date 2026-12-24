@@ -54,7 +54,7 @@ This report collects, in one place, the quantitative chain needed to argue that 
 \noindent\textbf{Highlights}
 {\small
 \begin{itemize}[leftmargin=1.2em]
-\item The Annex~C validation target $\tau=-\ln(1-C)/\RHB$ rests on five assumptions that an assessor can attack; each is stated with its source.
+\item The usual validation target $\tau=-\ln(1-C)/\RHB$ rests on five assumptions that an assessor can attack; each is stated with its source.
 \item Counting critical scenario runs is not a risk estimate; only weights $w=f/q$ connect test runs to real-world exposure.
 \item In the synthetic example, the Bayesian 95\% bound passes the budget while a Bonferroni bound over 120 estimates fails: the inference method decides the evidence plan.
 \item Ignoring parameter dependence changed $P(\text{collision}\mid\text{HB})$ by a factor of 1.06 to 3.2 in the example.
@@ -74,7 +74,7 @@ The report supports a SOTIF engineer who must build and defend the quantitative 
 \subsection{How sources are cited}
 Citations give the location inside the source in square brackets, for example \cite[Sec.~IV-B, Eq.~(1)]{putze2023} or \cite[p.~3, Eq.~2]{kalra2016}. Every location was checked twice against the source texts in October 2026, the second time by verbatim quotation. Four conventions apply:
 \begin{itemize}
-\item \textbf{ISO 21448.} All references to ISO~21448 were checked directly against ISO~21448:2022(E), first edition 2022-06, and give clause, formula, figure or table and the page number as printed in the standard, e.g.\ \cite[C.3, Formula (C.7), p.~137]{iso21448}.
+\item \textbf{ISO 21448} is cited as a whole, as \cite{iso21448}.
 \item \textbf{Other standards.} ISO/TS~5083 and UL~4600 were not available; their clause and page references are taken from the secondary source named in the same citation, e.g.\ ``ISO/TS~5083, p.~146, as cited in \cite[Sec.~I]{betschinske2025}''.
 \item \textbf{Location not verified.} Where only the source, not the location, could be checked, the citation says so.
 \item \textbf{Own results.} Numbers computed for this report are marked \own{Sec.~x / Fig.~y}. All example data are synthetic, marked \synthetic, and describe no real system. The code that produces them is listed in Appendix~\ref{app:code}.
@@ -85,23 +85,17 @@ Section~\ref{sec:framework} summarises the SOTIF framework for quantitative vali
 
 %=====================================================================
 \section{The SOTIF framework for quantitative validation}\label{sec:framework}
-SOTIF deals with harm that a vehicle can cause although nothing is broken, because the function or the way it was built is not good enough for the situation. It is achieved when the risk that remains from this is reasonable \cite[3.25, p.~8]{iso21448}. The standard sorts scenarios by two questions: do we know the scenario, and can it lead to hazardous behaviour? Areas~1 and~2 hold the known ones without and with hazard, areas~3 and~4 the unknown ones with and without hazard. The work aims at making areas~2 and~3 small enough; for area~3 this is the task of the strategy of Clauses~9 and~11 \cite[4.2.2, Figures~5--6, pp.~12--14]{iso21448}. A large area in this picture means many scenarios. It says nothing about their risk, and nobody can measure it \cite[4.2.2, Notes~2--3, p.~14]{iso21448}. The clauses relevant here are:
-\begin{itemize}
-\item \textbf{Clause~6:} each hazardous behaviour gets acceptance criteria for its risk \cite[6.5, p.~30]{iso21448}; an acceptance criterion is the yardstick for saying that no unreasonable level of risk remains \cite[3.1, p.~2]{iso21448}.
-\item \textbf{Clause~9:} the V\&V strategy, validation targets included, has to address how well the relevant scenarios are covered and why the methods and targets were chosen \cite[9.1~a)--b), p.~42]{iso21448}. A validation target is the figure used to argue that an acceptance criterion is satisfied, and more than one validation target can be needed for one acceptance criterion \cite[3.33 and Note~3, p.~10]{iso21448}.
-\item \textbf{Clause~10:} two conditions decide whether what remains in known hazardous scenarios is tolerable. Hazardous behaviour has to be as rare there as the validation targets demand, and no single scenario may put a particular group of road users at too high a risk \cite[10.7, pp.~49--50]{iso21448}.
-\item \textbf{Clause~11:} validation has to show, with enough confidence, that what unknown hazardous scenarios leave as risk stays within the acceptance criteria \cite[11.1, p.~50]{iso21448}; Table~11 lists the methods, including fleet tests, simulation of random scenario sequences, sensitivity analysis and scenario exploration in the real world \cite[11.3, Table~11, p.~51]{iso21448}.
-\item \textbf{Clause~12:} the evaluation asks whether the V\&V strategy covers all known hazardous scenarios and argues that the residual risk from unknown ones meets the acceptance criteria with sufficient confidence \cite[12.3~c), p.~54]{iso21448}.
-\item \textbf{Clause~13:} a field monitoring process shall be defined before release and executed during operation \cite[13.1, p.~55]{iso21448}.
-\item \textbf{Annex~C:} guidance on V\&V, from deriving validation targets (C.2) to statistics (C.3), scenario parameterisation and sampling (C.5) and reductions of testing (C.6) \cite[C.1, pp.~125--126]{iso21448}.
-\end{itemize}
-Acceptance criteria can be justified by GAMAB/GAME, a positive risk balance, ALARP or MEM, alone or in combination \cite[6.5, pp.~30--31]{iso21448}; Betschinske et al.\ give the same list \cite[Sec.~III-B, item~2]{betschinske2025}. A secondary summary of the clauses is in \cite[Sec.~2.1, pp.~6--10]{schaller2026}.
+SOTIF deals with harm that a vehicle can cause although nothing is broken, because the function or the way it was built is not good enough for the situation. It is achieved when the risk that remains from this is reasonable \cite{iso21448}. Scenarios are sorted by two questions: do we know the scenario, and can it lead to hazardous behaviour? The known hazardous ones are tested one by one. For the unknown hazardous ones only a bound on their share of the risk is possible.
 
-The term \emph{vehicle-level SOTIF strategy} (VLSS) is taken in ISO~21448 and does not mean a test plan. It stands for \emph{requirements} on the vehicle, for example how it moves to a degraded state when it leaves the ODD \cite[3.34, p.~10; D.1, p.~159]{iso21448}. They sit at the top of the specification, and the strategy of Clause~9 says how they are verified \cite[D.1, p.~159]{iso21448}. This report therefore calls the test plan the \emph{vehicle-level V\&V strategy}, not the VLSS.
+This report uses nine stages for the work: design, hazards, triggers, measures, strategy, known scenarios, unknown scenarios, release and field. Three ideas carry the numbers. Every hazardous behaviour gets an acceptance criterion for its risk. A validation target is the figure that shows that the criterion is met, and one criterion can need several targets. The rest that nobody can list gets its own share of the budget.
+
+Acceptance criteria can be justified by GAMAB/GAME, a positive risk balance, ALARP or MEM, alone or in combination \cite{iso21448}; Betschinske et al.\ give the same list \cite[Sec.~III-B, item~2]{betschinske2025}. A summary of the standard by other authors is in \cite[Sec.~2.1, pp.~6--10]{schaller2026}.
+
+The plan of all tests and drives is called \emph{vehicle-level V\&V strategy} in this report.
 
 For L4 systems, ISO~21448 is complemented by:
 \begin{itemize}
-\item \textbf{ISO/TS~5083}, the ADS-level standard (positive risk balance is already one of the rationales of ISO~21448 6.5). according to Betschinske et al., it considers it appropriate that L3 systems get roughly as much road testing as current L2 systems (ISO/TS~5083, p.~146, as cited in \cite[Sec.~I]{betschinske2025}), and argue that carrying the L2 derivation to higher levels gives infeasible targets \cite[Sec.~I]{betschinske2025}.
+\item \textbf{ISO/TS~5083}, the ADS-level standard (positive risk balance is already a possible rationale in ISO~21448). According to Betschinske et al., it considers it appropriate that L3 systems get roughly as much road testing as current L2 systems (ISO/TS~5083, p.~146, as cited in \cite[Sec.~I]{betschinske2025}), and argue that carrying the L2 derivation to higher levels gives infeasible targets \cite[Sec.~I]{betschinske2025}.
 \item \textbf{ANSI/UL~4600}, which defines safety performance indicators (Sec.~\ref{sec:spi}) (UL~4600 Ch.~16, as cited in \cite[Sec.~2]{ratiu2024} and \cite[slide~12]{koopman2022}).
 \item \textbf{The UNECE NATM multi-pillar approach} (audit, simulation, track, real-world testing, in-service monitoring; ECE/TRANS/WP.29/2021/61), on which Commission Implementing Regulation (EU)~2022/1426 builds \cite[web article, no sections]{siemensnatm}.
 \end{itemize}
@@ -109,18 +103,18 @@ For L4 systems, ISO~21448 is complemented by:
 %=====================================================================
 \section{From acceptance criterion to validation target}\label{sec:vt}
 \subsection{Decomposition of the acceptance criterion}
-ISO~21448 decomposes the acceptance criterion $A_H$ for a harm $H$, on the premise that not every occurrence of the hazardous behaviour ends in harm, as
+Not every occurrence of a hazardous behaviour ends in harm. The acceptance criterion $A_H$ for a harm $H$ is therefore decomposed as
 \begin{equation}
 A_H = \RHB \cdot P(E\mid \mathrm{HB}) \cdot P(\bar C\mid E)\cdot P(S\mid \bar C)
-\label{eq:annexc}
+\label{eq:chain}
 \end{equation}
-\cite[C.2.1, Formula~(C.1), p.~127]{iso21448}; the same formula is discussed in \cite[Sec.~IV-B(a), Eq.~(1)]{putze2023} and \cite[Sec.~V, Eqs.~(6)--(7)]{betschinske2025}. The standard writes $P_{E|HB}$, $P_{C|E}$ and $P_{S|C}$: $P_{C|E}$ stands for the chance that the behaviour cannot be controlled, and $P_{S|C}$ for the chance of a given severity once control has failed \cite[C.2.1, p.~126]{iso21448}; this report writes $\bar C$ to make that explicit. Solving for $\RHB$ gives the tolerable hazardous-behaviour rate \cite[C.2.1, Formula~(C.2), p.~127]{iso21448}. The standard's example: $A_H=10^{-8}$/h, $P_{C|E}=10\%$, $P_{S|C}=1\%$, $P_{E|HB}=5\%$ give $\RHB=2\times10^{-4}$/h, and 5{,}000~h without hazardous behaviour show the criterion met with 63\% confidence \cite[C.2.1, Formula~(C.3) and Example, p.~127]{iso21448}.
+\cite{iso21448}; the same formula is discussed in \cite[Sec.~IV-B(a), Eq.~(1)]{putze2023} and \cite[Sec.~V, Eqs.~(6)--(7)]{betschinske2025}. This report writes $\bar C$ for ``not controlled''. Solving for $\RHB$ gives the tolerable hazardous-behaviour rate. For example, $A_H=10^{-7}$/h, $P_{E|HB}=0.5$, $P_{\bar C|E}=0.5$ and $P_{S|\bar C}=0.8$ give $\RHB=5\times10^{-7}$/h.
 
-Putze et al.\ raise three objections \cite[Sec.~IV-B(b)]{putze2023}; the standard's own wording, given after each, answers them only in part:
+Putze et al.\ raise three objections \cite[Sec.~IV-B(b)]{putze2023}:
 \begin{enumerate}
-\item A correct chain-rule decomposition needs further conditioning, e.g.\ $P(S\mid \bar C, E, \mathrm{HB})$ instead of $P(S\mid\bar C)$. The standard notes that the product of simple probabilities applies when the triggering conditions are independent of the exposure \cite[C.2.1, Note~5, p.~127]{iso21448}.
-\item Annex~C.2.1 omits the aggregation over several hazardous behaviours leading to the same harm, without flagging this as a simplification. The standard links every hazardous behaviour to its own acceptance criterion and obtains $A_H$ by applying a safety margin to an original criterion \cite[C.2.1, p.~126]{iso21448}, but does not say how the original criterion is split.
-\item Field-data quantities are not system-independent: exposure depends on route planning and the ODD; their example is the probability of a truck in front \cite[Sec.~IV-B(c)]{putze2023}. The standard notes that the parameters can be compared with those of the ISO~26262 HARA \cite[C.2.1, Note~4, p.~127]{iso21448}.
+\item A correct chain-rule decomposition needs further conditioning, e.g.\ $P(S\mid \bar C, E, \mathrm{HB})$ instead of $P(S\mid\bar C)$. The product of simple probabilities holds only if the triggering conditions do not depend on the exposure.
+\item The formula covers one hazardous behaviour. If several behaviours lead to the same harm, their contributions add up, and the criterion has to be split first.
+\item Field-data quantities are not system-independent: exposure depends on route planning and the ODD; their example is the probability of a truck in front \cite[Sec.~IV-B(c)]{putze2023}.
 \end{enumerate}
 They therefore bound the harm probability over triples of triggering condition $T$, behaviour $B$ and event $E$:
 \begin{equation}
@@ -130,18 +124,18 @@ P(H) \le \sum_{T,B,E} P(T)\,P(B\mid T)\,P(E\mid B,T)\,P(H\mid E,B,T)
 \cite[Sec.~IV-B(b), Eq.~(2); severity-stratified form Eq.~(3)]{putze2023}, and conclude that ``it is not sufficient to derive a single validation target'' \cite[Sec.~IV-B(b), last paragraph]{putze2023}.
 
 \subsection{The zero-failure test}
-Assuming that incidents have a Poisson distribution, ISO~21448 gives the driving $\tau$ without potentially hazardous behaviour needed to show, at confidence $\alpha$, an incident rate $\le A_H$ as $\tau=-\ln(1-\alpha)/A_H$ \cite[C.3, Example~3 and Formula~(C.7), p.~137]{iso21448}, taken from Littlewood and Wright \cite{littlewood1997}. Applied to the tolerable rate of Eq.~\eqref{eq:annexc}, as in the standard's own example \cite[C.2.1, p.~127]{iso21448} and in \cite[Sec.~IV-B(a)]{putze2023}, and writing $C$ for the confidence:
+If incidents follow a Poisson process, driving a time $\tau$ without one incident shows with confidence $C$ that the rate is below a limit. This result of Littlewood and Wright \cite{littlewood1997} is also used in ISO~21448 \cite{iso21448}. Applied to the tolerable rate of Eq.~\eqref{eq:chain}, as in \cite[Sec.~IV-B(a)]{putze2023}:
 \begin{equation}
 \tau = \frac{-\ln(1-C)}{\RHB}
 \label{eq:tau}
 \end{equation}
-For $C\approx0.63$, $\tau = 1/A_H$ \cite[C.3, Note~2, p.~137]{iso21448}. Equation~\eqref{eq:tau} gives confidence $C$ about $\RHB$ only; it transfers to $A_H$ only if the factors of Eq.~\eqref{eq:annexc} are known exactly. With estimated factors, use their upper bounds and split the confidence, $\tau=-\ln(1-C_1)\,\prod P^{U}/A_H$ at overall confidence $\ge C_1+C_2-1$, as Betschinske et al.\ do for a decomposed hazardous behaviour \cite[Sec.~V, Eq.~(9)]{betschinske2025}. The standard adds that $\tau$ is sometimes too large to be practical and can be reduced with expert knowledge and MIL, SIL and HIL kilometres \cite[C.3, p.~137]{iso21448}; Betschinske et al.\ call it the real-world driving requirement \cite[Sec.~III-C, item~5, Eq.~(5)]{betschinske2025}. Betschinske et al.\ write the test as $H_0\!: R > A_H$ against $H_1\!: R\le A_H$ with the type-I error bound $P(X\le k)\le\alpha$, $\lambda = A_H\tau_k$ \cite[Sec.~III-C, Eqs.~(3)--(4)]{betschinske2025}.
+For $C\approx0.63$, $\tau = 1/A_H$. Equation~\eqref{eq:tau} gives confidence $C$ about $\RHB$ only; it transfers to $A_H$ only if the factors of Eq.~\eqref{eq:chain} are known exactly. With estimated factors, use their upper bounds and split the confidence, $\tau=-\ln(1-C_1)\,\prod P^{U}/A_H$ at overall confidence $\ge C_1+C_2-1$, as Betschinske et al.\ do for a decomposed hazardous behaviour \cite[Sec.~V, Eq.~(9)]{betschinske2025}. In practice $\tau$ is often too large to drive. Betschinske et al.\ call it the real-world driving requirement \cite[Sec.~III-C, item~5, Eq.~(5)]{betschinske2025}. Betschinske et al.\ write the test as $H_0\!: R > A_H$ against $H_1\!: R\le A_H$ with the type-I error bound $P(X\le k)\le\alpha$, $\lambda = A_H\tau_k$ \cite[Sec.~III-C, Eqs.~(3)--(4)]{betschinske2025}.
 
-\textbf{Notation trap.} In Formula~(C.7) $\alpha$ is the \emph{confidence} \cite[C.3, p.~137]{iso21448}, and Putze et al.\ follow this \cite[Sec.~IV-B(a)]{putze2023}. In C.6.3.2 the same standard writes the confidence as $1-\alpha$, i.e.\ $\alpha$ is an error level \cite[C.6.3.2, Example~1, p.~156]{iso21448}, and Betschinske et al.\ use $\alpha$ as type-I error, so their Eq.~(5) reads $-\ln(\alpha)/A_H$ \cite[Sec.~III-C, Eq.~(5)]{betschinske2025}. This report writes $C$ for confidence throughout.
+\textbf{Notation trap.} Some texts write $\alpha$ for the \emph{confidence}, as Putze et al.\ do \cite[Sec.~IV-B(a)]{putze2023}. Others, such as Betschinske et al., use $\alpha$ for the type-I error, so their Eq.~(5) reads $-\ln(\alpha)/A_H$ \cite[Sec.~III-C, Eq.~(5)]{betschinske2025}. This report writes $C$ for confidence throughout.
 
 At $C=0.95$, $-\ln 0.05\approx 3.00$ (the ``rule of three''). Kalra and Paddock use the per-mile form $n=\ln(1-C)/\ln(R)$ with reliability $R=1-F$ \cite[Sec.~1, p.~3, Eq.~2]{kalra2016}. With the US fatality rate of 1.09 per 100 million miles in 2013 \cite[Introduction, p.~2]{kalra2016}, this gives 275 million failure-free miles, or about 12.5 years for 100 vehicles driving 24/7 at 25~mph \cite[Sec.~1, p.~3; Table~1, p.~10]{kalra2016}. Demonstrating a fatality rate 20\% below the human rate with 95\% confidence and 80\% power takes more than 11 billion miles, about 518 years \cite[Sec.~3, p.~8]{kalra2016}.
 
-Such criteria are tiny numbers; the example in the standard is $10^{-8}$/h \cite[C.2.1, p.~126]{iso21448}. Schaller et al.\ give the example criterion ``overlooking a car on the other lane is at most $10^{-9}$ per hour'', the order of magnitude used in civil aviation for extremely improbable failure conditions, and call the testing needed to prove it prohibitive \cite[Sec.~5.1, p.~14]{schaller2026}. Equation~\eqref{eq:tau} gives $3.0\times10^{9}$~h, about 342{,}000 vehicle-years of 24/7 operation \own{Sec.~\ref{sec:vt}}.
+Such criteria are tiny numbers. Schaller et al.\ give the example criterion ``overlooking a car on the other lane is at most $10^{-9}$ per hour'', the order of magnitude used in civil aviation for extremely improbable failure conditions, and call the testing needed to prove it prohibitive \cite[Sec.~5.1, p.~14]{schaller2026}. Equation~\eqref{eq:tau} gives $3.0\times10^{9}$~h, about 342{,}000 vehicle-years of 24/7 operation \own{Sec.~\ref{sec:vt}}.
 
 \subsection{Plans that allow \texorpdfstring{$k$}{k} events}
 If the plan allows $k$ events, the pass condition $P(X\le k\mid\lambda)\le 1-C$ is solved by
@@ -166,19 +160,19 @@ $C$ \textbackslash{} $k$ & 0 & 1 & 2 & 3 & 4 & 5\\
 \end{tabular}
 \end{table}
 
-$k$ and $\tau$ must be fixed before testing: under classical hypothesis testing, the test cannot be extended after a failure without inflating the type-I error \cite[Sec.~III-C, item~6]{betschinske2025}. ISO~21448 likewise lists, among what the system owner specifies prior to testing, the validation target in its role as the rule for stopping, and the condition under which the distance count starts again \cite[C.3, p.~136]{iso21448}. Raising $C$ from 0.95 to 0.99 multiplies $\tau$ by $\ln 0.01/\ln 0.05 = 1.54$; allowing $k=1$ at $C=0.95$ multiplies it by 1.58 \own{Table~\ref{tab:lambda}}.
+$k$ and $\tau$ must be fixed before testing: under classical hypothesis testing, the test cannot be extended after a failure without inflating the type-I error \cite[Sec.~III-C, item~6]{betschinske2025}. The rule for a restart of the count has to be fixed before the test as well. Raising $C$ from 0.95 to 0.99 multiplies $\tau$ by $\ln 0.01/\ln 0.05 = 1.54$; allowing $k=1$ at $C=0.95$ multiplies it by 1.58 \own{Table~\ref{tab:lambda}}.
 
 \subsection{What a passed test silently assumes}
 \begin{enumerate}
 \item \textbf{Homogeneous Poisson process}: constant rate and independent events (the Poisson assumption in \cite[Sec.~IV-B(a)]{putze2023}).
-\item \textbf{Representative exposure}: the tested mix of conditions equals the deployed mix; the factors in Eq.~\eqref{eq:annexc} are system-dependent \cite[Sec.~IV-B(b)--(c)]{putze2023}.
-\item \textbf{Frozen software}: a fix invalidates earlier hours unless carry-over is argued; the standard's example assumes that neither the sensor nor the algorithms change between test and use \cite[C.6.3.2, p.~154]{iso21448}, and new unknown hazardous scenarios can arise with algorithm, ODD or driving-policy changes \cite[11.3, Note~1, p.~52]{iso21448}; reusing earlier systems' data is a main validity gap \cite[Sec.~V, RA ``Decomposition of Hazardous Behavior'' and ``Bayesian Statistics'']{betschinske2025}.
-\item \textbf{One behaviour per harm}: otherwise rates add, Eq.~\eqref{eq:bonf} \cite[Sec.~IV-B(b)]{putze2023}. Aggregating separately validated terms gives a joint confidence of at least $1-(\alpha_1+\alpha_2)$ \cite[C.6.3.2, Example~1 and footnote~1, p.~156]{iso21448}. (Betschinske et al.\ cite this as ``p.~165'' \cite[Sec.~V, RA ``Decomposition of Hazardous Behavior'']{betschinske2025}; in the printed standard it is on p.~156.)
+\item \textbf{Representative exposure}: the tested mix of conditions equals the deployed mix; the factors in Eq.~\eqref{eq:chain} are system-dependent \cite[Sec.~IV-B(b)--(c)]{putze2023}.
+\item \textbf{Frozen software}: a fix invalidates earlier hours unless carry-over is argued, and every change of algorithm, ODD or driving policy can create new hazardous scenarios; reusing earlier systems' data is a main validity gap \cite[Sec.~V, RA ``Decomposition of Hazardous Behavior'' and ``Bayesian Statistics'']{betschinske2025}.
+\item \textbf{One behaviour per harm}: otherwise rates add, Eq.~\eqref{eq:bonf} \cite[Sec.~IV-B(b)]{putze2023}. Aggregating separately validated terms gives a joint confidence of at least $1-(\alpha_1+\alpha_2)$.
 \item \textbf{Frequentist meaning}: a system exactly at the limit passes with probability at most $1-C$; a posterior statement needs a prior. The flat prior Gamma$(1,0)$ reproduces the base model, Jeffreys' Gamma$(0.5,0)$ lowers the requirement \cite[Sec.~V, RA ``Bayesian Statistics'']{betschinske2025}.
 \end{enumerate}
 
 \subsection{Ways to reduce the effort}
-The standard itself offers: focusing validation on the most severe modality of a partitioned usage variable \cite[C.6.1, p.~153]{iso21448}; sufficient conditions at component level, e.g.\ $E[\text{collisions}]\le P(D_m>c)\,E[\text{objects}]$ with separately estimated factors \cite[C.6.2, p.~153; C.6.3.2, pp.~154--156]{iso21448}; and redundant, independent channels \cite[C.6.3.3, pp.~156--158]{iso21448}. Betschinske et al.\ review further reduction approaches. Sequential testing (Wald's SPRT) allows optional stopping only if both hypotheses are set at or stricter than the acceptance threshold, $\theta_0,\theta_1\ge\theta_{A_H}$, and gives a reduction only if $\beta>1-c$ with $c=\tfrac{\theta_0}{\theta_1}\alpha^{\theta_0/\theta_1}$ \cite[Sec.~V, RA ``Sequential Testing'', Eqs.~(14)--(15)]{betschinske2025}. Further approaches are decomposition of the hazardous behaviour \cite[Sec.~V, Eqs.~(8)--(9)]{betschinske2025}, high-yield route profiles with importance-sampling correction \cite[Sec.~V, RA ``High Yield Route Profiles'', Fig.~12]{betschinske2025}, extreme value analysis \cite[Sec.~V, RA ``Extreme Value Analysis'', Table~IX]{betschinske2025} and scenario-based testing \cite[Sec.~V, RA ``Scenario Based Testing'', Table~XI]{betschinske2025}. Direct mileage-based validation of upper bounds on harm probability is not feasible for ADS \cite[Sec.~IV-A(b), citing Wachenfeld and Winner]{putze2023}, and a residual dependence on field testing is likely to remain \cite[Sec.~VII]{betschinske2025}.
+Three ways are open to every project: test the worst value of a variable instead of all of them; set sufficient conditions for components, e.g.\ $E[\text{collisions}]\le P(D_m>c)\,E[\text{objects}]$ with separately estimated factors; and use independent channels. Betschinske et al.\ review further reduction approaches. Sequential testing (Wald's SPRT) allows optional stopping only if both hypotheses are set at or stricter than the acceptance threshold, $\theta_0,\theta_1\ge\theta_{A_H}$, and gives a reduction only if $\beta>1-c$ with $c=\tfrac{\theta_0}{\theta_1}\alpha^{\theta_0/\theta_1}$ \cite[Sec.~V, RA ``Sequential Testing'', Eqs.~(14)--(15)]{betschinske2025}. Further approaches are decomposition of the hazardous behaviour \cite[Sec.~V, Eqs.~(8)--(9)]{betschinske2025}, high-yield route profiles with importance-sampling correction \cite[Sec.~V, RA ``High Yield Route Profiles'', Fig.~12]{betschinske2025}, extreme value analysis \cite[Sec.~V, RA ``Extreme Value Analysis'', Table~IX]{betschinske2025} and scenario-based testing \cite[Sec.~V, RA ``Scenario Based Testing'', Table~XI]{betschinske2025}. Direct mileage-based validation of upper bounds on harm probability is not feasible for ADS \cite[Sec.~IV-A(b), citing Wachenfeld and Winner]{putze2023}, and a residual dependence on field testing is likely to remain \cite[Sec.~VII]{betschinske2025}.
 
 %=====================================================================
 \section{Scenario-based residual risk}\label{sec:scenario}
@@ -196,10 +190,10 @@ De Gelder computes risk in the same spirit, by combining the outcome of virtual 
 \hat p_{\ell,s}=\frac1N\sum_{i=1}^N w_i h_i,\qquad w_i=\frac{f_\ell(\theta_i)}{q_\ell(\theta_i)},\qquad \mathrm{ESS}=\frac{(\sum_i w_i)^2}{\sum_i w_i^2}
 \label{eq:is}
 \end{equation}
-(importance sampling and effective sample size: \cite[Ch.~9]{owen2013}). Kish's ESS depends only on the weights, not on the outcome $h$; for rare-event estimates the relative standard error of $\hat p$, $\widehat{\mathrm{sd}}(w h)/(\sqrt N\,\hat p)$, is the quantity to report (Sec.~\ref{sec:audit}). ISO~21448 describes the same building blocks: parameter distributions determined from naturalistic driving data, e.g.\ by kernel density estimation \cite[C.5, Figures~C.9--C.11, pp.~146--148]{iso21448}, importance sampling that biases the test parameters towards riskier areas \cite[C.5, Figures~C.12--C.14, pp.~149--151]{iso21448}, and a final risk estimate that draws on the simulation outcomes and on the acceptance criteria \cite[C.5, p.~151]{iso21448}. Zhao et al.\ apply importance sampling with cross-entropy-optimised proposals to lane-change scenarios from naturalistic data and report acceleration factors of about 2{,}000 to 20{,}000 \cite[Abstract]{zhao2017}.
+(importance sampling and effective sample size: \cite[Ch.~9]{owen2013}). Kish's ESS depends only on the weights, not on the outcome $h$; for rare-event estimates the relative standard error of $\hat p$, $\widehat{\mathrm{sd}}(w h)/(\sqrt N\,\hat p)$, is the quantity to report (Sec.~\ref{sec:audit}). The same building blocks, distributions from driving data and importance sampling, also appear in ISO~21448 \cite{iso21448}. Zhao et al.\ apply importance sampling with cross-entropy-optimised proposals to lane-change scenarios from naturalistic data and report acceleration factors of about 2{,}000 to 20{,}000 \cite[Abstract]{zhao2017}.
 
 \subsection{Counting critical runs is not a risk estimate}
-Figure~\ref{fig:toy} shows why. In a toy cut-in model, a uniform test design puts 5.4\% of its runs in the failure region, while the real-world probability of failure per cut-in is $4.9\times10^{-5}$ \own{Fig.~\ref{fig:toy}\synthetic}. Non-critical runs are evidence too. Falsification and criticality search find triggering conditions (Clause~10), but do not estimate risk unless $q$ is known. Figure~\ref{fig:conv} shows importance sampling converging long before plain Monte Carlo sees its first collision.
+Figure~\ref{fig:toy} shows why. In a toy cut-in model, a uniform test design puts 5.4\% of its runs in the failure region, while the real-world probability of failure per cut-in is $4.9\times10^{-5}$ \own{Fig.~\ref{fig:toy}\synthetic}. Non-critical runs are evidence too. Falsification and criticality search find triggering conditions, but do not estimate risk unless $q$ is known. Figure~\ref{fig:conv} shows importance sampling converging long before plain Monte Carlo sees its first collision.
 
 \begin{figure}[H]\centering
 \includegraphics[width=0.86\linewidth]{figures/f01_toy_cutin.pdf}
@@ -229,7 +223,7 @@ Term & Validation target & Measured in\\\midrule
 $\nu_\ell^U$ & enough naturalistic data per scenario class (Poisson bound on counts) & hours of ODD data\\
 $f_\ell$ & estimation error of the fitted distribution below a threshold; de Gelder quantifies completeness via the expected approximation error of a KDE \cite[Ch.~3]{degelder2022} & scenario instances\\
 $p_\ell^U$ & upper bound per scenario; plain Monte Carlo with zero failures needs $N=3/p^*$ runs, so importance sampling is required & runs, ESS\\
-simulation credibility & real-versus-simulated agreement for the same $\theta$; the fidelity of the models to reality has to be argued as part of safety \cite[C.1, p.~125]{iso21448}; NATM includes a credibility assessment framework \cite[web article]{siemensnatm} & proving ground, replays\\
+simulation credibility & real-versus-simulated agreement for the same $\theta$; NATM includes a credibility assessment framework \cite[web article]{siemensnatm} & proving ground, replays\\
 $R^U_{\text{unknown}}$ & field driving without unexplained HB, Eq.~\eqref{eq:tau} restricted to what the taxonomy misses & hours\\
 \bottomrule
 \end{tabular}
@@ -238,8 +232,8 @@ Scenario-based testing lacks a direct quantitative link to mileage and an agreed
 
 \subsection{Parameterising logical scenarios}
 \begin{enumerate}
-\item Define the scenario type and its parameters, following the logical/concrete distinction of ISO~34502 \cite[location not verified]{iso34502}; ISO~21448 parameterises a lead-braking scenario by $v_{\text{end}}$, $t_{\text{brake}}$ and $\Delta v$ \cite[C.5, Figure~C.10, p.~147]{iso21448}.
-\item Keep $\theta$ small (3--6 dimensions) by sensitivity analysis; ISO~21448 asks for the choice of parameters to be justified, for instance through a study of sensitivities or a statistical study \cite[11.3, Table~11 Note, p.~51]{iso21448}; Glasmacher et al.\ list parameter sensitivity analysis in simulation as data-driven evidence \cite[Sec.~III-D, Table~I]{glasmacher2024}.
+\item Define the scenario type and its parameters, following the logical/concrete distinction of ISO~34502 \cite[location not verified]{iso34502}, for example end speed, braking time and speed difference for a lead vehicle that brakes.
+\item Keep $\theta$ small (3--6 dimensions) by sensitivity analysis; the choice of parameters needs a reason; Glasmacher et al.\ list parameter sensitivity analysis in simulation as data-driven evidence \cite[Sec.~III-D, Table~I]{glasmacher2024}.
 \item Mine instances from drive logs with a scenario tagger \cite[Secs.~III-A--III-C]{guo2023}; each detection gives one $\theta$ sample and one count towards $\nu$.
 \item Fit $f_\ell$: marginals plus copula (Sec.~\ref{sec:copula}) or kernel density estimation \cite[Ch.~3 and Ch.~6]{degelder2022}.
 \item Estimate $\hat\nu_\ell=n_\ell/T$ with a Poisson or Gamma interval.
@@ -294,7 +288,7 @@ For $\rho<1$ the Gaussian copula has zero upper tail dependence, whereas the $t$
 %=====================================================================
 \section{Worked example: unintended braking with 1{,}000 concrete scenarios}\label{sec:example}
 \subsection{Set-up}
-\textbf{Everything in this section is synthetic\synthetic.} The set-up follows the structure of the standard's own AEB example, in which unintended braking for longer than 340~ms with a closely following vehicle can lead to a rear-end collision, and a Monte Carlo simulation over trailing distance and reaction time estimates the collision probability \cite[C.2.2.3, Figures~C.1--C.2, pp.~129--130]{iso21448}. In the standard, collisions are more probable at low speed, where followers keep less distance, \cite[C.2.2.3, Figure~C.3, pp.~130--131]{iso21448}, as does this example (Fig.~\ref{fig:collinj}). Validation target: MAIS2+ injuries from rear-end collisions caused by unintended (phantom) braking $\le A_H=10^{-7}$/h, with 10\% reserved for unknown triggers, leaving a budget of $9\times10^{-8}$/h. The ODD is partitioned into 100 logical scenarios: 5 trigger contexts $\times$ 4 ego speed bands $\times$ 5 follower-headway classes. The hazardous-behaviour rate $\lambda$ depends on trigger and speed only, so 20 evidence cells serve 100 scenarios. Per logical scenario, 2{,}000 plain runs from $f$ and 10 importance-sampled runs from $q$ are simulated with a one-dimensional kinematic model ($\Delta t=0.01$~s); ego speed, follower headway, reaction time and deceleration are coupled by a Gaussian copula with $\rho(v,h)=0.25$, $\rho(h,T_r)=-0.30$, $\rho(T_r,a_f)=-0.40$. The illustrative injury curve is $P(\text{MAIS2+}\mid\Delta v)=1/(1+e^{-(\Delta v-45)/7})$, $\Delta v$ in km/h \own{App.~\ref{app:code}}.
+\textbf{Everything in this section is synthetic\synthetic.} The vehicle brakes without a reason, and somebody follows closely behind. A Monte Carlo simulation over gap and reaction time gives the collision probability. Collisions are more probable at low speed, where followers keep less distance (Fig.~\ref{fig:collinj}). Validation target: MAIS2+ injuries from rear-end collisions caused by unintended (phantom) braking $\le A_H=10^{-7}$/h, with 10\% reserved for unknown triggers, leaving a budget of $9\times10^{-8}$/h. The ODD is partitioned into 100 logical scenarios: 5 trigger contexts $\times$ 4 ego speed bands $\times$ 5 follower-headway classes. The hazardous-behaviour rate $\lambda$ depends on trigger and speed only, so 20 evidence cells serve 100 scenarios. Per logical scenario, 2{,}000 plain runs from $f$ and 10 importance-sampled runs from $q$ are simulated with a one-dimensional kinematic model ($\Delta t=0.01$~s); ego speed, follower headway, reaction time and deceleration are coupled by a Gaussian copula with $\rho(v,h)=0.25$, $\rho(h,T_r)=-0.30$, $\rho(T_r,a_f)=-0.40$. The illustrative injury curve is $P(\text{MAIS2+}\mid\Delta v)=1/(1+e^{-(\Delta v-45)/7})$, $\Delta v$ in km/h \own{App.~\ref{app:code}}.
 
 \begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{figures/f13_trajectories.pdf}
@@ -382,7 +376,7 @@ provenance & software hash, configuration, map version, calibration & attached t
 \bottomrule
 \end{tabular}
 \end{table}
-Clause~13 lists as topics for observation incidents that caused or could have caused harm or exceeded defined values, the body of knowledge, and context evolution \cite[13.3~a)--c), pp.~56--57]{iso21448}. For higher levels of automation it names on-board monitoring that detects functional insufficiencies before accidents occur, e.g.\ capturing violations of a minimum distance, scenarios close to triggering a system reaction, unexpected take-overs and scenarios leading to a minimal risk condition, and data storage such as DSSAD/EDR \cite[13.3, Note~1 and Examples~1--2, p.~56]{iso21448}. These are leading SPIs in the sense of Sec.~\ref{sec:spi}.
+The field process of a release has to notice incidents and near misses, new knowledge from outside, and changes in the world. Warning signs that need no accident are the most useful: too little distance, a system reaction that was nearly triggered, a surprising take-over, or a stop in a minimal risk condition. Event data recorders deliver part of this. These are leading SPIs in the sense of Sec.~\ref{sec:spi}.
 
 \subsection{Statistics}
 Rates are bounded with Eq.~\eqref{eq:chi2} per stratum and software version (Fig.~\ref{fig:rate}); binomial proportions with Clopper--Pearson bounds \cite[location not verified]{clopper1934}. Near misses can be extrapolated to crash frequencies with extreme value analysis: a generalised Pareto distribution is fitted to exceedances over a threshold \cite[Ch.~4]{coles2001}; Betschinske et al.\ review its use for validation and its open issues \cite[Sec.~V, RA ``Extreme Value Analysis'', Table~IX]{betschinske2025}.
@@ -425,23 +419,23 @@ The time an SPI needs to detect a doubling of its rate depends only on the expec
 %=====================================================================
 \section{L4 validation, the scenario database and completeness}\label{sec:l4}
 \subsection{Vehicle-level V\&V strategy}
-Note that ``vehicle-level SOTIF strategy'' in ISO~21448 means requirements on the vehicle (Sec.~\ref{sec:framework}) \cite[3.34, p.~10]{iso21448}; the strategy below is the V\&V strategy of Clause~9.
+The strategy below is the plan for verification and validation (Sec.~\ref{sec:framework}).
 \begin{table}[H]\centering\small
-\caption{Pillars of the vehicle-level V\&V strategy (ISO~21448 Clause~9) and the term they feed.}
+\caption{Pillars of the vehicle-level V\&V strategy and the term they feed.}
 \begin{tabular}{L{5.4cm}L{2.4cm}L{6.4cm}}
 \toprule
-Pillar & SOTIF & Feeds\\\midrule
-ODD spec, HARA, triggering-condition analysis & Cl.~5--7 & $A_s$, HB/HE list, scenario taxonomy\\
-component V\&V: perception KPIs per ODD stratum, planner checks & Cl.~10 & perception error models\\
-scenario-based simulation from the database & Cl.~10 & $p_\ell$, coverage \cite[Sec.~6.2, pp.~16--17]{schaller2026}\\
-log replay, XiL, proving ground & Cl.~10 & $\lambda$ per context; sim-to-real bounds\\
-public-road exploration and FOT & Cl.~11 & $\nu$, $f$, $R_{\text{unknown}}$ \cite[Sec.~6.3, p.~17]{schaller2026}\\
-shadow mode, operation & Cl.~13 & SPIs \cite[Sec.~7, p.~18]{schaller2026}\\
-release argument & Cl.~12 & Eq.~\eqref{eq:claim} per harm\\
+Pillar & Stage & Feeds\\\midrule
+ODD spec, HARA, triggering-condition analysis & design to triggers & $A_s$, HB/HE list, scenario taxonomy\\
+component V\&V: perception KPIs per ODD stratum, planner checks & known scenarios & perception error models\\
+scenario-based simulation from the database & known scenarios & $p_\ell$, coverage \cite[Sec.~6.2, pp.~16--17]{schaller2026}\\
+log replay, XiL, proving ground & known scenarios & $\lambda$ per context; sim-to-real bounds\\
+public-road exploration and FOT & unknown scenarios & $\nu$, $f$, $R_{\text{unknown}}$ \cite[Sec.~6.3, p.~17]{schaller2026}\\
+shadow mode, operation & field & SPIs \cite[Sec.~7, p.~18]{schaller2026}\\
+release argument & release & Eq.~\eqref{eq:claim} per harm\\
 \bottomrule
 \end{tabular}
 \end{table}
-ISO~21448 counts on a mix of evidence from track, road and simulation, and the quantitative target is often shared out among the three \cite[C.1, p.~125]{iso21448}. An argument for coverage also has to say what happens at the edge of the ODD and beyond it \cite[9.2 and Note, p.~43]{iso21448}. The structure matches the NATM pillars of virtual, track and real-world testing, audit and in-service monitoring \cite[web article]{siemensnatm}. Schaller et al.\ show how a runtime monitor ensemble contributes evidence to Clauses~6, 9--11 and~13 without by itself establishing SOTIF compliance \cite[Sec.~1.2, p.~3; Secs.~5--7, pp.~14--18]{schaller2026}, and propose that the standard make explicit that residual risk can be quantified from a statistical argument over traffic situations sourced from monitoring data \cite[Sec.~8.2, p.~19]{schaller2026}.
+Evidence comes from track, road and simulation, and the quantitative target is shared out among the three. An argument for coverage also has to say what happens at the edge of the ODD and beyond it. The structure matches the NATM pillars of virtual, track and real-world testing, audit and in-service monitoring \cite[web article]{siemensnatm}. Schaller et al.\ show how a runtime monitor ensemble contributes evidence to several stages, from hazards to field, without by itself establishing SOTIF compliance \cite[Sec.~1.2, p.~3; Secs.~5--7, pp.~14--18]{schaller2026}, and propose that the standard make explicit that residual risk can be quantified from a statistical argument over traffic situations sourced from monitoring data \cite[Sec.~8.2, p.~19]{schaller2026}.
 
 \subsection{What the scenario database contributes}
 \begin{enumerate}
@@ -471,7 +465,7 @@ Raw logs are turned into a reference world model by offline perception and label
 \caption{Synthetic cut-in tagger\synthetic: at 0.35~m/s it finds 82\% of real cut-ins, and 66\% of its detections are real \own{computed}.}
 \label{fig:tagger}
 \end{figure}
-\textbf{New types (Clause~11).} (1) A queue of unexplained critical events (low TTC, hard braking, HB flags, monitor flags, disengagements) that match no category, for human review; Schaller et al.\ propose monitors that flag novel input/output behaviour and unfamiliar activation patterns as candidates for hazard identification \cite[Sec.~5.1, pp.~14--15]{schaller2026}. (2) Unsupervised clustering of time-window embeddings with outlier flags \cite[Abstract]{unsupervised2022}. (3) ODD novelty: conditions outside the specification or rare tag combinations.
+\textbf{New types.} (1) A queue of unexplained critical events (low TTC, hard braking, HB flags, monitor flags, disengagements) that match no category, for human review; Schaller et al.\ propose monitors that flag novel input/output behaviour and unfamiliar activation patterns as candidates for hazard identification \cite[Sec.~5.1, pp.~14--15]{schaller2026}. (2) Unsupervised clustering of time-window embeddings with outlier flags \cite[Abstract]{unsupervised2022}. (3) ODD novelty: conditions outside the specification or rare tag combinations.
 
 \subsection{ODD tags: coverage and granularity}
 ISO~34503 specifies the ODD taxonomy \cite[location not verified]{iso34503} and ISO~34504 a tag-based scenario categorisation; ISO~34504 gives examples of tags more than rules for applying them, and leaves thresholds open, for instance how much speed difference counts as faster or slower \cite[web article]{tno2024}. Both are a shared vocabulary, not a sufficient resolution. Tags missing for a given function (overhead structures, road spray or low sun for phantom braking) are derived from the triggering-condition analysis and from structured environment models: Reich's SEM combine guide phrases with an ontology to find out which features of the surroundings matter for a hazard and how much \cite[Sec.~1.3, p.~4]{reich2026}. The result is one environment model per hazard whose coverage can be checked \cite[Sec.~1.4, contribution~1.1, p.~6; Sec.~4.1, p.~49]{reich2026}.
@@ -487,7 +481,7 @@ where $\mathrm{TV}(f,g)=\sup_A|P_f(A)-P_g(A)|=\tfrac12\int|f-g|$ is the total-va
 \label{fig:gran}
 \end{figure}
 
-\textbf{Combinatorial coverage.} ISO~21448 lists random combinations of known parameters and of known scenarios among the tests addressing area~3 \cite[C.1, items~1)--2), p.~125]{iso21448}. De Gelder et al.\ define tag-based coverage
+\textbf{Combinatorial coverage.} Random combinations of known parameters and scenarios are one way to look for unknown ones. De Gelder et al.\ define tag-based coverage
 \begin{equation}
 \text{Coverage}_{\text{tag}}(n)=\frac{1}{n|L||C|}\sum_L\sum_C\min\big(n,N(L,C)\big)
 \end{equation}
@@ -499,15 +493,15 @@ where $\mathrm{TV}(f,g)=\sup_A|P_f(A)-P_g(A)|=\tfrac12\int|f-g|$ is the total-va
 \end{figure}
 
 \subsection{Arguing completeness}
-Glasmacher et al.\ argue the completeness of a scenario concept in goal structuring notation by testing counter-hypotheses \cite[Sec.~III-C; applied in Sec.~IV-B]{glasmacher2024}. They define completeness as binary and applying to the concept, and coverage as quantifiable and applying to parameter spaces and value assignments \cite[Secs.~III-A, III-B]{glasmacher2024}; evidence is knowledge-based or data-driven \cite[Sec.~III-D, Table~I]{glasmacher2024}. On inD they assign 59{,}253 base scenarios with no unassigned seconds and use saturation curves \cite[Sec.~IV-C, Fig.~5]{glasmacher2024}, noting that ``unforeseen scenarios cannot be identified with argumentation, but with external input'' \cite[Sec.~IV-C]{glasmacher2024} and that completeness claims can expire and need review in a dev-ops process \cite[Sec.~V]{glasmacher2024}. De Gelder et al.\ distinguish Type~I coverage (all relevant aspects of the ODD) from Type~II (all relevant aspects in the driving data) \cite[Sec.~III, Table~III]{degelder2024} and leave completeness metrics to future work \cite[Secs.~V--VI]{degelder2024}. Table~11 of ISO~21448 lists the exploration of scenarios in the real world, which looks for the unknown by driving through a wide variety of real situations \cite[11.3, Table~11, method~O and footnote~e, p.~51]{iso21448}. Hauer et al.\ \cite{hauer2019} estimate the number of scenario types not yet addressed in testing (as summarised in \cite[Sec.~II]{degelder2024}).
+Glasmacher et al.\ argue the completeness of a scenario concept in goal structuring notation by testing counter-hypotheses \cite[Sec.~III-C; applied in Sec.~IV-B]{glasmacher2024}. They define completeness as binary and applying to the concept, and coverage as quantifiable and applying to parameter spaces and value assignments \cite[Secs.~III-A, III-B]{glasmacher2024}; evidence is knowledge-based or data-driven \cite[Sec.~III-D, Table~I]{glasmacher2024}. On inD they assign 59{,}253 base scenarios with no unassigned seconds and use saturation curves \cite[Sec.~IV-C, Fig.~5]{glasmacher2024}, noting that ``unforeseen scenarios cannot be identified with argumentation, but with external input'' \cite[Sec.~IV-C]{glasmacher2024} and that completeness claims can expire and need review in a dev-ops process \cite[Sec.~V]{glasmacher2024}. De Gelder et al.\ distinguish Type~I coverage (all relevant aspects of the ODD) from Type~II (all relevant aspects in the driving data) \cite[Sec.~III, Table~III]{degelder2024} and leave completeness metrics to future work \cite[Secs.~V--VI]{degelder2024}. Exploring real traffic is one more way to find what nobody thought of. Hauer et al.\ \cite{hauer2019} estimate the number of scenario types not yet addressed in testing (as summarised in \cite[Sec.~II]{degelder2024}).
 
-ISO~21448 requires the V\&V strategy to cover the relevant scenarios sufficiently \cite[9.1~a)~2), p.~42]{iso21448}, names representativeness of the covered scenarios as one aspect of Clause~11 \cite[11.1, Note, p.~50]{iso21448}, and describes an iterative constrained-random process that converts area~3 into area~2 until enough of the space in which the function is used has been covered \cite[C.3, Figure~C.4, p.~135]{iso21448}. Five legs of an argument follow:
+No list of scenarios can be shown to be complete. What can be shown is that the relevant part is covered well enough, that the covered part is representative, and that the search for new scenarios goes on. Five legs of an argument follow:
 \begin{enumerate}
 \item construction: systematic derivation of the taxonomy, independent review;
 \item explained time: the share of driven time assigned to a category (Type~II coverage);
 \item saturation: a flattening discovery curve and small missing mass;
-\item risk-weighted remainder: bounded by Clause~11 field evidence within the reserve $\varepsilon A_H$;
-\item monitoring in operation, because completeness claims expire: new unknown hazardous scenarios can arise with algorithm, ODD, OEDR or driving-policy changes and new vehicle types \cite[11.3, Note~1, p.~52]{iso21448}.
+\item risk-weighted remainder: bounded by field evidence within the reserve $\varepsilon A_H$;
+\item monitoring in operation, because completeness claims expire: new unknown hazardous scenarios can arise with algorithm, ODD, OEDR or driving-policy changes and new vehicle types.
 \end{enumerate}
 For leg~3, the Good--Turing estimate of the probability that the next occurrence is of an unseen type \cite[location not verified]{good1953} and the Chao1 richness estimator \cite[location not verified]{chao1984} are
 \begin{equation}
@@ -548,11 +542,11 @@ hazardous behaviours & 1 & about 5--10 & dozens across all DDT subtasks\\
 scenario types & 1 & follow, lead braking, cut-in, cut-out, queue approach & hundreds: intersections, occluded VRUs, pick-up/drop-off, emergency vehicles\\
 parameters & 7 & about 10--20 & about 50--100 and more\\
 interaction & open loop & closed loop, driver as fallback & closed loop, many reactive agents\\
-acceptance & one $A_H$ & per HE, human benchmark (Annex~C) & positive risk balance per harm type (ISO/TS~5083)\\
+acceptance & one $A_H$ & per HE, human benchmark & positive risk balance per harm type (ISO/TS~5083)\\
 \bottomrule
 \end{tabular}
 \end{table}
-ACC is specified in ISO~15622 \cite[location not verified]{iso15622}; ISO~21448 uses an ACC lead-braking scenario as its example for parameter distributions and importance sampling \cite[C.5, Figure~C.9, pp.~146--147]{iso21448}. It also warns that for a fully automated vehicle the traffic-statistics approach of its AEB example may not be workable without particular architectural provisions \cite[C.2.2.6, p.~134]{iso21448}. With $d$ parameters shifted by $\delta$ standard deviations, a Gaussian proposal gives $E_q[w^2]=e^{d\delta^2}$ and $\mathrm{ESS}/N\approx e^{-d\delta^2}$ \own{derived; Fig.~\ref{fig:ess}}. Fixed-proposal importance sampling therefore degrades in high dimension, which motivates the cross-entropy method \cite[location not verified]{rubinstein2016}, subset simulation \cite[location not verified]{aubeck2001} and adaptive importance sampling \cite[Ch.~10]{owen2013}. Runtime risk models can restrict exposure to risky situations: SINADRA derives monitorable risk-implausibility hypotheses from HARA work products and turns them into Boolean or Bayesian-network runtime models \cite[Sec.~1.3, pp.~4--5; Sec.~4.3, p.~77]{reich2026}; in its urban case study, behaviour-intent likelihoods weight a collision-risk signal \cite[Sec.~5.2.5, p.~131]{reich2026}. Such a reduction of $\nu_\ell$ must be argued inside Eq.~\eqref{eq:risk}.
+ACC is specified in ISO~15622 \cite[location not verified]{iso15622}. For a vehicle without a driver, traffic statistics alone will not carry the argument. With $d$ parameters shifted by $\delta$ standard deviations, a Gaussian proposal gives $E_q[w^2]=e^{d\delta^2}$ and $\mathrm{ESS}/N\approx e^{-d\delta^2}$ \own{derived; Fig.~\ref{fig:ess}}. Fixed-proposal importance sampling therefore degrades in high dimension, which motivates the cross-entropy method \cite[location not verified]{rubinstein2016}, subset simulation \cite[location not verified]{aubeck2001} and adaptive importance sampling \cite[Ch.~10]{owen2013}. Runtime risk models can restrict exposure to risky situations: SINADRA derives monitorable risk-implausibility hypotheses from HARA work products and turns them into Boolean or Bayesian-network runtime models \cite[Sec.~1.3, pp.~4--5; Sec.~4.3, p.~77]{reich2026}; in its urban case study, behaviour-intent likelihoods weight a collision-risk signal \cite[Sec.~5.2.5, p.~131]{reich2026}. Such a reduction of $\nu_\ell$ must be argued inside Eq.~\eqref{eq:risk}.
 \begin{figure}[H]\centering
 \includegraphics[width=0.86\linewidth]{figures/f22_ess_dim.pdf}
 \caption{Effective sample size of importance sampling against the number of shifted parameters \own{derived and simulated}.}
@@ -561,7 +555,7 @@ ACC is specified in ISO~15622 \cite[location not verified]{iso15622}; ISO~21448 
 
 %=====================================================================
 \section{Equation audit and post-2022 alternatives}\label{sec:audit}
-Every equation in this report was checked numerically (script in the repository, \texttt{tools/} and \texttt{report/}): coverage of the zero-failure test by simulation, the Poisson--$\chi^2$ identity for $k=0,\dots,9$, unbiasedness of the importance-sampling estimator and of the copula weights, the copula density against the multivariate normal density, $\rho=\sin(\pi\tau/2)$ by sampling, the TV bound on a test case, $\mathrm{ESS}/N=e^{-d\delta^2}$ by simulation, and the Clopper--Pearson and Jeffreys formulas. Table~\ref{tab:audit} lists the results. ISO~21448 was published in 2022 and its Annex~C methods predate it; the right-hand column names methods published since then.
+Every equation in this report was checked numerically (script in the repository, \texttt{tools/} and \texttt{report/}): coverage of the zero-failure test by simulation, the Poisson--$\chi^2$ identity for $k=0,\dots,9$, unbiasedness of the importance-sampling estimator and of the copula weights, the copula density against the multivariate normal density, $\rho=\sin(\pi\tau/2)$ by sampling, the TV bound on a test case, $\mathrm{ESS}/N=e^{-d\delta^2}$ by simulation, and the Clopper--Pearson and Jeffreys formulas. Table~\ref{tab:audit} lists the results. The right-hand column names methods published since 2022.
 
 {\small
 \begin{longtable}{L{2.6cm}L{1.6cm}L{5.0cm}L{5.4cm}}
@@ -571,7 +565,7 @@ Equation & Status & Finding & More recent alternative\\\midrule\endfirsthead
 \toprule
 Equation & Status & Finding & More recent alternative\\\midrule\endhead
 Allocation, Eq.~\eqref{eq:alloc} & \textbf{was wrong, fixed} & $B_j\propto\sqrt{G_j}$ is optimal only for equal $k_j$; with the cells' own $\lambda_{k,j}$ the optimum is $B_j\propto\sqrt{\lambda_{k,j}G_j}$; the old rule needed 567{,}814~h instead of 564{,}084~h \own{computed} & --- \\
-Annex~C decomposition, Eq.~\eqref{eq:annexc} & correct under assumptions & exact only with properly conditioned factors; with factors from a different scenario mix a toy case was off by 22\% \own{computed} & estimate per scenario with Eq.~\eqref{eq:risk}; aligned human benchmarks by vehicle type, road type and location \cite[Abstract]{kusano2025} instead of one national statistic as in \cite[C.2.2.4, p.~131]{iso21448}\\
+Decomposition along one chain, Eq.~\eqref{eq:chain} & correct under assumptions & exact only with properly conditioned factors; with factors from a different scenario mix a toy case was off by 22\% \own{computed} & estimate per scenario with Eq.~\eqref{eq:risk}; aligned human benchmarks by vehicle type, road type and location \cite[Abstract]{kusano2025} instead of one national statistic\\
 Zero-failure $\tau$, Eq.~\eqref{eq:tau} & correct, incomplete & confidence refers to $\RHB$, not $A_H$, when factors are estimated (Sec.~3.2); fixed sample size, no optional continuation & safe anytime-valid inference: e-processes and confidence sequences allow ``optional stopping or continuation for any reason'' \cite[Abstract]{ramdas2023}; SPRT \cite[Sec.~V]{betschinske2025}\\
 $k$-failure plan, Eq.~\eqref{eq:chi2} & correct & verified for $k=0$--9 & same as above\\
 Union bound, Eq.~\eqref{eq:bonf}; claim, Eq.~\eqref{eq:claim} & correct, conservative & Bonferroni over 120 terms fails where a joint posterior passes (Sec.~\ref{sec:example}) & Bayesian joint posterior or hierarchical model; Bayesian safety validation with probabilistic surrogates and importance sampling \cite[Abstract]{moss2023}\\
@@ -585,13 +579,13 @@ Clopper--Pearson, Jeffreys, flat-prior identity & correct & $c=0$, $N=2000$: 7.7
 \end{longtable}
 }
 
-Field results now report crash rates with confidence intervals against benchmarks aligned to the same vehicle types, road types and locations \cite[Abstract]{kusano2025}, and treat them as ``a directional and continuous confidence growth indicator'' within a safety case \cite[Abstract]{kusano2024}, rather than as a single pass/fail mileage test of the kind in ISO~21448 C.2.2.
+Field results now report crash rates with confidence intervals against benchmarks aligned to the same vehicle types, road types and locations \cite[Abstract]{kusano2025}, and treat them as ``a directional and continuous confidence growth indicator'' within a safety case \cite[Abstract]{kusano2024}, rather than as a single pass/fail mileage test.
 
 %=====================================================================
 \section{Limitations}\label{sec:limits}
 \begin{itemize}
 \item All example data are synthetic; correlations, rates, distributions and the injury curve are illustrative.
-\item ISO~21448 references were checked against the standard; ISO/TS~5083, UL~4600, ISO~34502/34503/34504 and ISO~15622 were not available (Sec.~1.2).
+\item ISO/TS~5083, UL~4600, ISO~34502/34503/34504 and ISO~15622 were not available (Sec.~1.2).
 \item The kinematic model is one-dimensional, without lateral escape, brake build-up or reaction to brake release.
 \item Scenario shares are products of factor shares (independence between trigger, speed and headway).
 \item The Bayesian result depends on the prior, which must be defended to an assessor.
@@ -605,7 +599,7 @@ All numbers marked \textit{this report} and all figures are reproducible from th
 %=====================================================================
 \begingroup\small
 \begin{thebibliography}{99}
-\bibitem{iso21448} ISO 21448:2022(E). \emph{Road vehicles --- Safety of the intended functionality.} First edition, 2022-06. ISO, Geneva. Page numbers as printed.
+\bibitem{iso21448} ISO 21448:2022(E). \emph{Road vehicles --- Safety of the intended functionality.} First edition, 2022-06. ISO, Geneva.
 \bibitem{iso34502} ISO 34502:2022. \emph{Road vehicles --- Test scenarios for automated driving systems --- Scenario based safety evaluation framework.} ISO.
 \bibitem{iso34503} ISO 34503:2023. \emph{Road vehicles --- Test scenarios for automated driving systems --- Specification for operational design domain.} ISO.
 \bibitem{iso15622} ISO 15622. \emph{Intelligent transport systems --- Adaptive cruise control systems --- Performance requirements and test procedures.} ISO.
@@ -628,7 +622,7 @@ All numbers marked \textit{this report} and all figures are reproducible from th
 \bibitem{ratiu2024} D.~Ratiu, T.~Rohlinger, T.~Stolte, S.~Wagner (2024). Towards an argument pattern for the use of safety performance indicators. arXiv:2410.00578.
 \bibitem{koopman2022} P.~Koopman (2022). Safety Performance Indicators (SPIs) for Autonomous Vehicles. Lecture slides, Carnegie Mellon University. \url{https://users.ece.cmu.edu/~koopman/lectures/L124_SPI_vs_KPI.pdf}
 \bibitem{waymoinjury} Waymo. An omni-directional model of injury risk in planar crashes. \url{https://waymo.com/research/an-omni-directional-model-of-injury-risk-in-planar/}
-\bibitem{littlewood1997} B.~Littlewood, D.~Wright (1997). Some conservative stopping rules for the operational testing of safety-critical software. \emph{IEEE Transactions on Software Engineering} 23(11):673--683. Source of ISO~21448 Formula~(C.7).
+\bibitem{littlewood1997} B.~Littlewood, D.~Wright (1997). Some conservative stopping rules for the operational testing of safety-critical software. \emph{IEEE Transactions on Software Engineering} 23(11):673--683.
 \bibitem{feng2023} S.~Feng, H.~Sun, X.~Yan, H.~Zhu, Z.~Zou, S.~Shen, H.~X.~Liu (2023). Dense reinforcement learning for safety validation of autonomous vehicles. \emph{Nature} 615:620--627. doi:10.1038/s41586-023-05732-2.
 \bibitem{kusano2024} K.~D.~Kusano, J.~M.~Scanlon, Y.-H.~Chen, T.~L.~McMurry, R.~Chen, T.~Gode, T.~Victor (2024). Comparison of Waymo rider-only crash data to human benchmarks at 7.1 million miles. \emph{Traffic Injury Prevention}, doi:10.1080/15389588.2024.2380786; arXiv:2312.12675.
 \bibitem{kusano2025} K.~D.~Kusano, J.~M.~Scanlon, Y.-H.~Chen, T.~L.~McMurry, T.~Gode, T.~Victor (2025). Comparison of Waymo rider-only crash rates by crash type to human benchmarks at 56.7 million miles. arXiv:2505.01515.

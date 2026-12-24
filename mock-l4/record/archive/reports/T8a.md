@@ -2,7 +2,7 @@ Historical record. Later corrections: see journal and ledger.
 
 # T8a alternative routes: report
 
-Branch `task/T8a`. `mock-l4` and `task/T7` (d9222df) are merged into it. Files: `mock-l4/rx1/audit/routes.py`, `mock-l4/tests/test_routes.py`, `mock-l4/evidence/audit/routes.json`, `knowledge/routes.yaml` (new step `clause8_measures`, row `defensive_is_betting`).
+Branch `task/T8a`. `mock-l4` and `task/T7` (d9222df) are merged into it. Files: `mock-l4/rx1/audit/routes.py`, `mock-l4/tests/test_routes.py`, `mock-l4/evidence/audit/routes.json`, `knowledge/routes.yaml` (new step `measures`, row `defensive_is_betting`).
 This report contains no value of the truth, because it lies outside the audit folders. All numbers against the truth are in `routes.json` (fields `why`, `failure_case`, `numbers`).
 
 ## Built
@@ -13,7 +13,7 @@ This report contains no value of the truth, because it lies outside the audit fo
 - The file also holds a run of the process itself (R1.0, R1.1, replicate mode, seed 801, attempt 1 and 2) for comparison. Not an official run. It used the final process code (d9222df).
 
 ## Executed
-49 routes: the 45 that `routes.yaml` already assigned to `rx1.audit.routes`, the three Clause 8 measures of SPEC 7, and the betting bound asked for in the brief. No italic route was left out. Routes with `executed_in: null` stay documented only; they are listed in the evidence file.
+49 routes: the 45 that `routes.yaml` already assigned to `rx1.audit.routes`, the three stage 4 measures of SPEC 7, and the betting bound asked for in the brief. No italic route was left out. Routes with `executed_in: null` stay documented only; they are listed in the evidence file.
 
 ## How to read "right"
 - Verdict routes: right if no unsafe release is accepted with more than 5 % probability. For the plain criteria: right for all three releases.
@@ -22,7 +22,7 @@ This report contains no value of the truth, because it lies outside the audit fo
 
 ## What was judged, not computed
 - `sees`, `cannot_see` and `harmed_silently` are judged from the inputs of a route. Only those marked "(shown)" are demonstrated by a number.
-- HAZOP and STPA were not carried out again. The analyses documented in `cl06_hazards` were scored.
+- HAZOP and STPA were not carried out again. The analyses documented in `s2_hazards` were scored.
 - The link between real weaknesses of the twin and defeaters was made by reading the texts.
 
 ## Assumptions that carry results
@@ -79,7 +79,7 @@ Branch `task/T8e` (base 7219049). All 41 findings are corrected, none is contest
 | C9 LS-02 claimed, not run | done, and more | All seven sampling methods now run on the same six problems, LS-02 included (see below). |
 | M1 typed verdicts | done | See above. |
 | M2 correct use against misuse | done | Correct use is scored; the misuse is the failure case and is called misuse. One published rule per kind. |
-| M3 C.2 chain, other input | done | Values of the same release; values carried over from R1.0 are the failure case, for the chain and for the sum alike. |
+| M3 single chain, other input | done | Values of the same release; values carried over from R1.0 are the failure case, for the chain and for the sum alike. |
 | M4 tc_union against another yardstick | done | Same function as `tc_sum`, judged on the known risk, with a cell "none of them". |
 | M5 Bayesian prior | done | Two rows, `bayes` (flat) and new `bayes_twin`; weight of the prior in hours; coverage if the prior is right. |
 | M6 conservative Bayes | done | Says for how many releases the belief is false; share accepted where it is true. |
