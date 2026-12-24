@@ -46,12 +46,14 @@ make verify-full   # the whole programme again; 56 minutes on 2 cores with nothi
 | Official run started twice, same machine | R1.0 and R1.1 byte by byte equal |
 | Short programme from a fresh clone in a new environment, with one and with two threads for linear algebra | byte by byte equal |
 | Whole programme with `-O2 -march=x86-64` instead of `-O3 -march=native`, and numpy without AVX2 and AVX-512 (2 h 30 min beside other jobs) | 18,462 values compared: three differ, all in the sixth digit (a fit parameter, a standard error, a comparison value). Every count, bound and outcome is equal. The hashes differ, because the changed build file is one of the inputs |
-| Another processor type, ARM, macOS, Windows | not tested |
+| Fast tests on a computer of GitHub with another type of processor (AVX10) and a newer gcc (24 December 2026, runs with every change) | all pass; before that two corrections were needed, a false compiler warning and one test that was too strict |
+| Whole programme on another processor type; ARM, macOS, Windows | not tested |
 
 ### What a stranger runs into
 | You see | Reason | Do |
 |---|---|---|
 | `No matching distribution found for numpy==2.5.3` | Python 3.11 or older | use Python 3.12 or later |
+| `may be used uninitialized` from gcc | a false warning on some processors | nothing; build with `make kernel`, not with `python3 -m rx1.kernels --build` |
 | `No such file or directory: 'gcc'` or `flock: not found` | compiler or util-linux missing; macOS has no `flock` | install them, or use a Linux container |
 | `plan hash differs` in all releases | a file has changed, or git has converted the line ends (Windows) | clone with `git -c core.autocrlf=false clone ...` |
 | a command waits without a message | another long job holds `/tmp/rx1-heavy.lock` | wait, or set `RX1_LOCK` to another file |

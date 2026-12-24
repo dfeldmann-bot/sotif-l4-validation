@@ -12,7 +12,7 @@ RX-1 is a fictional robotaxi, its numbers are invented and its rates are 100 tim
 
 R1.2 is `conditional` because of one open named condition, thin combinations (TEST-101, J-221); no check failed. Two doubts stand beside its bound of 0.81 of the limit and did not cause the outcome: 1.03 if the cap on unknown harm is wrong (AS-02), 3.5 if recognition and detection fail together (DF-05, J-268). RX-1 tests one kind of unknown scenario only, unlisted conditions in known scenario types, and world and simulator share the same equations (J-269). What might help: J-223, J-224, J-233. Independent reviews by AI agents changed two marks, several numbers and the headline (J-238, J-267). Entries whose first version was wrong say so: "first written as ..., corrected after review".
 
-- [journal.yaml](journal.yaml): 279 entries in the order of time. `question`, `answer`, `why`, what it would have cost (`cost_if_missed`), what to take care of (`in_a_real_project`). `found_by: nobody until later` means that no planned check saw it.
+- [journal.yaml](journal.yaml): 281 entries in the order of time. `question`, `answer`, `why`, what it would have cost (`cost_if_missed`), what to take care of (`in_a_real_project`). `found_by: nobody until later` means that no planned check saw it.
 - [archive/](archive/): the briefs, reports and reviews as they were written; some passages are shortened, and `<work>/` stands for the folder of the build machine. `T8c-first.md` is the report on planted mistakes before its review; T8b exists only in the version after it. [commits.tsv](commits.tsv) names every commit that an entry cites; they belong to the working history of the build, not to this repository.
 - [REPRODUCE.md](../REPRODUCE.md): how to repeat the calculation exactly, and what a real project needs before each clause. Entries that say what a real project needs name it as a source.
 
@@ -55,6 +55,6 @@ R1.2 is `conditional` because of one open named condition, thin combinations (TE
 | Source check | 115 sources | corrected list | 34 wrong fields in 29 sources | independent reader |
 | T13, T14 record | all of the above | this folder and its page | a broken assumption, a lost correction, an ignored warning | nobody until later |
 
-**Closed at the end.** Three complete programmes with real simulation agree (J-241). The reading test was missed in both rounds (J-274, J-275, J-277, J-278). From a fresh copy `make verify` takes 12 minutes and `make verify-full` 56 minutes on 2 cores, and all 18,462 values came out identical (M11, J-279).
+**Closed at the end.** Three complete programmes with real simulation agree (J-241). The reading test was missed in both rounds (J-274, J-275, J-277, J-278). From a fresh copy `make verify` takes 12 minutes and `make verify-full` 56 minutes on 2 cores, and all 18,462 values came out identical (M11, J-279). On another type of processor the build first stopped at a false warning (J-280), and one test turned out to have passed by luck (J-281).
 
 **Secrecy.** Some texts say CONFIDENTIAL about the true risk. That protected the authors of the process until the official run on 2026-12-23 and has ended.

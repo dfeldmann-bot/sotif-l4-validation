@@ -102,7 +102,9 @@ def test_outcomes_follow_the_rules_of_the_verdict(plan):
     lam, shape = system(plan)
     units = {u: [replicate(u, plan)] for u in oc.UNITS}
     good = oc.programmes(plan, units, lam, shape, 400, 1)
-    assert (good["outcome"] == 0).all() and not good["bound_broken"].any()
+    # about 0.4 % of the programmes meet a rare listed factor fewer than 100 times by chance and are conditional (VT-18)
+    assert (good["outcome"] == 0).mean() > 0.98 and not (good["outcome"] == 2).any() and not good["bound_broken"].any()
+    assert good["not_accepted_because"][oc.FEW][good["outcome"] == 1].all()
     # upper total by hand for one criterion: rate bound x Clopper-Pearson x factor of the deciding (third) family + U
     U = 3.0 * 1e-3 / 0.9 / 8e5 / 1.2e-7
     assert np.all(good["upper"]["AC-ped-fatal"] > U) and good["U"]["AC-ped-fatal"][0] > U and (good["finds"] == 0).all()

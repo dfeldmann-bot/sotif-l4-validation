@@ -5270,3 +5270,34 @@
     - "mock-l4/Makefile#evidence-check"
     - "mock-l4/evidence/audit/manual.json"
   links: [J-196, J-236]
+- id: J-280
+  when: "2026-12-24 11:50"
+  kind: error
+  clause: [workflow]
+  step: T12
+  title: "On another processor the build stopped at once"
+  question: "Does the guide work on a computer that nobody of the team has used?"
+  answer: "Not at first. The compiler of another machine gave a false warning about the random generator, and the build treats every warning as an error. The exception now stands in a small build script, because the build file belongs to the frozen plan; the machine code is identical."
+  why: "All trials from a fresh copy had run on the same type of processor. The compiler optimises for the machine it runs on, so its warnings differ too, and twelve simulated processor types did not show the problem."
+  found_by: test
+  cost_if_missed: "Whoever has such a processor could not repeat a single number."
+  in_a_real_project: "Let the check run automatically on a machine outside your team with every change. Treat warnings as errors only on your own machines, not at the receiver of your evidence."
+  sources:
+    - "mock-l4/tools/build_kernel.py"
+    - "mock-l4/Makefile#build_kernel.py"
+  links: [J-279, J-236]
+- id: J-281
+  when: "2026-12-24 12:10"
+  kind: surprise
+  clause: [method, workflow]
+  step: T12
+  title: "A test had passed by luck for a day"
+  question: "Is one failed test of 836 on another computer an error of the calculation?"
+  answer: "No, an error of the test. It demanded that all 400 random programmes of a safe system are accepted, but 0.4 % are conditional, because they meet a rare factor fewer than 100 times by chance. With 60 other random seeds most runs contain such a programme; the seed of the test happened to contain none."
+  why: "The author had seen 400 of 400 and wrote it down as the expected result. Another processor draws a few random numbers differently, and the luck ended."
+  found_by: test
+  cost_if_missed: "A correct calculation would look broken to a stranger, or a real change would hide behind a lucky seed."
+  in_a_real_project: "Give each test with random numbers a tolerance that you have computed, not the result you happened to see. Repeat it with many seeds before you trust it."
+  sources:
+    - "mock-l4/tests/test_oc.py#test_outcomes_follow_the_rules_of_the_verdict"
+  links: [J-280, J-178]
