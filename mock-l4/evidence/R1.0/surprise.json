@@ -1,0 +1,32 @@
+{
+ "assumptions": [
+  "harm per unlisted encounter stays below the cap (AS-02)",
+  "a review sees an unlisted condition with probability 0.95 (AS-06)",
+  "seeds are like real unlisted conditions"
+ ],
+ "attempt": 1,
+ "checks": {},
+ "counts": {},
+ "input_hashes": {
+  "credibility": "394a2ab7084cadf7b786c3c303a7ad80d9ac982b8dd1cfec000a5195df4c7aa9",
+  "exposure": "3dde577ac4f8e0974664d07863561c2dcd83c608ae40aeb89bc8cc7b99ee0f35",
+  "known": "58bdf37e8ecc72288da2dbcbf4e2938e817d020a8efa9ffdbd316be3b549a85d",
+  "plan": "d217778528acf8e22b9a81c1d1d77801fd7634df5aa769ca317003284e48ae7a",
+  "random": "cb068436ca007870e83c494052a5a8400862b058b24d6dc3bdcdcc78cd4d3ecf"
+ },
+ "labels": {
+  "result": "synthetic (drive in the mock world); harm cap and review power are ASSUMPTION"
+ },
+ "plan_hash": "397e71d6fca4944bc06e65547a6490d7c3d906334ab3b1f3095683d2251177a7",
+ "release": "R1.0",
+ "result": {
+  "reason": "gate before the drive: LS-02 serious: 14.7 b, limit 3 b; LS-02 fatal: 11.9 b, limit 3 b",
+  "status": "not performed"
+ },
+ "seed": 1,
+ "step": "surprise",
+ "work_products": [
+  "WP-10",
+  "WP-11"
+ ]
+}

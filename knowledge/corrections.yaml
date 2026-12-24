@@ -1,0 +1,36 @@
+# Errors found in our own earlier documents. Each corrected place carries a note dated 2026-12-22.
+- id: COR-1
+  doc: "docs/07-scenario-database-and-completeness.html"
+  claim: "An upper bound on the missing mass adds about sqrt(ln(1/delta)/N) to f1/N; with N = 2e5 and delta = 0.05 that is 3.9e-3."
+  why_wrong: "The Berend-Kontorovich term covers only how the missing mass varies around its mean. f1/N also varies around its own mean, and that term is left out."
+  corrected_statement: "With independent draws, U <= f1/n + (1+sqrt(2)) sqrt(ln(2/delta)/n) with probability at least 1-delta. For n = 2e5 and delta = 0.05 the added term is 1.04e-2, not 3.9e-3."
+  sources: [berend2012, good1953]
+  checked_how: "Derivation: E[U] <= E[f1/n] because sum p(1-p)^n <= sum p(1-p)^(n-1). Changing one draw moves f1/n by at most 2/n, so McDiarmid gives sqrt(2 ln(2/delta)/n). Berend-Kontorovich gives sqrt(ln(2/delta)/n). The two added terms are computed in tests/test_knowledge.py. In a one-off simulation (200,000 equally likely types, n = 200,000, 300 runs) the shorter bound was exceeded in 1.3 % of runs, not more often than delta. So what is shown is an error in the argument, not a measured loss of coverage."
+- id: COR-2
+  doc: "docs/11-feasibility-at-scale.html"
+  claim: "Law S4: for importance sampling, ESS/N is about exp(-d delta^2), so a fixed proposal works only up to about 15 parameters."
+  why_wrong: "The formula is for a proposal shifted by delta in every one of d coordinates. The length of the shift then grows with sqrt(d). A shift to one dominating point of length beta gives ESS/N = exp(-beta^2) for any d."
+  corrected_statement: "For standard normal inputs and a normal proposal with shifted mean mu, ESS/N is about exp(-|mu|^2). Dimension matters only if the shift length grows with it. High dimension hurts when the proposal must be learned or the failure geometry is complex."
+  sources: [owen_mc, chatterjee2015]
+  checked_how: "E_q[w^2] = exp(|mu|^2) by the normal integral. tests/test_knowledge.py simulates d = 2 and d = 50 with shift length 1 and gets ESS/N near exp(-1) both times."
+- id: COR-3
+  doc: "docs/11-feasibility-at-scale.html"
+  claim: "Subset simulation is biased high by 3 to 4 times (conservative)."
+  why_wrong: "The factor comes from one study. The method can also estimate too low, for example when the score that drives the levels does not point towards a failure region."
+  corrected_statement: "The sign of the error of subset simulation is not known in advance. One ADS study saw it 3 to 4 times too high. Do not treat the method as conservative."
+  sources: [gyllenhammar2025, breitung2017]
+  checked_how: "Simulation in tests/test_knowledge.py: score x1, failure if x1 > 4 or x2 > 4.2 (truth 4.5e-5). Over 100 subset simulation runs the median was about 0.6 of the truth."
+- id: COR-4
+  doc: "docs/14-robotaxi-crosswalk-example.html and tools/sotif_validation_workbook.py"
+  claim: "n failure-free runs with importance factor w_k count like n / w_k encounters, with w_k < 1 taken from a pilot; a defensive mixture is named as the way to ensure w <= w_k."
+  why_wrong: "The bound p <= L w_k / n needs w <= w_k in every failure region, including regions the pilot did not find. A pilot cannot show that. A defensive share a of the real density only guarantees w <= 1/a, and 1/a is larger than 1."
+  corrected_statement: "With zero failures under importance sampling one can claim p <= L / (a n), where a is the defensive share. This is weaker than crude Monte Carlo (p <= L / n). A smaller weight limit needs a separate argument that no other failure region exists."
+  sources: [hesterberg1995, owen_mc]
+  checked_how: "p = E_q[1_F w] <= max w * P_q(F), and zero failures give P_q(F) <= L/n. Counter-example in tests/test_knowledge.py: failure at x < -3, proposal 0.1 N(0,1) + 0.9 N(3,1); the claim with w_k = 0.1 is false in most runs, the bound with 1/a holds."
+- id: COR-5
+  doc: "tools/sotif_validation_workbook.py and docs/14-robotaxi-crosswalk-example.html (also docs/13-validation-atlas.html)"
+  claim: "A simulator pass margin delta = mu_hat + z sigma_U, with sigma_U the chi-square upper bound on sigma at confidence C_b, keeps P(error > delta) <= Phi(-z) at confidence C_b."
+  why_wrong: "It uses the estimated mean as if it were the true mean. The bound on sigma does not cover the error of mu_hat, so the margin under-covers, most for small z. With m = 240 pairs and nominal confidence 0.95 the true coverage is 0.72, 0.84 and 0.93 for z = 0.5, 1 and 3."
+  corrected_statement: "For independent Gaussian errors the one-sided tolerance bound is delta = mu_hat + sd * nct.ppf(C_b, m-1, z sqrt(m)) / sqrt(m) (noncentral t). For the robotaxi example (m = 180, z = 6.5, C_b = 0.99375) the margin changes from 1.1717 m to 1.1748 m."
+  sources: [krishnamoorthy2009, iso21448]
+  checked_how: "Derivation: P(e > delta) <= Phi(-z) means delta >= mu + z sigma, and (delta - mu_hat) / sd follows from the noncentral t distribution. The coverage of both rules is simulated in tests/test_knowledge.py. ISO 21448 is listed only as the source of the need to account for simulation accuracy (C.1); the bound itself is our derivation from standard statistics."

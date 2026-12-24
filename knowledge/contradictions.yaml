@@ -1,0 +1,162 @@
+# Places where sources pull in different directions. 'how_rx1_treats_it' refers to mock-l4/SPEC.md.
+- id: C01
+  topic: How strict the criterion is
+  side_a: "Positive risk balance takes the human crash rate as the reference."
+  side_b: "MEM takes population mortality as the reference and can give a much stricter target for the same function."
+  sources: [klas2021]
+  consequence_for_practice: "State which rationale sets the number and show how the verdict changes with another."
+  how_rx1_treats_it: "Runs positive risk balance, MEM and an absolute value on the same truth."
+- id: C02
+  topic: Which human is the benchmark
+  side_a: "A statistical comparison with human crash rates, usually the average driver."
+  side_b: "A competent and careful driver (UN global rule, UK draft) or a per-scenario reference driver (UN R157)."
+  sources: [un_ads, uk_sosp, un_r157, werling2025]
+  consequence_for_practice: "Three different bars. A statistical claim does not replace a per-scenario one."
+  how_rx1_treats_it: "Runs reference-driver preventability as its own route next to the rate criteria."
+- id: C03
+  topic: Reference driver models
+  side_a: "UN R157 uses reference driver models to decide which collisions were preventable."
+  side_b: "Against real data, one model braked later than drivers in most events and another earlier in most."
+  sources: [un_r157, olleja2024]
+  consequence_for_practice: "The pass mark depends on the chosen model."
+  how_rx1_treats_it: "Treats the model as one route with a shown failure case, not as the truth."
+- id: C04
+  topic: Annex C.2 decomposition
+  side_a: "The Annex C.2 example uses one triple of trigger, behaviour and event per harm, with probabilities that do not depend on the system."
+  side_b: "Every combination needs its own upper bound, and exposure depends on the ODD and the driving strategy."
+  sources: [iso21448, putze2023]
+  consequence_for_practice: "One validation target per harm can be too optimistic."
+  how_rx1_treats_it: "Runs both the C.2 chain and the TC-wise union bound."
+- id: C05
+  topic: Per hour or per demand
+  side_a: "ISO 21448 Formula (C.2) is written for behaviour rates in continuous operation."
+  side_b: "Some functions act on demand and need a probability per encounter as well."
+  sources: [iso21448, werling2025]
+  consequence_for_practice: "Choose the unit per hazard before setting a target."
+  how_rx1_treats_it: "Each logical scenario is marked as encounter mode or behaviour-event mode."
+- id: C06
+  topic: One criterion per hazard or one for the sum
+  side_a: "ISO 26262 gives each hazard the same implicit criterion, however many hazards there are."
+  side_b: "Positive risk balance limits only the sum over all hazards."
+  sources: [iso26262, werling2025]
+  consequence_for_practice: "Budgets per scenario must add up to the criterion."
+  how_rx1_treats_it: "Criteria per harm class are split over logical scenarios, with reserves."
+- id: C07
+  topic: Point estimate or upper bound
+  side_a: "SIFAD uses posterior means."
+  side_b: "A claim at a stated confidence needs an upper bound, which is stricter."
+  sources: [werling2025]
+  consequence_for_practice: "A budget met by the mean can be missed by the bound."
+  how_rx1_treats_it: "The verdict uses upper bounds only."
+- id: C08
+  topic: How many failure-free miles
+  side_a: "The classical calculation needs hundreds of millions of failure-free miles for a human-level fatality rate."
+  side_b: "Conservative Bayesian inference can need fewer or far more, depending on the prior beliefs; testing alone cannot claim better than epsilon."
+  sources: [kalra2016, zhao2019cbi]
+  consequence_for_practice: "A smaller mileage number rests on prior beliefs that need their own evidence."
+  how_rx1_treats_it: "Runs both as validation-target routes. The verdict uses classical bounds."
+- id: C09
+  topic: Does more failure-free driving always help
+  side_a: "For a fixed system, more failure-free exposure raises confidence."
+  side_b: "For software that learns, under some priors it can lower the conservative claim."
+  sources: [kalra2016, muhammad2026, salako2026]
+  consequence_for_practice: "State whether the system is frozen during evidence collection."
+  how_rx1_treats_it: "No learning component; each release is frozen."
+- id: C10
+  topic: Evidence after a change
+  side_a: "Any change resets the evidence count."
+  side_b: "Old evidence can be reused if there is confidence that the new case is no worse."
+  sources: [koopman2026, shalev2017, aghazadeh2026, zhao2020update]
+  consequence_for_practice: "Reuse is only as good as the 'no worse' argument. The context-change study does not cover software changes."
+  how_rx1_treats_it: "Runs full reset, the 'not worse than' prior and impact analysis. Reusing old-release evidence unnoticed is planted defect D9."
+- id: C11
+  topic: Is statistical validation a normal route
+  side_a: "RSS authors argue that statistical validation by driving is infeasible and propose a formal model."
+  side_b: "ISO 21448 treats statistical validation targets as a normal route."
+  sources: [shalev2017, iso21448]
+  consequence_for_practice: "A formal model moves the risk into its assumptions about braking and perception."
+  how_rx1_treats_it: "Uses statistical targets at rates 100 times larger than realistic and says so."
+- id: C12
+  topic: Near misses as evidence
+  side_a: "Extreme value theory on near misses can reduce the data needed."
+  side_b: "Near-miss and disengagement proxies may not predict crashes, and results depend on the threat measure."
+  sources: [asljung2017, shalev2017, anis2025]
+  consequence_for_practice: "Do not use a near-miss fit as the only crash evidence."
+  how_rx1_treats_it: "Extreme value theory is run as a shown failure case."
+- id: C13
+  topic: Can simulation replace field testing
+  side_a: "A review finds that no approach fully replaces field testing."
+  side_b: "One published framework for an L3 product releases mainly on stochastic simulation."
+  sources: [betschinske2025, werling2025]
+  consequence_for_practice: "State what field data must confirm."
+  how_rx1_treats_it: "Combines random simulation with a confirmatory drive and reports that the drive is not reachable at real scale."
+- id: C14
+  topic: One net risk number or several constraints
+  side_a: "Safety is a set of constraints with more loss types than net harm."
+  side_b: "Criteria such as positive risk balance judge one aggregate risk."
+  sources: [koopman_widen2024, werling2025]
+  consequence_for_practice: "A good average can hide unacceptable single behaviours."
+  how_rx1_treats_it: "Limits risk per harm class and per logical scenario. Other loss types are not modelled."
+- id: C15
+  topic: A number for confidence in the argument
+  side_a: "Some proposals propagate belief values to one confidence number."
+  side_b: "Published counter-examples break many of these methods; Assurance 2.0 rejects a single measure."
+  sources: [graydon2016, bloomfield2022]
+  consequence_for_practice: "Do not release on a combined confidence score."
+  how_rx1_treats_it: "Claims with defeaters; Dempster-Shafer appears only as a counter-example."
+- id: C16
+  topic: Criterion for the unknown part
+  side_a: "ISO 21448 asks that residual risk from unknown scenarios meets the acceptance criteria with sufficient confidence."
+  side_b: "Burton and McDermid say the standard gives no quantitative criterion for the unknown conditions that will remain."
+  sources: [iso21448, burton2023]
+  consequence_for_practice: "The team must set the reserve and the method itself."
+  how_rx1_treats_it: "Reserves at most 10 % of each criterion and bounds it from reviewed surprises."
+- id: C17
+  topic: Bias of subset simulation
+  side_a: "One ADS study found estimates 3 to 4 times too high."
+  side_b: "The method can also be too low when the failure geometry breaks its implicit assumptions."
+  sources: [gyllenhammar2025, breitung2017]
+  consequence_for_practice: "Do not call the bias conservative."
+  how_rx1_treats_it: "Runs subset simulation against known truth."
+- id: C18
+  topic: Speed-up of estimates and cost of bounds
+  side_a: "Accelerated methods report large savings in runs for an estimate."
+  side_b: "Certifying the variance behind a confidence statement from samples can need far more runs."
+  sources: [zhao2016is, bengal2026]
+  consequence_for_practice: "Quote the run count for the bound, not for the estimate."
+  how_rx1_treats_it: "Metric M4 checks that bounds reach their stated coverage."
+- id: C19
+  topic: Indicative number or behavioural benchmark
+  side_a: "EU 2022/1426 gives an indicative aggregate of 1e-7 fatalities per hour."
+  side_b: "The UN global rule and the UK draft give a careful-driver benchmark and no number."
+  sources: [eu2022_1426, un_ads, uk_sosp]
+  consequence_for_practice: "Argue both a statistical criterion and behavioural competencies."
+  how_rx1_treats_it: "Synthetic numeric criteria plus a reference-driver route."
+- id: C20
+  topic: Fleet average and road-user groups
+  side_a: "An aggregate rate limit judges the fleet average."
+  side_b: "UK principles single out vulnerable road users, and German law forbids weighting people by personal traits."
+  sources: [eu2022_1426, uk_sosp, stvg1e]
+  consequence_for_practice: "Keep budgets and indicators per road-user group."
+  how_rx1_treats_it: "Separate criteria per harm class and a cap on risk per logical scenario."
+- id: C21
+  topic: Role of simulation in approval
+  side_a: "EU 2022/1426 does not let simulation replace the physical tests."
+  side_b: "AFGBV Anlage 1 asks for simulation of every hazardous scenario, checked against real trials."
+  sources: [eu2022_1426, afgbv_a1]
+  consequence_for_practice: "Plan both, with a credibility file for the tool chain and physical anchor tests."
+  how_rx1_treats_it: "Paired runs against a synthetic proving ground. No physical test exists."
+- id: C22
+  topic: Controllability without a driver
+  side_a: "ISO 26262 rating credits people who can control a hazard."
+  side_b: "An L4 vehicle has no driver, and German technical supervision releases manoeuvres and does not steer."
+  sources: [iso26262, stvg1e]
+  consequence_for_practice: "Any credit for others or for supervision needs its own evidence and time budget."
+  how_rx1_treats_it: "Remote operators release manoeuvres and do not steer."
+- id: C23
+  topic: Pedestrian fatality curves
+  side_a: "The Rosén and Sander curve, as restated by the same authors in a later paper, gives about 0.6 % fatality risk at 50 km/h."
+  side_b: "The Lubbe curve gives about 5 % at age 45."
+  sources: [bast518, lubbe2022]
+  consequence_for_practice: "The injury curve changes the verdict. Check the original paper before using the restated curve."
+  how_rx1_treats_it: "Uses the Lubbe coefficients."

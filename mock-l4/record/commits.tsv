@@ -1,0 +1,60 @@
+commit	date	subject
+04bf8d2	2026-12-23 18:47	Routes: marks computed from the numbers by one rule per kind
+054ffe2	2026-12-22 21:09	Docs 13 and 14: apply COR-4 (no IS credit, 171 million runs) and COR-5 (tolerance margin)
+083efcb	2026-12-23 09:11	Merge T7c: 38 automatic checks of the process, frozen before the defects were opened
+11416aa	2026-12-23 13:47	T8d: structure of the known risk, three routes computed on the same truth
+116676f	2026-12-23 17:26	Merge the official run: R1.0 reject, R1.1 reject, R1.2 conditional
+12cdc55	2026-12-22 21:06	Corrections: rename ids to COR-1..4, add COR-5 (simulator margin under-covers)
+138b962	2026-12-23 19:21	Learning record follows the rulings R-15 and R-16
+18cf0b3	2026-12-23 19:10	Tests no longer expect an empty list of findings; versions of the official run pinned
+1a1b8de	2026-12-24 01:27	T8b after review: drives without a find, cause of the false alarms, first alarm without SPI-11
+1d1d596	2026-12-23 20:55	Frozen files restored to the state of the official run, test that guards them, scorecard
+1fc5107	2026-12-23 05:17	T8a: SPRT limits that guarantee the release error, clearer texts, shorter lines
+23ebde6	2026-12-23 09:11	Merge T8s: ten sealed defects, written without sight of the checks
+30aa4c4	2026-12-23 17:28	Truth of R1.2 with the conditions that the drive of R1.1 found
+3521a90	2026-12-24 00:44	Coverage: data coverage executed as the second route (R-17, part C)
+367cf29	2026-12-22 17:17	Scenario rates: many crossings in Musterstadt are lined with parked cars (ruling R-05)
+3afd913	2026-12-23 09:22	T8c: D1 to D12 from the wording of SPEC 8, with worlds, seeds and decision rule, before the checks were opened
+3c67f79	2026-12-23 21:16	Sources: the last four identifiers replaced by addresses that were seen
+4f932ff	2026-12-23 21:16	M3 for the final R1.2 and M10 for all sources are met; pages rebuilt
+525a202	2026-12-23 22:03	Scorecard: false release and model form met, power missed
+559fdbb	2026-10-27 09:25	Equation audit: fix evidence allocation, add post-2022 alternatives
+5974345	2026-12-23 08:53	Knowledge: betting confidence bounds as a route, with source
+5b61fb7	2026-12-22 20:56	Kernel: SPEC 2.3 (R-06), independent streams per seed and block, shifted line grid
+5ddae99	2026-12-22 21:03	stats: corrections after review (tolerance margin, clustered rates, bootstrap, yes/no transfer), tests that catch 36 wrong versions
+68be381	2026-12-24 00:38	Ledger: R-17, both reviews accepted; M2 and M13 are missed. Reviews and entry J-238 in the record
+698c4be	2026-10-27 08:57	Verify all citations against ISO 21448:2022 and sources; corrections
+6b789d6	2026-12-23 08:37	T7c: the outcome check carries the sampling noise of the twin
+6f94dba	2026-12-24 03:02	Raw rows of the audits, 0.5 MB, so that the results can be checked without the simulation
+718d72c	2026-12-23 20:32	Four more tests made independent of the finds of the official run
+720826e	2026-12-23 02:01	T7: first version of the credibility step (estimation, paired runs, line integration)
+7219049	2026-12-23 17:51	Routes and map recomputed with the official R1.2
+768750c	2026-12-23 22:03	Merge T8b (part 1): false releases, power and model form measured
+7a4d1dc	2026-12-23 07:32	R-12 and R-13 in the work products; note on independence
+7b3eb9b	2026-12-23 02:27	T7: tests of plan and credibility; tests 801 and 802 count for the recommendation (R-11)
+7d55c35	2026-12-23 04:37	T7 fix 1: rules between numbers and outcome (R-12)
+7e31794	2026-12-23 07:27	T7 fix 2: surprise capacity 300, claimed error of the rows at most 20 %, exact counts of rare factors
+8a3139f	2026-12-23 12:18	T8c: scorecard with its collectors, coverage of the bounds, summary of the defect test, tests
+8e911bf	2026-12-23 18:26	Ledger: R-14, corrections after the review of the routes
+90ee4bf	2026-12-22 22:01	Leftovers of the eight-point check; review records updated
+99ecc7c	2026-12-24 02:52	T8b after review: operating characteristic computed again (M5a met at 3.7 %, M6 and M13 missed)
+9c053eb	2026-12-22 21:09	Docs: budget split must not depend on test effort (newer doc 08, notes in 01, 05, 09, 10), remove outdated PDF
+9c47e41	2026-12-22 22:36	R-10: margin residual relative to its spread; the surprise claim names the 1 m limit
+9d5e3c1	2026-12-22 17:21	SPEC 2.3 and contracts after kernel review (R-06)
+9ee4167	2026-12-22 21:54	C8: check of eight corrections, all corrected; OPEN-01 closed for the risk outcome
+9fb712f	2026-12-23 20:54	Merge T8c: planted defects, false alarms, checks on the official evidence, scorecard
+acb1473	2026-12-23 04:40	T7 fix 1: rows placed for wider deviations; stored combinations are used if the log has them
+ad81f89	2026-12-23 04:24	M3: brute-force check of the truth complete
+af12d22	2026-12-23 07:26	T8a: evidence of the full run on the final process code, --only for single routes, T5 limits for biased estimators
+b6197e3	2026-12-23 04:58	R-13: the log keeps rare combinations of factors
+b6a57ce	2026-12-22 16:14	RX-1 mock SOTIF programme: specification and plan (draft for review)
+b6eab87	2026-12-23 02:45	T3b: world of RX-1 calibrated and frozen
+bba3670	2026-12-23 17:26	Official run, seed 1: R1.0 reject, R1.1 reject, R1.2 conditional
+bfff3ee	2026-12-22 22:39	Label for the 1 m limit (R-10)
+c9057b6	2026-12-22 17:17	Budget shares and pinned rates follow ruling R-05
+d04f20e	2026-12-22 21:07	Workbook: no importance-sampling credit without an argued weight limit (COR-4), tolerance-bound margin (COR-5), full missing-mass term (COR-1)
+da3b94f	2026-12-23 21:13	M10: identifiers checked by search and fetch, corrections of titles, authors and two addresses
+dee28a9	2026-12-24 02:38	Repetition with other compiler settings: 3 of 18,462 values differ in the sixth digit; tool that compares evidence
+e686595	2026-12-23 08:43	T8b: caches for the workers, diagnosis of R1.2, M6 decided over R1.2 as well
+ecb73c5	2026-12-23 02:49	T7: sensitivity to recognition that fails with detection, edge cases, harm at limits; verification also for replicates
+f754ffb	2026-12-22 21:08	Docs: apply COR-1 (missing mass), COR-2 (IS dimension law), COR-3 (subset simulation); effort-rule notes in tools

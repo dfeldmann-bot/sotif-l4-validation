@@ -1,0 +1,196 @@
+# RX-1 is fictional. Rates are 100 times larger than realistic (SPEC 4). Defined before release; the operation step executes it.
+meta: {title: Field monitoring process, clause: "13.5", owner: head of fleet safety, version: 2, date: "2026-12-22"}
+
+observed:
+  events: "Accidents, contacts, HB events, near misses, MRMs, refused releases, surprises, complaints of passengers and citizens"
+  knowledge: "Recalls and published incidents of other automated vehicles, changes of standards, new literature; read once per month"
+  context: "New road users, traffic rules, map changes, habits of people who have got used to RX-1 (see context_evolution)"
+  label: ASSUMPTION
+
+# leading = shows a problem before harm; lagging = harm has happened. An indicator below its threshold proves nothing; above it the claim is false until shown otherwise.
+# 'release bound' = upper bound of the same quantity in the evidence of the running release.
+indicators:
+  SPI-01:
+    name: Unlisted conditions
+    kind: leading
+    metric: Reviewed surprises with a condition that is not on the list, per hour
+    threshold: "Every single one is examined within 7 days; this is the protection. The statistical alarm (e-process against the rate that uses up the reserve, 0.1 A_s x power / h_s, error rate 5 %) is slow: at twice that rate a fleet needs more than a year. It serves only to correct the claim"
+    claims: [C-1.6]
+    action: "Restriction level 1 for the place or weather of the finding at once; Clause 7 and the template of cl08_measures"
+    owner: validation lead
+    label: {days: ASSUMPTION, error_rate: synthetic, formula: derived, duration: "derived (assessment of 2026-12-22, 400,000 h per year)"}
+  SPI-02:
+    name: Surprise rate
+    kind: leading
+    metric: "Surprises per 1,000 encounters, for each scenario and side"
+    threshold: "Twice the frozen expectation, tested with an e-process"
+    claims: [C-1.5.2]
+    action: Compare twin and field for this scenario; new credibility step if the reason is not found within 30 days
+    owner: simulation engineer
+    label: ASSUMPTION
+  SPI-03:
+    name: Not yielding
+    kind: leading
+    metric: "HB-1 per encounter in LS-01 to LS-04, for every crossing and for the named groups; passes with a gap between 2 s and 3 s"
+    threshold: Release bound of P(HB-1) for the scenario
+    claims: [C-1.5.3, C-1.3]
+    action: Restriction level 1 for the crossings concerned; Clause 7
+    owner: SOTIF engineer
+    label: "derived (HB-1, REQ-001)"
+  SPI-04:
+    name: Unintended braking
+    kind: leading
+    metric: "HB-2 per hour, and the share within 80 m of a crossing"
+    threshold: Release bound of the HB-2 rate
+    claims: [C-1.5.1, C-1.4]
+    action: "Check caps and novelty monitor first, then the detector"
+    owner: SOTIF engineer
+    label: ASSUMPTION
+  SPI-05:
+    name: Rare behaviours
+    kind: leading
+    metric: "HB-3, HB-4 and HB-7 per hour; duration of standstills in a live lane against the target of 60 s; share caused by passengers"
+    threshold: Release bound of each rate
+    claims: [C-1.5.1, C-1.7, C-1.8]
+    action: "HB-3 and HB-4, restriction level 2 after the second event with the same cause; HB-7, more stop places"
+    owner: SOTIF engineer
+    label: synthetic
+  SPI-06:
+    name: Exposure
+    kind: leading
+    metric: "Encounters per hour for each scenario, by district, hour and weather"
+    threshold: Release bound of lam for the scenario
+    claims: [C-1.5.1]
+    action: "Verdict is computed again with the new rate; if it fails, fewer trips in the district"
+    owner: test engineer
+  SPI-07:
+    name: Harm
+    kind: lagging
+    metric: "Serious or fatal harm with RX-1 involved, whoever is at fault"
+    threshold: "The first event. Statistical alarm: e-process against A_s"
+    claims: [C-1]
+    action: "Vehicle out of service at once; restriction level 3 until the cause is known and shown not to concern the fleet"
+    owner: safety manager
+  SPI-08:
+    name: Encounters outside the rule
+    kind: leading
+    metric: "Encounters that the rule cannot place, or places in 'absent', from the classification on board (REQ-029)"
+    threshold: The first one
+    claims: [C-1.2]
+    action: "New hazardous event or new line in the rule; Clause 6"
+    owner: SOTIF engineer
+  SPI-09:
+    name: ODD exit without MRM
+    kind: leading
+    metric: "Driving outside an ODD limit for more than 10 s without an MRM, judged with an independent source (weather radar, road weather stations, second friction sensor), not with the ODD monitor itself; MRC not reached"
+    threshold: The first event
+    claims: [C-1.7]
+    action: "Restriction level 2 for the weather concerned; margin of the ODD monitor raised"
+    owner: system architect
+    label: "derived (REQ-015)"
+  SPI-10:
+    name: Supervision
+    kind: leading
+    metric: "Time from request to release (95 % quantile); share of releases that RX-1 refuses"
+    threshold: "50 s; 1 % refused releases for one operator in a month"
+    claims: [C-1.7, C-1.8]
+    action: "Fewer vehicles per operator; new training; change of the workplace"
+    owner: head of technical supervision
+    label: {time: "derived (latency budget)", share: ASSUMPTION}
+  SPI-11:
+    name: Friction on wet crossings
+    kind: leading
+    metric: Achieved deceleration in braking on wet zebra crossings
+    threshold: "Lower than the value planned with in more than 5 % of the cases"
+    claims: [C-1.4, C-1.5.2]
+    action: Lower the wet-crossing cap; tell the city which crossing it is
+    owner: test engineer
+    label: ASSUMPTION
+  SPI-12:
+    name: Speed of the process itself
+    kind: leading
+    metric: "Share of surprises reviewed within 7 days; share of vehicles that confirm a restriction within 60 s"
+    threshold: "Below 95 % in a month"
+    claims: [C-1.9]
+    action: "More reviewers or fewer vehicles; a fleet that nobody watches does not grow"
+    owner: head of fleet safety
+    label: ASSUMPTION
+  SPI-13:
+    name: Severity of surprises
+    kind: leading
+    metric: "For each reviewed surprise with an unlisted condition: share of the expected detection distance that was left, and harm probability in the twin if the person had walked on"
+    threshold: "Below 15 % of the detection distance once, or a mean harm probability above the cap h_s"
+    claims: [C-1.6]
+    action: "The cap does not hold: restriction level 2, unknown term computed again with the value for blind detection"
+    owner: validation lead
+    label: ASSUMPTION
+  SPI-14:
+    name: Verdict with field data
+    kind: leading
+    metric: "Conditions (1) and (2) computed every quarter with the field rates; software and plan hash of every vehicle against the release"
+    threshold: "One condition violated, or one hash that does not match"
+    claims: [C-1.5, C-1.10]
+    action: "Restriction level that brings the verdict back; vehicle with a wrong hash out of service"
+    owner: SOTIF engineer
+  SPI-15:
+    name: Road users that were never noticed
+    kind: leading
+    metric: "Random sample of 10 h raw data per month, labelled by people without the output of RX-1; missed road users with a conflict"
+    threshold: The first one
+    claims: [C-1.5.1, C-1.6]
+    action: "Treated as a surprise with an unlisted condition"
+    owner: test engineer
+    label: ASSUMPTION
+
+statistics:
+  test: "e-processes, because the indicators are looked at every day. A fixed Poisson test with daily looks would alarm too often"
+  error_rate: "5 % per claim and year, divided over its indicators"
+  unit: Drives, not encounters
+  expected_harm: "For every alarm rule the expected number of serious harms before the alarm is computed for the fleet size. More than 0.1 means: smaller fleet or restriction"
+  label: synthetic
+
+mitigation:
+  levels:
+    - {level: 0, name: Watch, effect: No change, decided_by: SOTIF engineer, within: 5 days}
+    - {level: 1, name: Local restriction, effect: "Lower cap or no trips for a crossing, district, hour or weather", decided_by: safety duty officer, within: 60 minutes}
+    - {level: 2, name: ODD restriction, effect: "A whole ODD condition is closed for the fleet, for example wet roads at night", decided_by: safety duty officer, within: 60 minutes}
+    - {level: 3, name: Grounding, effect: "All vehicles finish at the next stop place and stay there", decided_by: "safety duty officer; no approval by management is needed", within: 15 minutes}
+  applied: "On all vehicles within 60 s after the decision, or before the next trip"
+  lifting: "Only the safety manager lifts a restriction, and only with evidence that names the restriction (UCA-18)"
+  label: ASSUMPTION
+
+roles:
+  safety duty officer: "On duty whenever RX-1 drives. Can restrict and ground alone"
+  head of technical supervision: "Reports MRCs, refused releases and link losses every day"
+  surprise reviewers: "At least two, not from development"
+  SOTIF engineer: "Checks each finding against Clauses 6 and 7 and proposes the way back"
+  head of fleet safety: "Weekly meeting, monthly report, keeps the deadlines"
+  safety manager: "Decides if the argument still holds; lifts restrictions"
+  homologation engineer: Reports to authorities
+
+reporting:
+  - {to: Safety duty officer, what: "Harm, contact, ODD exit without MRM, grounding", deadline: 10 minutes, label: ASSUMPTION}
+  - {to: Type-approval and market surveillance authority, what: Safety-critical occurrences, deadline: without delay, rule: "EU 2022/1426 Annex III part 5 no. 2.1", label: "sourced:eu2022_1426"}
+  - {to: Type-approval authority, what: "Occurrences that the manufacturer has to remedy, operation outside the ODD, minimal-risk condition not reached, newly found safety-relevant scenarios", deadline: within one month, rule: "EU 2022/1426 Annex III part 5 no. 2.2 and appendix 1", label: "sourced:eu2022_1426"}
+  - {to: Type-approval authority, what: "Report on all occurrences per hour of operation", deadline: every year, rule: "EU 2022/1426 Annex III part 5 no. 2.3", label: "sourced:eu2022_1426"}
+  - {to: Federal motor transport authority and competent state authority, what: "Tampering with the vehicle or the radio link", deadline: without delay, rule: StVG 1f para. 3 no. 6, label: "sourced:stvg1f"}
+  - {to: Approval authority, what: Short-term report on critical occurrences, deadline: 30 days, rule: UN regulation on automated driving systems, label: "sourced:un_ads (secondary source, official text not read)"}
+
+# One rule: every release has its own plan, its own drive and its own surprise test. Nothing measured with the old release enters the new verdict (SPEC 4).
+# The table says which tests have to be repeated before the drive and what may be used for planning.
+change_impact:
+  - {change: "Perception, prediction or fusion software", again: "All tests of Clause 10", for_planning: "Exposure, proving-ground friction, recordings for replay"}
+  - {change: "Cap value or speed policy, no other software", again: "TEST-202, TEST-203, TEST-209, TEST-211, TEST-901, random simulation; then drive with surprise test", for_planning: "Detection distance, exposure"}
+  - {change: Brakes or tyres, again: "TEST-301, TEST-302, TEST-503, TEST-805, random simulation; then drive", for_planning: "Detection distance, exposure"}
+  - {change: "Condition added to the list after a find", again: "Corner test of the new region, TEST-901, new plan with the longer list; then drive. Hours before the new freeze do not count for the rate of unlisted conditions", for_planning: "Frequency and size of the find"}
+  - {change: "Map update inside the operating area", again: "Stop places, sight distances, TEST-506, TEST-701 for changed roads. No new release if the rates stay inside the release bounds", for_planning: Everything}
+  - {change: "New district, hour or weather (ODD extension)", again: "All from Clause 5 on for the new part; then drive there", for_planning: Results of the old part}
+  - {change: "Technical supervision, workplace or number of vehicles", again: "TEST-504, TEST-602, latency budget, rates of HB-3 and HB-7", for_planning: "Everything else"}
+  - {change: "Larger fleet, same release", again: Expected harm before an alarm for the new size, for_planning: "Everything; the criteria are per vehicle and hour"}
+
+context_evolution:
+  - {what: New road users, examples: "Electric scooters on cycle paths, delivery robots on footways", seen_by: [SPI-02, SPI-08], consequence: "New factor or new event; speed range of LS-03"}
+  - {what: Map and road changes, examples: "New crossings, moved bus stops, new parking rules in front of crossings", seen_by: [SPI-06, SPI-08], consequence: "Exposure of LS-02; stop places"}
+  - {what: Traffic rules, examples: "Lower town speed limit, new priority for cyclists", seen_by: [], consequence: "Driving policy, Clause 5; checked by the homologation engineer every quarter"}
+  - {what: Habits, examples: "People who step out because RX-1 always stops; drivers who push from behind", seen_by: [SPI-03, SPI-04], consequence: "Exposure of TC-04 and TC-12"}
+  - {what: Season, examples: "Leaves on markings, first frost, darkness on the way to school", seen_by: [SPI-06, SPI-11], consequence: "Representativeness of a drive that did not last a year"}

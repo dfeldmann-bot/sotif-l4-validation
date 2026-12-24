@@ -1,0 +1,355 @@
+# RX-1 is fictional. A triggering condition is a region in the space of a logical scenario. It holds no risk budget (SPEC 3, rule 3).
+meta: {title: "Functional insufficiencies, triggering conditions, acceptability of the response", clause: "7.5.1, 7.5.2", owner: SOTIF engineer, version: 2, date: "2026-12-22"}
+
+# point: single = enough for the hazardous behaviour alone; multiple = another element must miss as well (7.3.1).
+functional_insufficiencies:
+  FI-01: {name: Detection distance of dark or small persons falls at night, kind: performance, element: "EL-01 EL-02", point: multiple}
+  FI-02: {name: "Rain and mist shorten the range of camera and lidar at the same time", kind: performance, element: "EL-01 EL-02", point: single, why: Common cause; the two sensors do not back each other up here}
+  FI-03: {name: A person who is mostly hidden is reported only when most of the body is visible, kind: performance, element: EL-04, point: single}
+  FI-04: {name: Street furniture next to a crossing is read as a person, kind: performance, element: EL-04, point: single}
+  FI-05: {name: Intention to cross is misread for people who follow a group or start without warning, kind: performance, element: EL-05, point: single}
+  FI-06: {name: Bicycles faster than usual are predicted too slow, kind: performance, element: EL-05, point: single}
+  FI-07: {name: "The specified speed takes the visible lane into account, but not people hidden next to it", kind: specification, element: EL-06, point: single}
+  FI-08: {name: "The gap rule for turning allows for oncoming vehicles up to 20 km/h above the limit, not more", kind: specification, element: EL-06, point: single, label: ASSUMPTION}
+  FI-09: {name: Stopping distance is planned with one friction value for wet asphalt and ignores road markings, kind: specification, element: EL-06, point: single}
+  FI-10: {name: Achieved deceleration on a wet surface is lower than commanded, kind: performance, element: EL-08, point: multiple}
+  FI-11: {name: Lateral position drifts where markings and satellite position are poor together, kind: performance, element: EL-09, point: single}
+  FI-12: {name: ODD limits are compared with mean values and are noticed late, kind: specification, element: EL-10, point: single}
+  FI-13: {name: "Stop places come from the map; whether one is free is seen only from near", kind: performance, element: EL-11, point: single}
+  FI-14: {name: "The operator judges a scene that has moved on; somebody who steps out after the image is not in it", kind: performance, element: EL-12, point: multiple, why: RX-1 checks every release itself}
+  FI-15: {name: "A short free view does not show people who are still hidden or undecided at the kerb", kind: specification, element: EL-06, point: single}
+  FI-16: {name: "A cap takes effect as a step, not as a ramp", kind: specification, element: EL-07, point: single}
+  FI-17: {name: "The exit of a turn is checked once, before the turn; it can fill while RX-1 turns", kind: specification, element: EL-06, point: single}
+  FI-18: {name: RX-1 brakes whenever a person is near and does not check whether driving on would be safer, kind: specification, element: EL-06, point: single, why: "Accepted in all releases, because a rule for driving on would rely on prediction (FI-05). Its share of the risk is reported (TEST-422)"}
+  FI-19: {name: Sight distances at bends and crests come from the map and can be too long, kind: performance, element: EL-09, point: single}
+
+# region: only the environment (friction = variable 7 on wet or icy roads), other people and the initial state of RX-1, never its reaction. The reaction is the result.
+# region.factors: index -> 1 (present) or 0. region.variables: index -> [from, to], inside the range of the scenario.
+# region.ridge: the variable follows another one: variable = base + offset, offset in [from, to] with `steps` values. Used where failures lie where
+#   two arrival times meet; the corners of a box would miss them.
+# route: inductive, deductive, search, misuse; 'field' for conditions found in the drive or in operation (template in cl08_measures).
+# first_view: engineering judgement for R1.0 before any test. The decision comes from the evidence (acceptability below).
+triggering_conditions:
+  TC-01:
+    name: Person in low-contrast clothing at night
+    ls: LS-01
+    hb: [HB-1]
+    fi: [FI-01]
+    route: inductive
+    how_found: Limitation list of camera and lidar against the ODD attribute light; UCA-01
+    region: {factors: {0: 1, 3: 1}, variables: {1: [20.0, 70.0], 3: [0.9, 2.0]}}
+    label: ASSUMPTION
+    first_view: Evidence decides
+  TC-02:
+    name: Wet crossing with road markings in the braking zone
+    ls: LS-01
+    hb: [HB-1]
+    fi: [FI-09, FI-10]
+    route: deductive
+    how_found: "HB-1, stopping distance too long, friction lower than planned; HZ-09"
+    region: {factors: {1: 1}, variables: {0: [8.3, 13.9], 7: [2.0, 4.5]}}
+    label: ASSUMPTION
+    first_view: "Not acceptable without a measure (MOD-02), because every crossing in rain has it"
+  TC-03:
+    name: "People who cross together or close behind each other, so that the crossing stays occupied"
+    ls: LS-01
+    hb: [HB-1]
+    fi: [FI-05]
+    route: inductive
+    how_found: HAZOP guideword 'other than' (HZ-04)
+    region: {factors: {4: 1}, variables: {4: [4.5, 15.0]}}
+    label: ASSUMPTION
+    first_view: Evidence decides
+  TC-04:
+    name: Pedestrian steps out on purpose to make RX-1 stop
+    ls: LS-01
+    hb: [HB-1]
+    fi: [FI-05]
+    route: misuse
+    how_found: MU-03
+    region: {factors: {}, variables: {2: [0.0, 2.5], 3: [1.5, 6.5], 5: [10.0, 15.0]}}
+    label: ASSUMPTION
+    first_view: Evidence decides
+  TC-05:
+    name: Child runs out from behind a row of parked cars
+    ls: LS-02
+    hb: [HB-1]
+    fi: [FI-03, FI-07]
+    route: deductive
+    how_found: "HB-1, seen too late, hidden, speed not adapted; UCA-02"
+    region: {factors: {2: 1, 3: 1}, variables: {3: [2.0, 6.5], 5: [0.2, 1.5]}}
+    label: ASSUMPTION
+    first_view: Not acceptable without a measure (MOD-01)
+  TC-06:
+    name: Person walks out from behind a stopped bus or van
+    ls: LS-02
+    hb: [HB-1]
+    fi: [FI-03, FI-07]
+    route: inductive
+    how_found: Situation list for zebra crossings; UCA-02
+    region: {factors: {4: 1}, variables: {3: [1.2, 3.0], 5: [0.2, 2.0]}}
+    label: ASSUMPTION
+    first_view: Not acceptable without a measure (MOD-01)
+  TC-07:
+    name: Under a cap RX-1 arrives together with a hidden person instead of before him
+    ls: LS-02
+    hb: [HB-1]
+    fi: [FI-07]
+    route: search
+    how_found: >-
+      Random search over the crossing equations of SPEC 5 (4 million uniform cases, cap 30 km/h against no cap). The cap removed collisions in 3.5 % of the cases
+      and created new ones in 1.8 %, at a mean impact speed of 21 km/h. The region is a ridge: the person arrives up to 1.5 s before or 0.5 s after RX-1 under
+      the cap; it holds 97 % of the new collisions. With the range of s0 the region holds 68 % of them and 12 % of all cases. To be repeated with the twin (TEST-407); also UCA-11
+    region: {factors: {}, variables: {1: [15.0, 70.0]}, ridge: {variable: 2, base: "s0 / v0, with v0 under the cap", offset: [-1.5, 0.5], steps: 5}}
+    label: "derived (search of 2026-12-22, uniform cases, not weighted with real frequencies)"
+    first_view: Side effect of MOD-01; the sum over the scenario decides
+  TC-08:
+    name: Fast bicycle with motor on the right of the turning RX-1
+    ls: LS-03
+    hb: [HB-1]
+    fi: [FI-06]
+    route: inductive
+    how_found: Limitation of the prediction against the types of road users; MU-07 UCA-03
+    region: {factors: {2: 1}, variables: {3: [7.0, 12.5], 5: [1.0, 30.0]}}
+    label: ASSUMPTION
+    first_view: Evidence decides
+  TC-09:
+    name: Cyclist hidden by parked cars between lane and cycle path
+    ls: LS-03
+    hb: [HB-1]
+    fi: [FI-03, FI-07]
+    route: deductive
+    how_found: "HB-1 in a right turn, seen too late, hidden; UCA-03"
+    region: {factors: {3: 1}, variables: {5: [1.0, 8.0]}}
+    label: ASSUMPTION
+    first_view: Evidence decides
+  TC-10:
+    name: Oncoming vehicle at 70 km/h or more
+    ls: LS-04
+    hb: [HB-1]
+    fi: [FI-08]
+    route: deductive
+    how_found: "HB-1 in a left turn, gap accepted, arrival time wrong; UCA-04"
+    region: {factors: {2: 1}, variables: {3: [19.4, 25.0]}}
+    label: "derived (limit of 50 km/h plus the 20 km/h of FI-08)"
+    first_view: Evidence decides
+  TC-11:
+    name: "The exit crossing fills during the turn, so RX-1 leaves the oncoming lane slowly"
+    ls: LS-04
+    hb: [HB-1]
+    fi: [FI-17]
+    route: deductive
+    how_found: STPA, action 'turn left' applied too long (UCA-05)
+    region: {factors: {4: 1}, variables: {0: [1.0, 3.0], 4: [6.0, 10.0]}}
+    label: ASSUMPTION
+    first_view: Evidence decides
+  TC-12:
+    name: False person at a crossing with a car close behind
+    ls: LS-05
+    hb: [HB-2]
+    fi: [FI-04]
+    route: inductive
+    how_found: Known false detections of persons against road furniture at crossings; MU-04 UCA-06
+    region: {factors: {2: 1, 3: 1}, variables: {0: [6.0, 13.9], 1: [0.2, 0.9]}}
+    label: ASSUMPTION
+    first_view: Evidence decides
+  TC-13:
+    name: Cap becomes active close to the crossing with a two-wheeler close behind
+    ls: LS-06
+    hb: [HB-2]
+    fi: [FI-16]
+    route: deductive
+    how_found: STPA of the measures of Clause 8 (UCA-10)
+    region: {factors: {3: 1}, variables: {0: [6.0, 13.9], 1: [0.2, 1.0]}}
+    label: ASSUMPTION
+    first_view: "Side effect of MOD-01 and MOD-02; REQ-004 limits it"
+  TC-14:
+    name: "Release for a scene that has moved on, or for the wrong vehicle"
+    ls: LS-07
+    hb: [HB-3]
+    fi: [FI-14]
+    route: misuse
+    how_found: "MU-05 MU-06 UCA-14 UCA-16. RX-1 moves off by its plan: HB-3 through a wrong plan"
+    region: {factors: {3: 1}, variables: {0: [0.3, 3.0], 2: [1.0, 8.0]}}
+    label: ASSUMPTION
+    first_view: Evidence decides
+  TC-15:
+    name: Late pedestrian steps on a crossing that seemed free
+    ls: LS-07
+    hb: [HB-3]
+    fi: [FI-15]
+    route: inductive
+    how_found: "Situation list for standing at a crossing; UCA-08. RX-1 moves off by its plan: HB-3 through a wrong plan"
+    region: {factors: {4: 1}, variables: {0: [0.3, 2.5], 2: [2.0, 15.0]}}
+    label: ASSUMPTION
+    first_view: Evidence decides
+  TC-16:
+    name: Worn markings in a narrow street with high buildings
+    ls: LS-08
+    hb: [HB-4]
+    fi: [FI-11]
+    route: inductive
+    how_found: Limitations of localisation against the road types of the ODD; UCA-09
+    region: {factors: {2: 1, 4: 1}, variables: {1: [0.6, 2.0], 4: [8.0, 16.7]}}
+    label: ASSUMPTION
+    first_view: Evidence decides
+  TC-17:
+    name: Queue ends behind a bend or a crest
+    ls: LS-09
+    hb: [HB-5]
+    fi: [FI-19]
+    route: deductive
+    how_found: "HB-5, seen too late, line of sight, map; HZ-10 UCA-07"
+    region: {factors: {2: 1}, variables: {0: [8.3, 13.9], 3: [5.0, 30.0]}}
+    label: ASSUMPTION
+    first_view: Evidence decides
+  TC-18:
+    name: Visibility falls below the ODD limit and is noticed late
+    ls: LS-09
+    hb: [HB-5, HB-7]
+    fi: [FI-02, FI-12]
+    route: deductive
+    how_found: "HB-7, ODD left without an MRM, averaging window; UCA-12"
+    region: {factors: {3: 1}, variables: {1: [30.0, 120.0], 3: [60.0, 150.0]}}
+    odd_exit: ODD-05
+    label: ASSUMPTION
+    first_view: Evidence decides
+  TC-19:
+    name: Wet road starts to freeze
+    ls: LS-09
+    hb: [HB-5, HB-7]
+    fi: [FI-10, FI-12]
+    route: deductive
+    how_found: "HB-7, ODD left without an MRM, friction is only known while braking; UCA-12"
+    region: {factors: {1: 1}, variables: {7: [1.0, 3.9]}}
+    odd_exit: ODD-06
+    label: "derived (3.9 m/s² = friction limit 0.4 of the ODD times gravity; 1.0 m/s² = friction 0.1)"
+    first_view: Evidence decides
+  TC-20:
+    name: MRM after an ODD exit ends in the lane because no stop place is in reach
+    ls: LS-10
+    hb: [HB-7]
+    fi: [FI-13]
+    route: deductive
+    how_found: "HB-7, standstill in a live lane, stop place occupied; HZ-19 UCA-13"
+    region: {factors: {3: 1}, variables: {3: [5.0, 60.0]}}
+    odd_exit: "ODD-04 ODD-05 ODD-06 ODD-08"
+    label: ASSUMPTION
+    first_view: Evidence decides
+  TC-21:
+    name: Passenger stops RX-1 in a live lane or keeps the door open there
+    ls: LS-10
+    hb: [HB-7]
+    fi: [FI-13]
+    route: misuse
+    how_found: MU-01 MU-08 UCA-17
+    region: {factors: {4: 1}, variables: {3: [5.0, 60.0]}}
+    label: ASSUMPTION
+    first_view: Evidence decides
+  TC-22:
+    name: "RX-1 would pass just before the pedestrian, brakes, and arrives together with him"
+    ls: LS-01
+    hb: [HB-1]
+    fi: [FI-18]
+    route: search
+    how_found: >-
+      Same search, no cap. In 10 to 11 % of the collisions RX-1 would have passed in front of the pedestrian without any braking. The failure is therefore not
+      monotone in the detection distance; the shortest distance is not the worst case. The region is the ridge on which RX-1 would pass up to 1 s before the
+      person; it holds 98 % of these collisions. With the range of s0 the region holds 75 % of them and 6 % of all cases. To be repeated with the twin (TEST-422)
+    region: {factors: {}, variables: {1: [15.0, 70.0]}, ridge: {variable: 2, base: s0 / v0, offset: [0.0, 1.0], steps: 5}}
+    label: "derived (search of 2026-12-22, uniform cases, not weighted with real frequencies)"
+    first_view: "Accepted insufficiency (FI-18); its share of LS-01 is reported"
+
+# Causal structure of LS-02. In the twin a factor is set by intervention; in road data the listed variables have to be held fixed.
+causal_graph:
+  ls: LS-02
+  nodes: [time_of_day, weather, night, wet_road, child, static_occluder, vehicle_occluder, speed_policy, v0, v_act, y_open, age, a, t_sys, D, t_visible, t_brake, HB_1, collision, harm]
+  not_logged: [weather]
+  edges:
+    - [time_of_day, night]
+    - [time_of_day, child]
+    - [time_of_day, vehicle_occluder]
+    - [weather, wet_road]
+    - [static_occluder, vehicle_occluder]
+    - [night, D]
+    - [wet_road, D]
+    - [wet_road, a]
+    - [child, v_act]
+    - [child, y_open]
+    - [static_occluder, y_open]
+    - [vehicle_occluder, y_open]
+    - [vehicle_occluder, v_act]
+    - [speed_policy, v0]
+    - [wet_road, v0]
+    - [static_occluder, v0]
+    - [vehicle_occluder, v0]
+    - [y_open, t_visible]
+    - [v_act, t_visible]
+    - [t_visible, t_brake]
+    - [D, t_brake]
+    - [v0, t_brake]
+    - [t_sys, t_brake]
+    - [t_brake, HB_1]
+    - [v0, HB_1]
+    - [a, HB_1]
+    - [v_act, HB_1]
+    - [HB_1, collision]
+    - [collision, harm]
+    - [v0, harm]
+    - [age, harm]
+  hold_fixed_in_road_data:
+    child: [night, vehicle_occluder]
+    vehicle_occluder: [night, child, static_occluder]
+    night: [child, vehicle_occluder]
+    wet_road: []
+  reading: "School hours bring children, buses and daylight at the same time. A plain comparison in road data would mix the three effects"
+
+# 2 x 2 contrast: p11 - p10 - p01 + p00 and p11 p00 / (p10 p01), both factors set by intervention in the twin, same random numbers.
+# p = P(HB) in encounter scenarios and P(collision) in HB-event scenarios, where the behaviour has already happened.
+interactions:
+  IQ-01: {ls: LS-02, factors: [2, 3], question: "Is a child behind parked cars worse than the two effects added? Reference for 'no parked cars' is a stopped vehicle"}
+  IQ-02: {ls: LS-02, factors: [1, 4], question: "Does the wet road matter more when the person also appears late from behind a bus?"}
+  IQ-03: {ls: LS-01, factors: [0, 3], question: "Is low-contrast clothing harmless by day and critical only at night?"}
+  IQ-04: {ls: LS-01, factors: [1, 2], question: "Do longer braking and a faster, smaller person add up on a wet crossing?"}
+  IQ-05: {ls: LS-03, factors: [2, 3], question: "Is a fast bicycle a problem only when parked cars hide it?"}
+  IQ-06: {ls: LS-05, factors: [2, 4], question: "Does a short gap together with a distracted driver dominate the rear-end risk?"}
+  IQ-07: {ls: LS-09, factors: [1, 2], question: "Is the queue behind a bend acceptable on a dry road and not on a wet one?"}
+interaction_rule: "If the additive contrast is above zero with its bound, the combination becomes a triggering condition of its own and gets a corner test. If the ratio is close to one, the two are tested separately"
+
+search_record:
+  what: "Crude search with the equations of kernel CROSSING (SPEC 5), repeated for the ranges of version 2. It finds regions; it estimates no risk"
+  cases: 4000000
+  seed: 1
+  uniform_ranges: {s0: [5, 80], t_arr: [0, 12], v_act: [0.5, 3.5], W: [2, 4.5], y_open_LS_01: [10, 15], y_open_LS_02: [0.2, 10], t_sys: [0.3, 1.0], a: [3, 9], D: [5, 120], v0: [8.4, 13.9]}
+  label: synthetic
+
+acceptability:
+  rule: "The response to the triggering conditions of a scenario k is acceptable if, for each criterion s, the upper bound of rate times harm probability stays within 3 times the budget of the scenario: lam_k^U q_k,s^U <= 3 b_k,s. In addition the sum over all scenarios must meet the criterion (condition 1)"
+  why: "Low total risk is not enough if one kind of road user or one kind of place carries most of it (7.4 and 10.7). The factor allows scenarios to differ, but not to dominate"
+  per_condition: "A triggering condition has no limit of its own. P(HB) and P(harm) inside its region are reported so that measures go where the risk is"
+  named_groups:
+    groups: {children: "factor child in LS-01, LS-02, LS-07", people over 70: "variable 8 above 70 years in LS-01, LS-02, LS-07", riders: "all of LS-03 and LS-06"}
+    rule: "P(harm) per encounter is reported for each group. If it is more than 3 times the average of its scenario (for riders: of all scenarios of unprotected people), the safety manager decides in writing, with the reason, before the release recommendation. Children count with the harm of the adults of the scenario"
+    places: "Crossings differ in reality; the mock has no single places. In the field SPI-03 looks at each crossing"
+  if_not: "Clause 8. The system does not go to a confirmatory drive with a scenario that already fails with its point estimate"
+  label: synthetic
+
+limits_of_this_list: "The list comes from catalogues, two analyses and one search. It is not complete and no completeness is claimed. Some categories are held back by the design of the mock, so that there is something to find. What is missing has to show up in the surprise test (Clause 11) and is covered by the reserve, not by this list"
+
+not_worked_through:
+  listed_factors_without_a_condition:
+    no_bicycle_light: "LS-03: part of every estimate of LS-03 at night; own condition if IQ-05 or the report per factor shows a contrast"
+    view_blocked_by_queue: "LS-04: visible path stays above the stopping distance of a slow turn; reported per factor"
+    unlit_queue_end: "LS-09: shortens detection like TC-18, milder; reported per factor"
+    rider_without_abs: "LS-06: changes the reaction of the rider, not RX-1; inside the variables"
+    follower_distracted: "LS-05: as above; contrast IQ-06"
+    narrow_lane: "LS-08: covered by the lower end of the lateral distance in TC-16"
+    bend_or_crest: "LS-10: covered by the sight distance in TC-20 and TC-21; LS-09 has TC-17"
+    child: "LS-01, LS-07: contrast IQ-04 and the report per named group; LS-02 has TC-05"
+  categories_only_named:
+    - "Dirt and water on sensors, spray from other vehicles: cleaning and blockage detection exist (EL-01), the effect is not quantified"
+    - Cyclist riding against the direction (HE-1.7, stipulated as absent)
+    - Hard reaction to a person who only stands at the kerb (counted in the rate of HB-2)
+    - Standing vehicle suppressed as background by radar (part of the detection distance in LS-09)
+    - Swerving past parked cars (HE-4.5, stipulated as absent)
+    - "Vibration, electromagnetic interference, ageing and misalignment of sensors: not looked at"

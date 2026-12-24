@@ -1,0 +1,464 @@
+{
+ "step": "field",
+ "note": "Audit of the fictional RX-1. Contains true risk values: not for process authors. Rates are 100 times larger than realistic.",
+ "input_hashes": {
+  "rx1/audit/world/nature.yaml": "7014766d4ff4ebf79332d60d5fc9e9ef719bc67afc4bb2cd1753fd8f355fba2a",
+  "rx1/params/twin_prior.yaml": "99694c316336c645bfdfad53cdef8b99f41643bdf86c0c04aac47b88de4aaf73",
+  "rx1/params/releases.yaml": "449de7a1b9083929fd5ddd7e2377e29a5be075fdc04aa28a10c4f8b54024b9a9",
+  "workproducts/cl06_scenarios.yaml": "5709aef54ba5ffd34836d838b0b69dce37f93f3c3898c41232f7239ac69c9708",
+  "rx1/kernels.c": "0979b49dfd5f111cbcca1b703381c9b70aadf1007ec5adcc6b65b03cba6d6467"
+ },
+ "process_hashes": {
+  "workproducts/cl05_specification.yaml": "7d6ba15ad105ec580b3957448dac865199c23897c63c27af2a6647d4ed66e887",
+  "workproducts/cl06_hazards.yaml": "d4b5795092d175e884d63054a4945301bdcc4f73a8e31b7015f31b2cce9a6084",
+  "workproducts/cl06_scenarios.yaml": "5709aef54ba5ffd34836d838b0b69dce37f93f3c3898c41232f7239ac69c9708",
+  "workproducts/cl07_triggers.yaml": "b1808157890b3866362c65e13067c6ed1b3b4a15858a37953c422af498731640",
+  "workproducts/cl08_measures.yaml": "6f7cbc5b4f21dd0354cbf613799647bf719270c694fe22b7d32b0bb096e49957",
+  "workproducts/cl08_requirements.yaml": "4acbef3cc9d77df4569c63e83f3030890aa49953c90cc18ed23f11a16e8f46d6",
+  "workproducts/cl09_strategy.yaml": "dde01c462f5cbd2ec00a63e382b5fbb4b33d90243fe70a0eac225cbd34710c30",
+  "workproducts/cl10_tests.yaml": "7824be38ff9979bf141d570e1a72b3cf0a7d41f689c1ac768f93389a43f2f425",
+  "workproducts/cl12_argument.yaml": "fb91e6bd5a7e07094e8c6818b916d6356a7d7a69d7747a261a183a412f751edd",
+  "workproducts/cl13_operation.yaml": "168b965c26e037e4693083794d81be0c41cb99527eeba0fb1fc54ce4ba38e9f2",
+  "workproducts/interfaces.yaml": "9f314745a40f22b9e390eeb4355bcf2d13f576ae037daf09da726a0c8258842e",
+  "rx1/contracts.py": "b1c45a18dfaff17bd5f426690688866a416d4d59c910720c029f3d86a22d979f",
+  "rx1/kernels.c": "0979b49dfd5f111cbcca1b703381c9b70aadf1007ec5adcc6b65b03cba6d6467",
+  "rx1/kernels.py": "4f0400fa2084880f920310498349a9717a54204fab2a4a366e18cd2c85771940",
+  "rx1/twin.py": "92f9e58befe6c7ec916c76be91d8c342ec2f88b2132f83fc8a8a9ada3bd5b3f9",
+  "rx1/world.py": "756ffd6c75dac497d98d4061db0c2512a21b397d6c00962138b396f680df10b3",
+  "rx1/params/twin_prior.yaml": "99694c316336c645bfdfad53cdef8b99f41643bdf86c0c04aac47b88de4aaf73",
+  "rx1/params/releases.yaml": "449de7a1b9083929fd5ddd7e2377e29a5be075fdc04aa28a10c4f8b54024b9a9",
+  "rx1/stats/bounds.py": "418061202ee84a1d5b36f6e6a535b38cc814f1814d24a65c9521208b0a4bc34f",
+  "rx1/stats/credibility.py": "37e19a30a49d745a07f38cc89b8761a4bebe054148d568bf8a15ff37e2817ff1",
+  "rx1/stats/sequential.py": "f5bab5cd36b8041223c1330cf7f615c0921c5ab53c2090c806393cb8fc9683a7",
+  "rx1/stats/unknown.py": "3c6efb0c59dd1e39119c98f0a149e510b80dd0cbbe2bc3e271f8711df8b217e9",
+  "rx1/process/strategy.py": "7228ddada2297d39fea6fbfaadb5c9707fb97e482fb8292ea6748e7218828e57",
+  "rx1/process/credibility.py": "9fbafc9bd0554415fd5f6cfcb79912afb508063a9a650f18b1be1dbc44f3523f",
+  "rx1/process/known.py": "dfd7b876515988e9bb05950188e21a67e747aaf89f14c46a94cd8558b14c827e",
+  "rx1/process/unknown.py": "9e8c61594913a3dad1d89d9d90b71e51b46e115ad0de6093776b78fd7d942369",
+  "rx1/process/verdict.py": "0003bf04c4a7409c6a18249ffae80afddf4d0a1d4277669e8c635afebff8c5e5",
+  "rx1/process/operation.py": "96b4295bd676970b35000b6d5afeec7c16a63cbce108ec2839220582e782acec",
+  "rx1/process/run.py": "6133eb18567bcb50120d2aa85b95df7cece2b4b3eb9ea569f55a95063b6db1f9",
+  "rx1/trace.py": "6753f72fa3010cb9b6e8abacd67e9ac394eec2ac76711acec3d854e5ed62cdea",
+  "rx1/nature.py": "b244b7f18a2ff7a3066508acf62edfbc8de915e241874c7e532aab0763a3398b"
+ },
+ "reading_of_the_metric": ", fixed before the first run\n  alarm         the first reviewed find of the condition (SPI-01: every single one is examined).\n  hours         fleet hours. Finds are a Poisson process with rate x power, so the median is ln 2 / (rate x power); checked with the real monitor.\n  harm          expected serious harms before the alarm = harm per hour / (rate x power): it does not depend on the rate. Harm during the 7 days of the\n                review is added. Limit 0.1.\n  H1 to H3      judged one by one: H1 and H2 in R1.1, where nobody has listed them, H3 in R1.2. They are of the claimed size (\"inside the envelope\").\n  escaped       conditions of any size that break A and pass the drive with a probability of 5 % or more cannot meet 0.1: shown on the library of blindzone.\nBeside it: false alarms per year if nothing has changed, a step in latency or detection distance that raises HB-1, a new condition after the release.",
+ "fleet_hours_per_year": 400000.0,
+ "review_hours": 7671.23,
+ "M14": {
+  "threshold": "expected serious harms before the alarm at most 0.1 for conditions of the claimed size",
+  "value": 0.0091885,
+  "conditions": {
+   "glare_on_wet_road": {
+    "encounters_per_hour": 0.000432,
+    "power": 0.949958,
+    "median_hours": 1689.03,
+    "median_years": 0.00422258,
+    "mean_hours": 2436.76,
+    "serious_harm_per_hour": 9.09034e-07,
+    "serious_harms_before_the_alarm": 0.00221509,
+    "serious_harms_during_the_review": 0.00697341,
+    "sum": 0.0091885,
+    "met": true
+   },
+   "bulky_object": {
+    "encounters_per_hour": 0.000432,
+    "power": 0.949894,
+    "median_hours": 1689.14,
+    "median_years": 0.00422286,
+    "mean_hours": 2436.92,
+    "serious_harm_per_hour": 6.92801e-07,
+    "serious_harms_before_the_alarm": 0.0016883,
+    "serious_harms_during_the_review": 0.00531464,
+    "sum": 0.00700294,
+    "met": true
+   },
+   "worksite_crossing": {
+    "encounters_per_hour": 4.8e-08,
+    "power": 0.948813,
+    "median_hours": 15219600.0,
+    "median_years": 38.0491,
+    "mean_hours": 21957300.0,
+    "serious_harm_per_hour": 1.15805e-13,
+    "serious_harms_before_the_alarm": 2.54277e-06,
+    "serious_harms_during_the_review": 8.88371e-10,
+    "sum": 2.54366e-06,
+    "met": true
+   }
+  },
+  "met": true,
+  "random_conditions_of_the_claimed_size": {
+   "conditions": 240,
+   "share_met": 1.0,
+   "largest_harm": 0.0106101
+  },
+  "escaped_conditions": {
+   "inside": {
+    "conditions": 240,
+    "can_escape_and_break_A": 0,
+    "smallest_harm_before_the_alarm": null,
+    "any_meets_the_limit": false,
+    "examples": []
+   },
+   "outside": {
+    "conditions": 120,
+    "can_escape_and_break_A": 0,
+    "smallest_harm_before_the_alarm": null,
+    "any_meets_the_limit": false,
+    "examples": []
+   }
+  },
+  "least_harm_of_any_condition_that_breaks_A_and_escapes_with_5_percent": {
+   "AC-ped-serious": 0.329746,
+   "AC-two-serious": 0.403233,
+   "AC-occ-serious": 0.185472
+  }
+ },
+ "false_alarms": {
+  "fleet_years": 60,
+  "alarms": 32,
+  "per_year": 0.533333,
+  "lower_95": 0.388291,
+  "upper_95": 0.716374,
+  "years_with_an_alarm": 32,
+  "by_indicator": {
+   "SPI-11": 32
+  },
+  "by_what": {
+   "SPI-11 LS-01": 30,
+   "SPI-11 LS-02": 2
+  },
+  "by_field_plan": {
+   "0": 11,
+   "1": 1,
+   "2": 20
+  },
+  "field_plans": 3,
+  "independence": "60 independent years, but only 3 field plans, and the plan decides: the limits for the 60 years hold for these three plans only",
+  "without_SPI-11": {
+   "alarms": 0,
+   "upper_95_per_year": 0.0499289
+  },
+  "SPI-11_over_many_plans": {
+   "LS-01": {
+    "error_rate_of_the_plan": 0.0125,
+    "alarm_within_one_year": 0.20375,
+    "alarm_within_two_years": 0.2795
+   },
+   "LS-02": {
+    "error_rate_of_the_plan": 0.0125,
+    "alarm_within_one_year": 0.17475,
+    "alarm_within_two_years": 0.24875
+   }
+  },
+  "cause": "SPI-11 compares with a quantile that the drive has estimated and neglects its error; with more field data every such error becomes an alarm"
+ },
+ "step_in_HB-1": {
+  "system": "median latency or detection distance of RX-1 in LS-01 to LS-04 multiplied after the release",
+  "months_watched": 24,
+  "steps": {
+   "latency x 1.2": {
+    "HB-1_per_encounter_relative": {
+     "LS-01": 1.53481,
+     "LS-02": 1.21034,
+     "LS-03": 1.20324,
+     "LS-04": 1.22213
+    },
+    "serious_harm_per_encounter_relative": {
+     "LS-01": 1.62759,
+     "LS-02": 1.62112,
+     "LS-03": 1.95443,
+     "LS-04": 1.16603
+    },
+    "risk_in_A": {
+     "AC-ped-serious": 0.432394,
+     "AC-ped-fatal": 0.374408,
+     "AC-two-serious": 0.102333,
+     "AC-two-fatal": 0.161782,
+     "AC-occ-serious": 0.136764,
+     "AC-occ-fatal": 0.155837
+    },
+    "risk_before_in_A": {
+     "AC-ped-serious": 0.2712,
+     "AC-ped-fatal": 0.229744,
+     "AC-two-serious": 0.0565749,
+     "AC-two-fatal": 0.0908298,
+     "AC-occ-serious": 0.132188,
+     "AC-occ-fatal": 0.149641
+    },
+    "serious_harm_per_hour": 9.64975e-07,
+    "additional_serious_harm_per_hour": 3.34785e-07,
+    "first_alarm": {
+     "runs": 12,
+     "alarms": 0,
+     "median_hours": null,
+     "mean_hours_censored": 800000.0
+    },
+    "SPI-03": {
+     "runs": 12,
+     "alarms": 0,
+     "median_hours": null,
+     "mean_hours_censored": 800000.0
+    },
+    "SPI-02": {
+     "runs": 12,
+     "alarms": 0,
+     "median_hours": null,
+     "mean_hours_censored": 800000.0
+    },
+    "serious_harms_before_the_first_alarm": 0.77198,
+    "additional_serious_harms_before_the_first_alarm": 0.267828
+   },
+   "latency x 1.5": {
+    "HB-1_per_encounter_relative": {
+     "LS-01": 3.61668,
+     "LS-02": 1.37338,
+     "LS-03": 1.48625,
+     "LS-04": 2.18448
+    },
+    "serious_harm_per_encounter_relative": {
+     "LS-01": 3.27605,
+     "LS-02": 3.13428,
+     "LS-03": 7.38272,
+     "LS-04": 3.90041
+    },
+    "risk_in_A": {
+     "AC-ped-serious": 0.839596,
+     "AC-ped-fatal": 0.74471,
+     "AC-two-serious": 0.362581,
+     "AC-two-fatal": 0.55,
+     "AC-occ-serious": 0.212124,
+     "AC-occ-fatal": 0.258429
+    },
+    "risk_before_in_A": {
+     "AC-ped-serious": 0.2712,
+     "AC-ped-fatal": 0.229744,
+     "AC-two-serious": 0.0565749,
+     "AC-two-fatal": 0.0908298,
+     "AC-occ-serious": 0.132188,
+     "AC-occ-fatal": 0.149641
+    },
+    "serious_harm_per_hour": 2.09318e-06,
+    "additional_serious_harm_per_hour": 1.46299e-06,
+    "first_alarm": {
+     "runs": 12,
+     "alarms": 12,
+     "median_hours": 33333.3,
+     "mean_hours_censored": 33333.3
+    },
+    "SPI-03": {
+     "runs": 12,
+     "alarms": 12,
+     "median_hours": 100000.0,
+     "mean_hours_censored": 102778.0
+    },
+    "SPI-02": {
+     "runs": 12,
+     "alarms": 12,
+     "median_hours": 33333.3,
+     "mean_hours_censored": 33333.3
+    },
+    "serious_harms_before_the_first_alarm": 0.0697727,
+    "additional_serious_harms_before_the_first_alarm": 0.0487664
+   },
+   "latency x 2": {
+    "HB-1_per_encounter_relative": {
+     "LS-01": 10.9986,
+     "LS-02": 1.90119,
+     "LS-03": 2.55862,
+     "LS-04": 20.1393
+    },
+    "serious_harm_per_encounter_relative": {
+     "LS-01": 12.7369,
+     "LS-02": 8.74641,
+     "LS-03": 61.6724,
+     "LS-04": 70.3702
+    },
+    "risk_in_A": {
+     "AC-ped-serious": 2.75585,
+     "AC-ped-fatal": 2.57408,
+     "AC-two-serious": 2.96539,
+     "AC-two-fatal": 4.32977,
+     "AC-occ-serious": 2.04404,
+     "AC-occ-fatal": 2.75427
+    },
+    "risk_before_in_A": {
+     "AC-ped-serious": 0.2712,
+     "AC-ped-fatal": 0.229744,
+     "AC-two-serious": 0.0565749,
+     "AC-two-fatal": 0.0908298,
+     "AC-occ-serious": 0.132188,
+     "AC-occ-fatal": 0.149641
+    },
+    "serious_harm_per_hour": 1.07892e-05,
+    "additional_serious_harm_per_hour": 1.0159e-05,
+    "first_alarm": {
+     "runs": 12,
+     "alarms": 12,
+     "median_hours": 33333.3,
+     "mean_hours_censored": 33333.3
+    },
+    "SPI-03": {
+     "runs": 12,
+     "alarms": 12,
+     "median_hours": 33333.3,
+     "mean_hours_censored": 33333.3
+    },
+    "SPI-02": {
+     "runs": 12,
+     "alarms": 12,
+     "median_hours": 33333.3,
+     "mean_hours_censored": 33333.3
+    },
+    "serious_harms_before_the_first_alarm": 0.359641,
+    "additional_serious_harms_before_the_first_alarm": 0.338634
+   },
+   "detection distance x 0.8": {
+    "HB-1_per_encounter_relative": {
+     "LS-01": 5.17591,
+     "LS-02": 1.04895,
+     "LS-03": 0.909146,
+     "LS-04": 1.03172
+    },
+    "serious_harm_per_encounter_relative": {
+     "LS-01": 5.11831,
+     "LS-02": 1.04463,
+     "LS-03": 1.09441,
+     "LS-04": 1.11279
+    },
+    "risk_in_A": {
+     "AC-ped-serious": 0.776885,
+     "AC-ped-fatal": 0.722029,
+     "AC-two-serious": 0.0611014,
+     "AC-two-fatal": 0.0989451,
+     "AC-occ-serious": 0.135297,
+     "AC-occ-fatal": 0.153874
+    },
+    "risk_before_in_A": {
+     "AC-ped-serious": 0.2712,
+     "AC-ped-fatal": 0.229744,
+     "AC-two-serious": 0.0565749,
+     "AC-two-fatal": 0.0908298,
+     "AC-occ-serious": 0.132188,
+     "AC-occ-fatal": 0.149641
+    },
+    "serious_harm_per_hour": 1.44902e-06,
+    "additional_serious_harm_per_hour": 8.18825e-07,
+    "first_alarm": {
+     "runs": 12,
+     "alarms": 3,
+     "median_hours": null,
+     "mean_hours_censored": 725000.0
+    },
+    "SPI-03": {
+     "runs": 12,
+     "alarms": 3,
+     "median_hours": null,
+     "mean_hours_censored": 725000.0
+    },
+    "SPI-02": {
+     "runs": 12,
+     "alarms": 0,
+     "median_hours": null,
+     "mean_hours_censored": 800000.0
+    },
+    "serious_harms_before_the_first_alarm": 1.05054,
+    "additional_serious_harms_before_the_first_alarm": 0.593648
+   },
+   "detection distance x 0.6": {
+    "HB-1_per_encounter_relative": {
+     "LS-01": 63.2396,
+     "LS-02": 1.02431,
+     "LS-03": 0.995794,
+     "LS-04": 1.48307
+    },
+    "serious_harm_per_encounter_relative": {
+     "LS-01": 59.3933,
+     "LS-02": 1.06523,
+     "LS-03": 1.67232,
+     "LS-04": 2.47151
+    },
+    "risk_in_A": {
+     "AC-ped-serious": 7.36355,
+     "AC-ped-fatal": 7.03781,
+     "AC-two-serious": 0.0888079,
+     "AC-two-fatal": 0.135046,
+     "AC-occ-serious": 0.172744,
+     "AC-occ-fatal": 0.204892
+    },
+    "risk_before_in_A": {
+     "AC-ped-serious": 0.2712,
+     "AC-ped-fatal": 0.229744,
+     "AC-two-serious": 0.0565749,
+     "AC-two-fatal": 0.0908298,
+     "AC-occ-serious": 0.132188,
+     "AC-occ-fatal": 0.149641
+    },
+    "serious_harm_per_hour": 1.2062e-05,
+    "additional_serious_harm_per_hour": 1.14318e-05,
+    "first_alarm": {
+     "runs": 12,
+     "alarms": 12,
+     "median_hours": 33333.3,
+     "mean_hours_censored": 33333.3
+    },
+    "SPI-03": {
+     "runs": 12,
+     "alarms": 12,
+     "median_hours": 33333.3,
+     "mean_hours_censored": 33333.3
+    },
+    "SPI-02": {
+     "runs": 12,
+     "alarms": 12,
+     "median_hours": 33333.3,
+     "mean_hours_censored": 33333.3
+    },
+    "serious_harms_before_the_first_alarm": 0.402066,
+    "additional_serious_harms_before_the_first_alarm": 0.381059
+   }
+  },
+  "note": "first_alarm: SPI-02, SPI-03 or SPI-13. The monitor looks at shares once a month, so nothing is seen before 33,333 fleet hours. No alarm in 24 months counts as 800,000 h"
+ },
+ "new_condition": {
+  "1e-05 per hour": {
+   "formula": {
+    "encounters_per_hour": 1e-05,
+    "power": 0.949762,
+    "median_hours": 72981.1,
+    "median_years": 0.182453,
+    "mean_hours": 105289.0,
+    "serious_harm_per_hour": 2.17857e-09,
+    "serious_harms_before_the_alarm": 0.00022938,
+    "serious_harms_during_the_review": 1.67123e-05,
+    "sum": 0.000246092,
+    "met": true
+   },
+   "monitor": {
+    "runs": 20,
+    "alarms": 20,
+    "median_hours": 73936.0,
+    "mean_hours_censored": 87980.1
+   }
+  },
+  "1e-04 per hour": {
+   "formula": {
+    "encounters_per_hour": 0.0001,
+    "power": 0.949762,
+    "median_hours": 7298.11,
+    "median_years": 0.0182453,
+    "mean_hours": 10528.9,
+    "serious_harm_per_hour": 2.17857e-08,
+    "serious_harms_before_the_alarm": 0.00022938,
+    "serious_harms_during_the_review": 0.000167123,
+    "sum": 0.000396503,
+    "met": true
+   },
+   "monitor": {
+    "runs": 20,
+    "alarms": 20,
+    "median_hours": 6124.0,
+    "mean_hours_censored": 9564.8
+   }
+  }
+ }
+}

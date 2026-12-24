@@ -1,0 +1,405 @@
+{
+ "assumptions": [
+  "drives are independent of each other and represent the later operation (DF-02)",
+  "the log contains every encounter (DF-17)"
+ ],
+ "attempt": 3,
+ "checks": {
+  "encounter rule without gap and overlap": true,
+  "routes represent the trip plan": true
+ },
+ "counts": {
+  "LS-01": 799598,
+  "LS-02": 639378,
+  "LS-03": 239416,
+  "LS-04": 1603289,
+  "LS-05": 9006,
+  "LS-06": 9006,
+  "LS-07": 1571,
+  "LS-08": 1629,
+  "LS-09": 3195776,
+  "LS-10": 4919
+ },
+ "input_hashes": {
+  "plan": "cb4500f8af8461c4d490cbf61729762669036890e4f7745fad88f1c0f4394b9f"
+ },
+ "labels": {
+  "result": "synthetic (drive in the mock world)"
+ },
+ "plan_hash": "767f6f361a710e8419f9e42f23306c3a439c6ed6cd92373b3953b8e3d2574d0d",
+ "release": "R1.2",
+ "result": {
+  "encounters_without_scenario": "stipulated, not observable in the mock: the log holds only encounters of the rule (AS-05)",
+  "hours": 800000,
+  "one_rate_for": {
+   "HB-2": [
+    "LS-05",
+    "LS-06"
+   ],
+   "counts_equal": true
+  },
+  "routes": {
+   "district": "not in the log",
+   "hour": "not in the log",
+   "outside": [],
+   "shares": {
+    "night": {
+     "LS-01": {
+      "inside": true,
+      "share": 0.30086,
+      "standard_error": 0.00144914,
+      "trip_plan": 0.3
+     },
+     "LS-02": {
+      "inside": true,
+      "share": 0.30334,
+      "standard_error": 0.00144914,
+      "trip_plan": 0.3
+     },
+     "LS-03": {
+      "inside": true,
+      "share": 0.29779,
+      "standard_error": 0.00144914,
+      "trip_plan": 0.3
+     },
+     "LS-04": {
+      "inside": true,
+      "share": 0.30219,
+      "standard_error": 0.00144914,
+      "trip_plan": 0.3
+     },
+     "LS-05": {
+      "inside": true,
+      "share": 0.297579,
+      "standard_error": 0.00482885,
+      "trip_plan": 0.3
+     },
+     "LS-06": {
+      "inside": true,
+      "share": 0.301355,
+      "standard_error": 0.00482885,
+      "trip_plan": 0.3
+     },
+     "LS-07": {
+      "inside": true,
+      "share": 0.307447,
+      "standard_error": 0.0115617,
+      "trip_plan": 0.3
+     },
+     "LS-08": {
+      "inside": true,
+      "share": 0.287907,
+      "standard_error": 0.011354,
+      "trip_plan": 0.3
+     },
+     "LS-09": {
+      "inside": true,
+      "share": 0.29846,
+      "standard_error": 0.00144914,
+      "trip_plan": 0.3
+     },
+     "LS-10": {
+      "inside": true,
+      "share": 0.291523,
+      "standard_error": 0.00653388,
+      "trip_plan": 0.3
+     }
+    },
+    "wet_road": {
+     "LS-01": {
+      "inside": true,
+      "share": 0.20034,
+      "standard_error": 0.00126491,
+      "trip_plan": 0.2
+     },
+     "LS-02": {
+      "inside": true,
+      "share": 0.20139,
+      "standard_error": 0.00126491,
+      "trip_plan": 0.2
+     },
+     "LS-03": {
+      "inside": true,
+      "share": 0.20059,
+      "standard_error": 0.00126491,
+      "trip_plan": 0.2
+     },
+     "LS-04": {
+      "inside": true,
+      "share": 0.20064,
+      "standard_error": 0.00126491,
+      "trip_plan": 0.2
+     },
+     "LS-05": {
+      "inside": true,
+      "share": 0.200977,
+      "standard_error": 0.00421497,
+      "trip_plan": 0.2
+     },
+     "LS-06": {
+      "inside": true,
+      "share": 0.200311,
+      "standard_error": 0.00421497,
+      "trip_plan": 0.2
+     },
+     "LS-07": {
+      "inside": true,
+      "share": 0.212603,
+      "standard_error": 0.0100919,
+      "trip_plan": 0.2
+     },
+     "LS-08": {
+      "inside": true,
+      "share": 0.202578,
+      "standard_error": 0.00991059,
+      "trip_plan": 0.2
+     },
+     "LS-09": {
+      "inside": true,
+      "share": 0.2014,
+      "standard_error": 0.00126491,
+      "trip_plan": 0.2
+     },
+     "LS-10": {
+      "inside": true,
+      "share": 0.207156,
+      "standard_error": 0.00570324,
+      "trip_plan": 0.2
+     }
+    }
+   }
+  },
+  "scenarios": {
+   "LS-01": {
+    "confidence": 0.998182,
+    "count": 799598,
+    "count_hb": 3,
+    "drives": 100000,
+    "drives_with_events": 99785,
+    "encounters_per_factor": {
+     "child": 64544,
+     "finding bulky_object": 203,
+     "finding glare_on_wet_road": 200,
+     "group": 120651,
+     "low_contrast_clothing": 159936,
+     "night": 240567,
+     "wet_road": 160191
+    },
+    "factors_below_minimum": {},
+    "hours": 800000.0,
+    "method": "clustered (drive = unit)",
+    "planned_rate": 1.0,
+    "rate": 0.999498,
+    "rate_upper": 1.00368,
+    "sum_of_drives_equals_count": true,
+    "variance_over_poisson": 1.6472
+   },
+   "LS-02": {
+    "confidence": 0.998182,
+    "count": 639378,
+    "count_hb": 764,
+    "drives": 100000,
+    "drives_with_events": 99403,
+    "encounters_per_factor": {
+     "child": 51834,
+     "finding bulky_object": 262,
+     "finding glare_on_wet_road": 192,
+     "night": 193949,
+     "static_occluder": 511023,
+     "vehicle_occluder": 128355,
+     "wet_road": 128764
+    },
+    "factors_below_minimum": {},
+    "hours": 800000.0,
+    "method": "clustered (drive = unit)",
+    "planned_rate": 0.8,
+    "rate": 0.799222,
+    "rate_upper": 0.802831,
+    "sum_of_drives_equals_count": true,
+    "variance_over_poisson": 1.53493
+   },
+   "LS-03": {
+    "confidence": 0.9975,
+    "count": 239416,
+    "count_hb": 795,
+    "drives": 100000,
+    "drives_with_events": 88649,
+    "encounters_per_factor": {
+     "cycle_path_hidden": 36097,
+     "e_bike": 48192,
+     "night": 71296,
+     "no_bicycle_light": 10853,
+     "wet_road": 48024
+    },
+    "factors_below_minimum": {},
+    "hours": 800000.0,
+    "method": "clustered (drive = unit)",
+    "planned_rate": 0.3,
+    "rate": 0.29927,
+    "rate_upper": 0.30116,
+    "sum_of_drives_equals_count": true,
+    "variance_over_poisson": 1.20517
+   },
+   "LS-04": {
+    "confidence": 0.998824,
+    "count": 1603289,
+    "count_hb": 8,
+    "drives": 100000,
+    "drives_with_events": 99996,
+    "encounters_per_factor": {
+     "exit_occupied": 31328,
+     "night": 484498,
+     "oncoming_speeding": 3319,
+     "view_blocked_by_queue": 80164,
+     "wet_road": 321684
+    },
+    "factors_below_minimum": {},
+    "hours": 800000.0,
+    "method": "clustered (drive = unit)",
+    "planned_rate": 2.0,
+    "rate": 2.00411,
+    "rate_upper": 2.01148,
+    "sum_of_drives_equals_count": true,
+    "variance_over_poisson": 2.33109
+   },
+   "LS-05": {
+    "confidence": 0.998824,
+    "count": 9006,
+    "count_hb": 9006,
+    "drives": 100000,
+    "drives_with_events": 7975,
+    "encounters_per_factor": {
+     "braking_at_crossing": 2674,
+     "close_follower": 920,
+     "follower_distracted": 416,
+     "night": 2680,
+     "wet_road": 1810
+    },
+    "factors_below_minimum": {},
+    "hours": 800000.0,
+    "method": "clustered (drive = unit)",
+    "planned_rate": 0.01,
+    "rate": 0.0112575,
+    "rate_upper": 0.0116534,
+    "sum_of_drives_equals_count": true,
+    "variance_over_poisson": 1.17043
+   },
+   "LS-06": {
+    "confidence": 0.9975,
+    "count": 9006,
+    "count_hb": 9006,
+    "drives": 100000,
+    "drives_with_events": 7975,
+    "encounters_per_factor": {
+     "braking_at_crossing": 2781,
+     "close_follower": 1074,
+     "night": 2714,
+     "rider_without_abs": 2224,
+     "wet_road": 1804
+    },
+    "factors_below_minimum": {},
+    "hours": 800000.0,
+    "method": "clustered (drive = unit)",
+    "planned_rate": 0.01,
+    "rate": 0.0112575,
+    "rate_upper": 0.0116225,
+    "sum_of_drives_equals_count": true,
+    "variance_over_poisson": 1.17043
+   },
+   "LS-07": {
+    "confidence": 0.998182,
+    "count": 1571,
+    "count_hb": 1571,
+    "drives": 100000,
+    "drives_with_events": 1534,
+    "encounters_per_factor": {
+     "child": 120,
+     "late_crosser": 242,
+     "night": 483,
+     "supervised_release": 225,
+     "wet_road": 334
+    },
+    "factors_below_minimum": {},
+    "hours": 800000.0,
+    "method": "clustered (drive = unit)",
+    "planned_rate": 0.002,
+    "rate": 0.00196375,
+    "rate_upper": 0.00211421,
+    "sum_of_drives_equals_count": true,
+    "variance_over_poisson": 1.03139
+   },
+   "LS-08": {
+    "confidence": 0.998824,
+    "count": 1629,
+    "count_hb": 1629,
+    "drives": 100000,
+    "drives_with_events": 1586,
+    "encounters_per_factor": {
+     "narrow_lane": 330,
+     "night": 469,
+     "street_canyon": 156,
+     "wet_road": 330,
+     "worn_markings": 230
+    },
+    "factors_below_minimum": {},
+    "hours": 800000.0,
+    "method": "clustered (drive = unit)",
+    "planned_rate": 0.002,
+    "rate": 0.00203625,
+    "rate_upper": 0.00219738,
+    "sum_of_drives_equals_count": true,
+    "variance_over_poisson": 1.04019
+   },
+   "LS-09": {
+    "confidence": 0.998824,
+    "count": 3195776,
+    "count_hb": 68,
+    "drives": 100000,
+    "drives_with_events": 100000,
+    "encounters_per_factor": {
+     "bend_or_crest": 158670,
+     "night": 953811,
+     "unlit_queue_end": 20613,
+     "visibility_near_limit": 20645,
+     "wet_road": 643629
+    },
+    "factors_below_minimum": {},
+    "hours": 800000.0,
+    "method": "clustered (drive = unit)",
+    "planned_rate": 4.0,
+    "rate": 3.99472,
+    "rate_upper": 4.00773,
+    "sum_of_drives_equals_count": true,
+    "variance_over_poisson": 3.65147
+   },
+   "LS-10": {
+    "confidence": 0.998824,
+    "count": 4919,
+    "count_hb": 4919,
+    "drives": 100000,
+    "drives_with_events": 1518,
+    "encounters_per_factor": {
+     "bend_or_crest": 253,
+     "night": 1434,
+     "odd_exit_stop": 254,
+     "passenger_stop": 1498,
+     "wet_road": 1019
+    },
+    "factors_below_minimum": {},
+    "hours": 800000.0,
+    "method": "clustered (drive = unit)",
+    "planned_rate": 0.006,
+    "rate": 0.00614875,
+    "rate_upper": 0.0067133,
+    "sum_of_drives_equals_count": true,
+    "variance_over_poisson": 4.14333
+   }
+  }
+ },
+ "seed": 1,
+ "step": "exposure",
+ "work_products": [
+  "WP-08",
+  "WP-10"
+ ]
+}

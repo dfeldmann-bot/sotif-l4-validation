@@ -1,0 +1,5 @@
+# Versions of the official run. Identical evidence files need exactly these.
+numpy==2.5.3
+scipy==1.18.1
+PyYAML==6.0.3
+pytest==9.1.1

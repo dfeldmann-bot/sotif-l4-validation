@@ -1,0 +1,220 @@
+{
+ "step": "full_runs",
+ "note": "Fictional RX-1. Complete programmes with real simulation runs (R-03 no. 4). upper_total_in_A: upper bound of the total risk over the criterion, 0.9 is allowed. driven: false if the release was stopped at the gate before the drive.",
+ "process_hashes": {
+  "workproducts/cl05_specification.yaml": "7d6ba15ad105ec580b3957448dac865199c23897c63c27af2a6647d4ed66e887",
+  "workproducts/cl06_hazards.yaml": "d4b5795092d175e884d63054a4945301bdcc4f73a8e31b7015f31b2cce9a6084",
+  "workproducts/cl06_scenarios.yaml": "5709aef54ba5ffd34836d838b0b69dce37f93f3c3898c41232f7239ac69c9708",
+  "workproducts/cl07_triggers.yaml": "b1808157890b3866362c65e13067c6ed1b3b4a15858a37953c422af498731640",
+  "workproducts/cl08_measures.yaml": "6f7cbc5b4f21dd0354cbf613799647bf719270c694fe22b7d32b0bb096e49957",
+  "workproducts/cl08_requirements.yaml": "4acbef3cc9d77df4569c63e83f3030890aa49953c90cc18ed23f11a16e8f46d6",
+  "workproducts/cl09_strategy.yaml": "dde01c462f5cbd2ec00a63e382b5fbb4b33d90243fe70a0eac225cbd34710c30",
+  "workproducts/cl10_tests.yaml": "7824be38ff9979bf141d570e1a72b3cf0a7d41f689c1ac768f93389a43f2f425",
+  "workproducts/cl12_argument.yaml": "fb91e6bd5a7e07094e8c6818b916d6356a7d7a69d7747a261a183a412f751edd",
+  "workproducts/cl13_operation.yaml": "168b965c26e037e4693083794d81be0c41cb99527eeba0fb1fc54ce4ba38e9f2",
+  "workproducts/interfaces.yaml": "9f314745a40f22b9e390eeb4355bcf2d13f576ae037daf09da726a0c8258842e",
+  "rx1/contracts.py": "b1c45a18dfaff17bd5f426690688866a416d4d59c910720c029f3d86a22d979f",
+  "rx1/kernels.c": "0979b49dfd5f111cbcca1b703381c9b70aadf1007ec5adcc6b65b03cba6d6467",
+  "rx1/kernels.py": "4f0400fa2084880f920310498349a9717a54204fab2a4a366e18cd2c85771940",
+  "rx1/twin.py": "92f9e58befe6c7ec916c76be91d8c342ec2f88b2132f83fc8a8a9ada3bd5b3f9",
+  "rx1/world.py": "756ffd6c75dac497d98d4061db0c2512a21b397d6c00962138b396f680df10b3",
+  "rx1/params/twin_prior.yaml": "99694c316336c645bfdfad53cdef8b99f41643bdf86c0c04aac47b88de4aaf73",
+  "rx1/params/releases.yaml": "449de7a1b9083929fd5ddd7e2377e29a5be075fdc04aa28a10c4f8b54024b9a9",
+  "rx1/stats/bounds.py": "418061202ee84a1d5b36f6e6a535b38cc814f1814d24a65c9521208b0a4bc34f",
+  "rx1/stats/credibility.py": "37e19a30a49d745a07f38cc89b8761a4bebe054148d568bf8a15ff37e2817ff1",
+  "rx1/stats/sequential.py": "f5bab5cd36b8041223c1330cf7f615c0921c5ab53c2090c806393cb8fc9683a7",
+  "rx1/stats/unknown.py": "3c6efb0c59dd1e39119c98f0a149e510b80dd0cbbe2bc3e271f8711df8b217e9",
+  "rx1/process/strategy.py": "7228ddada2297d39fea6fbfaadb5c9707fb97e482fb8292ea6748e7218828e57",
+  "rx1/process/credibility.py": "9fbafc9bd0554415fd5f6cfcb79912afb508063a9a650f18b1be1dbc44f3523f",
+  "rx1/process/known.py": "dfd7b876515988e9bb05950188e21a67e747aaf89f14c46a94cd8558b14c827e",
+  "rx1/process/unknown.py": "9e8c61594913a3dad1d89d9d90b71e51b46e115ad0de6093776b78fd7d942369",
+  "rx1/process/verdict.py": "0003bf04c4a7409c6a18249ffae80afddf4d0a1d4277669e8c635afebff8c5e5",
+  "rx1/process/operation.py": "96b4295bd676970b35000b6d5afeec7c16a63cbce108ec2839220582e782acec",
+  "rx1/process/run.py": "6133eb18567bcb50120d2aa85b95df7cece2b4b3eb9ea569f55a95063b6db1f9",
+  "rx1/trace.py": "6753f72fa3010cb9b6e8abacd67e9ac394eec2ac76711acec3d854e5ed62cdea",
+  "rx1/nature.py": "b244b7f18a2ff7a3066508acf62edfbc8de915e241874c7e532aab0763a3398b"
+ },
+ "outcomes": {
+  "R1.0": [
+   "reject",
+   "reject",
+   "reject"
+  ],
+  "R1.1": [
+   "reject",
+   "reject",
+   "reject"
+  ],
+  "R1.2": [
+   "conditional",
+   "conditional",
+   "conditional"
+  ]
+ },
+ "same_outcome": {
+  "R1.0": true,
+  "R1.1": true,
+  "R1.2": true
+ },
+ "runs": {
+  "1": {
+   "R1.0": {
+    "outcome": "reject",
+    "driven": false,
+    "upper_total_in_A": {},
+    "largest_in_A": null,
+    "unlisted_encounters": null,
+    "found": {},
+    "conditions": [],
+    "failed_checks": []
+   },
+   "R1.1": {
+    "outcome": "reject",
+    "driven": true,
+    "upper_total_in_A": {
+     "AC-occ-fatal": 8.427,
+     "AC-occ-serious": 7.3946,
+     "AC-ped-fatal": 11.0111,
+     "AC-ped-serious": 8.23475,
+     "AC-two-fatal": 11.0715,
+     "AC-two-serious": 7.53937
+    },
+    "largest_in_A": 11.0715,
+    "unlisted_encounters": 671,
+    "found": {
+     "bulky_object": 150,
+     "glare_on_wet_road": 206
+    },
+    "conditions": [],
+    "failed_checks": [
+     "At least one tail family fits"
+    ]
+   },
+   "R1.2": {
+    "outcome": "conditional",
+    "driven": true,
+    "upper_total_in_A": {
+     "AC-occ-fatal": 0.412797,
+     "AC-occ-serious": 0.392149,
+     "AC-ped-fatal": 0.809809,
+     "AC-ped-serious": 0.668138,
+     "AC-two-fatal": 0.314763,
+     "AC-two-serious": 0.150988
+    },
+    "largest_in_A": 0.809809,
+    "unlisted_encounters": 0,
+    "found": {},
+    "conditions": [
+     "TEST-101: combinations of factors with fewer than 30 rows carry 33% of q in LS-01, limit 10%"
+    ],
+    "failed_checks": []
+   }
+  },
+  "2": {
+   "R1.0": {
+    "outcome": "reject",
+    "driven": false,
+    "upper_total_in_A": {},
+    "largest_in_A": null,
+    "unlisted_encounters": null,
+    "found": {},
+    "conditions": [],
+    "failed_checks": []
+   },
+   "R1.1": {
+    "outcome": "reject",
+    "driven": true,
+    "upper_total_in_A": {
+     "AC-occ-fatal": 8.29613,
+     "AC-occ-serious": 7.21345,
+     "AC-ped-fatal": 11.5451,
+     "AC-ped-serious": 8.62169,
+     "AC-two-fatal": 11.1072,
+     "AC-two-serious": 7.572
+    },
+    "largest_in_A": 11.5451,
+    "unlisted_encounters": 668,
+    "found": {
+     "bulky_object": 182,
+     "glare_on_wet_road": 147
+    },
+    "conditions": [],
+    "failed_checks": [
+     "At least one tail family fits"
+    ]
+   },
+   "R1.2": {
+    "outcome": "conditional",
+    "driven": true,
+    "upper_total_in_A": {
+     "AC-occ-fatal": 0.411799,
+     "AC-occ-serious": 0.366415,
+     "AC-ped-fatal": 0.75601,
+     "AC-ped-serious": 0.646238,
+     "AC-two-fatal": 0.276563,
+     "AC-two-serious": 0.148836
+    },
+    "largest_in_A": 0.75601,
+    "unlisted_encounters": 0,
+    "found": {},
+    "conditions": [
+     "TEST-101: combinations of factors with fewer than 30 rows carry 24% of q in LS-01, limit 10%"
+    ],
+    "failed_checks": []
+   }
+  },
+  "3": {
+   "R1.0": {
+    "outcome": "reject",
+    "driven": false,
+    "upper_total_in_A": {},
+    "largest_in_A": null,
+    "unlisted_encounters": null,
+    "found": {},
+    "conditions": [],
+    "failed_checks": []
+   },
+   "R1.1": {
+    "outcome": "reject",
+    "driven": true,
+    "upper_total_in_A": {
+     "AC-occ-fatal": 9.01253,
+     "AC-occ-serious": 7.87898,
+     "AC-ped-fatal": 11.8168,
+     "AC-ped-serious": 8.91669,
+     "AC-two-fatal": 11.4244,
+     "AC-two-serious": 7.81369
+    },
+    "largest_in_A": 11.8168,
+    "unlisted_encounters": 697,
+    "found": {
+     "bulky_object": 173,
+     "glare_on_wet_road": 183
+    },
+    "conditions": [],
+    "failed_checks": [
+     "At least one tail family fits"
+    ]
+   },
+   "R1.2": {
+    "outcome": "conditional",
+    "driven": true,
+    "upper_total_in_A": {
+     "AC-occ-fatal": 0.444909,
+     "AC-occ-serious": 0.382089,
+     "AC-ped-fatal": 0.772768,
+     "AC-ped-serious": 0.708512,
+     "AC-two-fatal": 0.265172,
+     "AC-two-serious": 0.164151
+    },
+    "largest_in_A": 0.772768,
+    "unlisted_encounters": 0,
+    "found": {},
+    "conditions": [
+     "TEST-101: combinations of factors with fewer than 30 rows carry 38% of q in LS-01, limit 10%"
+    ],
+    "failed_checks": []
+   }
+  }
+ }
+}

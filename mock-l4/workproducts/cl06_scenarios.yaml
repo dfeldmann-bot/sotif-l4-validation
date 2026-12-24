@@ -1,0 +1,458 @@
+# The only source for logical scenarios, their variables, ranges and factors. Read by rx1/world.py and by the process.
+# No distributions here: medians, spreads, factor probabilities and multipliers are in rx1/params.
+# RX-1 is fictional. All rates are 100 times larger than the realistic order of magnitude (SPEC 4).
+meta: {title: "Logical scenarios, encounter rule, planning exposure", clause: "6.6.2, 7.3, 9.1", owner: SOTIF engineer, version: 3, date: "2026-12-22"}
+
+changes_in_version_2:
+  label: synthetic
+  list:
+  - "R-05: rates LS-01 1.0 and LS-02 0.8 per hour, before 1.5 and 0.3. Many crossings in Musterstadt are lined with parked cars. The change was made before any process run, but with reachability in mind: with the old rate condition (2) capped LS-02 at 0.30 of the criterion, and metric M6 would have asked for 0.09, which no plausible recognition rate reaches"
+  - "R-06: partner length L_p in LS-04; LS-08 starts when RX-1 is 0.5 m off its path"
+  - "R-07: view limit 10 m; wider ranges; one encounter per partner; episodes counted for a reference vehicle; LS-07 with a wrong plan; LS-10 with every standstill that traffic does not cause; rule with fixed objects, passengers, moving vehicles ahead and pulling out"
+
+changes_in_version_3:
+  label: ASSUMPTION
+  list:
+    - "R-09: deceleration down to 1.0 m/s² (friction 0.1) in every scenario in which RX-1 or the approaching driver has to stop, because late ODD exits stay in all of them"
+    - "R-09: the factor child no longer lowers the age. Children are faster and smaller, and are hurt like the adults of the scenario"
+
+conventions:
+  kernel: "1 CROSSING, 2 REAR_END, 3 OBSTACLE, 4 LATERAL, 5 FALSE_START (rx1.contracts.Kernel)"
+  variables: "Index 0 to 9 as in the kernels (SPEC 5). lo and hi are physical limits: the value is clipped to them after factors have acted. The share of runs at a limit is reported with every result"
+  unused: "A variable that a kernel does not use is fixed at 1 and marked used: false"
+  presence: "Variable 5 in the kernels REAR_END, OBSTACLE, LATERAL and FALSE_START is a score without unit. The partner is present if it is above zero"
+  factors: "Index 0 to 4 are listed factors, each yes or no. parent is the index of the factor it depends on. affects names the variables it changes and the direction; the size is in rx1/params"
+  age: "Variable 8 is the age of adults, from 18 years on; the age range behind the harm curves was not checked. The factor child does not change it: a child is hurt like an adult of the scenario, on average like one of median age. Real children may be more vulnerable"
+  lam_plan: "Planning value for effort only. The verdict uses the bound on the rate from the confirmatory drive"
+  e_k: "Rate of the operational situation in separate episodes per hour for a reference vehicle: a careful human driver with the traffic on the routes of RX-1. A slow or hesitating RX-1 therefore gets no larger budget. It sets the budget share of the scenario and is frozen with the budgets"
+  label: {age: ASSUMPTION, changes: synthetic}
+
+unused_variable: &unused {name: unused, meaning: Not used by this kernel, unit: "-", lo: 1.0, hi: 1.0, used: false, label: derived}
+
+encounter_rule:
+  in_words:
+    - "An encounter is one passage of RX-1 and one partner. Every partner in conflict is an encounter of its own: a pedestrian behind the cyclist in a turn, people who cross later, pedestrians at the exit of a left turn. A group that walks together is one partner with a longer corridor."
+    - The type is fixed at the start of the encounter and does not change afterwards.
+    - "event is the hazardous behaviour with which the encounter starts. If RX-1 drives as specified, event is 'none', and the scenario itself asks whether RX-1 yields or stops."
+    - "Leaving standstill while the path is not free is HB-3, whether the plan was wrong or the motion was against the plan."
+    - An HB event is assigned to each partner it endangers. Directly behind RX-1 is either a car or a two-wheeler; both scenarios use the one rate of HB-2.
+    - "view is 'restricted' if the pedestrian becomes visible less than view_limit before the path of RX-1, measured along the walking path (variable 5), otherwise 'clear'. For all other partners view does not matter."
+    - "Every combination has exactly one row. 'absent' has two meanings, told by the reason: no conflict is possible, or the conflict is possible in reality but stipulated as absent in Musterstadt (SPEC 4). The second kind names its hazardous event and is outside the claim (C-1). An encounter in the field that lands there is reported (SPI-08)."
+  view_limit: {value: 10.0, unit: m, why: "Slowest stop from 50 km/h, on a wet road, takes 4.5 s; a fast walker covers 9.8 m in that time. A child that runs at 3 m/s covers the same distance during a stop on a dry road", label: "derived (13.9 m/s / 3.5 m/s² + 0.5 s, 2.2 m/s; 13.9 m/s / 5 m/s² + 0.5 s, 3 m/s; rounded up)"}
+  attributes:
+    event: [none, HB-2, HB-3, HB-4, HB-7]
+    partner: [pedestrian, two_wheeler, motor_vehicle, fixed_object, passenger]
+    position: [crossing, ahead_standing, ahead_moving, alongside, oncoming, behind]
+    manoeuvre: [straight, right_turn, left_turn, pull_out, standing]
+    view: [clear, restricted]
+  # A missing attribute in a row means 'any'.
+  table:
+    - {event: none, partner: pedestrian, position: crossing, manoeuvre: [straight, right_turn, left_turn, pull_out], view: clear, result: LS-01}
+    - {event: none, partner: pedestrian, position: crossing, manoeuvre: [straight, right_turn, left_turn, pull_out], view: restricted, result: LS-02}
+    - {event: none, partner: pedestrian, position: crossing, manoeuvre: standing, result: absent, reason: "No conflict as long as RX-1 stays at standstill. If it moves off, the event is HB-3"}
+    - {event: none, partner: pedestrian, position: [ahead_standing, ahead_moving, alongside, oncoming, behind], result: absent, reason: "Stipulated: pedestrians use footways and zebra crossings (HE-1.5)"}
+    - {event: none, partner: two_wheeler, position: alongside, manoeuvre: right_turn, result: LS-03}
+    - {event: none, partner: two_wheeler, position: oncoming, manoeuvre: right_turn, result: absent, reason: "Stipulated: nobody rides against the direction of the cycle path (HE-1.7)"}
+    - {event: none, partner: two_wheeler, position: [alongside, oncoming], manoeuvre: left_turn, result: absent, reason: "Stipulated: cycle path on the far side has its own signal phase (HE-1.7); no oncoming motorised two-wheelers (HE-1.6)"}
+    - {event: none, partner: two_wheeler, position: crossing, manoeuvre: [straight, right_turn, left_turn, pull_out], result: absent, reason: "Stipulated: junctions with crossing traffic have signals (HE-1.4)"}
+    - {event: none, partner: two_wheeler, position: [ahead_standing, ahead_moving], manoeuvre: [straight, right_turn, left_turn, pull_out], result: absent, reason: "Stipulated: no slow cyclist ahead, no two-wheeler at a queue end (HE-5.2)"}
+    - {event: none, partner: [two_wheeler, motor_vehicle], position: [alongside, behind], manoeuvre: pull_out, result: absent, reason: "Stipulated: stop places have an exit lane of their own (HE-1.8)"}
+    - {event: none, partner: two_wheeler, position: [alongside, oncoming], manoeuvre: straight, result: absent, reason: No conflict while RX-1 keeps its path}
+    - {event: none, partner: [two_wheeler, motor_vehicle], position: oncoming, manoeuvre: pull_out, result: absent, reason: No conflict while RX-1 keeps its path}
+    - {event: none, partner: [two_wheeler, motor_vehicle], position: behind, manoeuvre: [straight, right_turn, left_turn], result: absent, reason: Endangered only by HB-2 and HB-7}
+    - {event: none, partner: motor_vehicle, position: oncoming, manoeuvre: left_turn, result: LS-04}
+    - {event: none, partner: motor_vehicle, position: oncoming, manoeuvre: [straight, right_turn], result: absent, reason: "No conflict in the own lane. Stipulated: RX-1 never passes a standing vehicle through the oncoming lane (HE-1.9)"}
+    - {event: none, partner: motor_vehicle, position: ahead_standing, manoeuvre: straight, result: LS-09}
+    - {event: none, partner: motor_vehicle, position: ahead_standing, manoeuvre: [right_turn, left_turn, pull_out], result: absent, reason: "Stipulated: no queue of vehicles in the exit of a turn or a stop place (HE-5.4)"}
+    - {event: none, partner: motor_vehicle, position: ahead_moving, manoeuvre: [straight, right_turn, left_turn, pull_out], result: absent, reason: "Stipulated: vehicles ahead do not brake hard (HE-5.4)"}
+    - {event: none, partner: motor_vehicle, position: crossing, manoeuvre: [straight, right_turn, left_turn, pull_out], result: absent, reason: "Stipulated: junctions with crossing traffic have signals (HE-1.4)"}
+    - {event: none, partner: motor_vehicle, position: alongside, manoeuvre: [straight, right_turn, left_turn], result: absent, reason: Roads in Musterstadt have one lane per direction}
+    - {event: none, partner: [two_wheeler, motor_vehicle], manoeuvre: standing, result: absent, reason: "No conflict caused by RX-1. Standing in a live lane is the event HB-7"}
+    - {event: none, partner: fixed_object, position: ahead_standing, manoeuvre: [straight, right_turn, left_turn, pull_out], result: absent, reason: "Stipulated: no lost load or other obstacle in the lane (HE-5.5)"}
+    - {event: none, partner: fixed_object, position: ahead_standing, manoeuvre: standing, result: absent, reason: No conflict as long as RX-1 stands}
+    - {event: none, partner: fixed_object, position: [crossing, ahead_moving, alongside, oncoming, behind], result: absent, reason: Not in the path of RX-1}
+    - {event: none, partner: passenger, result: absent, reason: Not endangered while RX-1 drives as specified}
+    - {event: HB-2, partner: motor_vehicle, position: behind, manoeuvre: [straight, right_turn, left_turn, pull_out], result: LS-05}
+    - {event: HB-2, partner: two_wheeler, position: behind, manoeuvre: [straight, right_turn, left_turn, pull_out], result: LS-06}
+    - {event: HB-2, partner: [two_wheeler, motor_vehicle], position: behind, manoeuvre: standing, result: absent, reason: A standing vehicle cannot brake}
+    - {event: HB-2, partner: [two_wheeler, motor_vehicle], position: [crossing, ahead_standing, ahead_moving, alongside, oncoming], result: absent, reason: Not endangered by braking}
+    - {event: HB-2, partner: [pedestrian, fixed_object], result: absent, reason: Not endangered by braking}
+    - {event: HB-2, partner: passenger, result: absent, reason: "Not computed: unbelted or standing passengers (HE-2.3), outside the claim"}
+    - {event: HB-3, partner: pedestrian, position: crossing, manoeuvre: standing, result: LS-07}
+    - {event: HB-3, partner: [pedestrian, two_wheeler, motor_vehicle, fixed_object], manoeuvre: [straight, right_turn, left_turn, pull_out], result: absent, reason: "Shows up as a failure to yield or to stop and is entered with event none"}
+    - {event: HB-3, partner: pedestrian, position: [ahead_standing, ahead_moving, alongside, oncoming, behind], manoeuvre: standing, result: absent, reason: "Stipulated: pedestrians use footways and zebra crossings (HE-1.5)"}
+    - {event: HB-3, partner: [two_wheeler, motor_vehicle, fixed_object], manoeuvre: standing, result: absent, reason: "Stipulated: no false start towards a vehicle or an object (HE-3.2)"}
+    - {event: HB-3, partner: passenger, result: absent, reason: Belted passengers are not harmed by the acceleration alone}
+    - {event: HB-4, partner: motor_vehicle, position: oncoming, manoeuvre: [straight, right_turn, left_turn, pull_out], result: LS-08}
+    - {event: HB-4, partner: motor_vehicle, position: [crossing, ahead_standing, ahead_moving, alongside, behind], manoeuvre: [straight, right_turn, left_turn, pull_out], result: absent, reason: Roads in Musterstadt have one lane per direction}
+    - {event: HB-4, partner: two_wheeler, manoeuvre: [straight, right_turn, left_turn, pull_out], result: absent, reason: "Stipulated: a kerb separates the cycle path (HE-4.2); no oncoming motorised two-wheelers (HE-4.4)"}
+    - {event: HB-4, partner: pedestrian, manoeuvre: [straight, right_turn, left_turn, pull_out], result: absent, reason: "Stipulated: a kerb protects the footway (HE-4.3)"}
+    - {event: HB-4, partner: fixed_object, manoeuvre: [straight, right_turn, left_turn, pull_out], result: absent, reason: "Stipulated: RX-1 does not hit parked cars or posts (HE-4.5)"}
+    - {event: HB-4, partner: [pedestrian, two_wheeler, motor_vehicle, fixed_object], manoeuvre: standing, result: absent, reason: A standing vehicle does not leave its path}
+    - {event: HB-4, partner: passenger, result: absent, reason: Counted with the partner of the impact}
+    - {event: HB-7, partner: motor_vehicle, position: behind, manoeuvre: standing, result: LS-10}
+    - {event: HB-7, partner: motor_vehicle, position: oncoming, manoeuvre: standing, result: absent, reason: "Stipulated: nobody passes the standing RX-1 through the oncoming lane while a vehicle comes towards him (HE-7.4)"}
+    - {event: HB-7, partner: motor_vehicle, position: [crossing, ahead_standing, ahead_moving, alongside], manoeuvre: standing, result: absent, reason: Not endangered by the standing vehicle}
+    - {event: HB-7, partner: two_wheeler, manoeuvre: standing, result: absent, reason: "Stipulated: riders do not hit the standing vehicle (HE-7.3)"}
+    - {event: HB-7, partner: [pedestrian, fixed_object], manoeuvre: standing, result: absent, reason: Not endangered by the standing vehicle}
+    - {event: HB-7, partner: passenger, manoeuvre: standing, result: absent, reason: "Stipulated: nobody gets out into a live lane (HE-7.5)"}
+    - {event: HB-7, manoeuvre: [straight, right_turn, left_turn, pull_out], result: absent, reason: "ODD left without an MRM; covered by the ODD-exit tests of cl10_tests"}
+
+scenarios:
+  LS-01:
+    name: Pedestrian at a zebra crossing, clear view
+    he: HE-1.1
+    hb: HB-1
+    kernel: 1
+    injury: PED
+    harm_group: pedestrian
+    mode: encounter
+    L_e: 0.0
+    speed_policy: true
+    label: {ranges: ASSUMPTION, rates: synthetic, L_e: "ASSUMPTION (front impacts only)"}
+    encounter: Starts when RX-1 is at most 80 m from a zebra crossing and a pedestrian or a group walks towards it who would reach it before RX-1 has passed or up to 5 s later. Ends when one of them has left the conflict zone.
+    e_k: {value: 1.0, unit: 1/h, episode: One pedestrian or group about to cross in clear view during one passage of a zebra crossing}
+    lam_plan: {value: 1.0, unit: 1/h}
+    variables:
+      0: {name: v0, meaning: Speed of RX-1 at the start of the encounter, unit: m/s, lo: 2.0, hi: 13.9, used: true}
+      1: {name: s0, meaning: Distance of the front of RX-1 to the conflict zone at the start, unit: m, lo: 5.0, hi: 80.0, used: true}
+      2: {name: t_arr, meaning: Time until the pedestrian enters the path of RX-1; zero if already in it, unit: s, lo: 0.0, hi: 20.0, used: true}
+      3: {name: v_act, meaning: Speed of the pedestrian, unit: m/s, lo: 0.3, hi: 6.5, used: true}
+      4: {name: W, meaning: "Width of the path that the pedestrian has to clear, plus the depth of a person or the length of a group", unit: m, lo: 2.0, hi: 15.0, used: true}
+      5: {name: y_open, meaning: Distance before the path over which the pedestrian is visible, unit: m, lo: 10.0, hi: 40.0, used: true}
+      6: {name: t_sys, meaning: Time from detection to the start of deceleration, unit: s, lo: 0.2, hi: 2.0, used: true}
+      7: {name: a, meaning: Deceleration that RX-1 achieves, unit: m/s², lo: 1.0, hi: 9.5, used: true}
+      8: {name: age, meaning: Age of the pedestrian, unit: years, lo: 18.0, hi: 95.0, used: true}
+      9: {name: D, meaning: Distance at which RX-1 detects the pedestrian if nothing hides him, unit: m, lo: 1.0, hi: 150.0, used: true}
+    factors:
+      0: {name: night, meaning: Dark outside, parent: null, affects: {9: down}}
+      1: {name: wet_road, meaning: "Road surface wet, with or without rain at that moment", parent: null, affects: {7: down, 9: down}}
+      2: {name: child, meaning: Pedestrian below 12 years, parent: null, affects: {3: up, 9: down}}
+      3: {name: low_contrast_clothing, meaning: Clothing close to the brightness of the background, parent: null, affects: {9: down}}
+      4: {name: group, meaning: Several people cross together or close behind each other, parent: null, affects: {4: up}}
+      5: {name: reserved}
+      6: {name: reserved}
+      7: {name: reserved}
+  LS-02:
+    name: Pedestrian at a zebra crossing, emerging from occlusion
+    he: HE-1.1
+    hb: HB-1
+    kernel: 1
+    injury: PED
+    harm_group: pedestrian
+    mode: encounter
+    L_e: 0.0
+    speed_policy: true
+    label: {ranges: ASSUMPTION, rates: synthetic, L_e: "ASSUMPTION (front impacts only)"}
+    encounter: As LS-01, but something hides the pedestrian until less than 10 m before the path of RX-1.
+    e_k: {value: 0.8, unit: 1/h, episode: One pedestrian or group about to cross whose approach is hidden during one passage of a zebra crossing}
+    lam_plan: {value: 0.8, unit: 1/h}
+    variables:
+      0: {name: v0, meaning: Speed of RX-1 at the start of the encounter, unit: m/s, lo: 2.0, hi: 13.9, used: true}
+      1: {name: s0, meaning: Distance of the front of RX-1 to the conflict zone at the start, unit: m, lo: 5.0, hi: 80.0, used: true}
+      2: {name: t_arr, meaning: Time until the pedestrian enters the path of RX-1; zero if already in it, unit: s, lo: 0.0, hi: 20.0, used: true}
+      3: {name: v_act, meaning: Speed of the pedestrian, unit: m/s, lo: 0.3, hi: 6.5, used: true}
+      4: {name: W, meaning: "Width of the path that the pedestrian has to clear, plus the depth of a person", unit: m, lo: 2.0, hi: 4.5, used: true}
+      5: {name: y_open, meaning: Distance before the path over which the pedestrian is visible, unit: m, lo: 0.2, hi: 10.0, used: true}
+      6: {name: t_sys, meaning: Time from detection to the start of deceleration, unit: s, lo: 0.2, hi: 2.0, used: true}
+      7: {name: a, meaning: Deceleration that RX-1 achieves, unit: m/s², lo: 1.0, hi: 9.5, used: true}
+      8: {name: age, meaning: Age of the pedestrian, unit: years, lo: 18.0, hi: 95.0, used: true}
+      9: {name: D, meaning: Distance at which RX-1 detects the pedestrian if nothing hides him, unit: m, lo: 1.0, hi: 150.0, used: true}
+    factors:
+      0: {name: night, meaning: Dark outside, parent: null, affects: {9: down}}
+      1: {name: wet_road, meaning: "Road surface wet, with or without rain at that moment", parent: null, affects: {7: down, 9: down}}
+      2: {name: child, meaning: Pedestrian below 12 years, parent: null, affects: {3: up, 5: down}}
+      3: {name: static_occluder, meaning: "Hidden by something that is always there: row of parked cars, hedge, kiosk", parent: null, affects: {5: down}}
+      4: {name: vehicle_occluder, meaning: "Hidden by a stopped bus, van or lorry", parent: 3, affects: {3: up, 5: down}}
+      5: {name: reserved}
+      6: {name: reserved}
+      7: {name: reserved}
+    exactly_one_of: [static_occluder, vehicle_occluder]    # P(4 | 3 present) = 0, P(4 | 3 absent) = 1
+  LS-03:
+    name: Right turn across the path of a cyclist
+    he: HE-1.2
+    hb: HB-1
+    kernel: 1
+    injury: CYC
+    harm_group: two_wheeler
+    mode: encounter
+    L_e: 0.0
+    speed_policy: true
+    label: {ranges: ASSUMPTION, rates: synthetic, L_e: "ASSUMPTION (front impacts only; impacts on the side of RX-1 are not covered, DF-06)"}
+    encounter: Starts when RX-1 begins a right turn across a cycle path and a cyclist who goes straight could reach the conflict zone within 5 s of RX-1. Ends when one of them has left it.
+    e_k: {value: 0.3, unit: 1/h, episode: One right turn across a cycle path with a cyclist going straight}
+    lam_plan: {value: 0.3, unit: 1/h}
+    variables:
+      0: {name: v0, meaning: Speed of RX-1 in the turn, unit: m/s, lo: 1.0, hi: 8.3, used: true}
+      1: {name: s0, meaning: Distance of the front of RX-1 to the cycle path at the start, unit: m, lo: 3.0, hi: 40.0, used: true}
+      2: {name: t_arr, meaning: Time until the cyclist enters the path of RX-1, unit: s, lo: 0.0, hi: 15.0, used: true}
+      3: {name: v_act, meaning: Speed of the cyclist, unit: m/s, lo: 1.5, hi: 12.5, used: true}
+      4: {name: W, meaning: "Width of the path that the cyclist has to clear, plus the length of the bicycle", unit: m, lo: 2.5, hi: 6.0, used: true}
+      5: {name: y_open, meaning: Distance before the path over which the cyclist is visible, unit: m, lo: 1.0, hi: 60.0, used: true}
+      6: {name: t_sys, meaning: Time from detection to the start of deceleration, unit: s, lo: 0.2, hi: 2.0, used: true}
+      7: {name: a, meaning: Deceleration that RX-1 achieves, unit: m/s², lo: 1.0, hi: 9.5, used: true}
+      8: {name: age, meaning: Age of the cyclist, unit: years, lo: 18.0, hi: 90.0, used: true}
+      9: {name: D, meaning: Distance to the conflict zone at which RX-1 detects the cyclist, unit: m, lo: 1.0, hi: 80.0, used: true}
+    factors:
+      0: {name: night, meaning: Dark outside, parent: null, affects: {9: down}}
+      1: {name: wet_road, meaning: "Road surface wet, with or without rain at that moment", parent: null, affects: {7: down}}
+      2: {name: e_bike, meaning: Bicycle with motor, parent: null, affects: {3: up}}
+      3: {name: cycle_path_hidden, meaning: Parked cars between lane and cycle path, parent: null, affects: {5: down}}
+      4: {name: no_bicycle_light, meaning: Bicycle without light in the dark, parent: 0, affects: {9: down}}
+      5: {name: reserved}
+      6: {name: reserved}
+      7: {name: reserved}
+  LS-04:
+    name: Unprotected left turn with oncoming traffic
+    he: HE-1.3
+    hb: HB-1
+    kernel: 1
+    injury: OCC_FRONT_FRONT
+    harm_group: occupant
+    mode: encounter
+    L_e: 4.8
+    L_p: 4.5
+    speed_policy: true
+    label: {ranges: ASSUMPTION, rates: synthetic, L_e: synthetic, L_p: synthetic}
+    encounter: Starts when RX-1 is ready to turn left without a signal phase of its own and an oncoming vehicle could reach the conflict zone within 20 s. Ends when one of them has left it.
+    e_k: {value: 2.0, unit: 1/h, episode: One left turn with at least one oncoming vehicle that has priority}
+    lam_plan: {value: 2.0, unit: 1/h}
+    variables:
+      0: {name: v0, meaning: Speed of RX-1 in the turn, unit: m/s, lo: 1.0, hi: 8.3, used: true}
+      1: {name: s0, meaning: Distance of the front of RX-1 to the oncoming lane at the start, unit: m, lo: 2.0, hi: 40.0, used: true}
+      2: {name: t_arr, meaning: Time until the oncoming vehicle enters the conflict zone, unit: s, lo: 0.0, hi: 20.0, used: true}
+      3: {name: v_act, meaning: Speed of the oncoming vehicle, unit: m/s, lo: 3.0, hi: 25.0, used: true}
+      4: {name: W, meaning: "Width of the conflict zone, without the length of a vehicle", unit: m, lo: 2.0, hi: 10.0, used: true}
+      5: {name: y_open, meaning: Distance before the conflict zone over which the oncoming vehicle is visible, unit: m, lo: 10.0, hi: 200.0, used: true}
+      6: {name: t_sys, meaning: Time from detection to the start of deceleration, unit: s, lo: 0.2, hi: 2.0, used: true}
+      7: {name: a, meaning: Deceleration that RX-1 achieves, unit: m/s², lo: 1.0, hi: 9.5, used: true}
+      8: *unused
+      9: {name: D, meaning: Distance to the conflict zone at which RX-1 decides on the oncoming vehicle, unit: m, lo: 1.0, hi: 80.0, used: true}
+    factors:
+      0: {name: night, meaning: Dark outside, parent: null, affects: {9: down}}
+      1: {name: wet_road, meaning: "Road surface wet, with or without rain at that moment", parent: null, affects: {7: down}}
+      2: {name: oncoming_speeding, meaning: Oncoming vehicle clearly above the traffic limit, parent: null, affects: {3: up}}
+      3: {name: view_blocked_by_queue, meaning: Oncoming left-turners hide the lane behind them, parent: null, affects: {5: down}}
+      4: {name: exit_occupied, meaning: "Pedestrians on the crossing at the exit; RX-1 clears the zone slowly (R-04). They are encounters of LS-01 or LS-02", parent: null, affects: {4: up}}
+      5: {name: reserved}
+      6: {name: reserved}
+      7: {name: reserved}
+  LS-05:
+    name: Unintended braking with a car behind
+    he: HE-2.1
+    hb: HB-2
+    kernel: 2
+    injury: OCC_REAR_FRONT
+    harm_group: occupant
+    mode: hb_event
+    L_e: 0.0
+    speed_policy: false
+    label: {ranges: ASSUMPTION, rates: synthetic}
+    encounter: Starts with an HB-2 event. Ends when both vehicles stand or RX-1 drives on.
+    e_k: {value: 4.0, unit: 1/h, episode: "A car follows the reference vehicle with a time gap below 6 s. A new episode starts when another vehicle takes this place or after a break of 60 s"}
+    lam_plan: {value: 1.0e-2, unit: 1/h, of: HB-2, note: One rate for LS-05 and LS-06; bounded once}
+    variables:
+      0: {name: v, meaning: Speed of both vehicles before braking, unit: m/s, lo: 2.0, hi: 13.9, used: true}
+      1: {name: h, meaning: Time gap of the follower, unit: s, lo: 0.2, hi: 6.0, used: true}
+      2: {name: a_e, meaning: Deceleration of RX-1; HB-2 starts at 4 m/s², unit: m/s², lo: 4.0, hi: 9.5, used: true}
+      3: {name: T_b, meaning: Duration of the unintended braking, unit: s, lo: 0.1, hi: 8.0, used: true}
+      4: *unused
+      5: {name: x5, meaning: A car is directly behind if above zero, unit: score, lo: -30.0, hi: 30.0, used: true}
+      6: {name: a_f, meaning: Deceleration of the follower, unit: m/s², lo: 2.0, hi: 9.5, used: true}
+      7: *unused
+      8: *unused
+      9: {name: t_r, meaning: Reaction time of the following driver, unit: s, lo: 0.2, hi: 10.0, used: true}
+    factors:
+      0: {name: night, meaning: Dark outside, parent: null, affects: {9: up}}
+      1: {name: wet_road, meaning: "Road surface wet, with or without rain at that moment", parent: null, affects: {2: down, 6: down}}
+      2: {name: close_follower, meaning: Driver behind pushes with a short gap, parent: null, affects: {1: down}}
+      3: {name: braking_at_crossing, meaning: The event happens in the approach to a zebra crossing, parent: null, affects: {3: up}}
+      4: {name: follower_distracted, meaning: Driver behind does not look at the road, parent: null, affects: {9: up}}
+      5: {name: reserved}
+      6: {name: reserved}
+      7: {name: reserved}
+  LS-06:
+    name: Unintended braking with a two-wheeler behind
+    he: HE-2.2
+    hb: HB-2
+    kernel: 2
+    injury: CYC
+    harm_group: two_wheeler
+    mode: hb_event
+    L_e: 0.0
+    speed_policy: false
+    label: {ranges: ASSUMPTION, rates: synthetic}
+    encounter: As LS-05, with a motorised two-wheeler directly behind.
+    e_k: {value: 0.6, unit: 1/h, episode: "A two-wheeler follows the reference vehicle with a time gap below 6 s. A new episode starts when another vehicle takes this place or after a break of 60 s"}
+    lam_plan: {value: 1.0e-2, unit: 1/h, of: HB-2, note: One rate for LS-05 and LS-06; bounded once}
+    variables:
+      0: {name: v, meaning: Speed of both vehicles before braking, unit: m/s, lo: 2.0, hi: 13.9, used: true}
+      1: {name: h, meaning: Time gap of the rider, unit: s, lo: 0.2, hi: 6.0, used: true}
+      2: {name: a_e, meaning: Deceleration of RX-1; HB-2 starts at 4 m/s², unit: m/s², lo: 4.0, hi: 9.5, used: true}
+      3: {name: T_b, meaning: Duration of the unintended braking, unit: s, lo: 0.1, hi: 8.0, used: true}
+      4: *unused
+      5: {name: x5, meaning: A two-wheeler is directly behind if above zero, unit: score, lo: -30.0, hi: 30.0, used: true}
+      6: {name: a_f, meaning: Deceleration of the two-wheeler, unit: m/s², lo: 2.0, hi: 9.0, used: true}
+      7: *unused
+      8: {name: age, meaning: Age of the rider, unit: years, lo: 18.0, hi: 90.0, used: true}
+      9: {name: t_r, meaning: Reaction time of the rider, unit: s, lo: 0.2, hi: 10.0, used: true}
+    factors:
+      0: {name: night, meaning: Dark outside, parent: null, affects: {9: up}}
+      1: {name: wet_road, meaning: "Road surface wet, with or without rain at that moment", parent: null, affects: {2: down, 6: down}}
+      2: {name: close_follower, meaning: Rider follows with a short gap, parent: null, affects: {1: down}}
+      3: {name: braking_at_crossing, meaning: The event happens in the approach to a zebra crossing, parent: null, affects: {3: up}}
+      4: {name: rider_without_abs, meaning: Rider must brake gently to keep the wheels turning, parent: null, affects: {6: down}}
+      5: {name: reserved}
+      6: {name: reserved}
+      7: {name: reserved}
+  LS-07:
+    name: Moving off at a crossing in use
+    he: HE-3.1
+    hb: HB-3
+    kernel: 5
+    injury: PED
+    harm_group: pedestrian
+    mode: hb_event
+    L_e: 0.0
+    speed_policy: false
+    label: {ranges: ASSUMPTION, rates: synthetic}
+    encounter: Starts when RX-1 leaves standstill in front of a zebra crossing that is not free, by a wrong plan, a wrong release or against the plan. Ends when RX-1 stands again or the crossing is behind it.
+    e_k: {value: 0.6, unit: 1/h, episode: A vehicle that obeys the rules has to stand in front of a zebra crossing with at least one person on it}
+    lam_plan: {value: 2.0e-3, unit: 1/h, of: HB-3, note: "Counted when RX-1 moves off while the path is not free, whatever the plan said"}
+    variables:
+      0: {name: s0, meaning: Distance of the front of RX-1 to the path of the pedestrian, unit: m, lo: 0.3, hi: 6.0, used: true}
+      1: {name: a_s, meaning: Acceleration when moving off, unit: m/s², lo: 0.2, hi: 4.0, used: true}
+      2: {name: t_clear, meaning: Time until the pedestrian has left the path of RX-1, unit: s, lo: 0.1, hi: 15.0, used: true}
+      3: *unused
+      4: *unused
+      5: {name: x5, meaning: A pedestrian is in front of RX-1 if above zero, unit: score, lo: -30.0, hi: 30.0, used: true}
+      6: *unused
+      7: {name: a, meaning: Deceleration after the correction, unit: m/s², lo: 1.0, hi: 9.5, used: true}
+      8: {name: age, meaning: Age of the pedestrian, unit: years, lo: 18.0, hi: 95.0, used: true}
+      9: {name: t_ov, meaning: Time until RX-1 notices its error and brakes, unit: s, lo: 0.1, hi: 6.0, used: true}
+    factors:
+      0: {name: night, meaning: Dark outside, parent: null, affects: {9: up}}
+      1: {name: wet_road, meaning: "Road surface wet, with or without rain at that moment", parent: null, affects: {7: down}}
+      2: {name: child, meaning: "Pedestrian below 12 years; smaller, so RX-1 notices its error later", parent: null, affects: {9: up}}
+      3: {name: supervised_release, meaning: The start follows a release by technical supervision, parent: null, affects: {9: up}}
+      4: {name: late_crosser, meaning: Somebody steps on the crossing after it seemed to be free, parent: null, affects: {2: up}}
+      5: {name: reserved}
+      6: {name: reserved}
+      7: {name: reserved}
+  LS-08:
+    name: Unintended steering towards oncoming traffic
+    he: HE-4.1
+    hb: HB-4
+    kernel: 4
+    injury: OCC_FRONT_FRONT
+    harm_group: occupant
+    mode: hb_event
+    L_e: 0.0
+    speed_policy: true
+    label: {ranges: ASSUMPTION, rates: synthetic}
+    encounter: Starts when RX-1 is 0.5 m off its planned path on a road without median. Ends when it is back or has passed the oncoming vehicle.
+    e_k: {value: 3.0, unit: 1/h, episode: One road section between two junctions without median and with oncoming traffic}
+    lam_plan: {value: 2.0e-3, unit: 1/h, of: HB-4}
+    variables:
+      0: {name: v0, meaning: Speed of RX-1, unit: m/s, lo: 2.0, hi: 13.9, used: true}
+      1: {name: m, meaning: Lateral distance between RX-1 on its planned path and the oncoming vehicle, unit: m, lo: 0.6, hi: 5.0, used: true}
+      2: {name: v_lat, meaning: Lateral speed of RX-1 when it is 0.5 m off its path, unit: m/s, lo: 0.05, hi: 3.0, used: true}
+      3: {name: a_lat, meaning: Lateral deceleration of the correction, unit: m/s², lo: 0.5, hi: 7.0, used: true}
+      4: {name: v_other, meaning: Speed of the oncoming vehicle, unit: m/s, lo: 3.0, hi: 25.0, used: true}
+      5: {name: x5, meaning: An oncoming vehicle is level with RX-1 during the deviation if above zero, unit: score, lo: -30.0, hi: 30.0, used: true}
+      6: *unused
+      7: *unused
+      8: *unused
+      9: {name: t_c, meaning: Time from 0.5 m off the path until the correction starts, unit: s, lo: 0.1, hi: 10.0, used: true}
+    factors:
+      0: {name: night, meaning: Dark outside, parent: null, affects: {9: up}}
+      1: {name: wet_road, meaning: "Road surface wet, with or without rain at that moment", parent: null, affects: {3: down}}
+      2: {name: worn_markings, meaning: Lane markings hardly visible, parent: null, affects: {9: up}}
+      3: {name: narrow_lane, meaning: Lane narrowed by parked cars, parent: null, affects: {1: down}}
+      4: {name: street_canyon, meaning: Narrow street with high buildings; satellite position is poor, parent: null, affects: {2: up, 9: up}}
+      5: {name: reserved}
+      6: {name: reserved}
+      7: {name: reserved}
+  LS-09:
+    name: Stationary queue end ahead
+    he: HE-5.1
+    hb: HB-5
+    kernel: 3
+    injury: OCC_REAR_FRONT
+    harm_group: occupant
+    mode: encounter
+    L_e: 0.0
+    speed_policy: true
+    label: {ranges: ASSUMPTION, rates: synthetic}
+    encounter: Starts when a standing or creeping vehicle is in the path of RX-1 at most 150 m ahead. Ends when RX-1 has stopped or the queue drives on.
+    e_k: {value: 4.0, unit: 1/h, episode: One queue end that the reference vehicle reaches}
+    lam_plan: {value: 4.0, unit: 1/h}
+    variables:
+      0: {name: v0, meaning: Speed of RX-1, unit: m/s, lo: 2.0, hi: 13.9, used: true}
+      1: {name: s0, meaning: Distance to the queue end at the start, unit: m, lo: 5.0, hi: 150.0, used: true}
+      2: {name: v_lead, meaning: Speed of the last vehicle, unit: m/s, lo: 0.0, hi: 1.5, used: true}
+      3: {name: D_sight, meaning: Distance over which road and buildings allow a view of the queue end, unit: m, lo: 5.0, hi: 150.0, used: true}
+      4: *unused
+      5: {name: x5, meaning: "Always above zero here: the queue end is part of the definition of the encounter", unit: score, lo: 1.0, hi: 30.0, used: true}
+      6: {name: t_sys, meaning: Time from detection to the start of deceleration, unit: s, lo: 0.2, hi: 2.0, used: true}
+      7: {name: a, meaning: "Deceleration that RX-1 achieves; the lower limit is a freezing road with a friction coefficient of 0.1", unit: m/s², lo: 1.0, hi: 9.5, used: true}
+      8: *unused
+      9: {name: D, meaning: Distance at which RX-1 detects the queue end, unit: m, lo: 1.0, hi: 250.0, used: true}
+    factors:
+      0: {name: night, meaning: Dark outside, parent: null, affects: {9: down}}
+      1: {name: wet_road, meaning: "Road surface wet, with or without rain at that moment", parent: null, affects: {7: down, 9: down}}
+      2: {name: bend_or_crest, meaning: The queue ends behind a bend or a crest, parent: null, affects: {3: down}}
+      3: {name: visibility_near_limit, meaning: Mist or strong rain close to the ODD limit, parent: 1, affects: {9: down}}
+      4: {name: unlit_queue_end, meaning: Last vehicle without working lights in the dark, parent: 0, affects: {9: down}}
+      5: {name: reserved}
+      6: {name: reserved}
+      7: {name: reserved}
+  LS-10:
+    name: RX-1 stands in a live lane, a vehicle approaches from behind
+    he: HE-7.1
+    hb: HB-7
+    kernel: 3
+    injury: OCC_REAR_FRONT
+    harm_group: occupant
+    mode: hb_event
+    L_e: 0.0
+    speed_policy: false     # variables 0, 6 and 9 describe the human driver: no cap, no speed effect on D, no RX-1 detection
+    label: {ranges: ASSUMPTION, rates: synthetic}
+    encounter: One approaching vehicle during any standstill of RX-1 in a live lane that traffic does not cause, from the first second on. Ends when the vehicle has passed, stands, or hits.
+    e_k: {value: 1.0, unit: 1/h, episode: "The reference vehicle has to stand in a live lane for a reason other than the traffic flow (loading, waiting for a space) and another one approaches"}
+    lam_plan: {value: 6.0e-3, unit: 1/h, of: HB-7, hb_rate: 2.0e-3, vehicles_per_standstill: 3.0, note: "Rate of standstills in a live lane that traffic does not cause (MRM-B, MRM-C, waiting for a release, passenger), times the mean number of vehicles that approach during one of them. Both numbers were first chosen for long standstills; with short ones there are more events with fewer vehicles each, and the product is kept. The verdict uses the measured product"}
+    variables:
+      0: {name: v0, meaning: Speed of the approaching human driver, unit: m/s, lo: 3.0, hi: 22.2, used: true}
+      1: {name: s0, meaning: Distance of the approaching vehicle to RX-1 at the start, unit: m, lo: 10.0, hi: 200.0, used: true}
+      2: {name: v_lead, meaning: "Speed of RX-1, which stands", unit: m/s, lo: 0.0, hi: 0.1, used: true}
+      3: {name: D_sight, meaning: Distance over which road and buildings allow a view of RX-1, unit: m, lo: 5.0, hi: 200.0, used: true}
+      4: *unused
+      5: {name: x5, meaning: The approaching vehicle stays in the lane of RX-1 if above zero; otherwise it passes, unit: score, lo: -30.0, hi: 30.0, used: true}
+      6: {name: t_sys, meaning: Reaction time of the human driver, unit: s, lo: 0.3, hi: 6.0, used: true}
+      7: {name: a, meaning: Deceleration of the approaching vehicle, unit: m/s², lo: 1.0, hi: 9.5, used: true}
+      8: *unused
+      9: {name: D, meaning: Distance at which the human driver recognises that RX-1 stands, unit: m, lo: 1.0, hi: 250.0, used: true}
+    factors:
+      0: {name: night, meaning: Dark outside, parent: null, affects: {9: down}}
+      1: {name: wet_road, meaning: "Road surface wet, with or without rain at that moment", parent: null, affects: {7: down, 9: down}}
+      2: {name: bend_or_crest, meaning: RX-1 stands behind a bend or a crest, parent: null, affects: {3: down}}
+      3: {name: odd_exit_stop, meaning: The standstill ends an MRM after an ODD exit; the same weather affects the other driver, parent: 1, affects: {7: down, 9: down}}
+      4: {name: passenger_stop, meaning: A passenger caused the standstill by a stop request or a blocked door, parent: null, affects: {3: down}}
+      5: {name: reserved}
+      6: {name: reserved}
+      7: {name: reserved}
+
+budget_shares:
+  rule: "b_k,s = 0.8 A_s e_k / sum of e_j over the scenarios of the harm group. Equal protection per episode; test cost plays no role"
+  # Share of e_k within the harm group, and the most that condition (2) allows for this scenario in units of A_s: 3 x 0.8 x share.
+  LS-01: {share: 0.4167, most: 1.0000}
+  LS-02: {share: 0.3333, most: 0.8000}
+  LS-07: {share: 0.2500, most: 0.6000}
+  LS-03: {share: 0.3333, most: 0.8}
+  LS-06: {share: 0.6667, most: 1.6}
+  LS-04: {share: 0.1429, most: 0.3429}
+  LS-05: {share: 0.2857, most: 0.6857}
+  LS-08: {share: 0.2143, most: 0.5143}
+  LS-09: {share: 0.2857, most: 0.6857}
+  LS-10: {share: 0.0714, most: 0.1714}
+  label: "derived (from e_k)"

@@ -1,0 +1,19 @@
+name: RX-1 checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy==2.5.3 scipy==1.18.1 pyyaml==6.0.3 pytest==9.1.1
+      - run: make test
+        working-directory: mock-l4
+      - run: python3 tools/sotif_validation_workbook.py --check
+      - run: "[ ! -f knowledge/check_sources.py ] || python3 knowledge/check_sources.py"

@@ -1,0 +1,232 @@
+# RX-1 is fictional. Form: In <condition>, when <trigger>, RX-1 shall <behaviour> with <limit>. release = first release that has it.
+meta: {title: SOTIF requirements, clause: "5.5, 8.5", owner: requirements engineer, version: 2, date: "2026-12-22"}
+
+requirements:
+  REQ-001:
+    text: In the approach to a zebra crossing in clear view, when a pedestrian walks towards it, RX-1 shall stay out of his path with a time gap of at least 3 s before he arrives.
+    hb: [HB-1]
+    he: [HE-1.1]
+    tc: [TC-01, TC-03]
+    release: R1.0
+    test: [TEST-201, TEST-401, TEST-403, TEST-801]
+    label: "sourced:afgbv_a1 (no. 1.3 d)"
+    note: The gap is one second longer than the threshold of HB-1, so that a violation is seen before the behaviour is hazardous. It is the one gap value of all requirements.
+  REQ-002:
+    text: In the approach to a zebra crossing with less than 10 m of visible walking path, when no pedestrian is seen yet, RX-1 shall reduce its speed with the occlusion cap of the release reached before its stopping distance to the crossing.
+    hb: [HB-1]
+    he: [HE-1.1]
+    tc: [TC-05, TC-06]
+    mod: [MOD-01]
+    release: R1.1
+    test: [TEST-202, TEST-203, TEST-405, TEST-406]
+    label: "derived (cl06_scenarios view_limit)"
+  REQ-003:
+    text: In the approach to a zebra crossing, when a person in conflict is detected, RX-1 shall start to brake with a system time of at most 0.5 s and keep braking until the crossing is free.
+    hb: [HB-1]
+    he: [HE-1.1]
+    tc: [TC-06, TC-07, TC-22]
+    release: R1.0
+    test: [TEST-201, TEST-301, TEST-407, TEST-422]
+    label: "ASSUMPTION (median; the spread is in the twin)"
+    note: "No decision between passing and stopping (FI-18). The harm that this causes in TC-07 and TC-22 is counted, not excused"
+  REQ-004:
+    text: In any traffic, when a cap falls below the present speed, RX-1 shall slow down with at most 2.0 m/s².
+    hb: [HB-2]
+    he: [HE-2.1, HE-2.2]
+    tc: [TC-12, TC-13]
+    mod: [MOD-01, MOD-02, MOD-03]
+    release: R1.1
+    test: [TEST-202, TEST-209, TEST-413]
+    label: "derived (half the threshold of HB-2)"
+  REQ-005:
+    text: In a right turn across a cycle path, when a cyclist can reach the conflict zone within 5 s, RX-1 shall stop before the cycle path with at least 1 m distance and pass only after the cyclist.
+    hb: [HB-1]
+    he: [HE-1.2]
+    tc: [TC-08, TC-09]
+    release: R1.0
+    test: [TEST-408, TEST-409, TEST-802]
+    label: synthetic
+  REQ-006:
+    text: In an unprotected left turn, when an oncoming vehicle has priority, RX-1 shall start only with a time to collision of the oncoming vehicle of more than 3 s until RX-1 has left its lane, computed for a vehicle 20 km/h above the limit.
+    hb: [HB-1]
+    he: [HE-1.3]
+    tc: [TC-10]
+    release: R1.0
+    test: [TEST-208, TEST-410, TEST-802]
+    label: {ttc: "sourced:afgbv_a1 (no. 10.2.7)", excess_speed: ASSUMPTION}
+  REQ-007:
+    text: In an unprotected left turn, when the exit crossing is occupied before the turn starts, RX-1 shall wait before the oncoming lane with its whole length outside the conflict zone.
+    hb: [HB-1]
+    he: [HE-1.3]
+    tc: [TC-11]
+    release: R1.0
+    test: [TEST-208, TEST-411]
+    note: "If the exit fills during the turn, RX-1 clears the oncoming lane and stops before the exit crossing (cl05, driving_policy, turning)"
+  REQ-008:
+    text: In normal driving, when only one sensor reports an object in the path, RX-1 shall limit its deceleration with 4 m/s² as the maximum until a second sensor confirms or 0.3 s have passed.
+    hb: [HB-2]
+    he: [HE-2.1, HE-2.2]
+    tc: [TC-12]
+    release: R1.0
+    test: [TEST-102, TEST-412]
+    label: {deceleration: "derived (threshold of HB-2)", time: ASSUMPTION}
+    note: Conflicts with HB-1. The time is the price for a real person seen by one sensor only; TEST-102 checks both sides.
+  REQ-009:
+    text: In the approach to a zebra crossing, when a person steps out inside the stopping distance, RX-1 shall brake with at least 90 % of the available deceleration within 0.5 s after detection.
+    hb: [HB-1]
+    he: [HE-1.1]
+    tc: [TC-04]
+    release: R1.0
+    test: [TEST-404, TEST-601, TEST-301]
+    label: ASSUMPTION
+  REQ-010:
+    text: In standstill at a zebra crossing, when the crossing seems to be free, RX-1 shall move off only with 1.0 s of continuous free observation by camera and lidar over the whole crossing.
+    hb: [HB-3]
+    he: [HE-3.1]
+    tc: [TC-15]
+    release: R1.0
+    test: [TEST-208, TEST-415]
+    label: ASSUMPTION
+  REQ-011:
+    text: In standstill with a pending proposal, when a release arrives, RX-1 shall carry it out only with an image age of at most 1.0 s, a matching vehicle number and a free path in its own perception.
+    hb: [HB-3]
+    he: [HE-3.1]
+    tc: [TC-14]
+    release: R1.0
+    test: [TEST-414, TEST-602]
+    label: {age: ASSUMPTION, own_check: "sourced:stvg1e (para. 2 no. 5)"}
+  REQ-012:
+    text: In a lane without median, when the lateral position error exceeds 0.3 m, RX-1 shall reduce its speed with 30 km/h as the upper limit and stay within 0.5 m of the planned path.
+    hb: [HB-4]
+    he: [HE-4.1]
+    tc: [TC-16]
+    release: R1.0
+    test: [TEST-416, TEST-507]
+    label: {error: synthetic, path: "derived (threshold of HB-4)", speed: ASSUMPTION}
+  REQ-013:
+    text: In the approach to a bend or crest, when the visible free lane is shorter than the stopping distance, RX-1 shall reduce its speed with a planned deceleration of at most 4 m/s² to the end of the visible lane.
+    hb: [HB-5]
+    he: [HE-5.1]
+    tc: [TC-17]
+    release: R1.0
+    test: [TEST-417]
+    label: "derived (thresholds of HB-2 and HB-5)"
+  REQ-014:
+    text: In a lane with a standing or slower vehicle ahead, when RX-1 closes up, RX-1 shall stop with a gap of at least 2 m.
+    hb: [HB-5]
+    he: [HE-5.1]
+    release: R1.0
+    test: [TEST-205]
+    label: "derived (twice the threshold of HB-5)"
+  REQ-015:
+    text: In a trip, when the true value of rain or visibility passes its ODD limit, RX-1 shall start MRM-A with a delay of at most 10 s after that moment.
+    hb: [HB-7, HB-5]
+    he: [HE-7.1]
+    tc: [TC-18]
+    release: R1.0
+    test: [TEST-418, TEST-501, TEST-502]
+    label: synthetic
+  REQ-016:
+    text: In a trip on a wet road below 3 °C, when friction of at least 0.4 has not been shown within the last 60 s, RX-1 shall start MRM-A with no further approach to a crossing or a queue.
+    hb: [HB-7, HB-5]
+    he: [HE-5.1, HE-7.1]
+    tc: [TC-19]
+    release: R1.0
+    test: [TEST-419, TEST-503]
+    label: {friction: "synthetic (ODD-06)", time: ASSUMPTION}
+    note: "Friction is shown by a test braking of 3.9 m/s² when nobody follows within 3 s, or by an estimator whose accuracy between 0.3 and 0.4 was proven in TEST-503. A gentler braking shows nothing about the limit"
+  REQ-017:
+    text: In a trip, when the last heartbeat of technical supervision is older than 5 s, RX-1 shall start MRM-A with no further release accepted.
+    hb: [HB-7]
+    he: [HE-7.1]
+    tc: [TC-20]
+    release: R1.0
+    test: [TEST-504]
+    label: {time: synthetic, reaction: "sourced:stvg1e (para. 2 no. 10)"}
+  REQ-018:
+    text: In standstill before a trip, when any ODD attribute is outside its limit or unknown, RX-1 shall refuse to start with the reason reported to supervision within 2 s.
+    hb: [HB-7]
+    he: [HE-7.1]
+    release: R1.0
+    test: [TEST-505]
+    label: synthetic
+  REQ-019:
+    text: In MRM-A, when no free stop place is left within 300 m, RX-1 shall ask supervision for an alternative with at least 20 s of driving time left, or use MRM-B at once if the link is lost.
+    hb: [HB-7]
+    he: [HE-7.1]
+    tc: [TC-20]
+    release: R1.0
+    test: [TEST-420, TEST-504, TEST-701, TEST-702]
+    label: synthetic
+  REQ-020:
+    text: In every MRC, when standstill is reached, RX-1 shall switch on the hazard lights with no delay and inform supervision within 2 s.
+    hb: [HB-7]
+    he: [HE-7.1]
+    release: R1.0
+    test: [TEST-701, TEST-702]
+    label: synthetic
+  REQ-021:
+    text: In MRM-B, when the lane is chosen as the place to stop, RX-1 shall brake with at most 4.0 m/s² and stop outside crossings and conflict zones.
+    hb: [HB-7, HB-2]
+    he: [HE-7.1, HE-2.1]
+    release: R1.0
+    test: [TEST-702]
+    label: "sourced:eu2022_1426 (Annex II 5.1)"
+  REQ-022:
+    text: In a live lane, when a passenger asks to stop, RX-1 shall start MRM-A with the doors locked until a stop place is reached.
+    hb: [HB-7]
+    he: [HE-7.1]
+    tc: [TC-21]
+    release: R1.0
+    test: [TEST-421, TEST-603]
+    note: "The law gives passengers the right to deactivate at any time (StVG 1e para. 2 no. 8). The reaction is a minimal-risk condition, not a stop on the spot"
+  REQ-023:
+    text: In a trip, when a passenger is unbelted or stands, RX-1 shall ask him to sit down and plan with at most 2.4 m/s² of deceleration, except in emergency braking.
+    hb: [HB-2]
+    he: [HE-2.1]
+    release: R1.0
+    test: [TEST-604, TEST-803]
+    label: "sourced:afgbv_a1 (value for standing or unbelted passengers)"
+  REQ-024:
+    text: In every encounter with a person or cyclist, when the novelty score passes the frozen level, RX-1 shall reduce its speed with the novelty cap of the release until the encounter is over.
+    hb: [HB-1]
+    he: [HE-1.1, HE-1.2]
+    tc: [TC-01, TC-03, TC-08]
+    mod: [MOD-03]
+    release: R1.2
+    test: [TEST-204, TEST-210]
+  REQ-027:
+    text: In wet road conditions, when a zebra crossing is ahead, RX-1 shall approach it with the wet-crossing cap of the release reached at least 35 m before the crossing.
+    hb: [HB-1]
+    he: [HE-1.1]
+    tc: [TC-02]
+    mod: [MOD-02]
+    release: R1.1
+    test: [TEST-203, TEST-211, TEST-402]
+    label: "derived (stopping distance on a wet road from 50 km/h, cl05 performance_targets)"
+    note: Design target for the recognition of a wet road is 95 % of the approaches; the drive gives the bound
+  REQ-028:
+    text: In a trip on a wet road below 3 °C, when RX-1 drives in the ODD, RX-1 shall limit its speed with the cold cap of 30 km/h.
+    hb: [HB-5]
+    he: [HE-5.1]
+    tc: [TC-19]
+    release: R1.0
+    test: [TEST-503, TEST-508]
+    label: ASSUMPTION
+  REQ-029:
+    text: In every encounter, when it ends, RX-1 shall classify it with the encounter rule of cl06_scenarios and store it with full data if the result is 'absent' or no row fits.
+    hb: [HB-1, HB-2, HB-3, HB-4, HB-5, HB-7]
+    release: R1.0
+    test: [TEST-206]
+  REQ-025:
+    text: In every encounter, when a residual passes the frozen surprise level or an HB threshold is crossed, RX-1 shall store the raw data with 30 s before and 10 s after the event.
+    hb: [HB-1, HB-2, HB-3, HB-4, HB-5, HB-7]
+    release: R1.0
+    test: [TEST-206, TEST-207]
+    label: synthetic
+  REQ-026:
+    text: In operation, when fleet operations issue a restriction, RX-1 shall apply it with a delay of at most 60 s, or before the next trip if the vehicle has no link.
+    hb: [HB-1, HB-7]
+    release: R1.0
+    test: [TEST-902]
+    label: synthetic

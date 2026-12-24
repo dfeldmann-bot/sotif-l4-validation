@@ -1,0 +1,69 @@
+# What RX-1 hands to neighbouring documents and what it needs from them. knowledge = what we have really read.
+meta: {title: Interfaces to standards and law, clause: "4.4, 5.5", owner: safety manager, version: 1, date: "2026-12-22"}
+
+interfaces:
+  IF-01:
+    document: ISO 26262
+    hands_over: "HB-1 to HB-7 with thresholds, HB-6 as a whole, hazardous events with S and C reasons, speed caps and MRM as measures that must not fail silently"
+    expects: "Evidence that electronic faults use at most 10 % of each criterion; diagnostics that mark encounters with a fault; one common hazard log with the kind of cause"
+    boundary: "Fault of hardware or software: ISO 26262. Specified or physical limit without a fault: this programme. Both together: joint analysis"
+    clauses: "4.4, 6.3, 12.3"
+    knowledge: Edition of 2018 known; work on a third edition known from a report only
+    sources: [iso26262]
+    label: synthetic
+  IF-02:
+    document: ISO/SAE 21434
+    hands_over: "Triggering conditions that somebody could cause on purpose (injected detections, link loss, old images), restriction channel as an asset"
+    expects: "Threat analysis for the link, the restriction channel, map updates and sensors; report of any attack to the field process"
+    boundary: "Intention separates the two: MU-03 is misuse by a person in traffic, an attack on sensors is not in this programme"
+    clauses: "7.3, 13.3"
+    knowledge: Standard not read; slides on the second edition only
+    sources: [iso21434]
+  IF-03:
+    document: ISO/PAS 8800
+    hands_over: "Insufficiencies of the learned parts (FI-01, FI-03, FI-04, FI-06) with their triggering conditions; needed detection distance per factor combination"
+    expects: "Argument for training data and for the generalisation of the detector; change notice when a network is trained again"
+    boundary: "Here perception is a distribution, not a network. The argument for the element is missing in this mock and stated as a limit"
+    clauses: "5.2, 7.3, 9.3"
+    knowledge: Preview and table of contents only
+    sources: [iso8800]
+  IF-04:
+    document: ISO/TS 5083
+    hands_over: "Release argument, validation strategy and field process as the SOTIF part of the safety case of the driving system"
+    expects: "Frame for the whole system: safety by design, validation at system level, activities after deployment"
+    boundary: "RX-1 covers functional insufficiencies only; security, functional safety and handling after a crash are outside"
+    clauses: "9.4, 12.5, 13.5"
+    knowledge: Abstract only
+    sources: [isots5083]
+  IF-05:
+    document: UL 4600
+    hands_over: "Claims with evidence, defeaters with owners, indicators that can falsify a claim"
+    expects: "Independent assessment and a check of the argument for missing topics"
+    boundary: "UL 4600 asks for a complete safety case; this is its SOTIF branch"
+    clauses: "12.1, 12.3, 13.3"
+    knowledge: News page and secondary sources only; the use of indicators comes from a paper on argument patterns
+    sources: [ul4600, ratiu2024]
+  IF-06:
+    document: "StVG 1d to 1l and AFGBV"
+    hands_over: "ODD as a basis for the approved operating area, technical supervision concept, hazard analysis, results of TEST-801 to TEST-805"
+    expects: "Operating permit and approved operating area; wording of Annex 1 for the checks; decision which edition of the SOTIF standard the authority accepts"
+    boundary: "Annex 1 cites the PAS of 2019; this programme follows the edition of 2022. A list of differences is owed to the authority in a real project"
+    clauses: "5.2, 8.3, 10.6, 13.4"
+    knowledge: "Sections 1e and 1f and Annex 1 read in summaries of the official pages; full text not read"
+    sources: [stvg1e, stvg1f, afgbv, afgbv_a1]
+  IF-07:
+    document: Regulation (EU) 2022/1426 with its later amendment
+    hands_over: "Criteria and how validation targets follow from them, credibility of the simulation, occurrence reports"
+    expects: "Acceptance of the criteria; physical tests by or before the authority, which simulation cannot replace completely"
+    boundary: "The number in the footnote is indicative. RX-1 is judged on its own criteria"
+    clauses: "6.5, 9.3, 10.6, 13.4"
+    knowledge: "Annexes II and III read in summaries; the formulas for turning were not readable"
+    sources: [eu2022_1426]
+  IF-08:
+    document: UN regulation on automated driving systems (adopted in June 2026)
+    hands_over: "Release argument, safety management roles, monitoring in service"
+    expects: "Benchmark of a competent and careful driver; audit of the safety management system"
+    boundary: "RX-1 argues with rates. The comparison with a careful driver is calculated by the audit as an alternative route and is not part of the verdict"
+    clauses: "6.5, 12.5, 13.5"
+    knowledge: Secondary sources only; official text not obtained; date of entry into force not confirmed
+    sources: [un_ads]

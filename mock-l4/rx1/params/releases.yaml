@@ -1,0 +1,35 @@
+# Speed policy per release (measures: workproducts/cl08_measures.yaml). RX-1 is fictional. Speeds in m/s.
+# cap: always; null = no cap, the upper limit of the speed in cl06_scenarios holds.
+# cap_f, p_cap: per factor index, the cap and the probability that RX-1 recognises the factor when it is present.
+# novelty_cap: cap if the novelty monitor recognises a condition that nobody has listed (MOD-03). Acts in nature only; the twin
+#   takes no credit for it (SPEC 4).
+# finding_measure.cap: cap for a condition found in the field, once findings.yaml lists it (template_for_r1_2).
+R1.0: &first
+  label: "ASSUMPTION: first candidate without measures"
+  LS-01: {cap: null}
+  LS-02: {cap: null}
+  LS-03: {cap: null}
+  LS-04: {cap: null}
+  LS-05: {cap: null}
+  LS-06: {cap: null}
+  LS-07: {cap: null}
+  LS-08: {cap: null}
+  LS-09: {cap: null}
+  LS-10: {cap: null}
+R1.1: &measures
+  <<: *first
+  # 5.6 m/s = 20 km/h, 8.0 m/s = 29 km/h. Parked cars are in the map (0.99), stopped vehicles are only seen (0.97), a wet road
+  # is reported by rain sensor and wheel slip (0.97).
+  label: "ASSUMPTION: values inside the design ranges of MOD-01 and MOD-02; recognition rates are design targets"
+  LS-01: {cap: null, cap_f: {1: 8.0}, p_cap: {1: 0.97}}
+  LS-02: {cap: null, cap_f: {1: 8.0, 3: 5.6, 4: 5.6}, p_cap: {1: 0.97, 3: 0.99, 4: 0.97}}
+R1.2:
+  <<: *measures
+  # 5.0 m/s = 18 km/h
+  label: "ASSUMPTION: R1.1 plus MOD-03 (inside its design range) and the restriction for conditions found in the field"
+  LS-01: {cap: null, cap_f: {1: 8.0}, p_cap: {1: 0.97}, novelty_cap: 5.0, finding_measure: {cap: 5.0}}
+  LS-02: {cap: null, cap_f: {1: 8.0, 3: 5.6, 4: 5.6}, p_cap: {1: 0.97, 3: 0.99, 4: 0.97}, novelty_cap: 5.0, finding_measure: {cap: 5.0}}
+  LS-03: {cap: null, novelty_cap: 5.0, finding_measure: {cap: 5.0}}
+  LS-04: {cap: null, finding_measure: {cap: 5.0}}
+  LS-08: {cap: null, finding_measure: {cap: 5.0}}
+  LS-09: {cap: null, finding_measure: {cap: 5.0}}

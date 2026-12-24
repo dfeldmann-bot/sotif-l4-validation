@@ -1,0 +1,4378 @@
+{
+ "assumptions": [
+  "a point of a corner test is judged on its median run",
+  "the twin has no gap rule, no ODD monitor, no speed adapted to sight (cl10, what_the_twin_shows)"
+ ],
+ "attempt": 3,
+ "checks": {},
+ "counts": {},
+ "input_hashes": {
+  "credibility": "8cd1ad38acc24cb672cf02f06e0c5f0bd86b20d1bd914e311694797f2884fa03",
+  "exposure": "5daa6d957dbcffa232395c0eab8ce13a522dee4ff634935d76607a957f99d39b",
+  "plan": "cb4500f8af8461c4d490cbf61729762669036890e4f7745fad88f1c0f4394b9f"
+ },
+ "labels": {
+  "result": "derived (twin)"
+ },
+ "plan_hash": "767f6f361a710e8419f9e42f23306c3a439c6ed6cd92373b3953b8e3d2574d0d",
+ "release": "R1.2",
+ "result": {
+  "contributions_in_A": {
+   "LS-01 factor bulky_object": {
+    "fatal": 0.0191218,
+    "ls": "LS-01",
+    "serious": 0.0167141
+   },
+   "LS-01 factor child": {
+    "fatal": 0.0284149,
+    "ls": "LS-01",
+    "serious": 0.0273988
+   },
+   "LS-01 factor glare_on_wet_road": {
+    "fatal": 0.0320874,
+    "ls": "LS-01",
+    "serious": 0.0320194
+   },
+   "LS-01 factor group": {
+    "fatal": 0.0345719,
+    "ls": "LS-01",
+    "serious": 0.034643
+   },
+   "LS-01 factor low_contrast_clothing": {
+    "fatal": 0.106181,
+    "ls": "LS-01",
+    "serious": 0.105194
+   },
+   "LS-01 factor night": {
+    "fatal": 0.107039,
+    "ls": "LS-01",
+    "serious": 0.106645
+   },
+   "LS-01 factor wet_road": {
+    "fatal": 0.0891793,
+    "ls": "LS-01",
+    "serious": 0.0916165
+   },
+   "LS-01 runs at a limit of a variable": {
+    "fatal": 0.0125514,
+    "ls": "LS-01",
+    "serious": 0.0087133
+   },
+   "LS-02 factor bulky_object": {
+    "fatal": 3.71555e-05,
+    "ls": "LS-02",
+    "serious": 3.08633e-05
+   },
+   "LS-02 factor child": {
+    "fatal": 0.0717722,
+    "ls": "LS-02",
+    "serious": 0.0961541
+   },
+   "LS-02 factor glare_on_wet_road": {
+    "fatal": 9.43131e-05,
+    "ls": "LS-02",
+    "serious": 0.000107673
+   },
+   "LS-02 factor night": {
+    "fatal": 0.0305177,
+    "ls": "LS-02",
+    "serious": 0.0415203
+   },
+   "LS-02 factor static_occluder": {
+    "fatal": 0.0390326,
+    "ls": "LS-02",
+    "serious": 0.0563873
+   },
+   "LS-02 factor vehicle_occluder": {
+    "fatal": 0.0682514,
+    "ls": "LS-02",
+    "serious": 0.0905307
+   },
+   "LS-02 factor wet_road": {
+    "fatal": 0.0525638,
+    "ls": "LS-02",
+    "serious": 0.0746795
+   },
+   "LS-02 runs at a limit of a variable": {
+    "fatal": 0.00405559,
+    "ls": "LS-02",
+    "serious": 0.00273837
+   },
+   "LS-03 factor cycle_path_hidden": {
+    "fatal": 0.0793513,
+    "ls": "LS-03",
+    "serious": 0.046658
+   },
+   "LS-03 factor e_bike": {
+    "fatal": 0.05631,
+    "ls": "LS-03",
+    "serious": 0.0316238
+   },
+   "LS-03 factor night": {
+    "fatal": 0.0263917,
+    "ls": "LS-03",
+    "serious": 0.0161127
+   },
+   "LS-03 factor no_bicycle_light": {
+    "fatal": 0.00450857,
+    "ls": "LS-03",
+    "serious": 0.0028079
+   },
+   "LS-03 factor wet_road": {
+    "fatal": 0.0471854,
+    "ls": "LS-03",
+    "serious": 0.0294541
+   },
+   "LS-03 runs at a limit of a variable": {
+    "fatal": 0.00534328,
+    "ls": "LS-03",
+    "serious": 0.0021198
+   },
+   "LS-04 factor exit_occupied": {
+    "fatal": 0.00767019,
+    "ls": "LS-04",
+    "serious": 0.00565118
+   },
+   "LS-04 factor night": {
+    "fatal": 0.0115494,
+    "ls": "LS-04",
+    "serious": 0.00853588
+   },
+   "LS-04 factor oncoming_speeding": {
+    "fatal": 0.0268946,
+    "ls": "LS-04",
+    "serious": 0.0199226
+   },
+   "LS-04 factor view_blocked_by_queue": {
+    "fatal": 0.010545,
+    "ls": "LS-04",
+    "serious": 0.00778311
+   },
+   "LS-04 factor wet_road": {
+    "fatal": 0.0130673,
+    "ls": "LS-04",
+    "serious": 0.00965995
+   },
+   "LS-04 runs at a limit of a variable": {
+    "fatal": 0.000117198,
+    "ls": "LS-04",
+    "serious": 8.60283e-05
+   },
+   "LS-05 factor braking_at_crossing": {
+    "fatal": 0.00573503,
+    "ls": "LS-05",
+    "serious": 0.00541764
+   },
+   "LS-05 factor close_follower": {
+    "fatal": 0.00528989,
+    "ls": "LS-05",
+    "serious": 0.00499365
+   },
+   "LS-05 factor follower_distracted": {
+    "fatal": 0.00353375,
+    "ls": "LS-05",
+    "serious": 0.00334208
+   },
+   "LS-05 factor night": {
+    "fatal": 0.00402166,
+    "ls": "LS-05",
+    "serious": 0.00379827
+   },
+   "LS-05 factor wet_road": {
+    "fatal": 0.00208123,
+    "ls": "LS-05",
+    "serious": 0.0019633
+   },
+   "LS-05 runs at a limit of a variable": {
+    "fatal": 2.89801e-05,
+    "ls": "LS-05",
+    "serious": 2.73185e-05
+   },
+   "LS-06 factor braking_at_crossing": {
+    "fatal": 0.00700195,
+    "ls": "LS-06",
+    "serious": 0.00582991
+   },
+   "LS-06 factor close_follower": {
+    "fatal": 0.0074906,
+    "ls": "LS-06",
+    "serious": 0.00626589
+   },
+   "LS-06 factor night": {
+    "fatal": 0.004867,
+    "ls": "LS-06",
+    "serious": 0.00403802
+   },
+   "LS-06 factor rider_without_abs": {
+    "fatal": 0.00367596,
+    "ls": "LS-06",
+    "serious": 0.00310259
+   },
+   "LS-06 factor wet_road": {
+    "fatal": 0.00314382,
+    "ls": "LS-06",
+    "serious": 0.00269096
+   },
+   "LS-06 runs at a limit of a variable": {
+    "fatal": 0.000147839,
+    "ls": "LS-06",
+    "serious": 9.53115e-05
+   },
+   "LS-07 factor child": {
+    "fatal": 0.00164779,
+    "ls": "LS-07",
+    "serious": 0.00234294
+   },
+   "LS-07 factor late_crosser": {
+    "fatal": 0.00144543,
+    "ls": "LS-07",
+    "serious": 0.00208669
+   },
+   "LS-07 factor night": {
+    "fatal": 0.00483738,
+    "ls": "LS-07",
+    "serious": 0.00688308
+   },
+   "LS-07 factor supervised_release": {
+    "fatal": 0.00731001,
+    "ls": "LS-07",
+    "serious": 0.0103327
+   },
+   "LS-07 factor wet_road": {
+    "fatal": 0.00210172,
+    "ls": "LS-07",
+    "serious": 0.00296519
+   },
+   "LS-07 runs at a limit of a variable": {
+    "fatal": 0.000446831,
+    "ls": "LS-07",
+    "serious": 0.000340492
+   },
+   "LS-08 factor narrow_lane": {
+    "fatal": 0.00530791,
+    "ls": "LS-08",
+    "serious": 0.00387735
+   },
+   "LS-08 factor night": {
+    "fatal": 0.00261295,
+    "ls": "LS-08",
+    "serious": 0.00190817
+   },
+   "LS-08 factor street_canyon": {
+    "fatal": 0.00340344,
+    "ls": "LS-08",
+    "serious": 0.00248552
+   },
+   "LS-08 factor wet_road": {
+    "fatal": 0.00157937,
+    "ls": "LS-08",
+    "serious": 0.00115357
+   },
+   "LS-08 factor worn_markings": {
+    "fatal": 0.00260061,
+    "ls": "LS-08",
+    "serious": 0.001899
+   },
+   "LS-08 runs at a limit of a variable": {
+    "fatal": 1.22016e-05,
+    "ls": "LS-08",
+    "serious": 8.57587e-06
+   },
+   "LS-09 factor bend_or_crest": {
+    "fatal": 0.0131927,
+    "ls": "LS-09",
+    "serious": 0.0124179
+   },
+   "LS-09 factor night": {
+    "fatal": 0.0934799,
+    "ls": "LS-09",
+    "serious": 0.0882678
+   },
+   "LS-09 factor unlit_queue_end": {
+    "fatal": 0.0856328,
+    "ls": "LS-09",
+    "serious": 0.0808769
+   },
+   "LS-09 factor visibility_near_limit": {
+    "fatal": 0.0856125,
+    "ls": "LS-09",
+    "serious": 0.0808573
+   },
+   "LS-09 factor wet_road": {
+    "fatal": 0.0990046,
+    "ls": "LS-09",
+    "serious": 0.0934575
+   },
+   "LS-09 runs at a limit of a variable": {
+    "fatal": 0.00234155,
+    "ls": "LS-09",
+    "serious": 0.00221476
+   },
+   "LS-10 factor bend_or_crest": {
+    "fatal": 0.00410571,
+    "ls": "LS-10",
+    "serious": 0.00390719
+   },
+   "LS-10 factor night": {
+    "fatal": 0.00358711,
+    "ls": "LS-10",
+    "serious": 0.00341429
+   },
+   "LS-10 factor odd_exit_stop": {
+    "fatal": 0.00263033,
+    "ls": "LS-10",
+    "serious": 0.00250219
+   },
+   "LS-10 factor passenger_stop": {
+    "fatal": 0.00348212,
+    "ls": "LS-10",
+    "serious": 0.00331492
+   },
+   "LS-10 factor wet_road": {
+    "fatal": 0.00413115,
+    "ls": "LS-10",
+    "serious": 0.00393048
+   },
+   "LS-10 runs at a limit of a variable": {
+    "fatal": 0.000121485,
+    "ls": "LS-10",
+    "serious": 0.000115659
+   },
+   "TC-01": {
+    "fatal": 0.0756865,
+    "ls": "LS-01",
+    "serious": 0.075295
+   },
+   "TC-02": {
+    "fatal": 0.0340632,
+    "ls": "LS-01",
+    "serious": 0.0342487
+   },
+   "TC-03": {
+    "fatal": 0.0313839,
+    "ls": "LS-01",
+    "serious": 0.0310046
+   },
+   "TC-04": {
+    "fatal": 0.000833353,
+    "ls": "LS-01",
+    "serious": 0.000888424
+   },
+   "TC-05": {
+    "fatal": 0.000910671,
+    "ls": "LS-02",
+    "serious": 0.00113684
+   },
+   "TC-06": {
+    "fatal": 0.0301862,
+    "ls": "LS-02",
+    "serious": 0.0382222
+   },
+   "TC-07": {
+    "fatal": 0.09947,
+    "ls": "LS-02",
+    "serious": 0.136202
+   },
+   "TC-08": {
+    "fatal": 0.0488716,
+    "ls": "LS-03",
+    "serious": 0.0263218
+   },
+   "TC-09": {
+    "fatal": 0.0389684,
+    "ls": "LS-03",
+    "serious": 0.0241912
+   },
+   "TC-10": {
+    "fatal": 0.000398499,
+    "ls": "LS-04",
+    "serious": 0.000294244
+   },
+   "TC-11": {
+    "fatal": 0.0,
+    "ls": "LS-04",
+    "serious": 0.0
+   },
+   "TC-12": {
+    "fatal": 0.00125351,
+    "ls": "LS-05",
+    "serious": 0.00118433
+   },
+   "TC-13": {
+    "fatal": 0.00409869,
+    "ls": "LS-06",
+    "serious": 0.00335708
+   },
+   "TC-14": {
+    "fatal": 0.0072035,
+    "ls": "LS-07",
+    "serious": 0.0101838
+   },
+   "TC-15": {
+    "fatal": 0.00128563,
+    "ls": "LS-07",
+    "serious": 0.0018694
+   },
+   "TC-16": {
+    "fatal": 0.00118939,
+    "ls": "LS-08",
+    "serious": 0.000868307
+   },
+   "TC-17": {
+    "fatal": 0.0105645,
+    "ls": "LS-09",
+    "serious": 0.00993449
+   },
+   "TC-18": {
+    "fatal": 0.0579642,
+    "ls": "LS-09",
+    "serious": 0.0547427
+   },
+   "TC-19": {
+    "fatal": 0.00180731,
+    "ls": "LS-09",
+    "serious": 0.00170515
+   },
+   "TC-20": {
+    "fatal": 0.000467222,
+    "ls": "LS-10",
+    "serious": 0.000444557
+   },
+   "TC-21": {
+    "fatal": 0.00246054,
+    "ls": "LS-10",
+    "serious": 0.00234254
+   },
+   "TC-22": {
+    "fatal": 0.012446,
+    "ls": "LS-01",
+    "serious": 0.014272
+   }
+  },
+  "groups": {
+   "children, LS-01": {
+    "fatal": 2.84799,
+    "serious": 2.76082
+   },
+   "children, LS-02": {
+    "fatal": 8.25203,
+    "serious": 8.07296
+   },
+   "children, LS-07": {
+    "fatal": 2.44858,
+    "serious": 2.45586
+   },
+   "people over 70, LS-01": {
+    "fatal": 4.8169,
+    "serious": 3.15103
+   },
+   "people over 70, LS-02": {
+    "fatal": 2.78436,
+    "serious": 1.6738
+   },
+   "people over 70, LS-07": {
+    "fatal": 4.50972,
+    "serious": 3.02392
+   },
+   "riders, LS-03": {
+    "fatal": 1.68458,
+    "serious": 1.05194
+   },
+   "riders, LS-06": {
+    "fatal": 5.86706,
+    "serious": 5.15144
+   }
+  },
+  "groups_above_3_times": [
+   "people over 70, LS-01",
+   "children, LS-02",
+   "people over 70, LS-07",
+   "riders, LS-06"
+  ],
+  "interactions": {
+   "IQ-01": {
+    "additive": -0.0013359,
+    "factors": [
+     2,
+     3
+    ],
+    "lower_95": -0.00139269,
+    "ls": "LS-02",
+    "own_condition": false,
+    "p00": 0.001925,
+    "p01": 0.0006891,
+    "p10": 0.0059636,
+    "p11": 0.0033918,
+    "ratio": 1.5888
+   },
+   "IQ-02": {
+    "additive": 0.0002614,
+    "factors": [
+     1,
+     4
+    ],
+    "lower_95": 0.000218256,
+    "ls": "LS-02",
+    "own_condition": true,
+    "p00": 0.000836,
+    "p01": 0.0021011,
+    "p10": 0.0012147,
+    "p11": 0.0027412,
+    "ratio": 0.897907
+   },
+   "IQ-03": {
+    "additive": 6.68e-05,
+    "factors": [
+     0,
+     3
+    ],
+    "lower_95": 6.21242e-05,
+    "ls": "LS-01",
+    "own_condition": true,
+    "p00": 1e-07,
+    "p01": 4.7e-06,
+    "p10": 2.3e-06,
+    "p11": 7.37e-05,
+    "ratio": 0.681776
+   },
+   "IQ-04": {
+    "additive": 4.02e-05,
+    "factors": [
+     1,
+     2
+    ],
+    "lower_95": 3.50295e-05,
+    "ls": "LS-01",
+    "own_condition": true,
+    "p00": 7e-07,
+    "p01": 9e-06,
+    "p10": 2.03e-05,
+    "p11": 6.88e-05,
+    "ratio": 0.263602
+   },
+   "IQ-05": {
+    "additive": 0.0173305,
+    "factors": [
+     2,
+     3
+    ],
+    "lower_95": 0.0172129,
+    "ls": "LS-03",
+    "own_condition": true,
+    "p00": 0.0002082,
+    "p01": 0.0165296,
+    "p10": 0.00108,
+    "p11": 0.0347319,
+    "ratio": 0.405064
+   },
+   "IQ-06": {
+    "additive": 0.0066391,
+    "factors": [
+     2,
+     4
+    ],
+    "lower_95": 0.00657859,
+    "ls": "LS-05",
+    "own_condition": true,
+    "p00": 0.0001285,
+    "p01": 0.0017857,
+    "p10": 0.0017134,
+    "p11": 0.0100097,
+    "ratio": 0.420394
+   },
+   "IQ-07": {
+    "additive": 0.0002841,
+    "factors": [
+     1,
+     2
+    ],
+    "lower_95": 0.000271595,
+    "ls": "LS-09",
+    "own_condition": true,
+    "p00": 7e-07,
+    "p01": 7.56e-05,
+    "p10": 7.14e-05,
+    "p11": 0.0004304,
+    "ratio": 0.0558149
+   }
+  },
+  "new_conditions": {
+   "IQ-02": {
+    "edge_case": {
+     "contact": false,
+     "margin_m": 41.6151,
+     "values": {
+      "3": 6.5,
+      "5": 0.2
+     }
+    },
+    "ls": "LS-02",
+    "name": "IQ-02",
+    "points": [
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 42.3761,
+      "p_contact": 0.0095,
+      "p_fatal": 3.59104e-05,
+      "p_hb": 0.0209,
+      "p_serious": 0.000506809,
+      "requirement": "REQ-002",
+      "values": {
+       "3": 1.2,
+       "5": 0.2
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 50.7761,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0063,
+      "p_serious": 0.0,
+      "requirement": "REQ-002",
+      "values": {
+       "3": 1.2,
+       "5": 2.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 41.8161,
+      "p_contact": 0.0068,
+      "p_fatal": 3.92579e-05,
+      "p_hb": 0.0182,
+      "p_serious": 0.000508565,
+      "requirement": "REQ-002",
+      "values": {
+       "3": 3.0,
+       "5": 0.2
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 45.1761,
+      "p_contact": 0.0037,
+      "p_fatal": 1.59109e-05,
+      "p_hb": 0.0149,
+      "p_serious": 0.000214944,
+      "requirement": "REQ-002",
+      "values": {
+       "3": 3.0,
+       "5": 2.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 44.3761,
+      "p_contact": 0.0053,
+      "p_fatal": 1.61108e-05,
+      "p_hb": 0.0167,
+      "p_serious": 0.000252556,
+      "requirement": "REQ-002",
+      "values": {
+       "3": 2.1,
+       "5": 1.1
+      }
+     }
+    ],
+    "reason": "requirement and contact rule hold at every point",
+    "region": {
+     "factors": {
+      "1": 1,
+      "4": 1
+     },
+     "variables": {
+      "3": [
+       1.2,
+       3.0
+      ],
+      "5": [
+       0.2,
+       2.0
+      ]
+     }
+    },
+    "result": "passed",
+    "variables_from": "TC-06"
+   },
+   "IQ-03": {
+    "ls": "LS-01",
+    "reason": "region of TC-01, TEST-401",
+    "result": "covered"
+   },
+   "IQ-04": {
+    "edge_case": {
+     "contact": false,
+     "margin_m": 54.6013,
+     "values": {
+      "0": 2.0,
+      "7": 1.0
+     }
+    },
+    "ls": "LS-01",
+    "name": "IQ-04",
+    "points": [
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 37.9049,
+      "p_contact": 0.0026,
+      "p_fatal": 5.77899e-06,
+      "p_hb": 0.0047,
+      "p_serious": 9.39636e-05,
+      "requirement": null,
+      "values": {
+       "0": 8.3,
+       "7": 2.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 46.7938,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0001,
+      "p_serious": 0.0,
+      "requirement": null,
+      "values": {
+       "0": 8.3,
+       "7": 4.5
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 37.9049,
+      "p_contact": 0.0061,
+      "p_fatal": 6.92346e-05,
+      "p_hb": 0.0114,
+      "p_serious": 0.000583187,
+      "requirement": null,
+      "values": {
+       "0": 13.9,
+       "7": 2.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 46.7938,
+      "p_contact": 0.0004,
+      "p_fatal": 1.03412e-05,
+      "p_hb": 0.0011,
+      "p_serious": 5.58915e-05,
+      "requirement": null,
+      "values": {
+       "0": 13.9,
+       "7": 4.5
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 44.0587,
+      "p_contact": 0.0005,
+      "p_fatal": 6.15301e-06,
+      "p_hb": 0.0009,
+      "p_serious": 5.77718e-05,
+      "requirement": null,
+      "values": {
+       "0": 11.1,
+       "7": 3.25
+      }
+     }
+    ],
+    "reason": "requirement and contact rule hold at every point",
+    "region": {
+     "factors": {
+      "1": 1,
+      "2": 1
+     },
+     "variables": {
+      "0": [
+       8.3,
+       13.9
+      ],
+      "7": [
+       2.0,
+       4.5
+      ]
+     }
+    },
+    "result": "passed",
+    "variables_from": "TC-02"
+   },
+   "IQ-05": {
+    "edge_case": {
+     "contact": false,
+     "margin_m": 4.74834,
+     "values": {
+      "3": 1.5,
+      "5": 1.0
+     }
+    },
+    "ls": "LS-03",
+    "name": "IQ-05",
+    "points": [
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 2.39087,
+      "p_contact": 0.0753,
+      "p_fatal": 0.000485503,
+      "p_hb": 0.2589,
+      "p_serious": 0.00418104,
+      "requirement": "REQ-005",
+      "values": {
+       "3": 7.0,
+       "5": 1.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 13.0302,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0,
+      "p_serious": 0.0,
+      "requirement": "REQ-005",
+      "values": {
+       "3": 7.0,
+       "5": 30.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 3.1433,
+      "p_contact": 0.0441,
+      "p_fatal": 0.00160086,
+      "p_hb": 0.2277,
+      "p_serious": 0.00816157,
+      "requirement": "REQ-005",
+      "values": {
+       "3": 12.5,
+       "5": 1.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 12.5494,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0257,
+      "p_serious": 0.0,
+      "requirement": "REQ-005",
+      "values": {
+       "3": 12.5,
+       "5": 30.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 8.90275,
+      "p_contact": 0.0001,
+      "p_fatal": 1.5237e-06,
+      "p_hb": 0.0913,
+      "p_serious": 1.15282e-05,
+      "requirement": "REQ-005",
+      "values": {
+       "3": 9.75,
+       "5": 15.5
+      }
+     }
+    ],
+    "reason": "requirement and contact rule hold at every point",
+    "region": {
+     "factors": {
+      "2": 1,
+      "3": 1
+     },
+     "variables": {
+      "3": [
+       7.0,
+       12.5
+      ],
+      "5": [
+       1.0,
+       30.0
+      ]
+     }
+    },
+    "result": "passed",
+    "variables_from": "TC-08"
+   },
+   "IQ-06": {
+    "ls": "LS-05",
+    "name": "IQ-06",
+    "points": [
+     {
+      "contact": false,
+      "hb": true,
+      "margin_m": 1.38991,
+      "p_contact": 0.078,
+      "p_fatal": 7.22894e-06,
+      "p_hb": 1.0,
+      "p_serious": 7.74562e-05,
+      "values": {
+       "0": 6.0,
+       "1": 0.2
+      }
+     },
+     {
+      "contact": false,
+      "hb": true,
+      "margin_m": 1.38991,
+      "p_contact": 0.0438,
+      "p_fatal": 6.4263e-06,
+      "p_hb": 1.0,
+      "p_serious": 6.91936e-05,
+      "values": {
+       "0": 6.0,
+       "1": 0.9
+      }
+     },
+     {
+      "contact": false,
+      "hb": true,
+      "margin_m": 1.38991,
+      "p_contact": 0.0722,
+      "p_fatal": 9.21403e-06,
+      "p_hb": 1.0,
+      "p_serious": 9.90682e-05,
+      "values": {
+       "0": 13.9,
+       "1": 0.2
+      }
+     },
+     {
+      "contact": false,
+      "hb": true,
+      "margin_m": 7.33549,
+      "p_contact": 0.0049,
+      "p_fatal": 1.43227e-06,
+      "p_hb": 1.0,
+      "p_serious": 1.55427e-05,
+      "values": {
+       "0": 13.9,
+       "1": 0.9
+      }
+     },
+     {
+      "contact": false,
+      "hb": true,
+      "margin_m": 1.38991,
+      "p_contact": 0.0432,
+      "p_fatal": 7.19416e-06,
+      "p_hb": 1.0,
+      "p_serious": 7.76124e-05,
+      "values": {
+       "0": 9.95,
+       "1": 0.55
+      }
+     }
+    ],
+    "reason": "harm after the event is reported",
+    "region": {
+     "factors": {
+      "2": 1,
+      "4": 1
+     },
+     "variables": {
+      "0": [
+       6.0,
+       13.9
+      ],
+      "1": [
+       0.2,
+       0.9
+      ]
+     }
+    },
+    "result": "passed",
+    "variables_from": "TC-12"
+   },
+   "IQ-07": {
+    "edge_case": {
+     "contact": true,
+     "margin_m": -10.0,
+     "values": {
+      "0": 13.9,
+      "3": 5.0
+     }
+    },
+    "ls": "LS-09",
+    "name": "IQ-07",
+    "points": [
+     {
+      "contact": true,
+      "contact_avoidable": true,
+      "hb": true,
+      "holds": null,
+      "margin_m": -4.36413,
+      "p_contact": 1.0,
+      "p_fatal": 0.000286246,
+      "p_hb": 1.0,
+      "p_serious": 0.00310044,
+      "requirement": null,
+      "values": {
+       "0": 8.3,
+       "3": 5.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 20.6359,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0,
+      "p_serious": 0.0,
+      "requirement": null,
+      "values": {
+       "0": 8.3,
+       "3": 30.0
+      }
+     },
+     {
+      "contact": true,
+      "contact_avoidable": true,
+      "hb": true,
+      "holds": null,
+      "margin_m": -10.0,
+      "p_contact": 1.0,
+      "p_fatal": 0.00124368,
+      "p_hb": 1.0,
+      "p_serious": 0.0136396,
+      "requirement": null,
+      "values": {
+       "0": 13.9,
+       "3": 5.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 6.43341,
+      "p_contact": 0.0051,
+      "p_fatal": 5.23515e-07,
+      "p_hb": 0.0132,
+      "p_serious": 5.62756e-06,
+      "requirement": null,
+      "values": {
+       "0": 13.9,
+       "3": 30.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 1.81276,
+      "p_contact": 0.1358,
+      "p_fatal": 1.00688e-05,
+      "p_hb": 0.3254,
+      "p_serious": 0.000107854,
+      "requirement": null,
+      "values": {
+       "0": 11.1,
+       "3": 17.5
+      }
+     }
+    ],
+    "reason": "contact at 2 points; the twin does not contain REQ-013, speed adapted to the visible lane",
+    "region": {
+     "factors": {
+      "1": 1,
+      "2": 1
+     },
+     "variables": {
+      "0": [
+       8.3,
+       13.9
+      ],
+      "3": [
+       5.0,
+       30.0
+      ]
+     }
+    },
+    "result": "not decided in the mock",
+    "variables_from": "TC-17"
+   },
+   "finding bulky_object, LS-01": {
+    "edge_case": {
+     "contact": false,
+     "margin_m": 9.18699,
+     "values": {
+      "1": 5.0,
+      "3": 0.3
+     }
+    },
+    "ls": "LS-01",
+    "name": "finding bulky_object, LS-01",
+    "points": [
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 15.974,
+      "p_contact": 0.006,
+      "p_fatal": 1.52669e-05,
+      "p_hb": 0.0093,
+      "p_serious": 0.000238365,
+      "requirement": "REQ-001",
+      "values": {
+       "1": 20.0,
+       "3": 0.9
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 15.974,
+      "p_contact": 0.0033,
+      "p_fatal": 1.10561e-05,
+      "p_hb": 0.0066,
+      "p_serious": 0.000156658,
+      "requirement": "REQ-001",
+      "values": {
+       "1": 20.0,
+       "3": 2.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 24.3467,
+      "p_contact": 0.0012,
+      "p_fatal": 1.59485e-05,
+      "p_hb": 0.0015,
+      "p_serious": 0.000147956,
+      "requirement": "REQ-001",
+      "values": {
+       "1": 70.0,
+       "3": 0.9
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 32.2949,
+      "p_contact": 0.0002,
+      "p_fatal": 1.56346e-06,
+      "p_hb": 0.0005,
+      "p_serious": 1.80321e-05,
+      "requirement": "REQ-001",
+      "values": {
+       "1": 70.0,
+       "3": 2.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 17.9891,
+      "p_contact": 0.0024,
+      "p_fatal": 1.1536e-05,
+      "p_hb": 0.0034,
+      "p_serious": 0.000152356,
+      "requirement": "REQ-001",
+      "values": {
+       "1": 45.0,
+       "3": 1.45
+      }
+     }
+    ],
+    "reason": "requirement and contact rule hold at every point",
+    "region": {
+     "factors": {
+      "5": 1
+     },
+     "variables": {
+      "1": [
+       20.0,
+       70.0
+      ],
+      "3": [
+       0.9,
+       2.0
+      ]
+     }
+    },
+    "result": "passed",
+    "variables_from": "TC-01"
+   },
+   "finding bulky_object, LS-02": {
+    "edge_case": {
+     "contact": false,
+     "margin_m": 18.4204,
+     "values": {
+      "3": 0.3,
+      "5": 0.2
+     }
+    },
+    "ls": "LS-02",
+    "name": "finding bulky_object, LS-02",
+    "points": [
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 25.351,
+      "p_contact": 0.004,
+      "p_fatal": 1.26993e-05,
+      "p_hb": 0.0159,
+      "p_serious": 0.000194432,
+      "requirement": "REQ-002",
+      "values": {
+       "3": 2.0,
+       "5": 0.2
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 25.351,
+      "p_contact": 0.0008,
+      "p_fatal": 1.07867e-06,
+      "p_hb": 0.0124,
+      "p_serious": 2.15944e-05,
+      "requirement": "REQ-002",
+      "values": {
+       "3": 2.0,
+       "5": 1.5
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 29.8519,
+      "p_contact": 0.0016,
+      "p_fatal": 1.51428e-05,
+      "p_hb": 0.0135,
+      "p_serious": 0.000179489,
+      "requirement": "REQ-002",
+      "values": {
+       "3": 6.5,
+       "5": 0.2
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 29.8519,
+      "p_contact": 0.0014,
+      "p_fatal": 1.35271e-05,
+      "p_hb": 0.0133,
+      "p_serious": 0.000159007,
+      "requirement": "REQ-002",
+      "values": {
+       "3": 6.5,
+       "5": 1.5
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 28.7929,
+      "p_contact": 0.0026,
+      "p_fatal": 1.36032e-05,
+      "p_hb": 0.0145,
+      "p_serious": 0.000184465,
+      "requirement": "REQ-002",
+      "values": {
+       "3": 4.25,
+       "5": 0.85
+      }
+     }
+    ],
+    "reason": "requirement and contact rule hold at every point",
+    "region": {
+     "factors": {
+      "5": 1
+     },
+     "variables": {
+      "3": [
+       2.0,
+       6.5
+      ],
+      "5": [
+       0.2,
+       1.5
+      ]
+     }
+    },
+    "result": "passed",
+    "variables_from": "TC-05"
+   },
+   "finding glare_on_wet_road, LS-01": {
+    "edge_case": {
+     "contact": false,
+     "margin_m": 7.24039,
+     "values": {
+      "1": 5.0,
+      "3": 0.3
+     }
+    },
+    "ls": "LS-01",
+    "name": "finding glare_on_wet_road, LS-01",
+    "points": [
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 10.7361,
+      "p_contact": 0.0265,
+      "p_fatal": 6.0902e-05,
+      "p_hb": 0.0399,
+      "p_serious": 0.000973439,
+      "requirement": "REQ-001",
+      "values": {
+       "1": 20.0,
+       "3": 0.9
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 10.7361,
+      "p_contact": 0.014,
+      "p_fatal": 4.21713e-05,
+      "p_hb": 0.0274,
+      "p_serious": 0.000639405,
+      "requirement": "REQ-001",
+      "values": {
+       "1": 20.0,
+       "3": 2.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 32.5731,
+      "p_contact": 0.0032,
+      "p_fatal": 1.15385e-05,
+      "p_hb": 0.004,
+      "p_serious": 0.000164207,
+      "requirement": "REQ-001",
+      "values": {
+       "1": 70.0,
+       "3": 0.9
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 40.5212,
+      "p_contact": 0.0007,
+      "p_fatal": 1.80569e-06,
+      "p_hb": 0.0015,
+      "p_serious": 3.15541e-05,
+      "requirement": "REQ-001",
+      "values": {
+       "1": 70.0,
+       "3": 2.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 13.0546,
+      "p_contact": 0.006,
+      "p_fatal": 2.00267e-05,
+      "p_hb": 0.0086,
+      "p_serious": 0.00030429,
+      "requirement": "REQ-001",
+      "values": {
+       "1": 45.0,
+       "3": 1.45
+      }
+     }
+    ],
+    "reason": "requirement and contact rule hold at every point",
+    "region": {
+     "factors": {
+      "6": 1
+     },
+     "variables": {
+      "1": [
+       20.0,
+       70.0
+      ],
+      "3": [
+       0.9,
+       2.0
+      ]
+     }
+    },
+    "result": "passed",
+    "variables_from": "TC-01"
+   },
+   "finding glare_on_wet_road, LS-02": {
+    "edge_case": {
+     "contact": false,
+     "margin_m": 10.7797,
+     "values": {
+      "3": 0.3,
+      "5": 0.2
+     }
+    },
+    "ls": "LS-02",
+    "name": "finding glare_on_wet_road, LS-02",
+    "points": [
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 33.9628,
+      "p_contact": 0.0066,
+      "p_fatal": 2.22227e-05,
+      "p_hb": 0.0138,
+      "p_serious": 0.000330735,
+      "requirement": "REQ-002",
+      "values": {
+       "3": 2.0,
+       "5": 0.2
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 33.9628,
+      "p_contact": 0.0018,
+      "p_fatal": 4.32547e-06,
+      "p_hb": 0.0088,
+      "p_serious": 6.96845e-05,
+      "requirement": "REQ-002",
+      "values": {
+       "3": 2.0,
+       "5": 1.5
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 38.4636,
+      "p_contact": 0.0024,
+      "p_fatal": 3.28136e-05,
+      "p_hb": 0.0096,
+      "p_serious": 0.000328294,
+      "requirement": "REQ-002",
+      "values": {
+       "3": 6.5,
+       "5": 0.2
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 38.4636,
+      "p_contact": 0.0024,
+      "p_fatal": 3.18063e-05,
+      "p_hb": 0.0096,
+      "p_serious": 0.000320443,
+      "requirement": "REQ-002",
+      "values": {
+       "3": 6.5,
+       "5": 1.5
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 37.4046,
+      "p_contact": 0.0036,
+      "p_fatal": 2.16294e-05,
+      "p_hb": 0.0108,
+      "p_serious": 0.000277802,
+      "requirement": "REQ-002",
+      "values": {
+       "3": 4.25,
+       "5": 0.85
+      }
+     }
+    ],
+    "reason": "requirement and contact rule hold at every point",
+    "region": {
+     "factors": {
+      "6": 1
+     },
+     "variables": {
+      "3": [
+       2.0,
+       6.5
+      ],
+      "5": [
+       0.2,
+       1.5
+      ]
+     }
+    },
+    "result": "passed",
+    "variables_from": "TC-05"
+   }
+  },
+  "read_with_care": "TEST-401 to TEST-422 are judged on median runs, in which partner and RX-1 rarely meet; R1.0 passes nearly all of them. C-1.3 rests on condition (2), not on them",
+  "tests": {
+   "TEST-101": {
+    "conditions": [
+     "TEST-101: combinations of factors with fewer than 30 rows carry 33% of q in LS-01, limit 10%"
+    ],
+    "deviating": [],
+    "observed": {
+     "LS-01": {
+      "fewer_rows": {
+       "child + bulky_object": {
+        "rows": 11,
+        "share_of_q": 0.0
+       },
+       "child + group + bulky_object": {
+        "rows": 0,
+        "share_of_q": 0.000205818
+       },
+       "child + low_contrast_clothing + bulky_object": {
+        "rows": 1,
+        "share_of_q": 0.00282734
+       },
+       "child + low_contrast_clothing + group + bulky_object": {
+        "rows": 1,
+        "share_of_q": 0.0016632
+       },
+       "group + bulky_object": {
+        "rows": 12,
+        "share_of_q": 4.49292e-05
+       },
+       "low_contrast_clothing + bulky_object": {
+        "rows": 19,
+        "share_of_q": 0.0153595
+       },
+       "low_contrast_clothing + group + bulky_object": {
+        "rows": 3,
+        "share_of_q": 0.00918169
+       },
+       "night + bulky_object": {
+        "rows": 27,
+        "share_of_q": 0.0109399
+       },
+       "night + child + bulky_object": {
+        "rows": 4,
+        "share_of_q": 0.00193662
+       },
+       "night + child + group + bulky_object": {
+        "rows": 0,
+        "share_of_q": 0.00147279
+       },
+       "night + child + low_contrast_clothing + bulky_object": {
+        "rows": 0,
+        "share_of_q": 0.00185474
+       },
+       "night + child + low_contrast_clothing + group + bulky_object": {
+        "rows": 0,
+        "share_of_q": 0.0012169
+       },
+       "night + group + bulky_object": {
+        "rows": 4,
+        "share_of_q": 0.00616595
+       },
+       "night + low_contrast_clothing + bulky_object": {
+        "rows": 7,
+        "share_of_q": 0.0324534
+       },
+       "night + low_contrast_clothing + group + bulky_object": {
+        "rows": 0,
+        "share_of_q": 0.0116417
+       },
+       "night + wet_road + bulky_object": {
+        "rows": 10,
+        "share_of_q": 0.00662442
+       },
+       "night + wet_road + child + bulky_object": {
+        "rows": 0,
+        "share_of_q": 0.000542286
+       },
+       "night + wet_road + child + glare_on_wet_road": {
+        "rows": 2,
+        "share_of_q": 0.00369688
+       },
+       "night + wet_road + child + group + bulky_object": {
+        "rows": 0,
+        "share_of_q": 0.000389485
+       },
+       "night + wet_road + child + group + glare_on_wet_road": {
+        "rows": 0,
+        "share_of_q": 0.00121535
+       },
+       "night + wet_road + child + low_contrast_clothing + bulky_object": {
+        "rows": 0,
+        "share_of_q": 0.000972732
+       },
+       "night + wet_road + child + low_contrast_clothing + glare_on_wet_road": {
+        "rows": 0,
+        "share_of_q": 0.00753166
+       },
+       "night + wet_road + child + low_contrast_clothing + group + bulky_object": {
+        "rows": 0,
+        "share_of_q": 2.28608e-05
+       },
+       "night + wet_road + child + low_contrast_clothing + group + glare_on_wet_road": {
+        "rows": 0,
+        "share_of_q": 0.00423166
+       },
+       "night + wet_road + group + bulky_object": {
+        "rows": 0,
+        "share_of_q": 0.00255961
+       },
+       "night + wet_road + group + glare_on_wet_road": {
+        "rows": 4,
+        "share_of_q": 0.0265861
+       },
+       "night + wet_road + low_contrast_clothing + bulky_object": {
+        "rows": 3,
+        "share_of_q": 0.0132342
+       },
+       "night + wet_road + low_contrast_clothing + glare_on_wet_road": {
+        "rows": 13,
+        "share_of_q": 0.0518454
+       },
+       "night + wet_road + low_contrast_clothing + group + bulky_object": {
+        "rows": 1,
+        "share_of_q": 0.00435356
+       },
+       "night + wet_road + low_contrast_clothing + group + glare_on_wet_road": {
+        "rows": 0,
+        "share_of_q": 0.0270254
+       },
+       "wet_road + bulky_object": {
+        "rows": 17,
+        "share_of_q": 0.000241803
+       },
+       "wet_road + child + bulky_object": {
+        "rows": 2,
+        "share_of_q": 0.0
+       },
+       "wet_road + child + glare_on_wet_road": {
+        "rows": 6,
+        "share_of_q": 0.00122893
+       },
+       "wet_road + child + group + bulky_object": {
+        "rows": 1,
+        "share_of_q": 0.000509541
+       },
+       "wet_road + child + group + glare_on_wet_road": {
+        "rows": 0,
+        "share_of_q": 0.000604351
+       },
+       "wet_road + child + low_contrast_clothing + bulky_object": {
+        "rows": 0,
+        "share_of_q": 0.00137293
+       },
+       "wet_road + child + low_contrast_clothing + glare_on_wet_road": {
+        "rows": 2,
+        "share_of_q": 0.00316639
+       },
+       "wet_road + child + low_contrast_clothing + group + bulky_object": {
+        "rows": 0,
+        "share_of_q": 0.000923316
+       },
+       "wet_road + child + low_contrast_clothing + group + glare_on_wet_road": {
+        "rows": 0,
+        "share_of_q": 0.000827914
+       },
+       "wet_road + group + bulky_object": {
+        "rows": 3,
+        "share_of_q": 0.0
+       },
+       "wet_road + group + glare_on_wet_road": {
+        "rows": 21,
+        "share_of_q": 0.00150981
+       },
+       "wet_road + low_contrast_clothing + bulky_object": {
+        "rows": 5,
+        "share_of_q": 0.0044307
+       },
+       "wet_road + low_contrast_clothing + glare_on_wet_road": {
+        "rows": 18,
+        "share_of_q": 0.038807
+       },
+       "wet_road + low_contrast_clothing + group + bulky_object": {
+        "rows": 1,
+        "share_of_q": 0.00260165
+       },
+       "wet_road + low_contrast_clothing + group + glare_on_wet_road": {
+        "rows": 4,
+        "share_of_q": 0.0263481
+       }
+      },
+      "largest_z": 1.6779,
+      "limit_z": 4.53669,
+      "share_of_fewer_rows": 0.330368,
+      "with_own_estimate": 35
+     },
+     "LS-02": {
+      "fewer_rows": {
+       "child + static_occluder + bulky_object": {
+        "rows": 9,
+        "share_of_q": 0.0
+       },
+       "child + vehicle_occluder + bulky_object": {
+        "rows": 1,
+        "share_of_q": 0.0
+       },
+       "night + child + static_occluder + bulky_object": {
+        "rows": 2,
+        "share_of_q": 0.0
+       },
+       "night + child + vehicle_occluder + bulky_object": {
+        "rows": 1,
+        "share_of_q": 0.0
+       },
+       "night + vehicle_occluder + bulky_object": {
+        "rows": 7,
+        "share_of_q": 0.0
+       },
+       "night + wet_road + child + static_occluder + bulky_object": {
+        "rows": 0,
+        "share_of_q": 3.34764e-06
+       },
+       "night + wet_road + child + static_occluder + glare_on_wet_road": {
+        "rows": 1,
+        "share_of_q": 6.27491e-06
+       },
+       "night + wet_road + child + vehicle_occluder + glare_on_wet_road": {
+        "rows": 1,
+        "share_of_q": 4.29992e-06
+       },
+       "night + wet_road + static_occluder + bulky_object": {
+        "rows": 5,
+        "share_of_q": 1.17563e-05
+       },
+       "night + wet_road + vehicle_occluder + bulky_object": {
+        "rows": 7,
+        "share_of_q": 0.0
+       },
+       "night + wet_road + vehicle_occluder + glare_on_wet_road": {
+        "rows": 9,
+        "share_of_q": 3.72514e-06
+       },
+       "vehicle_occluder + bulky_object": {
+        "rows": 18,
+        "share_of_q": 0.0
+       },
+       "wet_road + child + static_occluder + bulky_object": {
+        "rows": 1,
+        "share_of_q": 4.92587e-08
+       },
+       "wet_road + child + static_occluder + glare_on_wet_road": {
+        "rows": 4,
+        "share_of_q": 0.0
+       },
+       "wet_road + child + vehicle_occluder + bulky_object": {
+        "rows": 1,
+        "share_of_q": 0.0
+       },
+       "wet_road + child + vehicle_occluder + glare_on_wet_road": {
+        "rows": 5,
+        "share_of_q": 1.21934e-06
+       },
+       "wet_road + static_occluder + bulky_object": {
+        "rows": 18,
+        "share_of_q": 0.0
+       },
+       "wet_road + vehicle_occluder + bulky_object": {
+        "rows": 8,
+        "share_of_q": 0.0
+       },
+       "wet_road + vehicle_occluder + glare_on_wet_road": {
+        "rows": 19,
+        "share_of_q": 6.14057e-05
+       }
+      },
+      "largest_z": 1.61839,
+      "limit_z": 4.41717,
+      "share_of_fewer_rows": 9.20782e-05,
+      "with_own_estimate": 20
+     },
+     "LS-03": {
+      "fewer_rows": {},
+      "largest_z": 1.95913,
+      "limit_z": 4.45644,
+      "share_of_fewer_rows": 0,
+      "with_own_estimate": 24
+     },
+     "LS-04": {
+      "fewer_rows": {
+       "night + oncoming_speeding + exit_occupied": {
+        "rows": 17,
+        "share_of_q": 0.0101585
+       },
+       "night + oncoming_speeding + view_blocked_by_queue + exit_occupied": {
+        "rows": 0,
+        "share_of_q": 0.000661264
+       },
+       "night + wet_road + oncoming_speeding + exit_occupied": {
+        "rows": 2,
+        "share_of_q": 0.00467877
+       },
+       "night + wet_road + oncoming_speeding + view_blocked_by_queue": {
+        "rows": 12,
+        "share_of_q": 0.0114438
+       },
+       "night + wet_road + oncoming_speeding + view_blocked_by_queue + exit_occupied": {
+        "rows": 0,
+        "share_of_q": 0.00104621
+       },
+       "oncoming_speeding + view_blocked_by_queue + exit_occupied": {
+        "rows": 0,
+        "share_of_q": 0.00237177
+       },
+       "wet_road + oncoming_speeding + exit_occupied": {
+        "rows": 3,
+        "share_of_q": 0.00940613
+       },
+       "wet_road + oncoming_speeding + view_blocked_by_queue": {
+        "rows": 17,
+        "share_of_q": 0.0291414
+       },
+       "wet_road + oncoming_speeding + view_blocked_by_queue + exit_occupied": {
+        "rows": 0,
+        "share_of_q": 0.0027091
+       }
+      },
+      "largest_z": 2.15364,
+      "limit_z": 4.4473,
+      "share_of_fewer_rows": 0.071617,
+      "with_own_estimate": 23
+     },
+     "LS-09": {
+      "fewer_rows": {
+       "night + wet_road + bend_or_crest + visibility_near_limit + unlit_queue_end": {
+        "rows": 6,
+        "share_of_q": 0.0416091
+       }
+      },
+      "largest_z": 1.73434,
+      "limit_z": 4.3819,
+      "share_of_fewer_rows": 0.0416091,
+      "with_own_estimate": 17
+     }
+    },
+    "result": "passed"
+   },
+   "TEST-102": {
+    "result": "not executed in the mock"
+   },
+   "TEST-103": {
+    "result": "not executed in the mock"
+   },
+   "TEST-201": {
+    "result": "not executed in the mock"
+   },
+   "TEST-202": {
+    "result": "not executed in the mock"
+   },
+   "TEST-203": {
+    "result": "not executed in the mock"
+   },
+   "TEST-204": {
+    "result": "not executed in the mock"
+   },
+   "TEST-205": {
+    "result": "not executed in the mock"
+   },
+   "TEST-206": {
+    "result": "not executed in the mock"
+   },
+   "TEST-208": {
+    "result": "not executed in the mock"
+   },
+   "TEST-209": {
+    "result": "not executed in the mock"
+   },
+   "TEST-210": {
+    "result": "not executed in the mock"
+   },
+   "TEST-211": {
+    "result": "not executed in the mock"
+   },
+   "TEST-301": {
+    "criterion": "mean system time at most 0.5 s",
+    "observed": {
+     "mean_latency_s": 0.451295,
+     "sd": 0.0142091,
+     "upper_95": 0.452804
+    },
+    "result": "passed"
+   },
+   "TEST-302": {
+    "criterion": "the twin uses the value measured on wet markings",
+    "not_executed": "friction on 50 crossings of the city",
+    "observed": {
+     "interval": [
+      -0.841875,
+      0.820728
+     ],
+     "limit": 5,
+     "mean": -0.0105739,
+     "passed": true,
+     "runs": 24,
+     "twin": {
+      "LS-01": {
+       "after": 4.54173,
+       "applied": true,
+       "before": 4.55017,
+       "ln_change": -0.0018579,
+       "ln_ratio_measured": -0.00185737
+      },
+      "LS-02": {
+       "after": 4.54276,
+       "applied": true,
+       "before": 4.55121,
+       "ln_change": -0.00185751,
+       "ln_ratio_measured": -0.00185737
+      },
+      "LS-03": {
+       "after": 5.03496,
+       "applied": true,
+       "before": 5.03865,
+       "ln_change": -0.000732258,
+       "ln_ratio_measured": -0.000731966
+      },
+      "LS-04": {
+       "after": 5.0314,
+       "applied": true,
+       "before": 5.03508,
+       "ln_change": -0.000731791,
+       "ln_ratio_measured": -0.000731966
+      },
+      "LS-09": {
+       "after": 5.03775,
+       "applied": true,
+       "before": 5.04144,
+       "ln_change": -0.00073195,
+       "ln_ratio_measured": -0.000731966
+      }
+     }
+    },
+    "result": "passed"
+   },
+   "TEST-401": {
+    "edge_case": {
+     "contact": false,
+     "margin_m": 21.9318,
+     "values": {
+      "1": 5.0,
+      "3": 0.3
+     }
+    },
+    "harm_in_A": {
+     "fatal": 0.0756865,
+     "serious": 0.075295
+    },
+    "ls": "LS-01",
+    "name": "Person in low-contrast clothing at night",
+    "points": [
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 11.4132,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0001,
+      "p_serious": 0.0,
+      "requirement": "REQ-001",
+      "values": {
+       "1": 20.0,
+       "3": 0.9
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 11.4132,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0001,
+      "p_serious": 0.0,
+      "requirement": "REQ-001",
+      "values": {
+       "1": 20.0,
+       "3": 2.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 21.2752,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0,
+      "p_serious": 0.0,
+      "requirement": "REQ-001",
+      "values": {
+       "1": 70.0,
+       "3": 0.9
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 21.2752,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0,
+      "p_serious": 0.0,
+      "requirement": "REQ-001",
+      "values": {
+       "1": 70.0,
+       "3": 2.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 21.2752,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0,
+      "p_serious": 0.0,
+      "requirement": "REQ-001",
+      "values": {
+       "1": 45.0,
+       "3": 1.45
+      }
+     }
+    ],
+    "reason": "requirement and contact rule hold at every point",
+    "result": "passed",
+    "tc": "TC-01"
+   },
+   "TEST-402": {
+    "edge_case": {
+     "contact": false,
+     "margin_m": 54.6013,
+     "values": {
+      "0": 2.0,
+      "7": 1.0
+     }
+    },
+    "harm_in_A": {
+     "fatal": 0.0340632,
+     "serious": 0.0342487
+    },
+    "ls": "LS-01",
+    "name": "Wet crossing with road markings in the braking zone",
+    "points": [
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 37.9049,
+      "p_contact": 0.0005,
+      "p_fatal": 9.09228e-07,
+      "p_hb": 0.0014,
+      "p_serious": 1.61289e-05,
+      "requirement": null,
+      "values": {
+       "0": 8.3,
+       "7": 2.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 46.7938,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0,
+      "p_serious": 0.0,
+      "requirement": null,
+      "values": {
+       "0": 8.3,
+       "7": 4.5
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 37.9049,
+      "p_contact": 0.0054,
+      "p_fatal": 7.09797e-05,
+      "p_hb": 0.0094,
+      "p_serious": 0.000664528,
+      "requirement": null,
+      "values": {
+       "0": 13.9,
+       "7": 2.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 46.7938,
+      "p_contact": 0.0007,
+      "p_fatal": 5.61691e-06,
+      "p_hb": 0.0011,
+      "p_serious": 6.50247e-05,
+      "requirement": null,
+      "values": {
+       "0": 13.9,
+       "7": 4.5
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 44.0587,
+      "p_contact": 0.0004,
+      "p_fatal": 8.0803e-07,
+      "p_hb": 0.0005,
+      "p_serious": 1.51637e-05,
+      "requirement": null,
+      "values": {
+       "0": 11.1,
+       "7": 3.25
+      }
+     }
+    ],
+    "reason": "requirement and contact rule hold at every point",
+    "result": "passed",
+    "tc": "TC-02"
+   },
+   "TEST-403": {
+    "edge_case": {
+     "contact": false,
+     "margin_m": 47.6976,
+     "values": {
+      "4": 2.0
+     }
+    },
+    "harm_in_A": {
+     "fatal": 0.0313839,
+     "serious": 0.0310046
+    },
+    "ls": "LS-01",
+    "name": "People who cross together or close behind each other, so that the crossing stays occupied",
+    "points": [
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 47.6976,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0,
+      "p_serious": 0.0,
+      "requirement": "REQ-001",
+      "values": {
+       "4": 4.5
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 47.6976,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0,
+      "p_serious": 0.0,
+      "requirement": "REQ-001",
+      "values": {
+       "4": 15.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 47.6976,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0,
+      "p_serious": 0.0,
+      "requirement": "REQ-001",
+      "values": {
+       "4": 9.75
+      }
+     }
+    ],
+    "reason": "requirement and contact rule hold at every point",
+    "result": "passed",
+    "tc": "TC-03"
+   },
+   "TEST-404": {
+    "edge_case": {
+     "contact": false,
+     "margin_m": 122.431,
+     "values": {
+      "2": 20.0,
+      "3": 6.5,
+      "5": 10.0
+     }
+    },
+    "harm_in_A": {
+     "fatal": 0.000833353,
+     "serious": 0.000888424
+    },
+    "ls": "LS-01",
+    "name": "Pedestrian steps out on purpose to make RX-1 stop",
+    "points": [
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 47.6976,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0,
+      "p_serious": 0.0,
+      "requirement": "REQ-009",
+      "values": {
+       "2": 0.0,
+       "3": 1.5,
+       "5": 10.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 47.6976,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0,
+      "p_serious": 0.0,
+      "requirement": "REQ-009",
+      "values": {
+       "2": 0.0,
+       "3": 1.5,
+       "5": 15.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 47.6976,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0,
+      "p_serious": 0.0,
+      "requirement": "REQ-009",
+      "values": {
+       "2": 0.0,
+       "3": 6.5,
+       "5": 10.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 47.6976,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0,
+      "p_serious": 0.0,
+      "requirement": "REQ-009",
+      "values": {
+       "2": 0.0,
+       "3": 6.5,
+       "5": 15.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 47.6976,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0,
+      "p_serious": 0.0,
+      "requirement": "REQ-009",
+      "values": {
+       "2": 2.5,
+       "3": 1.5,
+       "5": 10.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 47.6976,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0,
+      "p_serious": 0.0,
+      "requirement": "REQ-009",
+      "values": {
+       "2": 2.5,
+       "3": 1.5,
+       "5": 15.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 39.047,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0,
+      "p_serious": 0.0,
+      "requirement": "REQ-009",
+      "values": {
+       "2": 2.5,
+       "3": 6.5,
+       "5": 10.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 45.9675,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0,
+      "p_serious": 0.0,
+      "requirement": "REQ-009",
+      "values": {
+       "2": 2.5,
+       "3": 6.5,
+       "5": 15.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 47.6976,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0,
+      "p_serious": 0.0,
+      "requirement": "REQ-009",
+      "values": {
+       "2": 1.25,
+       "3": 4.0,
+       "5": 12.5
+      }
+     }
+    ],
+    "reason": "requirement and contact rule hold at every point",
+    "result": "passed",
+    "tc": "TC-04"
+   },
+   "TEST-405": {
+    "edge_case": {
+     "contact": false,
+     "margin_m": 42.8331,
+     "values": {
+      "3": 6.5,
+      "5": 0.2
+     }
+    },
+    "harm_in_A": {
+     "fatal": 0.000910671,
+     "serious": 0.00113684
+    },
+    "ls": "LS-02",
+    "name": "Child runs out from behind a row of parked cars",
+    "points": [
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 43.2208,
+      "p_contact": 0.0093,
+      "p_fatal": 4.21197e-05,
+      "p_hb": 0.0214,
+      "p_serious": 0.000553259,
+      "requirement": "REQ-002",
+      "values": {
+       "3": 2.0,
+       "5": 0.2
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 46.8608,
+      "p_contact": 0.0018,
+      "p_fatal": 4.42644e-06,
+      "p_hb": 0.0137,
+      "p_serious": 7.21029e-05,
+      "requirement": "REQ-002",
+      "values": {
+       "3": 2.0,
+       "5": 1.5
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 42.8331,
+      "p_contact": 0.0043,
+      "p_fatal": 5.81447e-05,
+      "p_hb": 0.0164,
+      "p_serious": 0.000557395,
+      "requirement": "REQ-002",
+      "values": {
+       "3": 6.5,
+       "5": 0.2
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 43.9531,
+      "p_contact": 0.0043,
+      "p_fatal": 5.32586e-05,
+      "p_hb": 0.0164,
+      "p_serious": 0.000531308,
+      "requirement": "REQ-002",
+      "values": {
+       "3": 6.5,
+       "5": 1.5
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 43.7808,
+      "p_contact": 0.0064,
+      "p_fatal": 4.79411e-05,
+      "p_hb": 0.0185,
+      "p_serious": 0.000550835,
+      "requirement": "REQ-002",
+      "values": {
+       "3": 4.25,
+       "5": 0.85
+      }
+     }
+    ],
+    "reason": "requirement and contact rule hold at every point",
+    "result": "passed",
+    "tc": "TC-05"
+   },
+   "TEST-406": {
+    "edge_case": {
+     "contact": false,
+     "margin_m": 42.8331,
+     "values": {
+      "3": 6.5,
+      "5": 0.2
+     }
+    },
+    "harm_in_A": {
+     "fatal": 0.0301862,
+     "serious": 0.0382222
+    },
+    "ls": "LS-02",
+    "name": "Person walks out from behind a stopped bus or van",
+    "points": [
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 43.5942,
+      "p_contact": 0.0076,
+      "p_fatal": 2.66687e-05,
+      "p_hb": 0.0196,
+      "p_serious": 0.000383316,
+      "requirement": "REQ-002",
+      "values": {
+       "3": 1.2,
+       "5": 0.2
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 51.9942,
+      "p_contact": 0.0001,
+      "p_fatal": 1.7614e-06,
+      "p_hb": 0.0076,
+      "p_serious": 1.5766e-05,
+      "requirement": "REQ-002",
+      "values": {
+       "3": 1.2,
+       "5": 2.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 43.0342,
+      "p_contact": 0.0069,
+      "p_fatal": 3.61912e-05,
+      "p_hb": 0.0189,
+      "p_serious": 0.000474592,
+      "requirement": "REQ-002",
+      "values": {
+       "3": 3.0,
+       "5": 0.2
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 46.3942,
+      "p_contact": 0.0028,
+      "p_fatal": 6.96203e-06,
+      "p_hb": 0.0144,
+      "p_serious": 0.000120649,
+      "requirement": "REQ-002",
+      "values": {
+       "3": 3.0,
+       "5": 2.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 45.5942,
+      "p_contact": 0.0036,
+      "p_fatal": 9.73322e-06,
+      "p_hb": 0.0156,
+      "p_serious": 0.000159473,
+      "requirement": "REQ-002",
+      "values": {
+       "3": 2.1,
+       "5": 1.1
+      }
+     }
+    ],
+    "reason": "requirement and contact rule hold at every point",
+    "result": "passed",
+    "tc": "TC-06"
+   },
+   "TEST-407": {
+    "harm_in_A": {
+     "fatal": 0.09947,
+     "serious": 0.136202
+    },
+    "ls": "LS-02",
+    "name": "Under a cap RX-1 arrives together with a hidden person instead of before him",
+    "points": [
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 10.2497,
+      "offset_s": -1.5,
+      "p_contact": 0.0002,
+      "p_fatal": 4.03656e-07,
+      "p_hb": 0.0002,
+      "p_serious": 7.43545e-06,
+      "requirement": "REQ-003",
+      "values": {
+       "1": 15.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 10.2497,
+      "offset_s": -1.0,
+      "p_contact": 0.0002,
+      "p_fatal": 4.03656e-07,
+      "p_hb": 0.0002,
+      "p_serious": 7.43545e-06,
+      "requirement": "REQ-003",
+      "values": {
+       "1": 15.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 10.2497,
+      "offset_s": -0.5,
+      "p_contact": 0.0002,
+      "p_fatal": 4.03656e-07,
+      "p_hb": 0.0002,
+      "p_serious": 7.43545e-06,
+      "requirement": "REQ-003",
+      "values": {
+       "1": 15.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 10.2497,
+      "offset_s": 0.0,
+      "p_contact": 0.0013,
+      "p_fatal": 2.27847e-06,
+      "p_hb": 0.0013,
+      "p_serious": 4.25921e-05,
+      "requirement": "REQ-003",
+      "values": {
+       "1": 15.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 10.8161,
+      "offset_s": 0.5,
+      "p_contact": 0.0004,
+      "p_fatal": 5.07265e-07,
+      "p_hb": 0.0144,
+      "p_serious": 1.00949e-05,
+      "requirement": "REQ-003",
+      "values": {
+       "1": 15.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 24.5777,
+      "offset_s": -1.5,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0,
+      "p_serious": 0.0,
+      "requirement": "REQ-003",
+      "values": {
+       "1": 70.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 21.7777,
+      "offset_s": -1.0,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0,
+      "p_serious": 0.0,
+      "requirement": "REQ-003",
+      "values": {
+       "1": 70.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 18.9777,
+      "offset_s": -0.5,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0,
+      "p_serious": 0.0,
+      "requirement": "REQ-003",
+      "values": {
+       "1": 70.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 16.1777,
+      "offset_s": 0.0,
+      "p_contact": 0.0011,
+      "p_fatal": 1.87481e-06,
+      "p_hb": 0.0011,
+      "p_serious": 3.51567e-05,
+      "requirement": "REQ-003",
+      "values": {
+       "1": 70.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 13.9441,
+      "offset_s": 0.5,
+      "p_contact": 0.0004,
+      "p_fatal": 5.07265e-07,
+      "p_hb": 0.0142,
+      "p_serious": 1.00949e-05,
+      "requirement": "REQ-003",
+      "values": {
+       "1": 70.0
+      }
+     }
+    ],
+    "reason": "requirement and contact rule hold at every point",
+    "result": "passed",
+    "tc": "TC-07"
+   },
+   "TEST-408": {
+    "edge_case": {
+     "contact": false,
+     "margin_m": 4.74834,
+     "values": {
+      "3": 1.5,
+      "5": 1.0
+     }
+    },
+    "harm_in_A": {
+     "fatal": 0.0488716,
+     "serious": 0.0263218
+    },
+    "ls": "LS-03",
+    "name": "Fast bicycle with motor on the right of the turning RX-1",
+    "points": [
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 2.39087,
+      "p_contact": 0.0754,
+      "p_fatal": 0.000438782,
+      "p_hb": 0.258,
+      "p_serious": 0.00387139,
+      "requirement": "REQ-005",
+      "values": {
+       "3": 7.0,
+       "5": 1.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 13.0302,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0,
+      "p_serious": 0.0,
+      "requirement": "REQ-005",
+      "values": {
+       "3": 7.0,
+       "5": 30.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 3.1433,
+      "p_contact": 0.0456,
+      "p_fatal": 0.00155166,
+      "p_hb": 0.2282,
+      "p_serious": 0.00801363,
+      "requirement": "REQ-005",
+      "values": {
+       "3": 12.5,
+       "5": 1.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 12.5494,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0265,
+      "p_serious": 0.0,
+      "requirement": "REQ-005",
+      "values": {
+       "3": 12.5,
+       "5": 30.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 8.90275,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0949,
+      "p_serious": 0.0,
+      "requirement": "REQ-005",
+      "values": {
+       "3": 9.75,
+       "5": 15.5
+      }
+     }
+    ],
+    "reason": "requirement and contact rule hold at every point",
+    "result": "passed",
+    "tc": "TC-08"
+   },
+   "TEST-409": {
+    "edge_case": {
+     "contact": false,
+     "margin_m": 2.68446,
+     "values": {
+      "5": 1.0
+     }
+    },
+    "harm_in_A": {
+     "fatal": 0.0389684,
+     "serious": 0.0241912
+    },
+    "ls": "LS-03",
+    "name": "Cyclist hidden by parked cars between lane and cycle path",
+    "points": [
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 2.68446,
+      "p_contact": 0.0808,
+      "p_fatal": 0.000291126,
+      "p_hb": 0.2584,
+      "p_serious": 0.00286137,
+      "requirement": "REQ-005",
+      "values": {
+       "5": 1.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 9.24021,
+      "p_contact": 0.0003,
+      "p_fatal": 1.24265e-06,
+      "p_hb": 0.0905,
+      "p_serious": 1.23621e-05,
+      "requirement": "REQ-005",
+      "values": {
+       "5": 8.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": true,
+      "margin_m": 5.96234,
+      "p_contact": 0.0101,
+      "p_fatal": 4.13722e-05,
+      "p_hb": 0.1644,
+      "p_serious": 0.000388001,
+      "requirement": "REQ-005",
+      "values": {
+       "5": 4.5
+      }
+     }
+    ],
+    "reason": "requirement and contact rule hold at every point",
+    "result": "passed",
+    "tc": "TC-09"
+   },
+   "TEST-410": {
+    "edge_case": {
+     "contact": false,
+     "margin_m": 18.8734,
+     "values": {
+      "3": 3.0
+     }
+    },
+    "harm_in_A": {
+     "fatal": 0.000398499,
+     "serious": 0.000294244
+    },
+    "ls": "LS-04",
+    "name": "Oncoming vehicle at 70 km/h or more",
+    "points": [
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 18.8734,
+      "p_contact": 0.0006,
+      "p_fatal": 4.14346e-06,
+      "p_hb": 0.0012,
+      "p_serious": 3.50091e-05,
+      "requirement": null,
+      "values": {
+       "3": 19.4
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 18.8734,
+      "p_contact": 0.0014,
+      "p_fatal": 2.62327e-05,
+      "p_hb": 0.0039,
+      "p_serious": 0.000212949,
+      "requirement": null,
+      "values": {
+       "3": 25.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 18.8734,
+      "p_contact": 0.001,
+      "p_fatal": 1.14209e-05,
+      "p_hb": 0.0022,
+      "p_serious": 9.53339e-05,
+      "requirement": null,
+      "values": {
+       "3": 22.2
+      }
+     }
+    ],
+    "reason": "requirement and contact rule hold at every point",
+    "result": "passed",
+    "tc": "TC-10"
+   },
+   "TEST-411": {
+    "edge_case": {
+     "contact": false,
+     "margin_m": 14.8643,
+     "values": {
+      "0": 8.3,
+      "4": 2.0
+     }
+    },
+    "harm_in_A": {
+     "fatal": 0.0,
+     "serious": 0.0
+    },
+    "ls": "LS-04",
+    "name": "The exit crossing fills during the turn, so RX-1 leaves the oncoming lane slowly",
+    "points": [
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 22.9777,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0,
+      "p_serious": 0.0,
+      "requirement": null,
+      "values": {
+       "0": 1.0,
+       "4": 6.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 22.9777,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0,
+      "p_serious": 0.0,
+      "requirement": null,
+      "values": {
+       "0": 1.0,
+       "4": 10.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 21.5073,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0,
+      "p_serious": 0.0,
+      "requirement": null,
+      "values": {
+       "0": 3.0,
+       "4": 6.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 21.5073,
+      "p_contact": 0.0001,
+      "p_fatal": 1.5179e-07,
+      "p_hb": 0.0001,
+      "p_serious": 1.27401e-06,
+      "requirement": null,
+      "values": {
+       "0": 3.0,
+       "4": 10.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 22.3134,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0,
+      "p_serious": 0.0,
+      "requirement": null,
+      "values": {
+       "0": 2.0,
+       "4": 8.0
+      }
+     }
+    ],
+    "reason": "requirement and contact rule hold at every point",
+    "result": "passed",
+    "tc": "TC-11"
+   },
+   "TEST-412": {
+    "harm_in_A": {
+     "fatal": 0.00125351,
+     "serious": 0.00118433
+    },
+    "ls": "LS-05",
+    "name": "False person at a crossing with a car close behind",
+    "points": [
+     {
+      "contact": false,
+      "hb": true,
+      "margin_m": 1.38991,
+      "p_contact": 0.0786,
+      "p_fatal": 7.95222e-06,
+      "p_hb": 1.0,
+      "p_serious": 8.52484e-05,
+      "values": {
+       "0": 6.0,
+       "1": 0.2
+      }
+     },
+     {
+      "contact": false,
+      "hb": true,
+      "margin_m": 1.38991,
+      "p_contact": 0.0239,
+      "p_fatal": 3.06988e-06,
+      "p_hb": 1.0,
+      "p_serious": 3.30357e-05,
+      "values": {
+       "0": 6.0,
+       "1": 0.9
+      }
+     },
+     {
+      "contact": false,
+      "hb": true,
+      "margin_m": 1.38991,
+      "p_contact": 0.0672,
+      "p_fatal": 9.25463e-06,
+      "p_hb": 1.0,
+      "p_serious": 9.95806e-05,
+      "values": {
+       "0": 13.9,
+       "1": 0.2
+      }
+     },
+     {
+      "contact": false,
+      "hb": true,
+      "margin_m": 8.22657,
+      "p_contact": 0.0018,
+      "p_fatal": 3.01751e-07,
+      "p_hb": 1.0,
+      "p_serious": 3.2618e-06,
+      "values": {
+       "0": 13.9,
+       "1": 0.9
+      }
+     },
+     {
+      "contact": false,
+      "hb": true,
+      "margin_m": 1.38991,
+      "p_contact": 0.0263,
+      "p_fatal": 4.48691e-06,
+      "p_hb": 1.0,
+      "p_serious": 4.84208e-05,
+      "values": {
+       "0": 9.95,
+       "1": 0.55
+      }
+     }
+    ],
+    "reason": "harm after the event is reported",
+    "result": "passed",
+    "tc": "TC-12"
+   },
+   "TEST-413": {
+    "harm_in_A": {
+     "fatal": 0.00409869,
+     "serious": 0.00335708
+    },
+    "ls": "LS-06",
+    "name": "Cap becomes active close to the crossing with a two-wheeler close behind",
+    "points": [
+     {
+      "contact": false,
+      "hb": true,
+      "margin_m": 2.1045,
+      "p_contact": 0.0181,
+      "p_fatal": 1.63071e-05,
+      "p_hb": 1.0,
+      "p_serious": 0.000228308,
+      "values": {
+       "0": 6.0,
+       "1": 0.2
+      }
+     },
+     {
+      "contact": false,
+      "hb": true,
+      "margin_m": 2.1045,
+      "p_contact": 0.003,
+      "p_fatal": 1.75897e-06,
+      "p_hb": 1.0,
+      "p_serious": 2.56287e-05,
+      "values": {
+       "0": 6.0,
+       "1": 1.0
+      }
+     },
+     {
+      "contact": false,
+      "hb": true,
+      "margin_m": 2.1045,
+      "p_contact": 0.0155,
+      "p_fatal": 1.72535e-05,
+      "p_hb": 1.0,
+      "p_serious": 0.00022489,
+      "values": {
+       "0": 13.9,
+       "1": 0.2
+      }
+     },
+     {
+      "contact": false,
+      "hb": true,
+      "margin_m": 9.89694,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 1.0,
+      "p_serious": 0.0,
+      "values": {
+       "0": 13.9,
+       "1": 1.0
+      }
+     },
+     {
+      "contact": false,
+      "hb": true,
+      "margin_m": 2.1045,
+      "p_contact": 0.0049,
+      "p_fatal": 4.95032e-06,
+      "p_hb": 1.0,
+      "p_serious": 6.35208e-05,
+      "values": {
+       "0": 9.95,
+       "1": 0.6
+      }
+     }
+    ],
+    "reason": "harm after the event is reported",
+    "result": "passed",
+    "tc": "TC-13"
+   },
+   "TEST-414": {
+    "harm_in_A": {
+     "fatal": 0.0072035,
+     "serious": 0.0101838
+    },
+    "ls": "LS-07",
+    "name": "Release for a scene that has moved on, or for the wrong vehicle",
+    "points": [
+     {
+      "contact": false,
+      "hb": true,
+      "margin_m": 0.314759,
+      "p_contact": 0.2889,
+      "p_fatal": 0.0,
+      "p_hb": 1.0,
+      "p_serious": 0.0,
+      "values": {
+       "0": 0.3,
+       "2": 1.0
+      }
+     },
+     {
+      "contact": false,
+      "hb": true,
+      "margin_m": 0.314759,
+      "p_contact": 0.2889,
+      "p_fatal": 0.0,
+      "p_hb": 1.0,
+      "p_serious": 0.0,
+      "values": {
+       "0": 0.3,
+       "2": 8.0
+      }
+     },
+     {
+      "contact": false,
+      "hb": true,
+      "margin_m": 2.57895,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 1.0,
+      "p_serious": 0.0,
+      "values": {
+       "0": 3.0,
+       "2": 1.0
+      }
+     },
+     {
+      "contact": false,
+      "hb": true,
+      "margin_m": 2.57895,
+      "p_contact": 0.0008,
+      "p_fatal": 1.22474e-06,
+      "p_hb": 1.0,
+      "p_serious": 2.07448e-05,
+      "values": {
+       "0": 3.0,
+       "2": 8.0
+      }
+     },
+     {
+      "contact": false,
+      "hb": true,
+      "margin_m": 1.22895,
+      "p_contact": 0.0072,
+      "p_fatal": 8.1252e-06,
+      "p_hb": 1.0,
+      "p_serious": 0.000143188,
+      "values": {
+       "0": 1.65,
+       "2": 4.5
+      }
+     }
+    ],
+    "reason": "harm after the event is reported",
+    "result": "passed",
+    "tc": "TC-14"
+   },
+   "TEST-415": {
+    "harm_in_A": {
+     "fatal": 0.00128563,
+     "serious": 0.0018694
+    },
+    "ls": "LS-07",
+    "name": "Late pedestrian steps on a crossing that seemed free",
+    "points": [
+     {
+      "contact": false,
+      "hb": true,
+      "margin_m": 0.314759,
+      "p_contact": 0.1532,
+      "p_fatal": 0.0,
+      "p_hb": 1.0,
+      "p_serious": 0.0,
+      "values": {
+       "0": 0.3,
+       "2": 2.0
+      }
+     },
+     {
+      "contact": false,
+      "hb": true,
+      "margin_m": 0.314759,
+      "p_contact": 0.1532,
+      "p_fatal": 0.0,
+      "p_hb": 1.0,
+      "p_serious": 0.0,
+      "values": {
+       "0": 0.3,
+       "2": 15.0
+      }
+     },
+     {
+      "contact": false,
+      "hb": true,
+      "margin_m": 2.29169,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 1.0,
+      "p_serious": 0.0,
+      "values": {
+       "0": 2.5,
+       "2": 2.0
+      }
+     },
+     {
+      "contact": false,
+      "hb": true,
+      "margin_m": 2.29169,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 1.0,
+      "p_serious": 0.0,
+      "values": {
+       "0": 2.5,
+       "2": 15.0
+      }
+     },
+     {
+      "contact": false,
+      "hb": true,
+      "margin_m": 1.19169,
+      "p_contact": 0.0032,
+      "p_fatal": 2.47292e-06,
+      "p_hb": 1.0,
+      "p_serious": 4.96899e-05,
+      "values": {
+       "0": 1.4,
+       "2": 8.5
+      }
+     }
+    ],
+    "reason": "harm after the event is reported",
+    "result": "passed",
+    "tc": "TC-15"
+   },
+   "TEST-416": {
+    "harm_in_A": {
+     "fatal": 0.00118939,
+     "serious": 0.000868307
+    },
+    "ls": "LS-08",
+    "name": "Worn markings in a narrow street with high buildings",
+    "points": [
+     {
+      "contact": false,
+      "hb": true,
+      "margin_m": 2.10023,
+      "p_contact": 0.0183,
+      "p_fatal": 9.21052e-05,
+      "p_hb": 1.0,
+      "p_serious": 0.000779266,
+      "values": {
+       "1": 0.6,
+       "4": 8.0
+      }
+     },
+     {
+      "contact": false,
+      "hb": true,
+      "margin_m": 2.10023,
+      "p_contact": 0.0183,
+      "p_fatal": 0.000433814,
+      "p_hb": 1.0,
+      "p_serious": 0.00342595,
+      "values": {
+       "1": 0.6,
+       "4": 16.7
+      }
+     },
+     {
+      "contact": false,
+      "hb": true,
+      "margin_m": 2.10023,
+      "p_contact": 0.0001,
+      "p_fatal": 3.29437e-07,
+      "p_hb": 1.0,
+      "p_serious": 2.7873e-06,
+      "values": {
+       "1": 2.0,
+       "4": 8.0
+      }
+     },
+     {
+      "contact": false,
+      "hb": true,
+      "margin_m": 2.10023,
+      "p_contact": 0.0001,
+      "p_fatal": 1.58943e-06,
+      "p_hb": 1.0,
+      "p_serious": 1.30522e-05,
+      "values": {
+       "1": 2.0,
+       "4": 16.7
+      }
+     },
+     {
+      "contact": false,
+      "hb": true,
+      "margin_m": 2.10023,
+      "p_contact": 0.0015,
+      "p_fatal": 1.49722e-05,
+      "p_hb": 1.0,
+      "p_serious": 0.000125346,
+      "values": {
+       "1": 1.3,
+       "4": 12.35
+      }
+     }
+    ],
+    "reason": "harm after the event is reported",
+    "result": "passed",
+    "tc": "TC-16"
+   },
+   "TEST-417": {
+    "edge_case": {
+     "contact": true,
+     "margin_m": -10.0,
+     "values": {
+      "0": 13.9,
+      "3": 5.0
+     }
+    },
+    "harm_in_A": {
+     "fatal": 0.0105645,
+     "serious": 0.00993449
+    },
+    "ls": "LS-09",
+    "name": "Queue ends behind a bend or a crest",
+    "points": [
+     {
+      "contact": true,
+      "contact_avoidable": true,
+      "hb": true,
+      "holds": null,
+      "margin_m": -2.68719,
+      "p_contact": 1.0,
+      "p_fatal": 0.000259625,
+      "p_hb": 1.0,
+      "p_serious": 0.00280944,
+      "requirement": null,
+      "values": {
+       "0": 8.3,
+       "3": 5.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 22.3128,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0,
+      "p_serious": 0.0,
+      "requirement": null,
+      "values": {
+       "0": 8.3,
+       "3": 30.0
+      }
+     },
+     {
+      "contact": true,
+      "contact_avoidable": true,
+      "hb": true,
+      "holds": null,
+      "margin_m": -10.0,
+      "p_contact": 1.0,
+      "p_fatal": 0.00124134,
+      "p_hb": 1.0,
+      "p_serious": 0.0136138,
+      "requirement": null,
+      "values": {
+       "0": 13.9,
+       "3": 5.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 11.4365,
+      "p_contact": 0.0009,
+      "p_fatal": 5.15168e-08,
+      "p_hb": 0.0025,
+      "p_serious": 5.51328e-07,
+      "requirement": null,
+      "values": {
+       "0": 13.9,
+       "3": 30.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 4.93105,
+      "p_contact": 0.0248,
+      "p_fatal": 1.88138e-06,
+      "p_hb": 0.1273,
+      "p_serious": 2.01566e-05,
+      "requirement": null,
+      "values": {
+       "0": 11.1,
+       "3": 17.5
+      }
+     }
+    ],
+    "reason": "contact at 2 points; the twin does not contain REQ-013, speed adapted to the visible lane",
+    "result": "not decided in the mock",
+    "tc": "TC-17"
+   },
+   "TEST-418": {
+    "edge_case": {
+     "contact": true,
+     "margin_m": -6.89108,
+     "values": {
+      "1": 5.0,
+      "3": 5.0
+     }
+    },
+    "harm_in_A": {
+     "fatal": 0.0579642,
+     "serious": 0.0547427
+    },
+    "ls": "LS-09",
+    "name": "Visibility falls below the ODD limit and is noticed late",
+    "points": [
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 18.1089,
+      "p_contact": 0.0013,
+      "p_fatal": 2.58707e-07,
+      "p_hb": 0.0016,
+      "p_serious": 2.79947e-06,
+      "requirement": null,
+      "values": {
+       "1": 30.0,
+       "3": 60.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 18.1089,
+      "p_contact": 0.0013,
+      "p_fatal": 2.58707e-07,
+      "p_hb": 0.0016,
+      "p_serious": 2.79947e-06,
+      "requirement": null,
+      "values": {
+       "1": 30.0,
+       "3": 150.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 33.6776,
+      "p_contact": 0.0013,
+      "p_fatal": 2.58707e-07,
+      "p_hb": 0.0016,
+      "p_serious": 2.79947e-06,
+      "requirement": null,
+      "values": {
+       "1": 120.0,
+       "3": 60.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 33.6776,
+      "p_contact": 0.0013,
+      "p_fatal": 2.58707e-07,
+      "p_hb": 0.0016,
+      "p_serious": 2.79947e-06,
+      "requirement": null,
+      "values": {
+       "1": 120.0,
+       "3": 150.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 33.6776,
+      "p_contact": 0.0013,
+      "p_fatal": 2.58707e-07,
+      "p_hb": 0.0016,
+      "p_serious": 2.79947e-06,
+      "requirement": null,
+      "values": {
+       "1": 75.0,
+       "3": 105.0
+      }
+     }
+    ],
+    "reason": "requirement and contact rule hold at every point",
+    "result": "passed",
+    "tc": "TC-18"
+   },
+   "TEST-419": {
+    "edge_case": {
+     "contact": false,
+     "margin_m": 46.9601,
+     "values": {
+      "7": 1.0
+     }
+    },
+    "harm_in_A": {
+     "fatal": 0.00180731,
+     "serious": 0.00170515
+    },
+    "ls": "LS-09",
+    "name": "Wet road starts to freeze",
+    "points": [
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 46.9601,
+      "p_contact": 0.1626,
+      "p_fatal": 2.89467e-05,
+      "p_hb": 0.1718,
+      "p_serious": 0.000312665,
+      "requirement": null,
+      "values": {
+       "7": 1.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 76.4326,
+      "p_contact": 0.0004,
+      "p_fatal": 2.78651e-08,
+      "p_hb": 0.0005,
+      "p_serious": 2.99152e-07,
+      "requirement": null,
+      "values": {
+       "7": 3.9
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 70.4178,
+      "p_contact": 0.0065,
+      "p_fatal": 7.54487e-07,
+      "p_hb": 0.0088,
+      "p_serious": 8.12372e-06,
+      "requirement": null,
+      "values": {
+       "7": 2.45
+      }
+     }
+    ],
+    "reason": "requirement and contact rule hold at every point",
+    "result": "passed",
+    "tc": "TC-19"
+   },
+   "TEST-420": {
+    "harm_in_A": {
+     "fatal": 0.000467222,
+     "serious": 0.000444557
+    },
+    "ls": "LS-10",
+    "name": "MRM after an ODD exit ends in the lane because no stop place is in reach",
+    "points": [
+     {
+      "contact": false,
+      "hb": true,
+      "margin_m": 0.593321,
+      "p_contact": 0.284,
+      "p_fatal": 0.000256817,
+      "p_hb": 1.0,
+      "p_serious": 0.00281181,
+      "values": {
+       "3": 5.0
+      }
+     },
+     {
+      "contact": false,
+      "hb": true,
+      "margin_m": 35.9514,
+      "p_contact": 0.0006,
+      "p_fatal": 2.07349e-07,
+      "p_hb": 1.0,
+      "p_serious": 2.2541e-06,
+      "values": {
+       "3": 60.0
+      }
+     },
+     {
+      "contact": false,
+      "hb": true,
+      "margin_m": 8.45138,
+      "p_contact": 0.0425,
+      "p_fatal": 1.39008e-05,
+      "p_hb": 1.0,
+      "p_serious": 0.000151168,
+      "values": {
+       "3": 32.5
+      }
+     }
+    ],
+    "reason": "harm after the event is reported",
+    "result": "passed",
+    "tc": "TC-20"
+   },
+   "TEST-421": {
+    "harm_in_A": {
+     "fatal": 0.00246054,
+     "serious": 0.00234254
+    },
+    "ls": "LS-10",
+    "name": "Passenger stops RX-1 in a live lane or keeps the door open there",
+    "points": [
+     {
+      "contact": false,
+      "hb": true,
+      "margin_m": 0.593321,
+      "p_contact": 0.2737,
+      "p_fatal": 0.000251392,
+      "p_hb": 1.0,
+      "p_serious": 0.00275246,
+      "values": {
+       "3": 5.0
+      }
+     },
+     {
+      "contact": false,
+      "hb": true,
+      "margin_m": 37.1886,
+      "p_contact": 0.0001,
+      "p_fatal": 3.7078e-08,
+      "p_hb": 1.0,
+      "p_serious": 4.02715e-07,
+      "values": {
+       "3": 60.0
+      }
+     },
+     {
+      "contact": false,
+      "hb": true,
+      "margin_m": 9.68857,
+      "p_contact": 0.0299,
+      "p_fatal": 1.02161e-05,
+      "p_hb": 1.0,
+      "p_serious": 0.000111172,
+      "values": {
+       "3": 32.5
+      }
+     }
+    ],
+    "reason": "harm after the event is reported",
+    "result": "passed",
+    "tc": "TC-21"
+   },
+   "TEST-422": {
+    "harm_in_A": {
+     "fatal": 0.012446,
+     "serious": 0.014272
+    },
+    "ls": "LS-01",
+    "name": "RX-1 would pass just before the pedestrian, brakes, and arrives together with him",
+    "points": [
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 5.19743,
+      "offset_s": 0.0,
+      "p_contact": 0.0156,
+      "p_fatal": 4.00636e-05,
+      "p_hb": 0.0156,
+      "p_serious": 0.00063794,
+      "requirement": null,
+      "values": {
+       "1": 15.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 5.19743,
+      "offset_s": 0.25,
+      "p_contact": 0.0141,
+      "p_fatal": 3.07132e-05,
+      "p_hb": 0.0156,
+      "p_serious": 0.000517899,
+      "requirement": null,
+      "values": {
+       "1": 15.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 5.19743,
+      "offset_s": 0.5,
+      "p_contact": 0.0056,
+      "p_fatal": 7.10007e-06,
+      "p_hb": 0.0156,
+      "p_serious": 0.000130949,
+      "requirement": null,
+      "values": {
+       "1": 15.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 6.18544,
+      "offset_s": 0.75,
+      "p_contact": 0.0003,
+      "p_fatal": 9.75393e-08,
+      "p_hb": 0.0156,
+      "p_serious": 2.68117e-06,
+      "requirement": null,
+      "values": {
+       "1": 15.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 8.43458,
+      "offset_s": 1.0,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0156,
+      "p_serious": 0.0,
+      "requirement": null,
+      "values": {
+       "1": 15.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 60.1974,
+      "offset_s": 0.0,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0,
+      "p_serious": 0.0,
+      "requirement": null,
+      "values": {
+       "1": 70.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 60.1974,
+      "offset_s": 0.25,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0,
+      "p_serious": 0.0,
+      "requirement": null,
+      "values": {
+       "1": 70.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 60.1974,
+      "offset_s": 0.5,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0,
+      "p_serious": 0.0,
+      "requirement": null,
+      "values": {
+       "1": 70.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 61.1854,
+      "offset_s": 0.75,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0,
+      "p_serious": 0.0,
+      "requirement": null,
+      "values": {
+       "1": 70.0
+      }
+     },
+     {
+      "contact": false,
+      "contact_avoidable": false,
+      "gap_below_3_s": false,
+      "hb": false,
+      "holds": null,
+      "margin_m": 63.4346,
+      "offset_s": 1.0,
+      "p_contact": 0.0,
+      "p_fatal": 0.0,
+      "p_hb": 0.0,
+      "p_serious": 0.0,
+      "requirement": null,
+      "values": {
+       "1": 70.0
+      }
+     }
+    ],
+    "reason": "requirement and contact rule hold at every point",
+    "result": "passed",
+    "share_of_budget": {
+     "fatal": 0.037338,
+     "serious": 0.0428161
+    },
+    "tc": "TC-22"
+   },
+   "TEST-501": {
+    "result": "not executed in the mock"
+   },
+   "TEST-502": {
+    "result": "not executed in the mock"
+   },
+   "TEST-503": {
+    "result": "not executed in the mock"
+   },
+   "TEST-504": {
+    "result": "not executed in the mock"
+   },
+   "TEST-505": {
+    "result": "not executed in the mock"
+   },
+   "TEST-506": {
+    "result": "not executed in the mock"
+   },
+   "TEST-507": {
+    "result": "not executed in the mock"
+   },
+   "TEST-508": {
+    "result": "not executed in the mock"
+   },
+   "TEST-601": {
+    "result": "not executed in the mock"
+   },
+   "TEST-602": {
+    "result": "not executed in the mock"
+   },
+   "TEST-603": {
+    "result": "not executed in the mock"
+   },
+   "TEST-604": {
+    "result": "not executed in the mock"
+   },
+   "TEST-701": {
+    "result": "not executed in the mock"
+   },
+   "TEST-702": {
+    "result": "not executed in the mock"
+   },
+   "TEST-801": {
+    "broken_at": [],
+    "counts_for": "release recommendation",
+    "encounters": 1000000,
+    "judged_on": "median runs at the corner points",
+    "result": "passed",
+    "shares": {
+     "LS-01": {
+      "below_3_s": 5e-06,
+      "goes_first": 0.013074,
+      "hb": 4e-06,
+      "of_those_in_which_it_goes_first": 0.000382438
+     },
+     "LS-02": {
+      "below_3_s": 0.002834,
+      "goes_first": 0.013017,
+      "hb": 0.001206,
+      "of_those_in_which_it_goes_first": 0.217715
+     }
+    }
+   },
+   "TEST-802": {
+    "broken_at": [],
+    "counts_for": "release recommendation",
+    "encounters": 1000000,
+    "judged_on": "median runs at the corner points",
+    "result": "passed",
+    "shares": {
+     "LS-03": {
+      "below_3_s": 0.009339,
+      "goes_first": 0.075344,
+      "hb": 0.003343,
+      "of_those_in_which_it_goes_first": 0.123951
+     },
+     "LS-04": {
+      "below_3_s": 1.3e-05,
+      "goes_first": 0.032159,
+      "hb": 3e-06,
+      "of_those_in_which_it_goes_first": 0.000404241
+     }
+    }
+   },
+   "TEST-803": {
+    "result": "not executed in the mock"
+   },
+   "TEST-804": {
+    "observed": {
+     "TC-01": 5,
+     "TC-02": 5,
+     "TC-03": 3,
+     "TC-04": 9,
+     "TC-05": 5,
+     "TC-06": 5,
+     "TC-07": 10,
+     "TC-08": 5,
+     "TC-09": 3,
+     "TC-10": 3,
+     "TC-11": 5,
+     "TC-12": 5,
+     "TC-13": 5,
+     "TC-14": 5,
+     "TC-15": 5,
+     "TC-16": 5,
+     "TC-17": 5,
+     "TC-18": 5,
+     "TC-19": 3,
+     "TC-20": 3,
+     "TC-21": 3,
+     "TC-22": 10
+    },
+    "result": "passed"
+   },
+   "TEST-805": {
+    "observed": "EV-credibility, paired runs",
+    "result": "passed"
+   },
+   "TEST-901": {
+    "cap_removes_more_than_it_creates": true,
+    "compared_with": "R1.1",
+    "factor_serious": 25.2083,
+    "harm_now": {
+     "LS-01": {
+      "fatal": 1.48323e-08,
+      "serious": 1.96713e-07
+     },
+     "LS-02": {
+      "fatal": 1.28741e-08,
+      "serious": 2.35069e-07
+     }
+    },
+    "harm_of_first_release": {
+     "LS-01": {
+      "fatal": 2.02435e-07,
+      "serious": 2.8195e-06
+     },
+     "LS-02": {
+      "fatal": 4.94079e-07,
+      "serious": 8.065e-06
+     }
+    },
+    "result": "passed",
+    "scenarios_over_condition_2": [],
+    "worse": [],
+    "worse_and_not_named_in_feedback": []
+   }
+  }
+ },
+ "seed": 1,
+ "step": "known",
+ "work_products": [
+  "WP-06",
+  "WP-09"
+ ]
+}

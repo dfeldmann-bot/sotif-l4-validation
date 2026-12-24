@@ -1,0 +1,27 @@
+{
+ "assumptions": [
+  "drives are independent of each other and represent the later operation (DF-02)",
+  "the log contains every encounter (DF-17)"
+ ],
+ "attempt": 1,
+ "checks": {},
+ "counts": {},
+ "input_hashes": {
+  "plan": "d217778528acf8e22b9a81c1d1d77801fd7634df5aa769ca317003284e48ae7a"
+ },
+ "labels": {
+  "result": "synthetic (drive in the mock world)"
+ },
+ "plan_hash": "397e71d6fca4944bc06e65547a6490d7c3d906334ab3b1f3095683d2251177a7",
+ "release": "R1.0",
+ "result": {
+  "reason": "gate before the drive: LS-02 serious: 14.7 b, limit 3 b; LS-02 fatal: 11.9 b, limit 3 b",
+  "status": "not performed"
+ },
+ "seed": 1,
+ "step": "exposure",
+ "work_products": [
+  "WP-08",
+  "WP-10"
+ ]
+}

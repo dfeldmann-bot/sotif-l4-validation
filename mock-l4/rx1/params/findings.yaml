@@ -1,0 +1,9 @@
+# Conditions found in the field (ruling R-03). An entry {key: str, ls: [LS-01, ..], index: 5} makes a condition a listed factor
+# in twin and logs from its release on. key = the key that the review reports; index = a free factor index (5 to 7).
+R1.2:
+- index: 5
+  key: bulky_object
+  ls: [LS-01, LS-02]
+- index: 6
+  key: glare_on_wet_road
+  ls: [LS-01, LS-02]

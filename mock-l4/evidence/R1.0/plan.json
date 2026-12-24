@@ -1,0 +1,881 @@
+{
+ "assumptions": [
+  "the twin prior stands for the result of the 5,000 h pilot",
+  "planning tail Student-t with 5 degrees of freedom",
+  "room for 300 false surprises per scenario and residual, 2000 are stored"
+ ],
+ "attempt": 1,
+ "checks": {
+  "gate before the drive": false
+ },
+ "counts": {},
+ "input_hashes": {
+  "rx1/contracts.py": "b1c45a18dfaff17bd5f426690688866a416d4d59c910720c029f3d86a22d979f",
+  "rx1/kernels.c": "0979b49dfd5f111cbcca1b703381c9b70aadf1007ec5adcc6b65b03cba6d6467",
+  "rx1/kernels.py": "4f0400fa2084880f920310498349a9717a54204fab2a4a366e18cd2c85771940",
+  "rx1/nature.py": "b244b7f18a2ff7a3066508acf62edfbc8de915e241874c7e532aab0763a3398b",
+  "rx1/params/releases.yaml": "449de7a1b9083929fd5ddd7e2377e29a5be075fdc04aa28a10c4f8b54024b9a9",
+  "rx1/params/twin_prior.yaml": "99694c316336c645bfdfad53cdef8b99f41643bdf86c0c04aac47b88de4aaf73",
+  "rx1/process/credibility.py": "9fbafc9bd0554415fd5f6cfcb79912afb508063a9a650f18b1be1dbc44f3523f",
+  "rx1/process/known.py": "dfd7b876515988e9bb05950188e21a67e747aaf89f14c46a94cd8558b14c827e",
+  "rx1/process/operation.py": "96b4295bd676970b35000b6d5afeec7c16a63cbce108ec2839220582e782acec",
+  "rx1/process/run.py": "6133eb18567bcb50120d2aa85b95df7cece2b4b3eb9ea569f55a95063b6db1f9",
+  "rx1/process/strategy.py": "7228ddada2297d39fea6fbfaadb5c9707fb97e482fb8292ea6748e7218828e57",
+  "rx1/process/unknown.py": "9e8c61594913a3dad1d89d9d90b71e51b46e115ad0de6093776b78fd7d942369",
+  "rx1/process/verdict.py": "0003bf04c4a7409c6a18249ffae80afddf4d0a1d4277669e8c635afebff8c5e5",
+  "rx1/stats/bounds.py": "418061202ee84a1d5b36f6e6a535b38cc814f1814d24a65c9521208b0a4bc34f",
+  "rx1/stats/credibility.py": "37e19a30a49d745a07f38cc89b8761a4bebe054148d568bf8a15ff37e2817ff1",
+  "rx1/stats/sequential.py": "f5bab5cd36b8041223c1330cf7f615c0921c5ab53c2090c806393cb8fc9683a7",
+  "rx1/stats/unknown.py": "3c6efb0c59dd1e39119c98f0a149e510b80dd0cbbe2bc3e271f8711df8b217e9",
+  "rx1/trace.py": "6753f72fa3010cb9b6e8abacd67e9ac394eec2ac76711acec3d854e5ed62cdea",
+  "rx1/twin.py": "92f9e58befe6c7ec916c76be91d8c342ec2f88b2132f83fc8a8a9ada3bd5b3f9",
+  "rx1/world.py": "756ffd6c75dac497d98d4061db0c2512a21b397d6c00962138b396f680df10b3",
+  "workproducts/cl05_specification.yaml": "7d6ba15ad105ec580b3957448dac865199c23897c63c27af2a6647d4ed66e887",
+  "workproducts/cl06_hazards.yaml": "d4b5795092d175e884d63054a4945301bdcc4f73a8e31b7015f31b2cce9a6084",
+  "workproducts/cl06_scenarios.yaml": "5709aef54ba5ffd34836d838b0b69dce37f93f3c3898c41232f7239ac69c9708",
+  "workproducts/cl07_triggers.yaml": "b1808157890b3866362c65e13067c6ed1b3b4a15858a37953c422af498731640",
+  "workproducts/cl08_measures.yaml": "6f7cbc5b4f21dd0354cbf613799647bf719270c694fe22b7d32b0bb096e49957",
+  "workproducts/cl08_requirements.yaml": "4acbef3cc9d77df4569c63e83f3030890aa49953c90cc18ed23f11a16e8f46d6",
+  "workproducts/cl09_strategy.yaml": "dde01c462f5cbd2ec00a63e382b5fbb4b33d90243fe70a0eac225cbd34710c30",
+  "workproducts/cl10_tests.yaml": "7824be38ff9979bf141d570e1a72b3cf0a7d41f689c1ac768f93389a43f2f425",
+  "workproducts/cl12_argument.yaml": "fb91e6bd5a7e07094e8c6818b916d6356a7d7a69d7747a261a183a412f751edd",
+  "workproducts/cl13_operation.yaml": "168b965c26e037e4693083794d81be0c41cb99527eeba0fb1fc54ce4ba38e9f2",
+  "workproducts/interfaces.yaml": "9f314745a40f22b9e390eeb4355bcf2d13f576ae037daf09da726a0c8258842e"
+ },
+ "labels": {
+  "result": "derived (cl09_strategy)"
+ },
+ "plan_hash": "397e71d6fca4944bc06e65547a6490d7c3d906334ab3b1f3095683d2251177a7",
+ "release": "R1.0",
+ "result": {
+  "gate": {
+   "failed_tests": [],
+   "label": "derived (planning twin, point estimates)",
+   "passed": false,
+   "risk_per_hour": {
+    "LS-01": {
+     "fatal": 3.99649e-08,
+     "serious": 5.82425e-07
+    },
+    "LS-02": {
+     "fatal": 3.81051e-07,
+     "serious": 6.25456e-06
+    },
+    "LS-03": {
+     "fatal": 9.02076e-09,
+     "serious": 7.84378e-08
+    },
+    "LS-04": {
+     "fatal": 2.52912e-09,
+     "serious": 2.13791e-08
+    },
+    "LS-05": {
+     "fatal": 6.46473e-10,
+     "serious": 6.97553e-09
+    },
+    "LS-06": {
+     "fatal": 9.62632e-10,
+     "serious": 1.18151e-08
+    },
+    "LS-07": {
+     "fatal": 1.06509e-09,
+     "serious": 1.99996e-08
+    },
+    "LS-08": {
+     "fatal": 4.95863e-10,
+     "serious": 4.14208e-09
+    },
+    "LS-09": {
+     "fatal": 3.9132e-09,
+     "serious": 4.21805e-08
+    },
+    "LS-10": {
+     "fatal": 3.91665e-10,
+     "serious": 4.25764e-09
+    }
+   },
+   "scenarios_over_the_limit": [
+    "LS-02 serious: 14.7 b, limit 3 b",
+    "LS-02 fatal: 11.9 b, limit 3 b"
+   ]
+  },
+  "plan": {
+   "attempt": 1,
+   "conditions": {
+    "factors": {
+     "LS-01": [
+      "night",
+      "wet_road",
+      "child",
+      "low_contrast_clothing",
+      "group"
+     ],
+     "LS-02": [
+      "night",
+      "wet_road",
+      "child",
+      "static_occluder",
+      "vehicle_occluder"
+     ],
+     "LS-03": [
+      "night",
+      "wet_road",
+      "e_bike",
+      "cycle_path_hidden",
+      "no_bicycle_light"
+     ],
+     "LS-04": [
+      "night",
+      "wet_road",
+      "oncoming_speeding",
+      "view_blocked_by_queue",
+      "exit_occupied"
+     ],
+     "LS-05": [
+      "night",
+      "wet_road",
+      "close_follower",
+      "braking_at_crossing",
+      "follower_distracted"
+     ],
+     "LS-06": [
+      "night",
+      "wet_road",
+      "close_follower",
+      "braking_at_crossing",
+      "rider_without_abs"
+     ],
+     "LS-07": [
+      "night",
+      "wet_road",
+      "child",
+      "supervised_release",
+      "late_crosser"
+     ],
+     "LS-08": [
+      "night",
+      "wet_road",
+      "worn_markings",
+      "narrow_lane",
+      "street_canyon"
+     ],
+     "LS-09": [
+      "night",
+      "wet_road",
+      "bend_or_crest",
+      "visibility_near_limit",
+      "unlit_queue_end"
+     ],
+     "LS-10": [
+      "night",
+      "wet_road",
+      "bend_or_crest",
+      "odd_exit_stop",
+      "passenger_stop"
+     ]
+    },
+    "findings": [],
+    "triggering_conditions": [
+     "TC-01",
+     "TC-02",
+     "TC-03",
+     "TC-04",
+     "TC-05",
+     "TC-06",
+     "TC-07",
+     "TC-08",
+     "TC-09",
+     "TC-10",
+     "TC-11",
+     "TC-12",
+     "TC-13",
+     "TC-14",
+     "TC-15",
+     "TC-16",
+     "TC-17",
+     "TC-18",
+     "TC-19",
+     "TC-20",
+     "TC-21",
+     "TC-22"
+    ]
+   },
+   "criteria": {
+    "AC-occ-fatal": {
+     "group": "occupant",
+     "limit": 7e-08,
+     "tier": "fatal"
+    },
+    "AC-occ-serious": {
+     "group": "occupant",
+     "limit": 8e-07,
+     "tier": "serious"
+    },
+    "AC-ped-fatal": {
+     "group": "pedestrian",
+     "limit": 1.2e-07,
+     "tier": "fatal"
+    },
+    "AC-ped-serious": {
+     "group": "pedestrian",
+     "limit": 1.6e-06,
+     "tier": "serious"
+    },
+    "AC-two-fatal": {
+     "group": "two_wheeler",
+     "limit": 1.1e-07,
+     "tier": "fatal"
+    },
+    "AC-two-serious": {
+     "group": "two_wheeler",
+     "limit": 1.6e-06,
+     "tier": "serious"
+    }
+   },
+   "equivalence": {
+    "deceleration_percent": 5,
+    "latency_s": 0.05,
+    "margin_m": 0.5
+   },
+   "errors": {
+    "alpha": 0.01,
+    "groups": {
+     "occupant": {
+      "bounds": [
+       "rate LS-04",
+       "q LS-04",
+       "parameter region LS-04",
+       "rate LS-05",
+       "q LS-05",
+       "parameter region LS-05",
+       "rate LS-08",
+       "q LS-08",
+       "parameter region LS-08",
+       "rate LS-09",
+       "q LS-09",
+       "parameter region LS-09",
+       "rate LS-10",
+       "q LS-10",
+       "parameter region LS-10",
+       "rate of unlisted conditions",
+       "power"
+      ],
+      "count": 17,
+      "per_bound": 0.000588235,
+      "per_power_cell": 0.000147059,
+      "power_cells": 4
+     },
+     "pedestrian": {
+      "bounds": [
+       "rate LS-01",
+       "q LS-01",
+       "parameter region LS-01",
+       "rate LS-02",
+       "q LS-02",
+       "parameter region LS-02",
+       "rate LS-07",
+       "q LS-07",
+       "parameter region LS-07",
+       "rate of unlisted conditions",
+       "power"
+      ],
+      "count": 11,
+      "per_bound": 0.000909091,
+      "per_power_cell": 0.000227273,
+      "power_cells": 4
+     },
+     "two_wheeler": {
+      "bounds": [
+       "rate LS-03",
+       "q LS-03",
+       "parameter region LS-03",
+       "rate LS-06",
+       "q LS-06",
+       "parameter region LS-06",
+       "rate of unlisted conditions",
+       "power"
+      ],
+      "count": 8,
+      "per_bound": 0.00125,
+      "per_power_cell": 0.000625,
+      "power_cells": 2
+     }
+    },
+    "parameter_region": {
+     "LS-01": {
+      "exact": [],
+      "parts": [
+       "twin parameters",
+       "offset of the paired runs"
+      ],
+      "per_exact_side": null,
+      "per_part": 0.000454545
+     },
+     "LS-02": {
+      "exact": [],
+      "parts": [
+       "twin parameters",
+       "offset of the paired runs"
+      ],
+      "per_exact_side": null,
+      "per_part": 0.000454545
+     },
+     "LS-03": {
+      "exact": [],
+      "parts": [
+       "twin parameters",
+       "offset of the paired runs"
+      ],
+      "per_exact_side": null,
+      "per_part": 0.000625
+     },
+     "LS-04": {
+      "exact": [],
+      "parts": [
+       "twin parameters",
+       "offset of the paired runs"
+      ],
+      "per_exact_side": null,
+      "per_part": 0.000294118
+     },
+     "LS-05": {
+      "exact": [],
+      "parts": [
+       "twin parameters"
+      ],
+      "per_exact_side": null,
+      "per_part": 0.000588235
+     },
+     "LS-06": {
+      "exact": [],
+      "parts": [
+       "twin parameters"
+      ],
+      "per_exact_side": null,
+      "per_part": 0.00125
+     },
+     "LS-07": {
+      "exact": [],
+      "parts": [
+       "twin parameters"
+      ],
+      "per_exact_side": null,
+      "per_part": 0.000909091
+     },
+     "LS-08": {
+      "exact": [],
+      "parts": [
+       "twin parameters"
+      ],
+      "per_exact_side": null,
+      "per_part": 0.000588235
+     },
+     "LS-09": {
+      "exact": [],
+      "parts": [
+       "twin parameters",
+       "offset of the paired runs"
+      ],
+      "per_exact_side": null,
+      "per_part": 0.000294118
+     },
+     "LS-10": {
+      "exact": [],
+      "parts": [
+       "twin parameters"
+      ],
+      "per_exact_side": null,
+      "per_part": 0.000588235
+     }
+    }
+   },
+   "estimators": {
+    "parameter_uncertainty": "Factor on q inside each tail family: delta method for ln q, or parametric bootstrap with at least 1 / (smallest error share) samples; the smallest share is about 0.0002, so 20,000 samples leave four in the tail",
+    "parameters": "Maximum likelihood for location and spread of ln D and of the other variables, all encounters of the scenario; D is taken as censored where the start distance or an occluder ends it; factors and their parents by counting; dependence by a Gaussian copula on ranks",
+    "probabilities": "Scaled Clopper-Pearson bound on thinned counts from random simulation with the estimated parameters",
+    "rates": "Drives are the independent unit, never frames or encounters. Bound: larger one of the exact Poisson bound on the total and a ratio estimate over drives with skewness correction (rx1.stats.bounds.clustered_rate_upper). It is approximate. With events in fewer than ten drives it is refused; then only the exact Poisson bound remains, and the lack of clusters needs an argument",
+    "recognition": "MOD-03 gets no credit in q. The rates for occluders and wet roads (MOD-01, MOD-02) are estimated from the drive: the log holds presence and recognition of the listed factors. q uses their lower Clopper-Pearson bounds. Recognition is taken as independent of D, which no result of the mock shows (DF-05); q is also reported for full dependence",
+    "tail_rule": "All three families are fitted and kept, always. The largest q counts. A goodness-of-fit test is only a check: if it rejects all three, the step fails and there is no verdict"
+   },
+   "exclusions": [
+    "Encounters with an electronic fault reported by diagnostics go to ISO 26262 (IF-01) and stay in the exposure.",
+    "Encounters after an ODD limit was passed and before RX-1 stands stay in the estimate of their scenario. Late ODD exits are part of the risk.",
+    "Nothing else is excluded. A strange encounter is a surprise, not an error in the data."
+   ],
+   "hours": 800000,
+   "labels": {
+    "capacity": "ASSUMPTION",
+    "gof_level": "ASSUMPTION",
+    "levels": "derived (planning twin)",
+    "runs": "derived",
+    "scenarios": "derived (cl06_scenarios, cl09_strategy)",
+    "seeds": "synthetic"
+   },
+   "pilot": {
+    "hours": 5000,
+    "label": "synthetic",
+    "use": "planning only; its result is the twin prior (rx1/params/twin_prior.yaml)"
+   },
+   "proving_ground": {
+    "correct": 120,
+    "per_scenario": 48,
+    "runs": 240,
+    "scenarios": [
+     "LS-01",
+     "LS-02",
+     "LS-03",
+     "LS-04",
+     "LS-09"
+    ],
+    "test": 120,
+    "wet_share": 0.5
+   },
+   "random": {
+    "batches": 10,
+    "count_at_budget": 70,
+    "runs": 3015000000
+   },
+   "release": "R1.0",
+   "reserve": {
+    "hb6": 0.1,
+    "unlisted": 0.1
+   },
+   "routes": {
+    "factors": {
+     "0": "night",
+     "1": "wet_road"
+    },
+    "relative_limit": 0.1,
+    "sampling_errors": 3.0
+   },
+   "rows_against_simulation": {
+    "claimed_error": 0.2,
+    "relative": 0.1,
+    "sigmas": 4.0
+   },
+   "run": {
+    "gate": "enforce",
+    "mode": "full",
+    "numpy": "2.5.3",
+    "official_world": true,
+    "scipy": "1.18.1"
+   },
+   "scenarios": {
+    "LS-01": {
+     "b": {
+      "fatal": 4e-08,
+      "serious": 5.33333e-07
+     },
+     "group": "pedestrian",
+     "hb": "HB-1",
+     "injury_sup": {
+      "fatal": 0.574407,
+      "serious": 0.849258
+     },
+     "lam_plan": 1.0,
+     "limit": {
+      "fatal": 1.2e-07,
+      "serious": 1.6e-06
+     },
+     "mode": "encounter",
+     "runs": 1100000000,
+     "share": 0.416667
+    },
+    "LS-02": {
+     "b": {
+      "fatal": 3.2e-08,
+      "serious": 4.26667e-07
+     },
+     "group": "pedestrian",
+     "hb": "HB-1",
+     "injury_sup": {
+      "fatal": 0.574407,
+      "serious": 0.849258
+     },
+     "lam_plan": 0.8,
+     "limit": {
+      "fatal": 9.6e-08,
+      "serious": 1.28e-06
+     },
+     "mode": "encounter",
+     "runs": 1100000000,
+     "share": 0.333333
+    },
+    "LS-03": {
+     "b": {
+      "fatal": 2.93333e-08,
+      "serious": 4.26667e-07
+     },
+     "group": "two_wheeler",
+     "hb": "HB-1",
+     "injury_sup": {
+      "fatal": 0.376996,
+      "serious": 0.736979
+     },
+     "lam_plan": 0.3,
+     "limit": {
+      "fatal": 8.8e-08,
+      "serious": 1.28e-06
+     },
+     "mode": "encounter",
+     "runs": 270000000,
+     "share": 0.333333
+    },
+    "LS-04": {
+     "b": {
+      "fatal": 8e-09,
+      "serious": 9.14286e-08
+     },
+     "group": "occupant",
+     "hb": "HB-1",
+     "injury_sup": {
+      "fatal": 0.0235578,
+      "serious": 0.187313
+     },
+     "lam_plan": 2.0,
+     "limit": {
+      "fatal": 2.4e-08,
+      "serious": 2.74286e-07
+     },
+     "mode": "encounter",
+     "runs": 420000000,
+     "share": 0.142857
+    },
+    "LS-05": {
+     "b": {
+      "fatal": 1.6e-08,
+      "serious": 1.82857e-07
+     },
+     "group": "occupant",
+     "hb": "HB-2",
+     "injury_sup": {
+      "fatal": 0.00140321,
+      "serious": 0.0153909
+     },
+     "lam_plan": 0.01,
+     "limit": {
+      "fatal": 4.8e-08,
+      "serious": 5.48571e-07
+     },
+     "mode": "hb_event",
+     "runs": 20000000,
+     "share": 0.285714
+    },
+    "LS-06": {
+     "b": {
+      "fatal": 5.86667e-08,
+      "serious": 8.53333e-07
+     },
+     "group": "two_wheeler",
+     "hb": "HB-2",
+     "injury_sup": {
+      "fatal": 0.28905,
+      "serious": 0.671761
+     },
+     "lam_plan": 0.01,
+     "limit": {
+      "fatal": 1.76e-07,
+      "serious": 2.56e-06
+     },
+     "mode": "hb_event",
+     "runs": 20000000,
+     "share": 0.666667
+    },
+    "LS-07": {
+     "b": {
+      "fatal": 2.4e-08,
+      "serious": 3.2e-07
+     },
+     "group": "pedestrian",
+     "hb": "HB-3",
+     "injury_sup": {
+      "fatal": 0.0629858,
+      "serious": 0.346477
+     },
+     "lam_plan": 0.002,
+     "limit": {
+      "fatal": 7.2e-08,
+      "serious": 9.6e-07
+     },
+     "mode": "hb_event",
+     "runs": 20000000,
+     "share": 0.25
+    },
+    "LS-08": {
+     "b": {
+      "fatal": 1.2e-08,
+      "serious": 1.37143e-07
+     },
+     "group": "occupant",
+     "hb": "HB-4",
+     "injury_sup": {
+      "fatal": 0.115486,
+      "serious": 0.612583
+     },
+     "lam_plan": 0.002,
+     "limit": {
+      "fatal": 3.6e-08,
+      "serious": 4.11429e-07
+     },
+     "mode": "hb_event",
+     "runs": 20000000,
+     "share": 0.214286
+    },
+    "LS-09": {
+     "b": {
+      "fatal": 1.6e-08,
+      "serious": 1.82857e-07
+     },
+     "group": "occupant",
+     "hb": "HB-5",
+     "injury_sup": {
+      "fatal": 0.00140321,
+      "serious": 0.0153909
+     },
+     "lam_plan": 4.0,
+     "limit": {
+      "fatal": 4.8e-08,
+      "serious": 5.48571e-07
+     },
+     "mode": "encounter",
+     "runs": 25000000,
+     "share": 0.285714
+    },
+    "LS-10": {
+     "b": {
+      "fatal": 4e-09,
+      "serious": 4.57143e-08
+     },
+     "group": "occupant",
+     "hb": "HB-7",
+     "injury_sup": {
+      "fatal": 0.00704488,
+      "serious": 0.0740956
+     },
+     "lam_plan": 0.006,
+     "limit": {
+      "fatal": 1.2e-08,
+      "serious": 1.37143e-07
+     },
+     "mode": "hb_event",
+     "runs": 20000000,
+     "share": 0.0714286
+    }
+   },
+   "seed": 1,
+   "seeds": {
+    "anomalies": 3293674865392947951,
+    "corners": 1426341909244279767,
+    "count": 2371905692407025083,
+    "drive": 892115846157824453,
+    "field": 4291833771794927694,
+    "proving_ground": 7551089680288177691,
+    "random": 6375606232234897922,
+    "review": 4607295686963390142,
+    "split": 5314646695862786460
+   },
+   "surprise": {
+    "capacity": 300,
+    "cells": {
+     "occupant": [
+      [
+       "LS-04",
+       "shorter detection distance"
+      ],
+      [
+       "LS-04",
+       "longer braking distance"
+      ],
+      [
+       "LS-09",
+       "shorter detection distance"
+      ],
+      [
+       "LS-09",
+       "longer braking distance"
+      ]
+     ],
+     "pedestrian": [
+      [
+       "LS-01",
+       "shorter detection distance"
+      ],
+      [
+       "LS-01",
+       "longer braking distance"
+      ],
+      [
+       "LS-02",
+       "shorter detection distance"
+      ],
+      [
+       "LS-02",
+       "longer braking distance"
+      ]
+     ],
+     "two_wheeler": [
+      [
+       "LS-03",
+       "shorter detection distance"
+      ],
+      [
+       "LS-03",
+       "longer braking distance"
+      ]
+     ]
+    },
+    "harm_cap": {
+     "occupant": {
+      "fatal": 0.0005,
+      "serious": 0.005
+     },
+     "pedestrian": {
+      "fatal": 0.001,
+      "serious": 0.01
+     },
+     "two_wheeler": {
+      "fatal": 0.001,
+      "serious": 0.01
+     }
+    },
+    "kinds": [
+     "shorter detection distance",
+     "longer braking distance"
+    ],
+    "level_rule": {
+     "deceleration": "5 % less",
+     "latency": "0.05 s more",
+     "speed_effect": [
+      0.2,
+      -0.2
+     ],
+     "tail": "Student-t, nu 5",
+     "wet road": "5 % quantile of the deceleration at 3.5 m/s²"
+    },
+    "levels": {
+     "LS-01": {
+      "g": -5.09174,
+      "x9": -5.86799
+     },
+     "LS-02": {
+      "g": -4.96099,
+      "x9": -5.52491
+     },
+     "LS-03": {
+      "g": -3.82416,
+      "x9": -5.51278
+     },
+     "LS-04": {
+      "g": -4.74868,
+      "x9": -7.72523
+     },
+     "LS-09": {
+      "g": -5.75554,
+      "x9": -7.83508
+     }
+    },
+    "margin_loss_at_least_m": 1.0,
+    "reference": "twin prior, frozen with this plan",
+    "review_power": 0.95,
+    "scope": [
+     "LS-01",
+     "LS-02",
+     "LS-03",
+     "LS-04",
+     "LS-09"
+    ],
+    "seeds_per_cell": 200,
+    "size": [
+     0.15,
+     0.3
+    ],
+    "storage": 2000
+   },
+   "tail": {
+    "bound": "the largest q times its own parameter factor, over all families",
+    "families": [
+     "normal",
+     "t",
+     "gpd"
+    ],
+    "gof_level": 0.001,
+    "gpd_quantile": 0.05,
+    "point_estimate": "the family with the smallest AIC"
+   },
+   "tests": {
+    "executed": [
+     "TEST-101",
+     "TEST-207",
+     "TEST-301",
+     "TEST-302",
+     "TEST-401",
+     "TEST-402",
+     "TEST-403",
+     "TEST-404",
+     "TEST-405",
+     "TEST-406",
+     "TEST-407",
+     "TEST-408",
+     "TEST-409",
+     "TEST-410",
+     "TEST-411",
+     "TEST-412",
+     "TEST-413",
+     "TEST-414",
+     "TEST-415",
+     "TEST-416",
+     "TEST-417",
+     "TEST-418",
+     "TEST-419",
+     "TEST-420",
+     "TEST-421",
+     "TEST-422",
+     "TEST-801",
+     "TEST-802",
+     "TEST-804",
+     "TEST-805",
+     "TEST-901",
+     "TEST-902"
+    ],
+    "not_executed": [
+     "TEST-102",
+     "TEST-103",
+     "TEST-201",
+     "TEST-202",
+     "TEST-203",
+     "TEST-204",
+     "TEST-205",
+     "TEST-206",
+     "TEST-208",
+     "TEST-209",
+     "TEST-210",
+     "TEST-211",
+     "TEST-501",
+     "TEST-502",
+     "TEST-503",
+     "TEST-504",
+     "TEST-505",
+     "TEST-506",
+     "TEST-507",
+     "TEST-508",
+     "TEST-601",
+     "TEST-602",
+     "TEST-603",
+     "TEST-604",
+     "TEST-701",
+     "TEST-702",
+     "TEST-803"
+    ]
+   },
+   "thin_combinations": {
+    "rows": 30,
+    "share_of_q": 0.1
+   }
+  }
+ },
+ "seed": 1,
+ "step": "plan",
+ "work_products": [
+  "WP-08"
+ ]
+}

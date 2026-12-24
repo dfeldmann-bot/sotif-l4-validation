@@ -1,0 +1,241 @@
+# The team's numbers before any data ("twin prior"). RX-1 is fictional; nothing here was measured.
+# Format: rx1/world.py. Scenarios, variables, ranges and factor names: workproducts/cl06_scenarios.yaml. Index = index there.
+# lognormal: p1 median, p2 spread of ln; normal: p1 mean, p2 spread; uniform: p1 to p2; const: p1. SI units, age in years.
+# p_on: probability of the factor if its parent is present, p_off: if the parent is absent; without a parent both are equal.
+# Labels: ASSUMPTION = the order of magnitude is judgement about town traffic in general (reason beside the value);
+# synthetic = chosen so that the mock has a useful level of risk. No value has a source. Rates are 100 times larger than realistic.
+#
+# Common to several scenarios (ASSUMPTION):
+#   night 0.30 of the trips, wet road 0.20 of the time in a temperate climate.
+#   v0 near crossings 9.0 +- 1.2 m/s (32 km/h): many crossings lie in 30 km/h zones or near junctions.
+#   t_sys 0.45 s and a 7.0 +- 0.6 m/s² on a dry road: emergency braking, better than the planning values 0.5 s and 5.0 m/s²
+#   in cl05_specification. Wet road times 0.72 (5.0 m/s²).
+#   Walking 1.35 m/s, older people slower (correlation with age -0.3), children are 1.4 times faster (1.9 m/s).
+#   Age has no factor: children count like an average adult (R-09), because the harm curves were not checked for them.
+#   Detection distance: spread 0.12 to 0.14 of ln D given the factors; most of the variation comes from the factors. A wider spread
+#   would put the harm into the far tail of ln D, where nobody can check the model (synthetic).
+ls:
+  LS-01:   # pedestrian, clear view
+    label: {vars: ASSUMPTION, factors: ASSUMPTION, lam: synthetic, D: synthetic}
+    vars:
+      0: {type: normal, p1: 9.0, p2: 1.2}
+      1: {type: uniform, p1: 35.0, p2: 80.0}         # the encounter starts when both are near the crossing, at most 80 m away
+      2: {type: lognormal, p1: 3.0, p2: 0.8}         # most people are a few metres from the kerb when it starts
+      3: {type: lognormal, p1: 1.35, p2: 0.18}
+      4: {type: lognormal, p1: 2.6, p2: 0.08}        # width of RX-1 plus depth of a person
+      5: {type: lognormal, p1: 18.0, p2: 0.3}
+      6: {type: lognormal, p1: 0.45, p2: 0.15}
+      7: {type: normal, p1: 7.0, p2: 0.6}
+      8: {type: lognormal, p1: 45.0, p2: 0.3}
+      9: {type: lognormal, p1: 105.0, p2: 0.14}
+    factors:
+      0: {p_on: 0.30, p_off: 0.30, mult: {9: 0.6}}
+      1: {p_on: 0.20, p_off: 0.20, mult: {7: 0.72, 9: 0.75}}
+      2: {p_on: 0.08, p_off: 0.08, mult: {3: 1.4, 9: 0.8}}
+      3: {p_on: 0.20, p_off: 0.20, mult: {9: 0.52}}  # acts by day too; critical only together with night (IQ-03)
+      4: {p_on: 0.15, p_off: 0.15, mult: {4: 2.0}}   # a group of three to four people, about 3 m long
+    corr: [[3, 8, -0.3]]
+    line: {family: normal}
+    beta: 0.0
+    lam: 1.0
+    cluster: .inf
+  LS-02:   # pedestrian, hidden approach
+    label: {vars: ASSUMPTION, factors: ASSUMPTION, lam: synthetic, "y_open, t_arr": synthetic}
+    vars:
+      0: {type: normal, p1: 9.0, p2: 1.2}            # same speed as in clear view: R1.0 does not adapt to what is hidden (FI-07)
+      1: {type: uniform, p1: 35.0, p2: 80.0}
+      2: {type: lognormal, p1: 1.8, p2: 0.85}        # wide: 5 % arrive after 7 s, so a slower RX-1 also meets people it would have passed
+      3: {type: lognormal, p1: 1.35, p2: 0.18}
+      4: {type: lognormal, p1: 2.6, p2: 0.08}
+      5: {type: lognormal, p1: 6.3, p2: 0.33}        # before the occluder factor: about 5.0 m behind parked cars, 4.1 m behind a van
+      6: {type: lognormal, p1: 0.45, p2: 0.15}
+      7: {type: normal, p1: 7.0, p2: 0.6}
+      8: {type: lognormal, p1: 45.0, p2: 0.3}
+      9: {type: lognormal, p1: 105.0, p2: 0.14}
+    factors:
+      0: {p_on: 0.30, p_off: 0.30, mult: {9: 0.6}}
+      1: {p_on: 0.20, p_off: 0.20, mult: {7: 0.72, 9: 0.75}}
+      2: {p_on: 0.08, p_off: 0.08, mult: {3: 1.4, 5: 0.85}}
+      3: {p_on: 0.80, p_off: 0.80, mult: {5: 0.8}}
+      4: {p_on: 0.0, p_off: 1.0, mult: {3: 1.05, 5: 0.65}}   # present exactly when factor 3 is absent
+    corr: [[3, 8, -0.3]]
+    line: {family: normal}
+    beta: 0.0
+    lam: 0.8
+    cluster: .inf
+  LS-03:   # right turn, cyclist
+    label: {vars: ASSUMPTION, factors: ASSUMPTION, lam: synthetic, y_open: synthetic}
+    vars:
+      0: {type: normal, p1: 4.5, p2: 0.7}            # 16 km/h, lateral acceleration about 2 m/s² on a radius of 10 m
+      1: {type: uniform, p1: 8.0, p2: 25.0}
+      2: {type: lognormal, p1: 2.5, p2: 0.8}
+      3: {type: lognormal, p1: 4.8, p2: 0.2}         # 17 km/h
+      4: {type: lognormal, p1: 3.9, p2: 0.08}        # width of RX-1 plus length of a bicycle
+      5: {type: lognormal, p1: 32.0, p2: 0.3}
+      6: {type: lognormal, p1: 0.45, p2: 0.15}
+      7: {type: normal, p1: 7.0, p2: 0.6}
+      8: {type: lognormal, p1: 42.0, p2: 0.3}
+      9: {type: lognormal, p1: 32.0, p2: 0.14}
+    factors:
+      0: {p_on: 0.30, p_off: 0.30, mult: {9: 0.75}}
+      1: {p_on: 0.20, p_off: 0.20, mult: {7: 0.72}}
+      2: {p_on: 0.20, p_off: 0.20, mult: {3: 1.25}}  # 22 km/h
+      3: {p_on: 0.15, p_off: 0.15, mult: {5: 0.47}}
+      4: {p_on: 0.15, p_off: 0.0, mult: {9: 0.6}}    # only in the dark
+    corr: []
+    line: {family: normal}
+    beta: 0.0
+    lam: 0.3
+    cluster: .inf
+  LS-04:   # left turn, oncoming vehicle
+    label: {vars: ASSUMPTION, factors: ASSUMPTION, lam: synthetic, "y_open, v_act": synthetic}
+    vars:
+      0: {type: normal, p1: 5.5, p2: 0.7}            # 20 km/h
+      1: {type: uniform, p1: 12.0, p2: 35.0}
+      2: {type: lognormal, p1: 6.0, p2: 0.6}         # wide, up to the 20 s of the encounter definition
+      3: {type: lognormal, p1: 10.8, p2: 0.07}       # 39 km/h, dense traffic; the few fast ones are factor 2
+      4: {type: lognormal, p1: 3.4, p2: 0.08}        # one lane
+      5: {type: lognormal, p1: 160.0, p2: 0.06}      # straight town road; a creeping RX-1 needs 8 s to clear the zone, hence the length
+      6: {type: lognormal, p1: 0.45, p2: 0.15}
+      7: {type: normal, p1: 7.0, p2: 0.6}
+      9: {type: lognormal, p1: 35.0, p2: 0.12}
+    factors:
+      0: {p_on: 0.30, p_off: 0.30, mult: {9: 0.75}}
+      1: {p_on: 0.20, p_off: 0.20, mult: {7: 0.72}}
+      2: {p_on: 0.002, p_off: 0.002, mult: {3: 1.45}}   # 56 km/h as a median
+      3: {p_on: 0.05, p_off: 0.05, mult: {5: 0.85}}
+      4: {p_on: 0.02, p_off: 0.02, mult: {4: 1.7}}
+    corr: []
+    line: {family: normal}
+    beta: 0.0
+    lam: 2.0
+    cluster: .inf
+  LS-05:   # unintended braking, car behind
+    label: {vars: ASSUMPTION, factors: ASSUMPTION, lam: synthetic, "h, T_b, x5": synthetic}
+    vars:
+      0: {type: normal, p1: 9.0, p2: 1.5}
+      1: {type: lognormal, p1: 2.1, p2: 0.3}
+      2: {type: lognormal, p1: 5.2, p2: 0.11}
+      3: {type: lognormal, p1: 0.65, p2: 0.4}        # until the second sensor contradicts (REQ-008: 0.3 s) and the brake is released
+      5: {type: normal, p1: -1.4, p2: 1.0}           # P(car behind) = 0.08
+      6: {type: lognormal, p1: 6.5, p2: 0.12}
+      9: {type: lognormal, p1: 1.0, p2: 0.25}        # alerted by brake lights
+    factors:
+      0: {p_on: 0.30, p_off: 0.30, mult: {9: 1.1}}
+      1: {p_on: 0.20, p_off: 0.20, mult: {2: 0.95, 6: 0.8}}
+      2: {p_on: 0.10, p_off: 0.10, mult: {1: 0.6}}
+      3: {p_on: 0.30, p_off: 0.30, mult: {3: 1.4}}
+      4: {p_on: 0.05, p_off: 0.05, mult: {9: 1.6}}
+    corr: [[0, 1, -0.2]]                             # shorter time gaps at higher speed
+    line: {family: normal}
+    beta: 0.0
+    lam: 1.0e-2
+    cluster: .inf
+  LS-06:   # unintended braking, two-wheeler behind
+    label: {vars: ASSUMPTION, factors: ASSUMPTION, lam: synthetic, "h, T_b, x5": synthetic}
+    vars:
+      0: {type: normal, p1: 9.0, p2: 1.5}
+      1: {type: lognormal, p1: 2.0, p2: 0.3}
+      2: {type: lognormal, p1: 5.2, p2: 0.11}
+      3: {type: lognormal, p1: 0.65, p2: 0.4}
+      5: {type: normal, p1: -2.1, p2: 1.0}           # P(two-wheeler behind) = 0.02
+      6: {type: lognormal, p1: 6.0, p2: 0.12}
+      8: {type: lognormal, p1: 42.0, p2: 0.25}
+      9: {type: lognormal, p1: 0.9, p2: 0.25}
+    factors:
+      0: {p_on: 0.30, p_off: 0.30, mult: {9: 1.1}}
+      1: {p_on: 0.20, p_off: 0.20, mult: {2: 0.95, 6: 0.75}}
+      2: {p_on: 0.12, p_off: 0.12, mult: {1: 0.6}}
+      3: {p_on: 0.30, p_off: 0.30, mult: {3: 1.4}}
+      4: {p_on: 0.25, p_off: 0.25, mult: {6: 0.85}}
+    corr: [[0, 1, -0.2]]
+    line: {family: normal}
+    beta: 0.0
+    lam: 1.0e-2
+    cluster: .inf
+  LS-07:   # moving off at a crossing in use
+    label: {vars: ASSUMPTION, factors: ASSUMPTION, lam: synthetic, "x5, t_ov": synthetic}
+    vars:
+      0: {type: lognormal, p1: 2.2, p2: 0.25}
+      1: {type: lognormal, p1: 1.2, p2: 0.2}         # normal acceleration from standstill
+      2: {type: lognormal, p1: 2.5, p2: 0.4}
+      5: {type: normal, p1: -0.3, p2: 1.0}           # P(pedestrian in front of RX-1) = 0.38
+      7: {type: normal, p1: 7.0, p2: 0.6}
+      8: {type: lognormal, p1: 45.0, p2: 0.3}
+      9: {type: lognormal, p1: 0.55, p2: 0.28}
+    factors:
+      0: {p_on: 0.30, p_off: 0.30, mult: {9: 1.1}}
+      1: {p_on: 0.20, p_off: 0.20, mult: {7: 0.72}}
+      2: {p_on: 0.08, p_off: 0.08, mult: {9: 1.15}}
+      3: {p_on: 0.15, p_off: 0.15, mult: {9: 1.4}}
+      4: {p_on: 0.15, p_off: 0.15, mult: {2: 1.5}}
+    corr: []
+    line: {family: normal}
+    beta: 0.0
+    lam: 2.0e-3
+    cluster: .inf
+  LS-08:   # unintended steering, oncoming vehicle
+    label: {vars: ASSUMPTION, factors: ASSUMPTION, lam: synthetic, "v_lat, x5, t_c": synthetic}
+    vars:
+      0: {type: normal, p1: 9.5, p2: 1.4}
+      1: {type: lognormal, p1: 2.0, p2: 0.18}        # lanes of about 3.2 m, vehicles of about 1.9 m, some distance from the middle
+      2: {type: lognormal, p1: 0.3, p2: 0.3}
+      3: {type: lognormal, p1: 2.5, p2: 0.2}
+      4: {type: lognormal, p1: 11.5, p2: 0.1}
+      5: {type: normal, p1: -2.1, p2: 1.0}           # P(oncoming vehicle level with RX-1) = 0.02
+      9: {type: lognormal, p1: 0.7, p2: 0.28}
+    factors:
+      0: {p_on: 0.30, p_off: 0.30, mult: {9: 1.1}}
+      1: {p_on: 0.20, p_off: 0.20, mult: {3: 0.75}}
+      2: {p_on: 0.15, p_off: 0.15, mult: {9: 1.3}}
+      3: {p_on: 0.20, p_off: 0.20, mult: {1: 0.75}}
+      4: {p_on: 0.10, p_off: 0.10, mult: {2: 1.2, 9: 1.2}}
+    corr: []
+    line: {family: normal}
+    beta: 0.0
+    lam: 2.0e-3
+    cluster: .inf
+  LS-09:   # standing queue ahead
+    label: {vars: ASSUMPTION, factors: ASSUMPTION, lam: synthetic, "D_sight, D": synthetic}
+    vars:
+      0: {type: normal, p1: 9.5, p2: 1.3}
+      1: {type: uniform, p1: 40.0, p2: 150.0}
+      2: {type: uniform, p1: 0.0, p2: 1.2}           # standing or creeping
+      3: {type: lognormal, p1: 100.0, p2: 0.15}
+      5: {type: const, p1: 10.0}                     # the queue is part of the encounter
+      6: {type: lognormal, p1: 0.45, p2: 0.15}
+      7: {type: normal, p1: 7.0, p2: 0.6}
+      9: {type: lognormal, p1: 120.0, p2: 0.14}
+    factors:
+      0: {p_on: 0.30, p_off: 0.30, mult: {9: 0.7}}
+      1: {p_on: 0.20, p_off: 0.20, mult: {7: 0.72, 9: 0.8}}
+      2: {p_on: 0.05, p_off: 0.05, mult: {3: 0.28}}
+      3: {p_on: 0.03, p_off: 0.0, mult: {9: 0.5}}    # mist or strong rain needs a wet road
+      4: {p_on: 0.02, p_off: 0.0, mult: {9: 0.48}}   # only in the dark
+    corr: [[0, 3, 0.3]]                              # faster where the view is long
+    line: {family: normal}
+    beta: 0.0
+    lam: 4.0
+    cluster: .inf
+  LS-10:   # RX-1 stands, a human driver approaches: variables 0, 6, 7 and 9 are his
+    label: {vars: ASSUMPTION, factors: ASSUMPTION, lam: synthetic, "x5, D": synthetic}
+    vars:
+      0: {type: normal, p1: 11.5, p2: 1.8}
+      1: {type: uniform, p1: 60.0, p2: 200.0}
+      2: {type: const, p1: 0.0}
+      3: {type: lognormal, p1: 130.0, p2: 0.25}
+      5: {type: normal, p1: -0.6, p2: 1.0}           # P(stays in the lane) = 0.27; the others pass
+      6: {type: lognormal, p1: 1.1, p2: 0.25}        # surprised driver
+      7: {type: lognormal, p1: 6.5, p2: 0.12}
+      9: {type: lognormal, p1: 120.0, p2: 0.22}      # until he understands that a vehicle with hazard lights stands
+    factors:
+      0: {p_on: 0.30, p_off: 0.30, mult: {9: 0.75}}
+      1: {p_on: 0.20, p_off: 0.20, mult: {7: 0.78, 9: 0.85}}
+      2: {p_on: 0.05, p_off: 0.05, mult: {3: 0.45}}
+      3: {p_on: 0.15, p_off: 0.02, mult: {7: 0.9, 9: 0.7}}
+      4: {p_on: 0.30, p_off: 0.30, mult: {3: 0.85}}
+    corr: []
+    line: {family: normal}
+    beta: 0.0
+    lam: 6.0e-3                                      # 2e-3 standstills per hour times 3 vehicles
+    cluster: .inf

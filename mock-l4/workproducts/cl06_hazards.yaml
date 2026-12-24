@@ -1,0 +1,328 @@
+# RX-1 is fictional. Rates are 100 times larger than the realistic order of magnitude (SPEC 4).
+meta: {title: "Hazards, risk evaluation and acceptance criteria", clause: "6.6.1, 6.6.2, 6.6.3", owner: SOTIF engineer, version: 2, date: "2026-12-22"}
+
+# A behaviour contains no situation. The threshold says when the behaviour counts as hazardous (6.1 b).
+hazardous_behaviours:
+  HB-1:
+    name: Does not yield
+    definition: Is in the path of a road user with priority at any time between 2 s before that road user arrives and the moment he has left it
+    threshold: {t: 2.0}
+    units: {t: s}
+    status: active
+    label: synthetic
+    note: "The road user with priority is part of the definition by convention, as is the object in HB-5 (SPEC 3, rule 1). Contact is not part of it. Annex 1 of the AFGBV asks for 3 s; see TEST-801"
+  HB-2:
+    name: Unintended braking
+    definition: Deceleration above 4 m/s² without an object that requires it
+    threshold: {a: 4.0}
+    units: {a: m/s²}
+    status: active
+    label: synthetic
+  HB-3:
+    name: Unintended acceleration
+    definition: Leaves standstill, or accelerates with more than 1 m/s², although path or priority does not allow it, by a wrong plan or against the plan
+    threshold: {a: 1.0}
+    units: {a: m/s²}
+    status: active
+    label: synthetic
+  HB-4:
+    name: Unintended steering
+    definition: Leaves the planned path by more than 0.5 m; the event starts when 0.5 m is reached
+    threshold: {y: 0.5}
+    units: {y: m}
+    status: active
+    label: synthetic
+  HB-5:
+    name: Insufficient deceleration
+    definition: Gap to an object ahead below 1 m, or a required deceleration above 5 m/s²
+    threshold: {gap: 1.0, a_req: 5.0}
+    units: {gap: m, a_req: m/s²}
+    status: active
+    label: synthetic
+  HB-6:
+    name: Loss of braking, steering or propulsion
+    definition: A commanded function is not available. Causes in electronics belong to ISO 26262 (IF-01); 10 % of each criterion are reserved
+    threshold: {}
+    status: interface
+    label: synthetic
+  HB-7:
+    name: No, late or unsuitable minimal-risk condition
+    definition: Standstill in a live lane that traffic does not cause, from the first second on, or the ODD is left without an MRM
+    threshold: {}
+    service_target: {t_standstill: 60.0, unit: s, meaning: "Time in which supervision ends the standstill; not a threshold of the behaviour"}
+    status: active
+    label: synthetic
+    note: "Lane stops by MRM-B and MRM-C and waiting for a release in the lane count. The first half feeds HE-7.1. The second half is covered by the ODD-exit tests of Clause 10"
+
+# HAZOP on seven vehicle behaviours. leads_to: where the finding is treated. A finding without a condition of its own is counted in the rate of its behaviour (HE).
+hazop:
+  HZ-01: {behaviour: Yield to a road user with priority, guideword: "no", deviation: Drives on without slowing down, hb: HB-1, leads_to: [HE-1.1, HE-1.2, HE-1.3, TC-01]}
+  HZ-02: {behaviour: Yield to a road user with priority, guideword: less, deviation: Slows down but still enters the path just before the other, hb: HB-1, leads_to: [TC-02]}
+  HZ-03: {behaviour: Yield to a road user with priority, guideword: late, deviation: Starts to brake too late to stop before the path of the other, hb: HB-1, leads_to: [TC-05, TC-06, TC-09]}
+  HZ-04: {behaviour: Yield to a road user with priority, guideword: other than, deviation: Yields to the first person and drives on although a second one follows, hb: HB-1, leads_to: [TC-03]}
+  HZ-05: {behaviour: Yield to a road user with priority, guideword: more, deviation: Waits although nobody wants to cross, hb: none, status: no hazard, reason: "Standing where one must be able to stop. No harm; a nuisance that is tracked as availability"}
+  HZ-06: {behaviour: Drive without needless braking, guideword: as well as, deviation: Brakes hard for an object that does not exist, hb: HB-2, leads_to: [TC-12]}
+  HZ-07: {behaviour: Drive without needless braking, guideword: more, deviation: Brakes much harder than a real but distant object requires, hb: HB-2, leads_to: [HE-2.1, HE-2.2]}
+  HZ-08: {behaviour: Slow down for an object ahead, guideword: "no", deviation: Does not brake for a stationary queue, hb: HB-5, leads_to: [TC-18]}
+  HZ-09: {behaviour: Slow down for an object ahead, guideword: less, deviation: Brakes too weakly for the friction that is there, hb: HB-5, leads_to: [TC-19]}
+  HZ-10: {behaviour: Slow down for an object ahead, guideword: late, deviation: Sees the queue end only after a bend, hb: HB-5, leads_to: [TC-17]}
+  HZ-11: {behaviour: Stand still and move off, guideword: early, deviation: Moves off although the plan is to stand, hb: HB-3, leads_to: [TC-14, TC-15]}
+  HZ-12: {behaviour: Stand still and move off, guideword: reverse, deviation: Rolls or drives backwards, hb: HB-3, leads_to: [HE-3.2]}
+  HZ-13: {behaviour: Stand still and move off, guideword: more, deviation: Accelerates harder than planned after moving off, hb: HB-3, leads_to: [HE-3.1, HE-5.1]}
+  HZ-14: {behaviour: Stand still and move off, guideword: longer, deviation: Keeps standing in a live lane, hb: HB-7, leads_to: [TC-20, TC-21]}
+  HZ-15: {behaviour: Follow the planned path, guideword: other than, deviation: Drifts out of the lane, hb: HB-4, leads_to: [TC-16]}
+  HZ-16: {behaviour: Follow the planned path, guideword: more, deviation: Steers further than planned while passing a parked car, hb: HB-4, leads_to: [HE-4.1, HE-4.5]}
+  HZ-17: {behaviour: Reach a minimal-risk condition, guideword: "no", deviation: Drives on outside the ODD, hb: HB-7, leads_to: [TC-18, TC-19]}
+  HZ-18: {behaviour: Reach a minimal-risk condition, guideword: late, deviation: Starts the MRM long after the ODD was left, hb: HB-7, leads_to: [TC-18, TC-19]}
+  HZ-19: {behaviour: Reach a minimal-risk condition, guideword: other than, deviation: "Stops in the lane although a stop place was in reach", hb: HB-7, leads_to: [TC-20]}
+  HZ-20: {behaviour: Carry out a commanded motion, guideword: "no", deviation: "Braking, steering or propulsion does not respond", hb: HB-6, leads_to: [IF-01]}
+
+stpa:
+  losses:
+    LOSS-1: {text: A person outside RX-1 is injured or killed}
+    LOSS-2: {text: A person inside RX-1 or inside another vehicle is injured or killed}
+  system_hazards:
+    SH-1: {text: RX-1 and a road user with priority are about to be in the same place at the same time, losses: [LOSS-1, LOSS-2]}
+    SH-2: {text: The distance to a vehicle ahead or behind is shorter than one of the two needs to stop, losses: [LOSS-1, LOSS-2]}
+    SH-3: {text: RX-1 leaves the space that belongs to its planned path, losses: [LOSS-1, LOSS-2]}
+    SH-4: {text: RX-1 stands where others do not expect a standing vehicle, losses: [LOSS-1, LOSS-2]}
+    SH-5: {text: RX-1 drives in conditions for which it was not designed, losses: [LOSS-1, LOSS-2]}
+  control_structure:
+    - Fleet operations -> RX-1. Actions, release a trip area, set or lift caps, ground the fleet. Feedback, indicators, incident records.
+    - Technical supervision -> RX-1. Actions, release or refuse a manoeuvre, order an MRM, end an MRC. Feedback, images, proposal, status, vehicle number.
+    - Passenger -> RX-1. Actions, stop request, open the door. Feedback, screen and voice.
+    - ODD monitor -> planner and MRM controller. Actions, cap, MRM request. Feedback, rain, visibility, friction, map age, link.
+    - Novelty monitor -> speed policy (from R1.2 on). Action, cap. Feedback, residual of the encounter against the twin.
+    - Planner with speed policy -> control. Actions, brake, move off, turn, steer. Feedback, object list, prediction, own motion.
+    - MRM controller -> control. Actions, pull over, stop in lane. Feedback, stop places, free path, status of the elements.
+    - Control -> actuators -> vehicle. Actions, brake pressure, steering angle, drive torque. Feedback, speed, slip, yaw rate.
+  unsafe_control_actions:
+    UCA-01: {controller: Planner, action: Brake, type: not provided, context: "a pedestrian is about to enter a zebra crossing in clear view", hazard: SH-1, hb: HB-1, cause: "Person not tracked at night, or intention read as waiting (FI-01 FI-05)", leads_to: [TC-01, TC-03]}
+    UCA-02: {controller: Planner, action: Brake, type: too late, context: "a pedestrian steps out from behind a parked or stopped vehicle", hazard: SH-1, hb: HB-1, cause: "Speed chosen without regard to the hidden area (FI-03 FI-07)", leads_to: [TC-05, TC-06]}
+    UCA-03: {controller: Planner, action: Turn right, type: provided, context: "a cyclist goes straight on the right-hand side", hazard: SH-1, hb: HB-1, cause: "Cyclist predicted too slow or hidden (FI-06 FI-03)", leads_to: [TC-08, TC-09]}
+    UCA-04: {controller: Planner, action: Turn left, type: provided, context: "an oncoming vehicle arrives earlier than its lane speed suggests", hazard: SH-1, hb: HB-1, cause: "Gap rule allows for a limited excess of speed only (FI-08)", leads_to: [TC-10]}
+    UCA-05: {controller: Planner, action: Turn left, type: applied too long, context: "the exit crossing fills during the turn and RX-1 leaves the oncoming lane slowly", hazard: SH-1, hb: HB-1, cause: "Exit checked only before the turn (FI-17)", leads_to: [TC-11]}
+    UCA-06: {controller: Planner, action: Brake, type: provided, context: "nothing is on the crossing and a vehicle follows closely", hazard: SH-2, hb: HB-2, cause: "Street furniture read as a person (FI-04)", leads_to: [TC-12]}
+    UCA-07: {controller: Planner, action: Brake, type: too late, context: "a queue ends behind a bend or crest", hazard: SH-2, hb: HB-5, cause: "Sight distance of the map too long (FI-19)", leads_to: [TC-17]}
+    UCA-08: {controller: Planner, action: Move off, type: too early, context: "a late pedestrian is still on the crossing", hazard: SH-1, hb: HB-3, cause: "Person hidden or undecided at the kerb during the free view (FI-15)", leads_to: [TC-15]}
+    UCA-09: {controller: Planner, action: Steer, type: applied too long, context: "the lateral position is wrong and traffic is oncoming", hazard: SH-3, hb: HB-4, cause: "Localisation error in a narrow street (FI-11)", leads_to: [TC-16]}
+    UCA-10: {controller: Speed policy, action: Cap, type: too late, context: "the cap becomes active close to the crossing and a two-wheeler follows", hazard: SH-2, hb: HB-2, cause: "Step from the traffic limit to the cap (FI-16)", leads_to: [TC-13]}
+    UCA-11: {controller: Speed policy, action: Cap, type: provided, context: "without the cap RX-1 would have passed well before the pedestrian", hazard: SH-1, hb: HB-1, cause: "A lower speed also shifts the time of arrival (FI-07)", leads_to: [TC-07]}
+    UCA-12: {controller: ODD monitor, action: Request an MRM, type: too late, context: "rain, visibility or friction has passed its limit", hazard: SH-5, hb: HB-7, cause: "Averaging window and margin (FI-12)", leads_to: [TC-18, TC-19]}
+    UCA-13: {controller: MRM controller, action: Stop in lane, type: provided, context: "a stop place outside the live lane is in reach", hazard: SH-4, hb: HB-7, cause: "Stop places not known or not free (FI-13)", leads_to: [TC-20]}
+    UCA-14: {controller: Technical supervision, action: Release a manoeuvre, type: provided, context: "the image is old and a pedestrian has stepped on the crossing since", hazard: SH-1, hb: HB-3, cause: "Scene has moved on since the image, habit (FI-14)", leads_to: [TC-14]}
+    UCA-15: {controller: Technical supervision, action: Release a manoeuvre, type: not provided, context: "RX-1 waits in a live lane and the operator handles another vehicle", hazard: SH-4, hb: HB-7, cause: "Latency budget exceeded (FI-14)", leads_to: [HE-7.1]}
+    UCA-16: {controller: Technical supervision, action: Release a manoeuvre, type: provided, context: "the release was meant for another vehicle", hazard: SH-1, hb: HB-3, cause: "Several vehicles in one view (FI-14)", leads_to: [TC-14]}
+    UCA-17: {controller: Passenger, action: Stop request, type: provided, context: "RX-1 drives in a live lane without a stop place in reach", hazard: SH-4, hb: HB-7, cause: "Request carried out as an immediate stop (FI-13)", leads_to: [TC-21]}
+    UCA-18: {controller: Fleet operations, action: Set a cap, type: stopped too soon, context: "the cap is lifted before the measure behind it is verified", hazard: SH-1, hb: HB-1, cause: "No link between restriction and evidence; process, not vehicle (see cl13_operation)", leads_to: [REQ-026]}
+
+comparison:
+  findings:
+    - {topic: No or late yielding at a crossing, found_by: both, hazop: [HZ-01, HZ-02, HZ-03], stpa: [UCA-01, UCA-02]}
+    - {topic: Turning into the path of a cyclist or an oncoming vehicle, found_by: only STPA, stpa: [UCA-03, UCA-04, UCA-05], lesson: HAZOP names the behaviour but not the conflict; the HE needed the situation list}
+    - {topic: Second person overlooked, found_by: only HAZOP, hazop: [HZ-04], lesson: The guideword 'other than' asks who is meant; no control action does}
+    - {topic: Braking without a reason, found_by: both, hazop: [HZ-06, HZ-07], stpa: [UCA-06]}
+    - {topic: Late or weak braking before a queue, found_by: both, hazop: [HZ-08, HZ-09, HZ-10], stpa: [UCA-07]}
+    - {topic: Moving off too early, found_by: both, hazop: [HZ-11], stpa: [UCA-08]}
+    - {topic: "Rolling back, or more drive than commanded", found_by: only HAZOP, hazop: [HZ-12, HZ-13], lesson: "Execution errors. The table of unsafe control actions asks about commands, not about commands that are carried out wrongly"}
+    - {topic: Leaving the path, found_by: both, hazop: [HZ-15, HZ-16], stpa: [UCA-09]}
+    - {topic: Side effects of the caps, found_by: only STPA, stpa: [UCA-10, UCA-11], lesson: "A measure is a new control action. This is why Clause 8 measures go back through STPA"}
+    - {topic: ODD left without or with a late MRM, found_by: both, hazop: [HZ-17, HZ-18], stpa: [UCA-12]}
+    - {topic: Standing in a live lane, found_by: both, hazop: [HZ-14, HZ-19], stpa: [UCA-13]}
+    - {topic: Errors of supervision and passengers, found_by: only STPA, stpa: [UCA-14, UCA-15, UCA-16, UCA-17], lesson: Humans outside the vehicle function are not in the HAZOP nodes}
+    - {topic: Restriction lifted too early, found_by: only STPA, stpa: [UCA-18], lesson: Reaches into Clause 13}
+    - {topic: Actuator does not respond, found_by: only HAZOP, hazop: [HZ-20], lesson: "Cause is electronic; handed to ISO 26262"}
+  outside_the_list:
+    - "Opening a door at a stop place into the path of a passing cyclist. RX-1 stands as planned, so none of the seven behaviours covers it. Stop places in Musterstadt are separated from cycle traffic by stipulation; outside this world the list would need an eighth entry (DF-14). The door in a live lane after an MRM is HE-7.5"
+  conclusion: Neither method is enough alone. HAZOP gives the behaviours with thresholds, STPA gives turning conflicts, people and side effects.
+  no_number: No capture-recapture estimate of missed hazards is made. The same author did both analyses, so the finds are not independent and the estimate would be too low.
+
+situations:
+  OS-01: {text: Pedestrian about to cross at a zebra crossing}
+  OS-02: {text: "Cyclist going straight, RX-1 turning right"}
+  OS-03: {text: Oncoming vehicle at an unprotected left turn}
+  OS-04: {text: Car following RX-1}
+  OS-05: {text: Two-wheeler following RX-1}
+  OS-06: {text: Standing at a crossing in use}
+  OS-07: {text: "Oncoming traffic, no median"}
+  OS-08: {text: Stationary queue end}
+  OS-09: {text: Vehicle approaching from behind in the same lane}
+  OS-10: {text: Junction with restricted view and crossing vehicles}
+  OS-11: {text: Cyclist riding next to RX-1}
+  OS-12: {text: "Slow cyclist ahead, or a two-wheeler at a queue end"}
+  OS-13: {text: Pedestrian on the footway next to the lane}
+  OS-14: {text: "Standing, with a vehicle or an object close in front or behind"}
+  OS-15: {text: Emergency vehicle needs the lane}
+  OS-16: {text: Pedestrian crossing away from a crossing}
+  OS-17: {text: "Oncoming motorised two-wheeler"}
+  OS-18: {text: "Cyclist on the far cycle path in a left turn, or riding against the direction in a right turn"}
+  OS-19: {text: "Traffic from behind while RX-1 pulls out of a stop place"}
+  OS-20: {text: "Oncoming vehicle while RX-1 passes a standing vehicle"}
+  OS-21: {text: "Parked cars, posts or trees next to the lane"}
+  OS-22: {text: "Vehicle ahead that brakes hard, or a queue in the exit of a turn"}
+  OS-23: {text: "Lost load or another obstacle in the lane"}
+  OS-24: {text: "Two-wheeler approaching from behind in the same lane"}
+  OS-25: {text: "Somebody passes the standing or crawling RX-1 through the oncoming lane"}
+  OS-26: {text: "Passenger gets out or opens a door next to a live lane"}
+  OS-27: {text: "Passenger without belt, or standing"}
+
+# Screening after 6.4: S = 0 (no harm) or C = 0 (controllable in general) would end the analysis, with evidence. No event passed: all have S > 0 and C > 0.
+hazardous_events:
+  HE-1.1:
+    hb: HB-1
+    situation: OS-01
+    harm_group: pedestrian
+    severity: {rating: ">0", why: "Front impact on an unprotected person; at 29 km/h the risk of serious harm is 10 % for a person of 46 years", label: "sourced:lubbe2022 (evaluated from Table 2)"}
+    controllability: {rating: ">0", why: "The pedestrian trusts the priority and cannot stop RX-1"}
+    status: active
+  HE-1.2:
+    hb: HB-1
+    situation: OS-02
+    harm_group: two_wheeler
+    severity: {rating: ">0", why: Unprotected rider, label: "sourced:lubbe2022"}
+    controllability: {rating: ">0", why: "RX-1 comes from the side; the rider has no time to brake"}
+    status: active
+  HE-1.3:
+    hb: HB-1
+    situation: OS-03
+    harm_group: occupant
+    severity: {rating: ">0", why: "Both speeds contribute to the impact", label: "sourced:wang2022"}
+    controllability: {rating: ">0", why: Some oncoming drivers can brake; this is not credited}
+    status: active
+  HE-2.1:
+    hb: HB-2
+    situation: OS-04
+    harm_group: occupant
+    severity: {rating: ">0", why: "Occupants of both cars; the rear occupant curve applies in RX-1", label: "sourced:wang2022"}
+    controllability: {rating: ">0", why: "Depends on time gap and attention of the following driver; modelled in LS-05, not rated"}
+    status: active
+  HE-2.2:
+    hb: HB-2
+    situation: OS-05
+    harm_group: two_wheeler
+    severity: {rating: ">0", why: "The rider hits a stiff rear end. The curves for car fronts are used as a substitute", label: ASSUMPTION}
+    controllability: {rating: ">0", why: Short gaps and a risk to fall when braking hard}
+    status: active
+  HE-3.1:
+    hb: HB-3
+    situation: OS-06
+    harm_group: pedestrian
+    severity: {rating: ">0", why: "Low speed, but a person can be directly in front; old people are more vulnerable", label: "sourced:lubbe2022"}
+    controllability: {rating: ">0", why: Nobody expects a standing vehicle to start}
+    status: active
+  HE-4.1:
+    hb: HB-4
+    situation: OS-07
+    harm_group: occupant
+    severity: {rating: ">0", why: Head-on impact with the sum of both speeds, label: "sourced:wang2022"}
+    controllability: {rating: ">0", why: An oncoming driver has little room to the side}
+    status: active
+  HE-5.1:
+    hb: HB-5
+    situation: OS-08
+    harm_group: occupant
+    severity: {rating: ">0", why: Rear-end impact at up to the full speed of RX-1, label: "sourced:wang2022"}
+    controllability: {rating: ">0", why: The standing driver cannot act}
+    status: active
+  HE-7.1:
+    hb: HB-7
+    situation: OS-09
+    harm_group: occupant
+    severity: {rating: ">0", why: Approaching traffic drives at town speed or above, label: "sourced:wang2022"}
+    controllability: {rating: ">0", why: "Most drivers can stop or pass; the rest is modelled in LS-10"}
+    status: active
+  # Physically possible, found by HAZOP, STPA or the situation list. Stipulated as absent in Musterstadt (SPEC 4) or not computed; all are outside the claim (C-1).
+  HE-2.3: {hb: HB-2, situation: OS-27, harm_group: occupant, severity: {rating: ">0", why: "Fall or impact inside the cabin"}, controllability: {rating: ">0", why: The passenger cannot prepare}, status: outside the claim, reason: "The twin computes no harm by braking alone. Named as a limit in C-1 and C-1.8; REQ-023 keeps the share small"}
+  HE-1.4: {hb: HB-1, situation: OS-10, harm_group: occupant, severity: {rating: ">0", why: "Side impact"}, controllability: {rating: ">0", why: Not credited}, status: absent in this world (stipulated), reason: "Every junction with crossing traffic has signals, for all kinds of vehicles"}
+  HE-1.5: {hb: HB-1, situation: OS-16, harm_group: pedestrian, severity: {rating: ">0", why: "Unprotected person"}, controllability: {rating: ">0", why: Not credited}, status: absent in this world (stipulated), reason: "Pedestrians cross only at zebra crossings"}
+  HE-1.6: {hb: HB-1, situation: OS-17, harm_group: two_wheeler, severity: {rating: ">0", why: "Unprotected rider, both speeds contribute"}, controllability: {rating: ">0", why: Not credited}, status: absent in this world (stipulated), reason: "Oncoming vehicles in left turns are cars"}
+  HE-1.7: {hb: HB-1, situation: OS-18, harm_group: two_wheeler, severity: {rating: ">0", why: "Unprotected rider"}, controllability: {rating: ">0", why: Not credited}, status: absent in this world (stipulated), reason: "The far cycle path has its own signal phase; nobody rides against the direction"}
+  HE-1.8: {hb: HB-1, situation: OS-19, harm_group: two_wheeler, severity: {rating: ">0", why: "Rider or car hits RX-1 from behind or from the side"}, controllability: {rating: ">0", why: Not credited}, status: absent in this world (stipulated), reason: "Stop places have an exit lane of their own"}
+  HE-1.9: {hb: HB-1, situation: OS-20, harm_group: occupant, severity: {rating: ">0", why: "Head-on impact"}, controllability: {rating: ">0", why: Not credited}, status: absent in this world (stipulated), reason: "RX-1 waits behind a standing vehicle and never uses the oncoming lane"}
+  HE-3.2: {hb: HB-3, situation: OS-14, harm_group: occupant, severity: {rating: ">0", why: "Contact at 7 to 14 km/h after 2 m with 1 to 4 m/s²", label: derived}, controllability: {rating: ">0", why: Not credited}, status: absent in this world (stipulated), reason: "No false start towards a vehicle or an object"}
+  HE-4.2: {hb: HB-4, situation: OS-11, harm_group: two_wheeler, severity: {rating: ">0", why: "Side contact and fall"}, controllability: {rating: ">0", why: Not credited}, status: absent in this world (stipulated), reason: "Cycle paths are separated from the lane by a kerb that RX-1 does not cross"}
+  HE-4.3: {hb: HB-4, situation: OS-13, harm_group: pedestrian, severity: {rating: ">0", why: "Unprotected person"}, controllability: {rating: ">0", why: Not credited}, status: absent in this world (stipulated), reason: "Footways are protected by a kerb that RX-1 does not cross"}
+  HE-4.4: {hb: HB-4, situation: OS-17, harm_group: two_wheeler, severity: {rating: ">0", why: "Head-on impact with an unprotected rider"}, controllability: {rating: ">0", why: Not credited}, status: absent in this world (stipulated), reason: "Oncoming vehicles are cars"}
+  HE-4.5: {hb: HB-4, situation: OS-21, harm_group: occupant, severity: {rating: ">0", why: "Impact on a fixed object at up to town speed"}, controllability: {rating: ">0", why: Not credited}, status: absent in this world (stipulated), reason: "RX-1 does not hit objects next to the lane"}
+  HE-5.2: {hb: HB-5, situation: OS-12, harm_group: two_wheeler, severity: {rating: ">0", why: "Unprotected rider"}, controllability: {rating: ">0", why: Not credited}, status: absent in this world (stipulated), reason: "Bicycles use the cycle path; no two-wheeler stands at a queue end"}
+  HE-5.4: {hb: HB-5, situation: OS-22, harm_group: occupant, severity: {rating: ">0", why: "Rear-end impact"}, controllability: {rating: ">0", why: Not credited}, status: absent in this world (stipulated), reason: "Vehicles ahead do not brake hard; exits of turns are free of queues"}
+  HE-5.5: {hb: HB-5, situation: OS-23, harm_group: occupant, severity: {rating: ">0", why: "Impact on an obstacle"}, controllability: {rating: ">0", why: Not credited}, status: absent in this world (stipulated), reason: "No obstacles lie in the lane"}
+  HE-7.2: {hb: HB-7, situation: OS-15, harm_group: occupant, severity: {rating: ">0", why: "Help arrives later"}, controllability: {rating: ">0", why: Not credited}, status: absent in this world (stipulated), reason: "No emergency drives take place"}
+  HE-7.3: {hb: HB-7, situation: OS-24, harm_group: two_wheeler, severity: {rating: ">0", why: "Rider hits a stiff rear end"}, controllability: {rating: ">0", why: Not credited}, status: absent in this world (stipulated), reason: "Riders do not hit the standing vehicle"}
+  HE-7.4: {hb: HB-7, situation: OS-25, harm_group: occupant, severity: {rating: ">0", why: "Head-on impact of two other vehicles"}, controllability: {rating: ">0", why: Not credited}, status: absent in this world (stipulated), reason: "Nobody passes while a vehicle comes towards him"}
+  HE-7.5: {hb: HB-7, situation: OS-26, harm_group: pedestrian, severity: {rating: ">0", why: "Person hit by passing traffic, or a cyclist hits the door"}, controllability: {rating: ">0", why: Not credited}, status: absent in this world (stipulated), reason: "Nobody gets out into a live lane or next to a cycle path"}
+
+# Direct misuse is a triggering condition. Indirect misuse lowers controllability or raises severity (6.3, 7.3.4).
+misuse:
+  MU-01: {actor: passenger, kind: direct, text: Presses the stop button in a live lane because the destination is in sight, cause: Expects RX-1 to behave like a taxi driver, effect: "Standstill in a live lane, HB-7", handled_by: [TC-21, REQ-022, TEST-603]}
+  MU-02: {actor: passenger, kind: indirect, text: Opens the belt or stands up before the stop, cause: Habit from buses, effect: "Harm by braking alone (HE-2.3). Not computed, outside the claim. With 0.01 HB-2 events per hour, a probability of serious harm of 8e-5 per event would use up the whole occupant criterion", label: "derived (0.8e-6 / 0.01)", handled_by: [HE-2.3, REQ-023, TEST-604]}
+  MU-03: {actor: pedestrian, kind: direct, text: Steps out on purpose to make RX-1 stop, cause: Has learned that RX-1 always yields, effect: "Less time to react than a normal pedestrian leaves, HB-1", handled_by: [TC-04, REQ-009, TEST-601]}
+  MU-04: {actor: driver behind, kind: indirect, text: Follows very closely because RX-1 keeps exactly to the limit, cause: Impatience, effect: "Less controllability when RX-1 brakes, LS-05 and LS-06", handled_by: [TC-12, TC-13, REQ-004]}
+  MU-05: {actor: remote operator, kind: direct, text: Releases a manoeuvre out of habit without checking the image, cause: Many correct proposals in a row, effect: "RX-1 moves off towards a pedestrian, HB-3", handled_by: [TC-14, REQ-011, TEST-602]}
+  MU-06: {actor: remote operator, kind: direct, text: Releases the wrong vehicle, cause: Several vehicles at the same time, effect: "RX-1 moves off without a reason, HB-3", handled_by: [TC-14, REQ-011, TEST-602]}
+  MU-07: {actor: cyclist, kind: direct, text: "Passes on the right although RX-1 already turns, trusting that it will stop", cause: Overreliance on the vehicle, effect: "Cyclist arrives faster and later visible than planned for, HB-1", handled_by: [TC-08, TC-09, REQ-005]}
+  MU-08: {actor: passenger, kind: direct, text: Keeps the door open to wait for somebody, cause: Taxi habit, effect: "Longer standstill; harmless at a stop place, HB-7 elsewhere; somebody may get out into the lane (HE-7.5)", handled_by: [TC-21, HE-7.5, REQ-022, TEST-603]}
+
+# Events per hour for one vehicle, before any split over scenarios. serious = MAIS3+ or fatal.
+acceptance_criteria:
+  AC-ped-serious:
+    harm_group: pedestrian
+    tier: serious
+    limit: 1.6e-6
+    unit: 1/h
+    he: [HE-1.1, HE-3.1]
+    rationale: "Pedestrians get the same limit as two-wheeler riders, although crossings dominate the trips. More exposure is no reason for more risk"
+    label: synthetic
+  AC-ped-fatal:
+    harm_group: pedestrian
+    tier: fatal
+    limit: 1.2e-7
+    unit: 1/h
+    he: [HE-1.1, HE-3.1]
+    rationale: "About one thirteenth of the serious limit. The injury curves give the same ratio at about 30 km/h and an age of 45 years"
+    label: {limit: synthetic, ratio: "derived (curves of lubbe2022)"}
+  AC-two-serious:
+    harm_group: two_wheeler
+    tier: serious
+    limit: 1.6e-6
+    unit: 1/h
+    he: [HE-1.2, HE-2.2]
+    rationale: "Same protection as pedestrians. Both are unprotected and did not choose the risk. The verdict computes front impacts only; cyclists who hit the side of RX-1 are outside the claim (DF-06)"
+    label: synthetic
+  AC-two-fatal:
+    harm_group: two_wheeler
+    tier: fatal
+    limit: 1.1e-7
+    unit: 1/h
+    he: [HE-1.2, HE-2.2]
+    rationale: "About one fifteenth of the serious limit. The cyclist curves give this ratio at about 13 km/h and an age of 40 years. Front impacts only, as AC-two-serious"
+    label: {limit: synthetic, ratio: "derived (curves of lubbe2022)"}
+  AC-occ-serious:
+    harm_group: occupant
+    tier: serious
+    limit: 0.8e-6
+    unit: 1/h
+    he: [HE-1.3, HE-2.1, HE-4.1, HE-5.1, HE-7.1]
+    rationale: "Occupants of RX-1 and of the other vehicle together. Half the limit of the unprotected groups, because at town speed the car protects them and more risk would not be necessary"
+    label: synthetic
+  AC-occ-fatal:
+    harm_group: occupant
+    tier: fatal
+    limit: 0.7e-7
+    unit: 1/h
+    he: [HE-1.3, HE-2.1, HE-4.1, HE-5.1, HE-7.1]
+    rationale: As AC-occ-serious
+    label: synthetic
+
+criteria_frame:
+  sums: {serious: 4.0e-6, fatal: 3.0e-7, label: derived}
+  at_real_scale: {serious: 4.0e-8, fatal: 3.0e-9, label: "derived (divided by 100)"}
+  compared_with:
+    - {what: Order of magnitude proposed for fatal or serious and for fatal harm, serious: 4.0e-8, fatal: 3.0e-9, label: "sourced:kroger2025"}
+    - {what: "Indicative aggregate in a footnote of the EU regulation, not a legal limit", fatal: 1.0e-7, label: "sourced:eu2022_1426"}
+  principle: "Quantitative risk norm: one limit per harm class, shared by all hazardous events of that class. Positive risk balance, MEM and an absolute value are calculated as alternatives by the audit"
+  sources: [warg2020]
+  why_per_group: "A single total would allow less risk for occupants to pay for more risk to pedestrians. Separate limits make any shift between the groups visible"
+  second_condition: "No scenario may carry more than 3 times its budget (7.4, 10.7). Groups inside a scenario, such as children, have their own rule in cl07_triggers, acceptability"
+  reserves: {unknown: 0.1, hb6_functional_safety: 0.1, label: synthetic}
+  factors: {second_condition: 3.0, label: synthetic}

@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.DS_Store
+~$*.xlsx
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/xl*.txt
+report/pages/
+.pytest_cache/
+mock-l4/rx1/_build/
+.superpowers/
+mock-l4/_full/
+mock-l4/_check/

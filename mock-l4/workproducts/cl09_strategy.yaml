@@ -1,0 +1,207 @@
+# RX-1 is fictional. Rates are 100 times larger than realistic, so 800,000 h here correspond to 80 million hours at real scale (SPEC 4).
+# This file holds rules. The numbers (budgets, targets, bounds) are computed by the plan step from cl06_scenarios and are frozen there.
+meta: {title: Verification and validation strategy, clause: "9.4", owner: validation lead, version: 2, date: "2026-12-22"}
+
+split:
+  principle: Each method gets the question that it can answer. No method answers all of them, and the split is not a question of cost (11.3, C.1).
+  simulation:
+    answers: "How often do known conditions and their combinations lead to harm? Rare combinations, all corners, same case for two releases"
+    cannot: "Show anything that is not in the model; prove its own tail"
+    effort: About 3.5e9 runs per release for all scenarios
+    needs: Credibility step before any result counts
+    label: "ASSUMPTION (estimate of the plan review; the plan step computes it)"
+  proving_ground:
+    answers: "Is the twin right about friction, latency and margin in the same case?"
+    cannot: Show frequencies; cover rare weather
+    effort: "240 paired runs, 48 per encounter scenario, half of the crossing runs on wet markings. 120 correct the twin, 120 test it"
+    label: {runs: synthetic, share: ASSUMPTION}
+  road:
+    answers: "How often do situations and hazardous behaviours occur, how are the variables distributed, and is there something nobody has listed?"
+    cannot: "Show harm rates directly: the criteria are far below one event in the whole drive"
+    effort: Pilot 5,000 h; confirmatory drive 800,000 h
+    label: synthetic
+  safety_of_the_drive: "Trained safety driver, emergency stop, and a safety monitor outside the analysis team who sees every contact and injury and can stop the drive. A stop ends the attempt. In a real drive every intervention would have to be replayed, because it hides how the encounter would have ended; the mock records each encounter to its end (DF-15)"
+  people_in_the_drive: "Rates of passenger stops, wrong releases, HB-3 and HB-7 need passengers and operators with their planned load of ten vehicles. In a real programme they come only from drives that have both. In the mock the whole drive has the rates of the planned operation (DF-16)"
+  label: ASSUMPTION
+  reference: "In a real programme: on a random sample of raw data, 100 h, people label all road users without seeing the output of RX-1. It shows encounters that RX-1 never noticed (DF-17)"
+  consequence: "Exposure and distributions come from the road, physics from the proving ground, small probabilities from the simulation, and unknown conditions from comparing the road with the simulation"
+
+sequence:
+  - {step: plan, content: "Pilot of 5,000 h, for planning only. Hashed before the drive: budgets, list of conditions, estimators, families, exclusion rules, seeds, seeded anomalies, equivalence limits, pass criteria, twin for the surprise test", label: synthetic}
+  - {step: gate before the drive, content: "Element, corner, ODD-exit, misuse and MRC tests with the pilot twin and on the track (Clause 10). No drive on public roads if a requirement fails or a scenario fails with its point estimate. Repeated with the final twin in the step 'known'. The mock runs only the part that the twin can do; the rest is 'not executed' and limits the release recommendation, not the risk outcome"}
+  - {step: exposure, content: "Confirmatory drive in the ODD, routes drawn at random in proportion to the planned trips. Each release has its own"}
+  - {step: credibility, content: "120 paired runs correct the twin, parameters and recognition rates are estimated once from the drive without any seed, 120 other runs test equivalence"}
+  - {step: known, content: "All corner tests, element tests, ODD exit, misuse, MRC"}
+  - {step: random, content: Random simulation with the final twin}
+  - {step: surprise, content: "Every encounter of the drive against the twin as frozen before the drive; the seeded anomalies are added to a copy of the log for test and review only; power from them; unknown term also for blind detection"}
+  - {step: verdict, content: Conditions (1) and (2) per criterion}
+  - {step: operation, content: "Field process ready, then executed"}
+
+budgets:
+  rule: "b_k,s = 0.8 A_s e_k / sum of e_j over the scenarios of the harm group of s"
+  inputs: [cl06_hazards acceptance_criteria, cl06_scenarios e_k]
+  forbidden: "Test effort, simulated risk and results of the pilot do not enter the rule"
+  on_record: "Ruling R-05 changed the rates of LS-01 and LS-02 before any process run, with a planning estimate of reachability in mind. The rule stayed the same, its input changed. Later changes of e_k need a new plan"
+  reserves: 0.1 A_s for unlisted conditions and 0.1 A_s for HB-6
+
+# Targets as rules. Two tiers per scenario: serious and fatal. ^U = upper bound at the share of the error rate given below.
+validation_targets:
+  VT-01: {ls: LS-01, ac: [AC-ped-serious, AC-ped-fatal], rule: "lam^U q_s^U <= 3 b_s", ev: [EV-exposure, EV-credibility, EV-random]}
+  VT-02: {ls: LS-02, ac: [AC-ped-serious, AC-ped-fatal], rule: "lam^U q_s^U <= 3 b_s", ev: [EV-exposure, EV-credibility, EV-random]}
+  VT-03: {ls: LS-03, ac: [AC-two-serious, AC-two-fatal], rule: "lam^U q_s^U <= 3 b_s", ev: [EV-exposure, EV-credibility, EV-random]}
+  VT-04: {ls: LS-04, ac: [AC-occ-serious, AC-occ-fatal], rule: "lam^U q_s^U <= 3 b_s", ev: [EV-exposure, EV-credibility, EV-random]}
+  VT-05: {ls: LS-05, ac: [AC-occ-serious, AC-occ-fatal], rule: "lam_HB2^U q_s^U <= 3 b_s", ev: [EV-exposure, EV-credibility, EV-random]}
+  VT-06: {ls: LS-06, ac: [AC-two-serious, AC-two-fatal], rule: "lam_HB2^U q_s^U <= 3 b_s", ev: [EV-exposure, EV-credibility, EV-random]}
+  VT-07: {ls: LS-07, ac: [AC-ped-serious, AC-ped-fatal], rule: "lam_HB3^U q_s^U <= 3 b_s", ev: [EV-exposure, EV-credibility, EV-random]}
+  VT-08: {ls: LS-08, ac: [AC-occ-serious, AC-occ-fatal], rule: "lam_HB4^U q_s^U <= 3 b_s", ev: [EV-exposure, EV-credibility, EV-random]}
+  VT-09: {ls: LS-09, ac: [AC-occ-serious, AC-occ-fatal], rule: "lam^U q_s^U <= 3 b_s", ev: [EV-exposure, EV-credibility, EV-random]}
+  VT-10: {ls: LS-10, ac: [AC-occ-serious, AC-occ-fatal], rule: "lam^U q_s^U <= 3 b_s, with lam = approaching vehicles per hour, counted directly per drive during HB-7 standstills, so that the product needs one bound only", ev: [EV-exposure, EV-credibility, EV-random]}
+  VT-11: {ac: [AC-ped-serious], rule: "sum over LS-01, LS-02, LS-07 of lam^U q^U, plus U, <= 0.9 A; U <= 0.1 A", ev: [EV-plan, EV-surprise, EV-verdict]}
+  VT-12: {ac: [AC-ped-fatal], rule: "sum over LS-01, LS-02, LS-07 of lam^U q^U, plus U, <= 0.9 A; U <= 0.1 A", ev: [EV-plan, EV-surprise, EV-verdict]}
+  VT-13: {ac: [AC-two-serious], rule: "sum over LS-03, LS-06 of lam^U q^U, plus U, <= 0.9 A; U <= 0.1 A", ev: [EV-plan, EV-surprise, EV-verdict]}
+  VT-14: {ac: [AC-two-fatal], rule: "sum over LS-03, LS-06 of lam^U q^U, plus U, <= 0.9 A; U <= 0.1 A", ev: [EV-plan, EV-surprise, EV-verdict]}
+  VT-15: {ac: [AC-occ-serious], rule: "sum over LS-04, LS-05, LS-08, LS-09, LS-10 of lam^U q^U, plus U, <= 0.9 A; U <= 0.1 A", ev: [EV-plan, EV-surprise, EV-verdict]}
+  VT-16: {ac: [AC-occ-fatal], rule: "sum over LS-04, LS-05, LS-08, LS-09, LS-10 of lam^U q^U, plus U, <= 0.9 A; U <= 0.1 A", ev: [EV-plan, EV-surprise, EV-verdict]}
+  VT-17:
+    ac: [AC-ped-serious, AC-ped-fatal, AC-two-serious, AC-two-fatal, AC-occ-serious, AC-occ-fatal]
+    rule: "U_s = lam_unlisted^U h_s / power^L. With no reviewed unlisted condition in 800,000 h the lower bound of the power must be at least 0.76 in attempt 1 (0.69 in attempt 2 and 3) for the two-wheeler group, which decides. With 200 seeds per kind and scenario the share found must then be at least 0.86 in every cell of that group, 0.84 for pedestrians, 0.79 for occupants. U_s is also reported with h_s for blind detection; that value has no limit but stands next to every verdict"
+    ev: [EV-surprise]
+    label: "derived (ln(8 / 0.01) / 800,000 h x 0.001 <= 0.1 x 1.1e-7 per hour x power; Clopper-Pearson for 200 seeds, error share of the power split over 2 cells for two-wheelers, 4 for the others)"
+  VT-18:
+    ac: [AC-ped-serious, AC-ped-fatal, AC-two-serious, AC-two-fatal, AC-occ-serious, AC-occ-fatal]
+    rule: "Every triggering condition is run at all corners and the centre of its region; every listed factor, a condition found in the field included, is present in at least 100 encounters of the drive per scenario in which it is listed, or is commanded on the proving ground; otherwise named condition (R-12)"
+    test: [TEST-804]
+    ev: [EV-known, EV-exposure]
+    label: ASSUMPTION
+  VT-19:
+    ac: [AC-ped-serious, AC-ped-fatal, AC-two-serious, AC-two-fatal, AC-occ-serious, AC-occ-fatal]
+    rule: "The field process is rehearsed before release: indicators computed on the drive, one restriction issued and applied"
+    ev: [EV-operation]
+
+evidence:
+  EV-plan:
+    step: plan
+    clause: "9.4"
+    produces: "Hash of budgets, list of conditions, estimators, families, exclusion rules, seeds, seeded anomalies, equivalence limits, twin for the surprise test; planned effort"
+    inputs: [cl06_hazards, cl06_scenarios, cl07_triggers, cl09_strategy]
+    claims: [C-1.10]
+  EV-exposure:
+    step: exposure
+    clause: "9.4, 11.4.1"
+    produces: "Rate of every scenario and every HB with bound, clustered by drive; representativeness of the routes; encounters without a row in the rule"
+    inputs: [EV-plan, EncounterLog]
+    claims: [C-1.5.1]
+  EV-credibility:
+    step: credibility
+    clause: "9.4, Annex C.1"
+    produces: "Offset of the twin from 120 runs, result of the equivalence test with the other 120; estimated parameters; parameter factor; fit of all three tail families"
+    inputs: [EV-plan, EV-exposure, ProvingGround]
+    claims: [C-1.5.2]
+    label: synthetic
+  EV-known:
+    step: known
+    clause: "10.8"
+    produces: "Result of every test in cl10_tests, P(HB) and P(harm) per triggering condition, interaction contrasts, regression against the last release"
+    inputs: [EV-credibility, cl07_triggers, cl10_tests]
+    claims: [C-1.3, C-1.4, C-1.7, C-1.8]
+  EV-random:
+    step: random
+    clause: "10.8, 11.4.1"
+    produces: "q per scenario and tier with bound, counts, seeds, share of runs at a limit; the same per named group; R1.2 with and without MOD-03, verdict without"
+    inputs: [EV-plan, EV-credibility]
+    claims: [C-1.5.2, C-1.5.3]
+  EV-surprise:
+    step: surprise
+    clause: "11.4.1, 11.4.2"
+    produces: "Number of surprises, reviews, unlisted conditions; power with lower bound per scenario and kind of seed; U per criterion with the cap h and for blind detection; log of discoveries over hours"
+    inputs: [EV-plan, EV-exposure, EV-credibility]
+    claims: [C-1.6]
+  EV-verdict:
+    step: verdict
+    clause: "11.4.2, 12.5"
+    produces: "Left and right side of conditions (1) and (2), failed checks, outcome, conditions"
+    inputs: [EV-exposure, EV-random, EV-surprise, EV-known]
+    claims: [C-1.5, C-1.6]
+  EV-operation:
+    step: operation
+    clause: "13.5"
+    produces: "Rehearsal before release; in operation indicator values, alarms, decisions"
+    inputs: [EV-verdict, cl13_operation]
+    claims: [C-1.9]
+
+frozen_before_the_drive:
+  conditions: "The list of triggering conditions in cl07_triggers. 'Unlisted' always means: not on this list. A condition that is added later counts as unlisted for all hours before the next freeze"
+  rates: "Drives are the independent unit, never frames or encounters. Bound: larger one of the exact Poisson bound on the total and a ratio estimate over drives with skewness correction (rx1.stats.bounds.clustered_rate_upper). It is approximate. With events in fewer than ten drives it is refused; then only the exact Poisson bound remains, and the lack of clusters needs an argument"
+  probabilities: "Scaled Clopper-Pearson bound on thinned counts from random simulation with the estimated parameters"
+  parameters: "Maximum likelihood for location and spread of ln D and of the other variables, all encounters of the scenario; D is taken as censored where the start distance or an occluder ends it; factors and their parents by counting; dependence by a Gaussian copula on ranks"
+  parameter_uncertainty: "Factor on q inside each tail family: delta method for ln q, or parametric bootstrap with at least 1 / (smallest error share) samples; the smallest share is about 0.0002, so 20,000 samples leave four in the tail"
+  tail_families: [normal, Student-t, "generalised Pareto beyond the 5 % quantile on the dangerous side"]
+  tail_rule: "All three families are fitted and kept, always. The largest q counts. A goodness-of-fit test is only a check: if it rejects all three, the step fails and there is no verdict"
+  recognition: "MOD-03 gets no credit in q. The rates for occluders and wet roads (MOD-01, MOD-02) are estimated from the drive: the log holds presence and recognition of the listed factors. q uses their lower Clopper-Pearson bounds. Recognition is taken as independent of D, which no result of the mock shows (DF-05); q is also reported for full dependence"
+  proving_ground: "120 runs, drawn at random before the start, give the mean difference in a, t_sys and g, separately for wet road markings. It replaces the assumption in the twin; ignoring it is a failed check"
+  equivalence:
+    runs: 120
+    limits: {deceleration_percent: 5, latency_s: 0.05, margin_m: 0.5}
+    rule: "Pass or fail: 90 % interval of the mean paired difference inside the limits for each quantity. For q: bound of the difference on the bad side at the share of the parameter region, not the end of the 90 % interval"
+    derivation: "With planning numbers, 5 % less deceleration or 0.05 s more latency raise serious harm in LS-02 by a factor of 1.3, in LS-01 by about 1.4 for the deceleration. Larger errors would use up the room that a good release has. 0.5 m is half of what 5 % of deceleration change in the stopping distance from 50 km/h"
+    label: "derived (150 million simulated encounters each, release R1.1, draft numbers of the twin; the plan step repeats it)"
+  exclusions:
+    - Encounters with an electronic fault reported by diagnostics go to ISO 26262 (IF-01) and stay in the exposure.
+    - "Encounters after an ODD limit was passed and before RX-1 stands stay in the estimate of their scenario. Late ODD exits are part of the risk."
+    - Nothing else is excluded. A strange encounter is a surprise, not an error in the data.
+  stopping: "The drive ends after the planned hours. The analysis team sees no harm-related results before. The safety monitor sees them at once and can stop the drive"
+  changes: "A change of plan after the first confirmatory hour starts a new attempt with new data"
+  label: ASSUMPTION
+
+surprise_test:
+  quantities: "Residual of the line variable (ln x9) and residual of the margin g, each against the twin as frozen before the drive, for the same encounter, divided by its frozen spread. A frequent unlisted condition cannot hide by widening the spread"
+  dangerous_side: {x9_small: [LS-01, LS-02, LS-03, LS-04, LS-09, LS-10], x9_large: [LS-05, LS-06, LS-07, LS-08], g: small in every scenario}
+  note_on_side: "In the crossing scenarios a medium D can be worse than a small one (TC-22). The residual of g covers this, whatever the side of D"
+  level: "Fixed in the plan so that the expected number of false surprises fits the review capacity. The level and the capacity set the power, so both are frozen"
+  review: "Two reviewers look at raw data and answer one question: is there a condition that is not on the frozen list? They do not know the result of the simulation"
+  review_power: {value: 0.95, meaning: Probability that a review sees an unlisted condition if there is one, label: ASSUMPTION}
+  scope: "Encounter scenarios only: LS-01, LS-02, LS-03, LS-04, LS-09. In HB-event scenarios an unlisted condition that causes more hazardous behaviours is already in the measured rate; one that only makes the harm after the behaviour worse is NOT covered"
+  seeds:
+    number: 2000
+    per_kind_and_scenario: 200
+    kinds: [shorter detection distance, longer braking distance]
+    size: {detection_distance_at_most: 0.30, detection_distance_at_least: 0.15, margin_loss_at_least_m: 1.0, meaning: "Detection distance between 15 and 30 % of what the twin expects, or the change of friction or latency with the same effect on the margin, placed in encounters where it takes at least 1 m of margin (R-10). Smaller shifts are not claimed to be found; below 15 % the cap h_s does not hold"}
+    use: "For test and review only. They are added to a copy of the log and never enter an estimation"
+    frozen: "Kinds, sizes and number are part of the plan"
+  power: "Share of seeds found from end to end, for each kind and scenario. Per harm group the lowest lower bound over its scenarios and kinds counts; the error share of the power is split over them. Nothing is pooled"
+  counts: "Every reviewed surprise with an unlisted condition counts. A surprise without one costs effort, not budget. lam_unlisted counts encounter scenarios only, over all hours of the drive"
+  consequence: "One unlisted condition breaks the fatal criteria in 800,000 h. The way back is Clause 7, a new list, a new plan and a new drive. Listing the condition does not remove it from the hours already driven"
+  blind_detection: "The cap h_s holds for conditions that leave detection partly working. If a pedestrian is never detected, the harm per encounter is 2 to 13 times the cap at 30 to 50 km/h. Each verdict therefore also shows U_s with h_s computed by the twin with D at its lower limit (required part of EV-surprise, DF-18)"
+  blind_spot: "Not covered: conditions that move neither residual, smaller shifts than the seeds, and road users that never enter the log (DF-03, DF-17)"
+  label: {numbers: synthetic, blind_detection: "derived (SPEC 4)"}
+
+error_spending:
+  per_criterion_and_programme: 0.05
+  per_attempt: {1: 0.01, 2: 0.02, 3: 0.02}
+  # Per criterion: one rate, one q bound and one parameter region per scenario, plus the unlisted rate and the power.
+  bounds_per_criterion: {pedestrian: 11, two_wheeler: 8, occupant: 17}
+  parameter_region_contains: "Twin parameters, offset from the paired runs, recognition rates; the share is split over them. The power share is split over kinds and scenarios"
+  split: Equal shares within a criterion
+  across_criteria: "No correction. A release needs all six criteria, so a wrong acceptance is not more likely than for one of them"
+  after_three_attempts: "The programme ends. A new one needs a new plan, new data and a ruling. Each programme has its own 5 %; the total over all programmes for RX-1 is reported with the verdict"
+  label: {per_attempt: synthetic, bounds_per_criterion: derived, split: ASSUMPTION}
+
+independence:
+  - {role: validation lead, does: "Writes and freezes the plan", must_not: "Change it after the first confirmatory hour"}
+  - {role: simulation engineer, does: Builds the twin and runs it, must_not: Review surprises or estimate the power}
+  - {role: test engineer, does: Proving ground and drive, must_not: Exclude data without a rule of the plan}
+  - {role: surprise reviewer, does: Classifies surprises, must_not: "Know the simulated result of the case; belong to the development team"}
+  - {role: independent safety assessor, does: "Reviews work products, argument and defeaters; recommends the outcome", must_not: Have written any of them}
+  - {role: safety manager, does: Takes the release decision, must_not: Overrule a failed check}
+
+# Selection from the method lists of the standard (Tables 6 to 11), with the place where RX-1 uses it.
+methods:
+  - {method: Boundary values and corner cases, used_in: TEST-401 to TEST-422}
+  - {method: Analysis of dependent functions and common triggers, used_in: "FI-02, causal graph and contrasts in cl07_triggers"}
+  - {method: Injected inputs that activate an insufficiency, used_in: "TEST-102, TEST-207, TEST-210"}
+  - {method: Repeated simulation of known scenarios after a change, used_in: TEST-901}
+  - {method: Random sequences in simulation, used_in: EV-random}
+  - {method: Long-term vehicle test, used_in: "EV-exposure, EV-surprise"}
+  - {method: Sensitivity to scenario conditions, used_in: "Tail families and parameter factor in EV-credibility"}
+  - {method: Misuse with people who do not know the system, used_in: "TEST-601 to TEST-604, limited to staged cases, see DF-13"}
+  - {method: Accident statistics, not_used: "The world is fictional; there is no accident record of Musterstadt"}

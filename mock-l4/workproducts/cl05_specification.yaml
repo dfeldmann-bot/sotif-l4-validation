@@ -1,0 +1,152 @@
+# RX-1 is fictional. Labels: sourced:<id> (ids of knowledge/sources.yaml), derived, ASSUMPTION, synthetic.
+meta: {title: Specification and design, clause: "5.5", owner: system architect, version: 2, date: "2026-12-22"}
+
+function:
+  purpose: Driverless passenger transport on demand in Musterstadt, SAE Level 4. Nobody in the vehicle can take over the driving task.
+  passengers: Up to four, seated, with belts. Standing is not allowed, but it is treated as foreseeable misuse (MU-02).
+  authority: Longitudinal and lateral control over the full range of the actuators. Reversing only in the depot.
+  driving_policy:
+    yield: Priority of others is given by arriving later or by stopping. RX-1 never relies on the other road user to brake.
+    speed: "R1.0: the lowest of traffic limit and stopping distance within the visible part of the lane. What is hidden next to the lane plays no role yet (FI-07). From R1.1 on also the caps of cl08_measures"
+    detection: "RX-1 brakes for every person or vehicle in conflict as soon as it is detected. It does not weigh up whether driving on would be safer (FI-18, SPEC 5)"
+    turning: "RX-1 starts a turn only if the exit is free. Once its front is in the conflict zone it clears the zone and does not stop inside, even if the exit fills meanwhile (R-04). It then stops before the exit crossing; people on it are encounters of LS-01 or LS-02"
+    stopping: A planned stop is always outside a live lane. Every other standstill in a live lane that traffic does not cause is HB-7 and is reported.
+  modes:
+    "OFF": {active: false, next: [READY], condition: Self-check passed and all ODD attributes inside their limits}
+    READY: {active: false, next: [ACTIVE, "OFF"], condition: "Trip accepted, doors closed, passengers seated"}
+    ACTIVE: {active: true, next: [HOLD, MRM, READY], condition: "Normal driving, including driving under a cap"}
+    HOLD: {active: true, next: [ACTIVE, MRM], condition: Standstill before a manoeuvre that needs a release by technical supervision}
+    MRM: {active: true, next: [MRC], condition: "An ODD exit, a lost link, a failed element, a deactivation by passenger or supervision"}
+    MRC: {active: false, next: ["OFF", READY], condition: Standstill reached; only technical supervision ends this mode}
+
+# at_exit: what RX-1 does when the limit is passed during a trip. A trip cannot start outside a limit (REQ-018).
+odd:
+  ODD-01:
+    attribute: Road
+    limit: Mapped roads of Musterstadt with a speed limit up to 50 km/h; carriageways with and without median
+    monitor: Map attribute of the current and the next road section, confirmed by localisation
+    at_exit: The route is not offered; after a forced diversion MRM-A
+    label: synthetic
+  ODD-02:
+    attribute: Speed of RX-1
+    limit: At most 50 km/h, and never above the traffic limit
+    monitor: Speed controller, independent limiter in the drive
+    at_exit: Limiter reduces the speed
+    label: synthetic
+  ODD-03:
+    attribute: Light
+    limit: Day, dusk and night, with or without street lighting
+    monitor: None needed, no limit. The light condition is logged as a factor for every encounter
+    at_exit: Not applicable
+    label: synthetic
+  ODD-04:
+    attribute: Rain
+    limit: At most 7 mm/h
+    monitor: Rain sensor and share of lidar returns from the air, mean over 10 s; early warning from 5 mm/h
+    at_exit: From the early warning on, stop places are kept in reach. MRM-A within 10 s after the true value has passed the limit
+    label: synthetic
+  ODD-05:
+    attribute: Visibility
+    limit: At least 150 m
+    monitor: Range at which known map landmarks are found by camera and lidar, mean over 10 s
+    at_exit: MRM-A within 10 s after the true value has passed the limit
+    label: synthetic
+  ODD-06:
+    attribute: Road surface
+    limit: Dry or wet. No snow, no ice, no flooding. Friction coefficient at least 0.4
+    monitor: "Demanded friction in every braking (shows only what was demanded), estimator from wheel slip with proven accuracy between 0.3 and 0.4, road temperature, water level messages of the city"
+    at_exit: "Below 3 °C on a wet road the cold cap (REQ-028). MRM-A as soon as friction of at least 0.4 is no longer shown (REQ-016)"
+    label: synthetic
+  ODD-07:
+    attribute: Map and localisation
+    limit: Map not older than 24 h; lateral position error at most 0.3 m
+    monitor: Version check at trip start; residual between map and lidar while driving
+    at_exit: Cap to 30 km/h, then MRM-A if the error stays for 10 s
+    label: synthetic
+  ODD-08:
+    attribute: Link to technical supervision
+    limit: Heartbeat not older than 5 s
+    monitor: Heartbeat, once per second, in both directions
+    at_exit: No release is accepted; MRM-A. The law asks for a minimal-risk condition when the link is lost
+    label: {limit: synthetic, reaction: "sourced:stvg1e (para. 2 no. 10)"}
+  ODD-09:
+    attribute: Encounter types
+    limit: Only the encounter types of the rule in cl06_scenarios
+    monitor: Not on board. Every encounter that the rule cannot place, or places in 'absent', is counted in the field (SPI-08)
+    at_exit: No reaction in the vehicle; the count falsifies a premise of the argument
+    label: ASSUMPTION
+
+architecture:
+  EL-01: {name: Camera, task: "Persons, vehicles and road markings in colour", known_limitation: "Contrast falls at night and in rain (FI-01 FI-02); dirt and water on the lens (cleaning and blockage detection exist, effect not quantified)"}
+  EL-02: {name: Lidar, task: Shape and distance, known_limitation: Few returns from small or dark persons at long range; returns lost in rain (FI-01 FI-02)}
+  EL-03: {name: Radar, task: Distance and speed of moving objects, known_limitation: Weak and unclear echoes from persons next to parked cars (FI-03)}
+  EL-04: {name: Perception and tracking, task: Object list with class and motion, known_limitation: Partly hidden persons appear late; street furniture can be read as a person (FI-03 FI-04)}
+  EL-05: {name: Prediction, task: Path and intention of others, known_limitation: Intention of standing persons is uncertain; bicycles faster than usual are predicted too slow (FI-05 FI-06)}
+  EL-06: {name: Planner, task: "Yielding decision, speed, trajectory", known_limitation: "Builds on assumptions about hidden areas, other drivers, friction and free exits (FI-07 FI-08 FI-09 FI-15 FI-17 FI-18)"}
+  EL-07: {name: Speed policy, task: Caps of the release, known_limitation: A cap that starts late has to be reached by braking (FI-16)}
+  EL-08: {name: Control and actuators, task: "Braking, steering, drive", known_limitation: Achieved deceleration is lower than commanded on wet surfaces (FI-10)}
+  EL-09: {name: Map and localisation, task: "Position, crossings, sight distances, stop places", known_limitation: "Lateral error in narrow streets with high buildings and with worn markings; sight distances of the map can be too long (FI-11 FI-19)"}
+  EL-10: {name: ODD monitor, task: Compares the ODD attributes with their limits, known_limitation: Averages over time and therefore reacts late (FI-12)}
+  EL-11: {name: MRM controller, task: "Brings RX-1 to a minimal-risk condition, on its own computer", known_limitation: Whether a stop place is free is seen only from near (FI-13)}
+  EL-12: {name: Supervision link and workplace, task: "Images and proposals to the operator, releases back", known_limitation: The operator judges a scene that has moved on (FI-14)}
+  EL-13: {name: Novelty monitor, task: Compares the encounter with what the twin expects; acts from R1.2 on without credit in the verdict, known_limitation: Can fail together with the detector (DF-05)}
+  EL-14: {name: Cabin monitor and passenger interface, task: "Belts, posture, doors, stop request", known_limitation: Cannot tell why a passenger wants to stop (FI-13)}
+
+# Detection distance D needed to stop before the conflict zone: v t_sys + v² / (2 a). How often D is shorter is the subject of the verdict.
+performance_targets:
+  system_time: {value: 0.5, unit: s, from: Detection to start of deceleration, label: ASSUMPTION}
+  planning_deceleration: {dry: 5.0, wet: 3.5, unit: m/s², label: ASSUMPTION}
+  needed_detection_distance:
+    - {speed_kmh: 50, dry_m: 26.3, wet_m: 34.6}
+    - {speed_kmh: 30, dry_m: 11.1, wet_m: 14.1}
+  label: "derived (13.9 m/s and 8.33 m/s, values above)"
+
+minimal_risk_manoeuvres:
+  MRM-A:
+    name: Stop place
+    use: Default. The map gives the distance to the next stop places at every moment; whether one is free is seen only from near (FI-13)
+    end_state: Standstill outside every live lane, hazard lights on, doors locked on the traffic side, supervision informed
+    limits: Planned deceleration at most 2.4 m/s²; stop place reached within 300 m
+    label: {deceleration: "sourced:afgbv_a1 (value for standing or unbelted passengers)", distance: synthetic}
+  MRM-B:
+    name: Stop in the own lane
+    use: Only if no stop place can be reached with the elements that still work
+    end_state: Standstill in the lane, hazard lights on, supervision informed at once. Counts as HB-7 from the first second
+    limits: Planned deceleration at most 4.0 m/s², never within a crossing or a conflict zone if RX-1 can still clear it
+    label: "sourced:eu2022_1426 (Annex II 5.1)"
+  MRM-C:
+    name: Immediate stop
+    use: Loss of the free path in front of RX-1
+    end_state: Standstill with the full deceleration that is available, then as MRM-B
+
+technical_supervision:
+  principle: Supervision releases, refuses or stops. It never steers. No credit for supervision is taken in the numerical verdict.
+  roles:
+    operator: Assesses a proposed manoeuvre, releases or refuses it, orders a stop, talks to passengers
+    shift lead: Decides about restrictions for an area or the fleet within the shift
+    field service: Recovers a vehicle from an MRC
+  legal_basis: Evaluate and release manoeuvres, deactivate, assess status signals, contact passengers after an MRC
+  sources: [stvg1e, stvg1f]
+  vehicles_per_operator: {value: 10, label: synthetic}
+  # Service target: supervision ends a standstill in a live lane within 60 s. The risk counts from the first second (HB-7).
+  latency_budget_s:
+    parts: {detect_and_report: 3, link_to_operator: 1, operator_accepts: 12, operator_assesses: 25, link_to_vehicle: 1, vehicle_checks_and_moves: 8}
+    sum: 50
+    limit: 60
+    label: {parts: synthetic, sum: derived, limit: "synthetic (service target)"}
+  veto: RX-1 checks every released manoeuvre with its own perception and refuses it if somebody would be endangered
+  link_loss: See ODD-08. During an MRM the link is not needed
+
+misuse_interface:
+  note: Misuse is analysed in cl06_hazards (MU-01 to MU-08). This is where it enters the design.
+  points:
+    - {interface: Stop request in the cabin, misuse: [MU-01], design: "Deactivation is possible at any time and leads to MRM-A, not to a stop on the spot"}
+    - {interface: Belts and seats, misuse: [MU-02], design: Trip starts only when all are belted; gentle braking when somebody stands up}
+    - {interface: Doors, misuse: [MU-08], design: "Doors open only at stop places. After MRM-B they stay locked on the traffic side; passengers are asked to stay seated (HE-7.5)"}
+    - {interface: Outside appearance, misuse: [MU-03, MU-07], design: No light signal that promises to give way; behaviour stays predictable}
+    - {interface: Operator workplace, misuse: [MU-05, MU-06], design: "Image age and vehicle number are shown; one vehicle per window; no release without a look at the image"}
+
+data_collection:
+  before_release: All encounters of the confirmatory drive with variables, factors, margin and drive number (contracts.EncounterLog)
+  in_operation: Surprises, near misses, HB events, MRMs, operator actions and encounter counts, with the raw data around each event
+  remote_restriction: Fleet operations can lower caps, close areas and ground the fleet without a software update (cl13_operation)

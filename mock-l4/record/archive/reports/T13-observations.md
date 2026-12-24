@@ -1,0 +1,5 @@
+Historical record. Later corrections: see journal and ledger.
+
+# T13: what the author of the record saw in logs that are not in the repository (2026-12-24, 05:25)
+- **Results from raw rows.** The overseer computed `oc.json`, `blindzone.json` and `field.json` again from the stored raw rows in a fresh clone (log of 03:02 to 03:08, no difference). I repeated it in another fresh clone of commit 6f94dba with the commands of `evidence/audit/raw/README.md`: 6 minutes and 18 seconds beside other jobs, all three files identical.
+- **Complete programmes started again.** The hand-over note calls the complete programme "not resumable". The repetition with other compiler settings had finished R1.0 at 20:28 and R1.1 at 21:41 on 23 December; after the stop of the machine all files were written again from 00:06 on. The two additional programmes with real simulation (seeds 2 and 3) had finished R1.0 before 02:55 on 24 December; after another stop they started from the beginning at 05:15. The official run was started again on 23 December (ledger, note of 12:10).

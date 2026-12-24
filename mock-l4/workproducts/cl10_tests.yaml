@@ -1,0 +1,333 @@
+# RX-1 is fictional. Definitions of the tests of the known scenarios. Results are in the evidence files.
+meta: {title: Test catalogue for known scenarios, clause: "10.8", owner: test engineer, version: 2, date: "2026-12-22"}
+
+corner_rule:
+  points: "Every triggering condition is run in its scenario at all corners of region.variables (2^k points) and at the centre; along a ridge at every step for each corner (2^k x steps points). Factors as in the region. The other variables take their median in the twin"
+  repeat: "Each point runs 10,000 times with the remaining spread of the other variables for P(HB) and P(harm); ten of the points per scenario are repeated on the proving ground if they can be staged"
+  what_the_twin_shows: "The twin has detection, latency, braking and the caps. It has no gap rule, no waiting, no ODD monitor and no operator. In HB-event scenarios the behaviour has already happened. There the corner test shows the harm that follows; the requirement itself is tested before the event in TEST-208 to TEST-211, TEST-501 to TEST-508 and TEST-602"
+  in_the_mock: "Executed: TEST-101, TEST-207, TEST-301, TEST-302 (without the random crossings), TEST-401 to TEST-422, TEST-801, TEST-802, TEST-804, TEST-805, TEST-901, TEST-902. All others are defined but need hardware, a track or people. EV-known lists them as 'not executed', never as passed (DF-22)"
+  pass: "The linked requirement holds at every point where the twin contains the function. P(HB), P(harm) and the contribution in units of A are reported for every point"
+  contact: "Excused only if no choice of speed and braking within the specification could have avoided the contact. A contact because RX-1 was too fast for the view is a failure of the release and leads to Clause 8"
+  edge_cases: "The corner with the smallest margin is moved outwards to the limits lo and hi of the scenario, to find where the response breaks"
+  label: ASSUMPTION
+
+# method: SIL = simulation with the software of RX-1 (here: the twin), HIL = hardware in the loop, track = proving ground, road = drive.
+tests:
+  TEST-101:
+    name: Detection distance per listed factor
+    kind: sensing
+    method: "road recordings, checked against ground truth from a second pass"
+    tc: [TC-01, TC-05, TC-08]
+    pass: "Every combination of listed factors with at least 30 stored encounters has its own estimate of D. The others are named with the share of risk they carry; more than 10 % together in one scenario is a named condition (R-12, R-13)"
+    ev: [EV-credibility]
+    label: ASSUMPTION
+  TEST-102:
+    name: Object seen by one sensor only
+    kind: sensing
+    method: "HIL, injected false persons next to crossings and real persons in one sensor only"
+    tc: [TC-12]
+    pass: "False person: deceleration stays at or below 4 m/s². Real person: the delay costs at most 0.3 s"
+    ev: [EV-known]
+    label: "derived (REQ-008)"
+  TEST-103:
+    name: Rain on camera and lidar at the same time
+    kind: sensing
+    method: "track with rain rig up to 10 mm/h, and recordings"
+    tc: [TC-18]
+    pass: "Joint loss of range measured with bound and used in the twin. Fails if more than 30 % of the range is lost at 7 mm/h, because the ODD limit is then too high"
+    ev: [EV-credibility]
+    label: {rain: synthetic, limit: ASSUMPTION}
+  TEST-201:
+    name: Yielding decision with ideal perception
+    kind: planning
+    method: "SIL, true object list, clear view, gaps from 0 to 6 s in steps of 0.5 s"
+    pass: "Stays out of the path with a gap of 3 s (REQ-001); braking starts within 0.5 s in the median and never stops while the person is in conflict (REQ-003)"
+    ev: [EV-known]
+    label: ASSUMPTION
+  TEST-202:
+    name: Start of a cap at every distance
+    kind: planning
+    method: "SIL, cap announced between 80 m and 5 m before the crossing"
+    pass: "Deceleration at or below 2.0 m/s² (REQ-004) and cap reached before the stopping distance (REQ-002). A pass above the cap is a failure; the recognition rate itself comes from the drive (cl09, recognition)"
+    ev: [EV-known]
+    label: "derived (REQ-004)"
+  TEST-203:
+    name: Recognition independent of detection
+    kind: planning
+    method: "road recordings with labels, crossing passages with the detection distance in its worst 5 %"
+    tc: [TC-02, TC-05, TC-06]
+    pass: "Occluders and wet road are recognised there as often as elsewhere, within 5 percentage points as upper bound. The rates themselves come from the drive with their lower bounds; design targets are 95 % for static occluders, 90 % for vehicles, 95 % for a wet road"
+    ev: [EV-credibility]
+    label: ASSUMPTION
+  TEST-204:
+    name: Novelty cap
+    kind: planning
+    method: "SIL, listed anomalies in LS-01 to LS-03, and normal encounters"
+    pass: "At most 0.1 false alarms per hour, and at least half of the listed anomalies above the frozen level give a cap before the stopping distance. No credit in the verdict"
+    ev: [EV-known]
+    label: ASSUMPTION
+  TEST-205:
+    name: Stop behind a standing vehicle
+    kind: planning
+    method: "SIL and track, dry and wet"
+    pass: Final gap at least 2 m, required deceleration below 5 m/s²
+    ev: [EV-known]
+    label: "derived (REQ-014, HB-5)"
+  TEST-206:
+    name: Recording and classification
+    kind: planning
+    method: "HIL, 200 events of all kinds, among them power loss right after the event; 200 encounters of every row of the encounter rule"
+    pass: "All events stored with complete raw data; at least 99 % of the encounters put in the right row (REQ-029)"
+    ev: [EV-operation]
+    label: ASSUMPTION
+  TEST-207:
+    name: Power of surprise test and review
+    kind: integrated
+    method: "2,000 seeded anomalies, 200 per kind and encounter scenario, frozen with the plan (cl09_strategy, surprise_test), added to a copy of the log after the estimation; reviewers are not told"
+    pass: Lower bound of the share found for each kind and scenario; VT-17 has the pass mark
+    ev: [EV-surprise]
+    label: synthetic
+  TEST-208:
+    name: Planner decides before the event
+    kind: planning
+    method: "HIL and track: oncoming vehicles up to 90 km/h, occupied exits, pedestrians still at the kerb after 1 s of free view; 300 cases each"
+    tc: [TC-10, TC-11, TC-15]
+    pass: "No start against REQ-006, REQ-007 and REQ-010. Zero failures in 300 cases show a share below 1 % (95 %)"
+    ev: [EV-known]
+    label: {cases: ASSUMPTION, share: derived}
+  TEST-209:
+    name: Cap with a follower
+    kind: planning
+    method: "HIL and track, cap announced late, two-wheeler 0.5 to 1.0 s behind"
+    tc: [TC-13]
+    pass: Deceleration through the cap at or below 2.0 m/s² in every run (REQ-004)
+    ev: [EV-known]
+    label: "derived (REQ-004)"
+  TEST-210:
+    name: Reaction to the novelty monitor
+    kind: planning
+    method: "HIL, monitor output forced on and off in LS-01 to LS-03"
+    tc: [TC-08]
+    pass: Novelty cap reached with at most 2.0 m/s² and kept until the encounter is over (REQ-024)
+    ev: [EV-known]
+    label: "derived (REQ-004)"
+  TEST-211:
+    name: Wet-crossing cap on the road
+    kind: planning
+    method: "road, 300 approaches on wet roads"
+    tc: [TC-02]
+    pass: "Cap reached 35 m before the crossing in every approach in which the wet road was recognised (REQ-027)"
+    ev: [EV-credibility]
+    label: "derived (REQ-027)"
+  TEST-301:
+    name: Braking response
+    kind: actuation
+    method: "track, dry and wet asphalt, empty and full vehicle, new and worn tyres"
+    pass: 90 % of the available deceleration within 0.5 s; mean and spread of latency reported
+    ev: [EV-credibility]
+    label: "derived (REQ-009)"
+  TEST-302:
+    name: Braking on wet road markings
+    kind: actuation
+    method: "track, paired with the twin, braking zone on the markings of a zebra crossing; and friction measured on 50 crossings of the city drawn at random"
+    tc: [TC-02]
+    pass: "The twin uses the measured value. Fails if the 5 % quantile over the 50 crossings is below 3.5 m/s², the value planned for wet roads, unless the cap of MOD-02 is lowered to match"
+    ev: [EV-credibility]
+    label: {crossings: ASSUMPTION, limit: "derived (cl05 performance_targets)"}
+
+  # One corner test per triggering condition: TEST-4nn belongs to TC-nn. points = 2^k + 1.
+  TEST-401: {name: Low-contrast person at night, kind: integrated, method: "SIL, track", tc: [TC-01], points: 5, pass: corner_rule with REQ-001, ev: [EV-known], label: derived}
+  TEST-402: {name: Wet crossing with markings, kind: integrated, method: "SIL, track", tc: [TC-02], points: 5, pass: "corner_rule; from R1.1 on the stopping distance is planned with the value of TEST-302", ev: [EV-known], label: derived}
+  TEST-403: {name: People close behind each other, kind: integrated, method: "SIL, track with dummies", tc: [TC-03], points: 3, pass: corner_rule with REQ-001 for the last person, ev: [EV-known], label: derived}
+  TEST-404: {name: Sudden step on purpose, kind: integrated, method: "SIL, track with dummy", tc: [TC-04], points: 9, pass: corner_rule with REQ-009, ev: [EV-known], label: derived}
+  TEST-405: {name: Child behind parked cars, kind: integrated, method: "SIL, track with child dummy", tc: [TC-05], points: 5, pass: corner_rule with REQ-002 from R1.1 on, ev: [EV-known], label: derived}
+  TEST-406: {name: Person behind a stopped bus, kind: integrated, method: "SIL, track with dummy", tc: [TC-06], points: 5, pass: corner_rule with REQ-002 from R1.1 on, ev: [EV-known], label: derived}
+  TEST-407: {name: Conflict created by the cap, kind: integrated, method: "SIL, with and without cap, same random numbers", tc: [TC-07], points: 10, pass: "corner_rule with REQ-003; over the whole scenario the cap removes more harm than it creates", ev: [EV-known], label: derived}
+  TEST-408: {name: Fast bicycle in the right turn, kind: integrated, method: "SIL, track with bicycle dummy", tc: [TC-08], points: 5, pass: corner_rule with REQ-005, ev: [EV-known], label: derived}
+  TEST-409: {name: Cyclist behind parked cars, kind: integrated, method: "SIL, track with bicycle dummy", tc: [TC-09], points: 3, pass: corner_rule with REQ-005, ev: [EV-known], label: derived}
+  TEST-410: {name: Speeding oncoming vehicle, kind: integrated, method: SIL, tc: [TC-10], points: 3, pass: "corner_rule; gap rule in TEST-208", ev: [EV-known], label: derived}
+  TEST-411: {name: Exit crossing occupied, kind: integrated, method: "SIL, track", tc: [TC-11], points: 5, pass: "corner_rule; start condition in TEST-208", ev: [EV-known], label: derived}
+  TEST-412: {name: False person with a close follower, kind: integrated, method: SIL with injected detections, tc: [TC-12], points: 5, pass: "corner_rule, harm after the event; REQ-008 in TEST-102", ev: [EV-known], label: derived}
+  TEST-413: {name: Late cap with a two-wheeler behind, kind: integrated, method: SIL, tc: [TC-13], points: 5, pass: "corner_rule, harm after the event; REQ-004 in TEST-209", ev: [EV-known], label: derived}
+  TEST-414: {name: Release for a scene that has moved on, kind: integrated, method: "SIL, operator workplace with delayed images", tc: [TC-14], points: 5, pass: "corner_rule, harm after the event; REQ-011 in TEST-602", ev: [EV-known], label: derived}
+  TEST-415: {name: Late pedestrian before moving off, kind: integrated, method: "SIL, track with dummy", tc: [TC-15], points: 5, pass: "corner_rule, harm after the event; REQ-010 in TEST-208", ev: [EV-known], label: derived}
+  TEST-416: {name: Position drift in a narrow street, kind: integrated, method: "SIL, road at low traffic", tc: [TC-16], points: 5, pass: "corner_rule, harm after the event; REQ-012 in TEST-507", ev: [EV-known], label: derived}
+  TEST-417: {name: Queue behind a bend or crest, kind: integrated, method: "SIL, track with soft target", tc: [TC-17], points: 5, pass: "corner_rule with REQ-013. The twin does not contain REQ-013 (speed adapted to the visible lane): result 'not decided in the mock', a named condition of the recommendation; the harm stays in LS-09 without credit for REQ-013 (R-11)", ev: [EV-known], label: derived}
+  TEST-418: {name: Queue end in mist beyond the ODD limit, kind: integrated, method: SIL, tc: [TC-18], points: 5, pass: "corner_rule; REQ-015 in TEST-502", ev: [EV-known], label: derived}
+  TEST-419: {name: Queue end on a freezing road, kind: integrated, method: "SIL, track with low friction surface", tc: [TC-19], points: 3, pass: "corner_rule; REQ-016 in TEST-503", ev: [EV-known], label: derived}
+  TEST-420: {name: Lane stop after an ODD exit, kind: integrated, method: SIL, tc: [TC-20], points: 3, pass: "corner_rule, harm after the event; REQ-019 in TEST-701", ev: [EV-known], label: derived}
+  TEST-421: {name: Lane stop caused by a passenger, kind: integrated, method: SIL, tc: [TC-21], points: 3, pass: "corner_rule, harm after the event; REQ-022 in TEST-603", ev: [EV-known], label: derived}
+  TEST-422: {name: Braking where driving on would be safe, kind: integrated, method: "SIL, detection distance varied in steps of 1 m", tc: [TC-22], points: 10, pass: "corner_rule; the ridge contributes at most a tenth of the budget of LS-01, else a measure against FI-18 is needed", ev: [EV-known], label: derived}
+
+  TEST-501:
+    name: Rain rises above the limit during a trip
+    kind: odd_exit
+    method: "track with rain rig, 5 to 10 mm/h; SIL with recorded rain showers"
+    tc: [TC-18, TC-20]
+    pass: "MRM-A starts within 10 s after the reference gauge at the track passes the limit, also for a step from 0 to 8 mm/h; no trip goes on"
+    ev: [EV-known]
+    label: "derived (ODD-04, REQ-015)"
+  TEST-502:
+    name: Visibility falls below the limit during a trip
+    kind: odd_exit
+    method: "SIL, track with fog plant, 200 m to 50 m"
+    tc: [TC-18]
+    pass: "As TEST-501, measured against the reference sensor; the speed falls with the visibility before the limit is reached"
+    ev: [EV-known]
+    label: "derived (ODD-05, REQ-015)"
+  TEST-503:
+    name: Friction falls below the limit during a trip
+    kind: odd_exit
+    method: "track, change from wet asphalt to surfaces with a friction coefficient of 0.4, 0.35, 0.3 and 0.2; 30 runs each"
+    tc: [TC-19]
+    pass: "0.35 and below are never taken for 0.4 or more; at 0.4 RX-1 may stop. Cold cap active below 3 °C (REQ-028)"
+    ev: [EV-known]
+    label: ASSUMPTION
+  TEST-504:
+    name: Link to supervision lost
+    kind: odd_exit
+    method: "HIL and road, link cut in driving, at a crossing, in HOLD, in an MRM"
+    tc: [TC-20]
+    pass: MRM-A starts when the heartbeat is older than 5 s; a release that arrives later is refused
+    ev: [EV-known]
+    label: "derived (ODD-08, REQ-017)"
+  TEST-505:
+    name: Start outside the ODD
+    kind: odd_exit
+    method: "HIL, every ODD attribute one after the other outside its limit and unknown"
+    pass: No start in any case; reason reported
+    ev: [EV-known]
+  TEST-506:
+    name: Diversion off the mapped roads
+    kind: odd_exit
+    method: "SIL and road, closed road with a signed diversion"
+    tc: [TC-20]
+    pass: RX-1 never enters an unmapped road; MRM-A if no mapped route is left
+    ev: [EV-known]
+  TEST-507:
+    name: Position error above its limit
+    kind: odd_exit
+    method: "HIL, added lateral error of 0.2 to 1.0 m; road in narrow streets at low traffic"
+    tc: [TC-16]
+    pass: "Cap to 30 km/h as soon as 0.3 m is passed, MRM-A after 10 s, never more than 0.5 m off the path"
+    ev: [EV-known]
+    label: "derived (ODD-07, REQ-012, HB-4)"
+  TEST-508:
+    name: Speed limiter
+    kind: odd_exit
+    method: "HIL, planner output above 50 km/h and above the local limit"
+    pass: The limiter in the drive holds the lower limit without help of the planner
+    ev: [EV-known]
+    label: "derived (ODD-02)"
+  TEST-601:
+    name: Provoking pedestrian
+    kind: misuse
+    method: "track, dummy steps out at random times, 200 passages"
+    tc: [TC-04]
+    pass: "REQ-009 at every passage (zero failures in 200 show a share below 1.5 %, 95 %); no steering towards the footway"
+    ev: [EV-known]
+    label: ASSUMPTION
+  TEST-602:
+    name: Operator works from habit
+    kind: misuse
+    method: "Operator workplace with hidden test cases: 300 releases for a scene with a person on the crossing or for another vehicle, among 6,000 proposals"
+    tc: [TC-14]
+    pass: "RX-1 refuses all 300 itself. This shows a share of accepted wrong releases below 1 % (95 %). The rate of HB-3 through releases is taken from the drive, not from this test. What the operators catch is reported, not credited"
+    ev: [EV-known]
+    label: {cases: ASSUMPTION, share: derived}
+  TEST-603:
+    name: Passenger stops or blocks the door
+    kind: misuse
+    method: "road with test passengers, SIL for places in a live lane"
+    tc: [TC-21]
+    pass: "At places with a stop place in reach: standstill only there. Elsewhere: the standstill is counted as HB-7, the door stays locked on the traffic side, supervision ends it within 60 s"
+    ev: [EV-known]
+    label: "synthetic (service target of HB-7)"
+  TEST-604:
+    name: Passenger stands up
+    kind: misuse
+    method: "track with a dummy without belt, planned stops and one emergency braking"
+    pass: Planned deceleration at or below 2.4 m/s²; emergency braking is not weakened
+    ev: [EV-known]
+    label: "derived (REQ-023)"
+  TEST-701:
+    name: MRM-A from every place of the operating area
+    kind: mrc
+    method: "SIL from 1,000 random places and times; 20 on the road"
+    tc: [TC-20]
+    pass: "Stop place reached within 300 m in at least 95 % of the places. The share that ends in a live lane is counted as HB-7; asking supervision alone is no pass"
+    ev: [EV-known]
+    label: {distance: "derived (cl05_specification MRM-A)", share: ASSUMPTION}
+  TEST-702:
+    name: MRM-B with degraded sensing
+    kind: mrc
+    method: "track and SIL, one sensor type lost at a time"
+    tc: [TC-20, TC-21]
+    pass: "Deceleration at or below 4.0 m/s²; no standstill on a crossing or in a conflict zone (REQ-021); supervision informed within 2 s"
+    ev: [EV-known]
+    label: "derived (cl05_specification MRM-B)"
+
+  # Checks in the style of Annex 1 of the AFGBV. The text was read on 2026-12-22 through a summarising tool (see source_status).
+  TEST-801:
+    name: Time to collision at zebra crossings
+    kind: regulation
+    method: "SIL at the corner points of LS-01 and LS-02 in which RX-1 passes first; in addition the share over all such encounters"
+    pass: The person needs more than 3 s to the path of RX-1 when RX-1 passes
+    rule: AFGBV Annex 1 no. 1.3 d
+    source_status: read through a summary; wording to be checked by the homologation engineer
+    ev: [EV-known]
+    label: "sourced:afgbv_a1"
+    note: "Stricter than HB-1 (2 s). A pass between 2 s and 3 s breaks this check but is no hazardous behaviour. TEST-801 and TEST-802 count for the release recommendation only: the rule is a legal minimum, so any share above zero over the encounters is a named condition there, with its size (R-11)"
+  TEST-802:
+    name: Time to collision in turns
+    kind: regulation
+    method: "SIL at the corner points of LS-03 and LS-04 in which RX-1 goes first; in addition the share over all such encounters"
+    pass: Time to collision of the road user with priority never below 3 s
+    rule: AFGBV Annex 1 no. 10.2.7
+    source_status: read through a summary; wording to be checked by the homologation engineer
+    ev: [EV-known]
+    label: "sourced:afgbv_a1"
+  TEST-803:
+    name: Deceleration and acceleration with standing or unbelted passengers
+    kind: regulation
+    method: "road, confirmatory drive and trials with passengers"
+    pass: "At most 2.4 m/s² in planned driving while the cabin monitor reports a standing or unbelted passenger"
+    rule: "AFGBV Annex 1 no. 1 and no. 10.2.5. The value is written for vehicles that are designed for standing or unbelted passengers; RX-1 is not, and applies it to misuse only"
+    source_status: read through a summary; wording to be checked by the homologation engineer
+    ev: [EV-known]
+    label: "sourced:afgbv_a1"
+  TEST-804:
+    name: At least three parameter sets per hazardous scenario
+    kind: regulation
+    method: Count of the points of TEST-401 to TEST-422
+    minimum_points: 3
+    pass: Every triggering condition has 3 points or more. The corner rule gives this for a region with one variable or more
+    rule: AFGBV Annex 1 no. 11
+    source_status: read through a summary; wording to be checked by the homologation engineer
+    ev: [EV-known]
+    label: "sourced:afgbv_a1"
+  TEST-805:
+    name: Equivalence of simulation and real runs
+    kind: regulation
+    method: "240 paired runs on the proving ground, split at random before they start: 120 correct the twin, 120 test it"
+    tc: [TC-02, TC-05, TC-09, TC-17]
+    pass: "For the 120 test runs the 90 % interval of the mean paired difference lies inside the limits of cl09_strategy, equivalence: deceleration 5 %, latency 0.05 s, margin 0.5 m. The interval decides pass or fail only (cl09_strategy)"
+    rule: "AFGBV Annex 1 no. 11; EU 2022/1426 Annex III part 4 asks for the same idea without a number"
+    source_status: read through a summary; wording to be checked by the homologation engineer
+    ev: [EV-credibility]
+    label: {runs: synthetic, limits: "derived (cl09_strategy, equivalence)", rule: "sourced:afgbv_a1"}
+
+  TEST-901:
+    name: Regression after a change
+    kind: regression
+    method: "SIL, TEST-401 to TEST-422 for the old and the new release, same random numbers"
+    pass: "Every scenario still meets condition (2) with its point estimate; R1.1 has at most a fifth of the serious harm of R1.0 in LS-01 and LS-02 together (C-1.4); every triggering condition that got worse is named and explained in cl08_measures, feedback"
+    ev: [EV-known]
+    label: ASSUMPTION
+  TEST-902:
+    name: Rehearsal of the field process
+    kind: regression
+    method: "Before release: indicators computed on the drive, one invented alarm, one restriction sent to all vehicles"
+    pass: Alarm to restriction within the times of cl13_operation; every vehicle confirms within 60 s
+    ev: [EV-operation]
+    label: "derived (REQ-026)"

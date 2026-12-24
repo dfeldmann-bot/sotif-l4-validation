@@ -1,0 +1,280 @@
+# RX-1 is fictional. Everything claimed here holds in the mock world only. It is no evidence about any real vehicle.
+meta: {title: SOTIF release argument, clause: "12.5", owner: SOTIF engineer, version: 3, date: "2026-12-22"}
+
+# supports: the claim above. wp: work products that carry the claim. Evidence points to claims from cl09_strategy, evidence.
+claims:
+  C-1:
+    text: >-
+      Release R1.x of RX-1 has no unreasonable risk from functional insufficiencies while it drives in its ODD in Musterstadt, in the frozen software version, until the
+      next change. Not covered: (a) cyclists who hit the side of RX-1; for two-wheelers only front impacts are computed; (b) the hazardous events that are stipulated as absent in
+      cl06_hazards, and a door opened at a stop place (DF-14); (c) passengers hurt by braking alone (HE-2.3); (d) unlisted conditions that change detection or margin by less than the
+      seeded size, that leave less than 15 % of the detection distance, or that only make the harm after a hazardous behaviour worse (LS-05 to LS-08, LS-10); (e) what the mock does not
+      model or execute: safety drivers, untypical operators, road users who are never noticed, tests with hardware, track or people (DF-13, DF-15 to DF-17, DF-22). Assumed, not shown:
+      occluders and wet roads are recognised independently of the detection distance (DF-05)
+    argument: "Hazards and criteria are known (C-1.1, C-1.2). Known causes are found and treated (C-1.3, C-1.4). The risk of what is known and the risk of what is not known are bounded (C-1.5, C-1.6). Leaving the ODD, people and time are covered (C-1.7 to C-1.9). The evidence can be trusted (C-1.10)"
+    label: "derived (cl09_strategy, surprise_test)"
+  C-1.1:
+    text: The specification contains what the SOTIF work needs and is up to date after every loop
+    argument: "ODD attributes have a limit, a monitor and a reaction. Limitations of the elements lead to functional insufficiencies. Clause 8 changes are written back (cl08_measures, feedback)"
+    supports: C-1
+    wp: [WP-01, WP-14, WP-15]
+  C-1.2:
+    text: Hazardous behaviours and events are identified systematically, and each harm class has a criterion with a reason
+    argument: "Two methods with different blind spots were compared; findings outside this world are recorded with a reason. S and C were screened. Each active event feeds a serious and a fatal criterion"
+    supports: C-1
+    wp: [WP-02, WP-03, WP-04]
+  C-1.3:
+    text: The known triggering conditions have been tested, and no scenario carries unreasonable risk
+    argument: "Three routes and misuse led to regions in the scenarios. Each region is tested where failures are expected. The response of each scenario stays within 3 times its budget; named groups above 3 times the average need a written decision"
+    supports: C-1
+    wp: [WP-05, WP-06]
+    label: synthetic
+  C-1.4:
+    text: "MOD-01 and MOD-02 lower the serious harm of LS-01 and LS-02 together by at least a factor of 5 against R1.0, with all side effects included"
+    argument: "Compared with the release before, same random numbers. More HB-2 events and shifted arrival times are computed in LS-01, LS-02, LS-05 and LS-06, not assumed away. MOD-03 gets no credit"
+    supports: C-1
+    wp: [WP-07]
+    label: ASSUMPTION
+  C-1.5:
+    text: "The computed risk from known scenarios, with the reserves, stays below each of the six criteria. For two-wheelers it contains front impacts only"
+    argument: "Sum over scenarios of upper bounds. The bounds share the error rate of the criterion, no family is dropped, so all hold together"
+    supports: C-1
+    wp: [WP-08, WP-09]
+  C-1.5.1:
+    text: Rates of scenarios and hazardous behaviours are bounded for the operation that is planned
+    argument: "Drive with random routes in the ODD; the drive is the independent unit; the encounter rule has no gap and no overlap."
+    supports: C-1.5
+  C-1.5.2:
+    text: The twin is good enough for the probabilities that it is used for
+    argument: "120 paired runs correct friction, latency and margin; 120 others show equivalence within limits that were set before. Parameters come from the drive. All three tail families are kept and the worst counts"
+    supports: C-1.5
+  C-1.5.3:
+    text: "The probability of harm is bounded for every scenario at the confidence that is used; for pedestrians and cyclists only for front impacts"
+    argument: "Random simulation, exact bound on thinned counts, times the factors for parameters and tail"
+    supports: C-1.5
+  C-1.6:
+    text: "The risk from conditions that are not on the frozen list stays within its reserve, for encounter scenarios and for conditions that shorten detection to between 15 and 30 % of normal or lengthen braking to the same effect and by at least 1 m in the encounter. Conditions that only make the harm after a hazardous behaviour worse are not covered"
+    argument: "Every encounter of the drive is compared with the twin as frozen before the drive. Deviations are reviewed. The rate of unlisted conditions is bounded, divided by the measured power and multiplied with a cap on harm. The value for blind detection stands next to it"
+    supports: C-1
+    wp: [WP-10, WP-11]
+    label: synthetic
+  C-1.7:
+    text: When RX-1 cannot go on it reaches a minimal-risk condition, and it does not drive outside its ODD
+    argument: "Exit tests for every ODD attribute that has a limit, for a lost link and for the start outside the ODD; MRMs from random places. Time between passing a limit and standstill stays in LS-09, lane stops in LS-10"
+    supports: C-1
+    wp: [WP-01, WP-09]
+  C-1.8:
+    text: "Foreseeable misuse by passengers, other road users and operators does not lead to unreasonable risk, except for harm to unbelted or standing passengers by braking alone, which is not covered"
+    argument: "Direct misuse is a triggering condition with a test. Close followers are inside the variables of LS-05 and LS-06. Unbelted or standing passengers are not computed (HE-2.3). Wrong releases: RX-1 refuses at least 99 % itself, the rest is in the rate of HB-3"
+    supports: C-1
+    wp: [WP-05, WP-09]
+    label: "derived (TEST-602)"
+  C-1.9:
+    text: The field process is ready before release and can show that this argument has become wrong
+    argument: "Each indicator names the claim it can falsify. Restriction and grounding work without a software update and were rehearsed"
+    supports: C-1
+    wp: [WP-13]
+  C-1.10:
+    text: The evidence is what it claims to be
+    argument: "Plan frozen before the drive, hashes, seeds, separated roles, no carry-over of results between releases, automatic checks against planted errors"
+    supports: C-1
+    wp: [WP-08, WP-12]
+
+assumptions:
+  AS-01: {text: "Only front impacts count for pedestrians and cyclists", claims: [C-1.5.3, C-1.5], if_wrong: "Risk in LS-01 to LS-03 is higher than computed; side impacts in right turns are missing", checked_by: "Not checked; limit of the claim (DF-06)"}
+  AS-02: {text: "Harm per encounter with an unlisted condition is at most 1e-2 serious and 1e-3 fatal for pedestrians and two-wheelers, 5e-3 and 5e-4 for occupants", claims: [C-1.6], if_wrong: The unknown term is too small, checked_by: "Reason: part of the detection still works in such an encounter. Not true for blind detection (DF-18); SPI-13 watches it", label: ASSUMPTION}
+  AS-03: {text: The novelty monitor and the detector fail independently, claims: [C-1.4], if_wrong: "MOD-03 helps less, exactly in the cases that matter", checked_by: "Not needed for the verdict: no credit is taken (DF-05)"}
+  AS-04: {text: "Occupants see half of the impact speed as change of velocity", claims: [C-1.5.3], if_wrong: Wrong for a heavy partner such as a lorry, checked_by: Not checked; stated with the result, label: ASSUMPTION}
+  AS-05: {text: "In Musterstadt only the encounter types of the rule occur. This is stipulated, not observed", claims: [C-1.2, C-1.5.1], if_wrong: An event without scenario and budget exists, checked_by: "SPI-08 in the field, EV-exposure before release"}
+  AS-06: {text: "A review sees an unlisted condition with a probability of 95 % if there is one", claims: [C-1.6], if_wrong: The power is lower, checked_by: Seeded anomalies measure the power from end to end (TEST-207), label: ASSUMPTION}
+  AS-07: {text: "Injury curves for car fronts also describe a rider who hits the rear of RX-1", claims: [C-1.5.3], if_wrong: "Risk in LS-06 is wrong in either direction", checked_by: Not checked; stated with the result}
+
+# decided by evidence = a named result decides; if it goes the wrong way the outcome is not 'accept'.
+# not decided in the mock = the evidence is defined but cannot be produced here. It limits the release recommendation, not the risk outcome.
+# accepted limit = cannot be resolved in this programme. The claim says in its own text that it does not cover the point. Only the safety manager accepts a limit.
+defeaters:
+  DF-01: {text: "The tail of the detection distance is heavier than in the twin", claims: [C-1.5.2, C-1.5.3], status: decided by evidence, owner: simulation engineer, answer: "EV-credibility: three families are kept, the worst counts. A tail beyond the data stays an extrapolation"}
+  DF-02: {text: The routes of the drive do not represent the later operation, claims: [C-1.5.1], status: decided by evidence, owner: test engineer, answer: "EV-exposure: shares of night and wet road per scenario against the trip plan; a relative deviation above 10 % beyond sampling error is a named condition (R-12). Districts and hours are not in the log of the mock. After release SPI-06", label: ASSUMPTION}
+  DF-03: {text: "There is a dangerous condition that is not on the list, acts in an encounter scenario and has at least the seeded size", claims: [C-1.6], status: decided by evidence, owner: validation lead, answer: "EV-surprise: bound on the rate with the power of the worst scenario and kind. Not covered: HB-event scenarios, where a condition that causes more behaviours is in the measured rate, but one that only makes the harm worse is not seen"}
+  DF-04: {text: Reviewers overlook a condition or explain it away, claims: [C-1.6], status: decided by evidence, owner: surprise reviewer, answer: "EV-surprise: seeded anomalies that reviewers do not know about"}
+  DF-05: {text: "Detector and novelty monitor fail in the same moment, for the same reason", claims: [C-1, C-1.4, C-1.5.3], status: accepted limit, owner: safety manager, answer: "MOD-03 gets no credit. For MOD-01 and MOD-02 q uses lower bounds of the recognition rates from the drive, but takes them as independent of D; TEST-203 would show it and is not executed. q for full dependence is reported beside the verdict"}
+  DF-06: {text: "The most frequent right-turn crash, a cyclist who hits the side of the vehicle, is not computed", claims: [C-1, C-1.5, C-1.5.3], status: accepted limit, owner: safety manager, answer: "C-1, C-1.5 and C-1.5.3 say so in their own text, and so do both two-wheeler criteria. A quick estimate gives three to six side contacts for each front contact, so the limit is large"}
+  DF-07: {text: "Plan, limits or exclusions were changed after data were seen", claims: [C-1.10], status: decided by evidence, owner: validation lead, answer: "EV-plan: hash and time stamp before the first confirmatory hour; every step stores the hash"}
+  DF-08: {text: The caps move the risk to those who drive behind RX-1, claims: [C-1.4, C-1.5], status: decided by evidence, owner: SOTIF engineer, answer: "EV-exposure and EV-random: HB-2 rate of the release itself, LS-05 and LS-06 computed again"}
+  DF-09: {text: The argument silently relies on supervision, claims: [C-1.7, C-1.8], status: not decided in the mock, owner: SOTIF engineer, answer: "TEST-602 would show that RX-1 itself refuses at least 99 % of wrong releases; not executed. The risk outcome does not depend on it, because every wrong release is counted in the rate of HB-3 and no factor for supervision exists", label: "derived (TEST-602)"}
+  DF-10: {text: Evidence of an earlier release is used for this one, claims: [C-1.10], status: decided by evidence, owner: validation lead, answer: "Each evidence file names release and inputs; rx1.trace refuses a file of another release. Every release has its own drive"}
+  DF-11: {text: "Two scenarios count the same encounter, or an encounter belongs to none", claims: [C-1.2, C-1.5.1], status: decided by evidence, owner: SOTIF engineer, answer: "The rule is checked for all combinations; EV-exposure counts encounters without a scenario"}
+  DF-12: {text: "The proving ground does not show the worst wet marking of the city", claims: [C-1.5.2], status: not decided in the mock, owner: test engineer, answer: "The random sample of 50 crossings in TEST-302 would show it; not executed. The mock measures one proving ground; SPI-11 in the field"}
+  DF-13: {text: "Misuse was tested with staged cases and informed people, not with naive users", claims: [C-1.8], status: accepted limit, owner: safety manager, answer: "TEST-601 to TEST-604 are staged. Real behaviour is watched in the field (SPI-05, SPI-10)"}
+  DF-14: {text: "The list of seven behaviours does not contain the opening of a door at a stop place into the path of a cyclist", claims: [C-1, C-1.2], status: accepted limit, owner: safety manager, answer: "Stop places in Musterstadt are separated from cycle traffic by stipulation. The door in a live lane is HE-7.5, stipulated as absent. Outside this world the argument would have a gap"}
+  DF-15: {text: "Safety drivers intervene in the drive and hide hazardous behaviours", claims: [C-1.5.1, C-1.6], status: accepted limit, owner: safety manager, answer: "Not modelled: the drive of the mock runs every encounter to its end. In a real programme an intervention counts as a hazardous behaviour unless the replay shows otherwise"}
+  DF-16: {text: "A drive with safety driver, without passengers and with a rested operator gives too low rates for HB-3, HB-7 and passenger stops", claims: [C-1.5.1], status: accepted limit, owner: safety manager, answer: "Not modelled: the drive of the mock has the rates of the planned operation. In a real programme these rates come only from drives with passengers and with the planned number of vehicles per operator"}
+  DF-17: {text: "A road user whom RX-1 never notices makes no encounter, no surprise and no hazardous behaviour in the log", claims: [C-1.5.1, C-1.6], status: accepted limit, owner: safety manager, answer: "The log of the mock is complete, so its verdict is not affected. In a real programme people label a random sample of raw data without the output of the vehicle (cl09, reference; SPI-15). In LS-10 a real drive cannot observe when the other driver recognises RX-1 and how fast he reacts; these values would come from studies"}
+  DF-18: {text: "An unlisted condition that blinds detection does more harm than the cap assumes", claims: [C-1.6], status: accepted limit, owner: safety manager, answer: "C-1.6 covers only conditions that leave detection partly working. A cap for blind detection would need about ten times the hours. Every verdict shows the value for blind detection beside the limit (ruling R-07)"}
+  DF-19: {text: "An unlisted condition changes detection by less than the seeded size or the margin by less than 1 m, or moves neither residual", claims: [C-1.6], status: accepted limit, owner: safety manager, answer: "Not claimed. Small shifts that are frequent change the estimated parameters and are then part of q", label: "ASSUMPTION (R-10)"}
+  DF-20: {text: "In a left turn RX-1 would stop inside the conflict zone after all", claims: [C-1.5.3], status: not decided in the mock, owner: system architect, answer: "TEST-208 would show that the clearing rule of cl05 holds; not executed, the twin takes it as given. If it did not hold, collisions in left turns would rise by a factor between 1.2 and 3.3 (SPEC 9)", label: "derived (R-04)"}
+  DF-21: {text: "Unbelted or standing passengers are hurt when RX-1 brakes hard", claims: [C-1, C-1.8], status: accepted limit, owner: safety manager, answer: "HE-2.3 is outside the claim, and C-1 says so. REQ-023 lowers the planned deceleration; emergency braking stays strong"}
+  DF-22: {text: "Tests that need hardware, a track, passengers or operators have no result in the mock", claims: [C-1.1, C-1.7, C-1.8], status: accepted limit, owner: safety manager, answer: "cl10_tests says which tests are executed. The others are defined and listed in EV-known as 'not executed'; they are never reported as passed"}
+
+open_items:
+  OPEN-01:
+    text: "The second look closed 39 of 43 critical and major findings and left eight points. They are corrected; an assessor who did not write the corrections has to check them (12.1 a)"
+    counts_for: risk outcome
+    owner: independent safety assessor
+    release_condition: true
+    state: closed
+    claims: [C-1.10]
+    closes_when: "All eight points below are checked in the files; the assessor, not the author, enters the result and sets the state to closed"
+    check:
+      points: [N-01, N-02, N-03, N-04, N-05, N-06, MA-01, MA-09]
+      result: {N-01: corrected, N-02: corrected, N-03: corrected, N-04: corrected, N-05: corrected, N-06: corrected, MA-01: corrected, MA-09: corrected}
+      checked_by: "independent AI agent, not a human assessor"
+      date: "2026-12-22"
+      scope: "Definitions checked in the files; no result exists yet. Closed for the risk outcome only"
+      left_over: "Three wording leftovers named by the checker were tidied on the same day"
+  OPEN-02:
+    text: "No human assessor has reviewed the work products. Author and assessor are the same kind of AI model (12.1 a, 12.1 c)"
+    counts_for: release recommendation
+    owner: safety manager
+    release_condition: true
+    state: open
+    claims: [C-1.10]
+    closes_when: A human assessor has reviewed the work products; not possible inside the mock
+
+# After the questions in 12.3 a) to e). A 'no' blocks the recommendation; RC-06, RC-07, RC-08 and RC-10 also block the risk outcome.
+readiness:
+  RC-01: {question: "Are all hazards and causes analysed and all necessary changes built in and evaluated?", clause: 12.3 a), ev: [EV-known, EV-verdict]}
+  RC-02: {question: "Is every measure compared with the release before it, including its side effects?", clause: 12.3 a), ev: [EV-known, EV-random]}
+  RC-03: {question: "Does RX-1 reach a minimal-risk condition from every place, also with a lost link, a passenger who stops it and a missing sensor?", clause: 12.3 b), ev: [EV-known]}
+  RC-04: {question: "Are passengers and others warned and informed in every MRC?", clause: 12.3 b), ev: [EV-known]}
+  RC-05: {question: "Do the tests cover every known triggering condition, the weather of the ODD and both kinds of misuse?", clause: 12.3 c), ev: [EV-known]}
+  RC-06: {question: "Is the risk from unlisted conditions bounded with a measured power?", clause: 12.3 c), ev: [EV-surprise]}
+  RC-07: {question: "Are all validation targets met with their bounds?", clause: 12.3 d), ev: [EV-verdict]}
+  RC-08: {question: "Does each road-user group and each scenario meet its own limit?", clause: "12.3 d), 10.7", ev: [EV-verdict]}
+  RC-09: {question: "Is the field process staffed, equipped and rehearsed?", clause: 12.3 e), ev: [EV-operation]}
+  RC-10: {question: "Did the plan stay unchanged, and do all hashes match?", clause: 12.3 d), ev: [EV-plan]}
+  RC-11: {question: "Is every defeater answered by its evidence or accepted by its owner?", clause: 12.1 b), ev: [EV-verdict]}
+  RC-12: {question: "Are all open items closed?", clause: "12.4", ev: [EV-verdict]}
+
+# Two outcomes (SPEC 4, R-08). The metrics compare the risk outcome with the truth.
+outcomes:
+  risk_outcome:
+    reject: "A point estimate violates condition (1) or (2), or a critical check fails. Back to Clause 8, or to Clause 7 if the reason is an unlisted condition"
+    accept: "Conditions (1) and (2) hold with their bounds, no critical check fails, and no open item that counts for the risk outcome is open"
+    conditional: "Everything else. Each condition is named"
+    critical_checks:
+      - Plan and list of conditions unchanged since before the drive
+      - "Evidence complete, of the right release, hashes match; every bound finite and positive; no executed test without a result; row method and simulation agree (R-12)"
+      - "Encounter rule without gap and overlap; no encounter without a scenario"
+      - "Equivalence of twin and proving ground shown with the 120 test runs"
+      - At least one tail family fits
+      - No seed in any estimation; every surprise above the level reviewed
+      - "No failed test among those that the mock executes (cl10_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation"
+  release_recommendation:
+    starts_from: "The risk outcome; it can only be equal or worse"
+    also_counts:
+      - "Tests that are 'not executed' (DF-22) or 'not decided in the mock' (TEST-417)"
+      - "TEST-801 and TEST-802: every share above zero of encounters below 3 s is a named condition (R-11)"
+      - "Defeaters 'not decided in the mock' (DF-09, DF-12, DF-20)"
+      - "Written decision of the safety manager about named groups and accepted limits"
+      - "All readiness questions, among them RC-03, RC-04 and RC-09"
+      - "Open items that count for the recommendation (OPEN-02)"
+    in_the_mock: "Never better than conditional, because the tests and the human assessor are missing"
+    conditional: "Each condition is named, has an owner and a test. RX-1 does not drive without a safety driver until all are met and the outcome is taken again"
+  who: The independent safety assessor recommends, the safety manager decides
+  attempts: "At most three per programme, with 1 %, 2 % and 2 % of error rate. The total over programmes is reported"
+  label: synthetic
+
+# First assessment: 2026-12-22, by an independent AI agent, not a human assessor. Author and assessor are the same kind of model, so shared blind spots are possible.
+# Second look: 2026-12-22, same assessor, on commit 89b8d3d. The last eight points were checked by a second independent AI agent (OPEN-01).
+review_records:
+  WP-01:
+    author_check: {completeness: "Topics of 5.2 compared one by one; V2X and driver interface do not apply", correctness: "Law checked in summaries of StVG 1e, 1f and AFGBV Annex 1", consistency: "Limits used in requirements and ODD-exit tests are the same"}
+    first_assessment: {date: "2026-12-22", by: "independent AI agent, not a human assessor", result: not accepted, findings: "CR-10; MA-01, MA-02, MA-18, MA-19, MA-32; MI-11"}
+    changed: "Design per release, faster monitors, friction shown up to the limit, caps with requirements, rule for left turns"
+    second_look: {date: "2026-12-22", result: accepted with changes, findings: "MA-01"}
+    independent_review: accepted after the check of the last points (OPEN-01)
+  WP-02:
+    author_check: {completeness: "Two methods; difference listed", correctness: "Equal to SPEC 4 (automatic)", consistency: "Every finding appears once in the comparison (automatic)"}
+    first_assessment: {date: "2026-12-22", by: "independent AI agent, not a human assessor", result: not accepted, findings: "CR-01, CR-02, CR-11; MA-03, MA-05; MI-01"}
+    changed: "HB-1, HB-3 and HB-7 defined anew, every finding leads somewhere, more events recorded"
+    second_look: {date: "2026-12-22", result: accepted, findings: "none"}
+    independent_review: accepted
+  WP-03:
+    author_check: {completeness: "S and C for all events", correctness: "Ratings with reason, no ASIL-like classes", consistency: "Same harm group in event, criterion and scenario (automatic)"}
+    first_assessment: {date: "2026-12-22", by: "independent AI agent, not a human assessor", result: not accepted, findings: "CR-01, CR-02, CR-11; MA-04, MA-06 to MA-10; MI-02, MI-16"}
+    changed: "Encounter rule with all stipulated events, wider ranges, new view limit, reference vehicle"
+    second_look: {date: "2026-12-22", result: accepted with changes, findings: "MA-09, N-04, N-10"}
+    independent_review: accepted after the check of the last points (OPEN-01)
+  WP-04:
+    author_check: {completeness: "Six criteria, reserves, second condition", correctness: "Values equal to SPEC 4 (automatic)", consistency: "Sums recomputed"}
+    first_assessment: {date: "2026-12-22", by: "independent AI agent, not a human assessor", result: accepted with changes, findings: "MA-07, MA-15; MI-13"}
+    changed: "Rate change on record, rule for named groups, two-wheeler criteria say front impacts"
+    second_look: {date: "2026-12-22", result: accepted, findings: "none"}
+    independent_review: accepted
+  WP-05:
+    author_check: {completeness: "Not claimed; limits are written in the work product", correctness: "Two ridges come from a search with recorded settings, the others from judgement", consistency: "Regions lie inside their scenarios (automatic)"}
+    first_assessment: {date: "2026-12-22", by: "independent AI agent, not a human assessor", result: accepted with changes, findings: "MA-01, MA-11 to MA-14"}
+    changed: "Regions without the reaction of RX-1, two ridges, list of what was not worked through"
+    second_look: {date: "2026-12-22", result: accepted with changes, findings: "N-08"}
+    independent_review: accepted after the check of the last points (OPEN-01)
+  WP-06:
+    author_check: {completeness: "First view for all conditions; decision by EV-known", correctness: "Rule equal to 7.4 and SPEC 4", consistency: "Same factor as in the verdict"}
+    first_assessment: {date: "2026-12-22", by: "independent AI agent, not a human assessor", result: not accepted, findings: "No result yet; MA-15"}
+    changed: "Rule for named groups; results come from EV-known"
+    second_look: {date: "2026-12-22", result: accepted with changes, findings: "N-04"}
+    independent_review: accepted after the check of the last points (OPEN-01)
+  WP-07:
+    author_check: {completeness: "Three measures and a template, side effects for each", correctness: "Cap values are ranges until the release is frozen", consistency: "No cap in LS-10 (automatic)"}
+    first_assessment: {date: "2026-12-22", by: "independent AI agent, not a human assessor", result: not accepted, findings: "CR-06, CR-09, CR-10; MA-16, MA-17, MA-18"}
+    changed: "No credit for MOD-03, no carry-over, honest effect of the caps, more side effects"
+    second_look: {date: "2026-12-22", result: accepted with changes, findings: "N-03"}
+    independent_review: accepted after the check of the last points (OPEN-01)
+  WP-08:
+    author_check: {completeness: "All four parts of 9.1 a)", correctness: "Number of bounds and minimum power recomputed", consistency: "Evidence steps equal to the contract (automatic)"}
+    first_assessment: {date: "2026-12-22", by: "independent AI agent, not a human assessor", result: not accepted, findings: "CR-04 to CR-10; MA-07, MA-20 to MA-26; MI-08 to MI-10, MI-12, MI-15"}
+    changed: "Split runs, all families kept, frozen list and seeds, gate before the drive"
+    second_look: {date: "2026-12-22", result: not accepted, findings: "N-01, N-02, N-03, N-05, N-06"}
+    independent_review: accepted after the check of the last points (OPEN-01)
+  WP-09:
+    author_check: {completeness: "One corner test per condition (automatic)", correctness: Results do not exist yet, consistency: "Limits taken from the requirements"}
+    first_assessment: {date: "2026-12-22", by: "independent AI agent, not a human assessor", result: not accepted, findings: "No result yet; CR-07, CR-10; MA-19 to MA-23; MI-05, MI-06"}
+    changed: "Fail limits, planner tests before the event, 300 wrong releases, three more exit tests"
+    second_look: {date: "2026-12-22", result: accepted with changes, findings: "N-03, N-09"}
+    independent_review: accepted after the check of the last points (OPEN-01)
+  WP-10:
+    author_check: {completeness: "Method defined; result comes from the drive", correctness: Results do not exist yet, consistency: "Same residuals as in the log format"}
+    first_assessment: {date: "2026-12-22", by: "independent AI agent, not a human assessor", result: not accepted, findings: "No result yet; CR-05, CR-09; MA-26"}
+    changed: "Method corrected; results come from EV-exposure and EV-surprise"
+    second_look: {date: "2026-12-22", result: not accepted, findings: "N-01, N-02"}
+    independent_review: accepted after the check of the last points (OPEN-01)
+  WP-11:
+    author_check: {completeness: "Formula and limits defined", correctness: Results do not exist yet, consistency: "Same reserve as in the criteria"}
+    first_assessment: {date: "2026-12-22", by: "independent AI agent, not a human assessor", result: not accepted, findings: "No result yet; CR-04, CR-05, CR-08"}
+    changed: "Method corrected; results come from EV-surprise and EV-verdict"
+    second_look: {date: "2026-12-22", result: not accepted, findings: "N-01, N-05"}
+    independent_review: accepted after the check of the last points (OPEN-01)
+  WP-12:
+    author_check: {completeness: "Objectives of Clauses 5 to 13 mapped (automatic)", correctness: "Limits of the claim are part of its wording", consistency: "Every claim has a carrier (automatic)"}
+    first_assessment: {date: "2026-12-22", by: "independent AI agent, not a human assessor", result: not accepted, findings: "CR-03 to CR-09, CR-11; MA-17, MA-23, MA-25 to MA-27, MA-29, MA-30; MI-07, MI-17"}
+    changed: "Claims name what they do not cover, seven more defeaters, limits accepted by the safety manager"
+    second_look: {date: "2026-12-22", result: not accepted, findings: "N-01, N-03, N-05, N-06"}
+    independent_review: accepted after the check of the last points (OPEN-01)
+  WP-13:
+    author_check: {completeness: "Topics of 13.3 and steps of 13.4", correctness: "Legal deadlines from summaries of the texts", consistency: "Every indicator names a claim (automatic)"}
+    first_assessment: {date: "2026-12-22", by: "independent AI agent, not a human assessor", result: not accepted, findings: "CR-09; MA-02, MA-26, MA-28; MI-03, MI-04, MI-14"}
+    changed: "Own drive for every release, three more indicators, independent weather source"
+    second_look: {date: "2026-12-22", result: accepted with changes, findings: "N-07"}
+    independent_review: accepted after the check of the last points (OPEN-01)
+  WP-14:
+    author_check: {completeness: "Eight neighbours", correctness: "State of knowledge written in each row", consistency: "Hand-over points name existing work products (automatic)"}
+    first_assessment: {date: "2026-12-22", by: "independent AI agent, not a human assessor", result: accepted, findings: "none"}
+    changed: "Nothing"
+    second_look: {date: "2026-12-22", result: accepted, findings: "none"}
+    independent_review: accepted
+  WP-15:
+    author_check: {completeness: "Every objective of Clauses 5 to 13, expectations of Clause 4", correctness: "Pages checked against the 2022 edition", consistency: "Every row points to a product, evidence or open item (automatic)"}
+    first_assessment: {date: "2026-12-22", by: "independent AI agent, not a human assessor", result: accepted with changes, findings: "MA-04, MA-15, MA-29, MA-31"}
+    changed: "Other owner, statements on S = 0 and on groups corrected; trace checks evidence and open defeaters"
+    second_look: {date: "2026-12-22", result: accepted, findings: "none"}
+    independent_review: accepted

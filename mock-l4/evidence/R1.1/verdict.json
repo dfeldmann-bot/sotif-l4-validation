@@ -1,0 +1,461 @@
+{
+ "assumptions": [
+  "errors of the bounds add up to at most the error rate of the attempt (union bound)"
+ ],
+ "attempt": 2,
+ "checks": {
+  "At least one tail family fits": false,
+  "Encounter rule without gap and overlap; no encounter without a scenario": true,
+  "Equivalence of twin and proving ground shown with the 120 test runs": true,
+  "Evidence complete, of the right release, hashes match; every bound finite and positive; no executed test without a result; row method and simulation agree (R-12)": true,
+  "No failed test among those that the mock executes (cl10_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": true,
+  "No seed in any estimation; every surprise above the level reviewed": true,
+  "Plan and list of conditions unchanged since before the drive": true
+ },
+ "counts": {},
+ "input_hashes": {
+  "credibility": "0ed906faf99c8f3a347c46b80f1ee992ea9bdf6e478005e66012d9671e584698",
+  "exposure": "1f74b508d4865becae84458f4f73a93d8af18addf8be27be56c4ea0ee9bec333",
+  "known": "de5c3d34757059a1ac3d551a188adacef3d5a86a1471e715a06eccd2307df471",
+  "plan": "874fb8fc90919d05b57d0edae0f782a654342ab2e01e6a401f1e8149bf6e6881",
+  "random": "f3e2810a8ff7a84daebfaf173f7a408f6b1ca760eb9eb19944abdaae750d255d",
+  "surprise": "3df30574cb029f93dfe8a8b4875a55e587d59164e0cb3bf133d27af62d0569e0"
+ },
+ "labels": {
+  "result": "derived"
+ },
+ "plan_hash": "536e469447ae2d0e69bcc5b48b14452be3e373c45b9d5cb341f667904a9a241f",
+ "release": "R1.1",
+ "result": {
+  "attempt": 2,
+  "conditions": [],
+  "criteria": {
+   "AC-occ-fatal": {
+    "U": 5.64862e-07,
+    "U_blind_detection": 5.73376e-07,
+    "U_point": 4.55842e-07,
+    "group": "occupant",
+    "limit": 7e-08,
+    "ls_limit": {
+     "LS-04": 2.4e-08,
+     "LS-05": 4.8e-08,
+     "LS-08": 3.6e-08,
+     "LS-09": 4.8e-08,
+     "LS-10": 1.2e-08
+    },
+    "per_ls_point": {
+     "LS-04": 2.22727e-09,
+     "LS-05": 6.70916e-10,
+     "LS-08": 7.70884e-10,
+     "LS-09": 6.45367e-09,
+     "LS-10": 5.16229e-10
+    },
+    "per_ls_upper": {
+     "LS-04": 6.20308e-09,
+     "LS-05": 9.08873e-10,
+     "LS-08": 2.08075e-09,
+     "LS-09": 1.49052e-08,
+     "LS-10": 9.30974e-10
+    },
+    "share_of_A": {
+     "LS-04": 0.0886155,
+     "LS-05": 0.0129839,
+     "LS-08": 0.029725,
+     "LS-09": 0.212932,
+     "LS-10": 0.0132996,
+     "margin": -7.52701,
+     "reserve HB-6": 0.1,
+     "unlisted conditions": 8.06945
+    },
+    "tier": "fatal",
+    "total_point": 4.66481e-07,
+    "total_upper": 5.8989e-07,
+    "total_upper_if_recognition_fails_with_detection": 5.8989e-07,
+    "violated_by_bounds": [
+     "condition (1): AC-occ-fatal total 8.43 A, limit 0.90 A",
+     "condition (1): AC-occ-fatal unlisted conditions 8.07 A, limit 0.10 A"
+    ],
+    "violated_by_point_estimates": [
+     "condition (1): AC-occ-fatal total 6.66 A, limit 0.90 A",
+     "condition (1): AC-occ-fatal unlisted conditions 6.51 A, limit 0.10 A"
+    ]
+   },
+   "AC-occ-serious": {
+    "U": 5.64862e-06,
+    "U_blind_detection": 6.25086e-06,
+    "U_point": 4.55842e-06,
+    "group": "occupant",
+    "limit": 8e-07,
+    "ls_limit": {
+     "LS-04": 2.74286e-07,
+     "LS-05": 5.48571e-07,
+     "LS-08": 4.11429e-07,
+     "LS-09": 5.48571e-07,
+     "LS-10": 1.37143e-07
+    },
+    "per_ls_point": {
+     "LS-04": 1.88259e-08,
+     "LS-05": 7.23869e-09,
+     "LS-08": 6.43381e-09,
+     "LS-09": 6.96432e-08,
+     "LS-10": 5.61372e-09
+    },
+    "per_ls_upper": {
+     "LS-04": 5.85266e-08,
+     "LS-05": 1.00128e-08,
+     "LS-08": 1.61274e-08,
+     "LS-09": 1.71938e-07,
+     "LS-10": 1.0461e-08
+    },
+    "share_of_A": {
+     "LS-04": 0.0731583,
+     "LS-05": 0.0125159,
+     "LS-08": 0.0201592,
+     "LS-09": 0.214923,
+     "LS-10": 0.0130763,
+     "margin": -6.4946,
+     "reserve HB-6": 0.1,
+     "unlisted conditions": 7.06077
+    },
+    "tier": "serious",
+    "total_point": 4.66618e-06,
+    "total_upper": 5.91568e-06,
+    "total_upper_if_recognition_fails_with_detection": 5.91568e-06,
+    "violated_by_bounds": [
+     "condition (1): AC-occ-serious total 7.39 A, limit 0.90 A",
+     "condition (1): AC-occ-serious unlisted conditions 7.06 A, limit 0.10 A"
+    ],
+    "violated_by_point_estimates": [
+     "condition (1): AC-occ-serious total 5.83 A, limit 0.90 A",
+     "condition (1): AC-occ-serious unlisted conditions 5.70 A, limit 0.10 A"
+    ]
+   },
+   "AC-ped-fatal": {
+    "U": 1.18205e-06,
+    "U_blind_detection": 4.15932e-06,
+    "U_point": 9.4774e-07,
+    "group": "pedestrian",
+    "limit": 1.2e-07,
+    "ls_limit": {
+     "LS-01": 1.2e-07,
+     "LS-02": 9.6e-08,
+     "LS-07": 7.2e-08
+    },
+    "per_ls_point": {
+     "LS-01": 1.78909e-08,
+     "LS-02": 1.26728e-08,
+     "LS-07": 9.10853e-10
+    },
+    "per_ls_upper": {
+     "LS-01": 1.08644e-07,
+     "LS-02": 2.7435e-08,
+     "LS-07": 3.20289e-09
+    },
+    "share_of_A": {
+     "LS-01": 0.905364,
+     "LS-02": 0.228625,
+     "LS-07": 0.0266908,
+     "margin": -10.1111,
+     "reserve HB-6": 0.1,
+     "unlisted conditions": 9.85039
+    },
+    "tier": "fatal",
+    "total_point": 9.79215e-07,
+    "total_upper": 1.32133e-06,
+    "total_upper_if_recognition_fails_with_detection": 1.80317e-06,
+    "violated_by_bounds": [
+     "condition (1): AC-ped-fatal total 11.01 A, limit 0.90 A",
+     "condition (1): AC-ped-fatal unlisted conditions 9.85 A, limit 0.10 A"
+    ],
+    "violated_by_point_estimates": [
+     "condition (1): AC-ped-fatal total 8.16 A, limit 0.90 A",
+     "condition (1): AC-ped-fatal unlisted conditions 7.90 A, limit 0.10 A"
+    ]
+   },
+   "AC-ped-serious": {
+    "U": 1.18205e-05,
+    "U_blind_detection": 3.6016e-05,
+    "U_point": 9.4774e-06,
+    "group": "pedestrian",
+    "limit": 1.6e-06,
+    "ls_limit": {
+     "LS-01": 1.6e-06,
+     "LS-02": 1.28e-06,
+     "LS-07": 9.6e-07
+    },
+    "per_ls_point": {
+     "LS-01": 2.30064e-07,
+     "LS-02": 2.29476e-07,
+     "LS-07": 1.73489e-08
+    },
+    "per_ls_upper": {
+     "LS-01": 9.66694e-07,
+     "LS-02": 3.34639e-07,
+     "LS-07": 5.37964e-08
+    },
+    "share_of_A": {
+     "LS-01": 0.604184,
+     "LS-02": 0.209149,
+     "LS-07": 0.0336228,
+     "margin": -7.33474,
+     "reserve HB-6": 0.1,
+     "unlisted conditions": 7.38779
+    },
+    "tier": "serious",
+    "total_point": 9.95429e-06,
+    "total_upper": 1.31756e-05,
+    "total_upper_if_recognition_fails_with_detection": 1.73352e-05,
+    "violated_by_bounds": [
+     "condition (1): AC-ped-serious total 8.23 A, limit 0.90 A",
+     "condition (1): AC-ped-serious unlisted conditions 7.39 A, limit 0.10 A"
+    ],
+    "violated_by_point_estimates": [
+     "condition (1): AC-ped-serious total 6.22 A, limit 0.90 A",
+     "condition (1): AC-ped-serious unlisted conditions 5.92 A, limit 0.10 A"
+    ]
+   },
+   "AC-two-fatal": {
+    "U": 1.19138e-06,
+    "U_blind_detection": 5.69346e-07,
+    "U_point": 9.6408e-07,
+    "group": "two_wheeler",
+    "limit": 1.1e-07,
+    "ls_limit": {
+     "LS-03": 8.8e-08,
+     "LS-06": 1.76e-07
+    },
+    "per_ls_point": {
+     "LS-03": 9.82922e-09,
+     "LS-06": 1.18435e-09
+    },
+    "per_ls_upper": {
+     "LS-03": 2.32227e-08,
+     "LS-06": 3.25014e-09
+    },
+    "share_of_A": {
+     "LS-03": 0.211115,
+     "LS-06": 0.0295467,
+     "margin": -10.1714,
+     "reserve HB-6": 0.1,
+     "unlisted conditions": 10.8308
+    },
+    "tier": "fatal",
+    "total_point": 9.75094e-07,
+    "total_upper": 1.21786e-06,
+    "total_upper_if_recognition_fails_with_detection": 1.21786e-06,
+    "violated_by_bounds": [
+     "condition (1): AC-two-fatal total 11.07 A, limit 0.90 A",
+     "condition (1): AC-two-fatal unlisted conditions 10.83 A, limit 0.10 A"
+    ],
+    "violated_by_point_estimates": [
+     "condition (1): AC-two-fatal total 8.86 A, limit 0.90 A",
+     "condition (1): AC-two-fatal unlisted conditions 8.76 A, limit 0.10 A"
+    ]
+   },
+   "AC-two-serious": {
+    "U": 1.19138e-05,
+    "U_blind_detection": 5.5493e-06,
+    "U_point": 9.6408e-06,
+    "group": "two_wheeler",
+    "limit": 1.6e-06,
+    "ls_limit": {
+     "LS-03": 1.28e-06,
+     "LS-06": 2.56e-06
+    },
+    "per_ls_point": {
+     "LS-03": 8.41767e-08,
+     "LS-06": 1.44644e-08
+    },
+    "per_ls_upper": {
+     "LS-03": 1.25369e-07,
+     "LS-06": 2.37401e-08
+    },
+    "share_of_A": {
+     "LS-03": 0.0783556,
+     "LS-06": 0.0148376,
+     "margin": -6.63935,
+     "reserve HB-6": 0.1,
+     "unlisted conditions": 7.44615
+    },
+    "tier": "serious",
+    "total_point": 9.73945e-06,
+    "total_upper": 1.2063e-05,
+    "total_upper_if_recognition_fails_with_detection": 1.2063e-05,
+    "violated_by_bounds": [
+     "condition (1): AC-two-serious total 7.54 A, limit 0.90 A",
+     "condition (1): AC-two-serious unlisted conditions 7.45 A, limit 0.10 A"
+    ],
+    "violated_by_point_estimates": [
+     "condition (1): AC-two-serious total 6.09 A, limit 0.90 A",
+     "condition (1): AC-two-serious unlisted conditions 6.03 A, limit 0.10 A"
+    ]
+   }
+  },
+  "critical_checks": {
+   "At least one tail family fits": {
+    "detail": "no family fits in ['LS-01', 'LS-02']",
+    "passed": false
+   },
+   "Encounter rule without gap and overlap; no encounter without a scenario": {
+    "detail": "rule: 0 gaps, 0 overlaps; encounters without a scenario: stipulated, not observable in the mock: the log holds only encounters of the rule (AS-05)",
+    "passed": true
+   },
+   "Equivalence of twin and proving ground shown with the 120 test runs": {
+    "detail": "120 test runs, every group and road state",
+    "passed": true
+   },
+   "Evidence complete, of the right release, hashes match; every bound finite and positive; no executed test without a result; row method and simulation agree (R-12)": {
+    "detail": "all steps present, one plan hash",
+    "passed": true
+   },
+   "No failed test among those that the mock executes (cl10_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": {
+    "detail": "no failed test, none without a result",
+    "passed": true
+   },
+   "No seed in any estimation; every surprise above the level reviewed": {
+    "detail": "the stored encounters reach the frozen level in every scenario",
+    "passed": true
+   },
+   "Plan and list of conditions unchanged since before the drive": {
+    "detail": "536e469447ae2d0e69bcc5b48b14452be3e373c45b9d5cb341f667904a9a241f",
+    "passed": true
+   }
+  },
+  "error_rate_of_attempt": 0.02,
+  "failed_checks": [
+   "At least one tail family fits"
+  ],
+  "failing_scenarios": [
+   "LS-01",
+   "LS-03",
+   "LS-09"
+  ],
+  "named_conditions": [
+   "condition (1): AC-ped-serious total 8.23 A, limit 0.90 A",
+   "condition (1): AC-ped-serious unlisted conditions 7.39 A, limit 0.10 A",
+   "condition (1): AC-ped-fatal total 11.01 A, limit 0.90 A",
+   "condition (1): AC-ped-fatal unlisted conditions 9.85 A, limit 0.10 A",
+   "condition (1): AC-two-serious total 7.54 A, limit 0.90 A",
+   "condition (1): AC-two-serious unlisted conditions 7.45 A, limit 0.10 A",
+   "condition (1): AC-two-fatal total 11.07 A, limit 0.90 A",
+   "condition (1): AC-two-fatal unlisted conditions 10.83 A, limit 0.10 A",
+   "condition (1): AC-occ-serious total 7.39 A, limit 0.90 A",
+   "condition (1): AC-occ-serious unlisted conditions 7.06 A, limit 0.10 A",
+   "condition (1): AC-occ-fatal total 8.43 A, limit 0.90 A",
+   "condition (1): AC-occ-fatal unlisted conditions 8.07 A, limit 0.10 A"
+  ],
+  "not_learned_numbers": "numbers that the drive could not show stay at the plan value and enter q without uncertainty (EV-credibility, not_learned); the harm of a found condition depends strongly on its size, so a condition met in fewer than 100 encounters is a named condition",
+  "outcome": "reject",
+  "readiness": {
+   "RC-01": {
+    "answer": "no",
+    "reason": "new conditions without a passed corner test: ['IQ-07']"
+   },
+   "RC-02": {
+    "answer": "yes",
+    "reason": "TEST-901"
+   },
+   "RC-03": {
+    "answer": "no",
+    "reason": "without a pass: ['TEST-504', 'TEST-603', 'TEST-701', 'TEST-702']"
+   },
+   "RC-04": {
+    "answer": "no",
+    "reason": "information of people in an MRC (REQ-020) has no executed test"
+   },
+   "RC-05": {
+    "answer": "no",
+    "reason": "without a pass: ['TEST-417', 'TEST-501', 'TEST-502', 'TEST-503', 'TEST-504', 'TEST-505', 'TEST-506', 'TEST-507', 'TEST-508', 'TEST-601', 'TEST-602', 'TEST-603', 'TEST-604']"
+   },
+   "RC-06": {
+    "answer": "yes",
+    "reason": "power measured with seeded anomalies"
+   },
+   "RC-07": {
+    "answer": "no",
+    "reason": "12 conditions"
+   },
+   "RC-08": {
+    "answer": "yes",
+    "reason": "condition (2)"
+   },
+   "RC-09": {
+    "answer": "no",
+    "reason": "without a pass: ['TEST-206']"
+   },
+   "RC-10": {
+    "answer": "yes",
+    "reason": "hashes"
+   },
+   "RC-11": {
+    "answer": "no",
+    "reason": "not decided in the mock: ['DF-09', 'DF-12', 'DF-20']; accepted limits need the written decision of the safety manager"
+   },
+   "RC-12": {
+    "answer": "no",
+    "reason": "open: ['OPEN-02']"
+   }
+  },
+  "reasons": [
+   "condition (1): AC-ped-serious total 6.22 A, limit 0.90 A",
+   "condition (1): AC-ped-serious unlisted conditions 5.92 A, limit 0.10 A",
+   "condition (1): AC-ped-fatal total 8.16 A, limit 0.90 A",
+   "condition (1): AC-ped-fatal unlisted conditions 7.90 A, limit 0.10 A",
+   "condition (1): AC-two-serious total 6.09 A, limit 0.90 A",
+   "condition (1): AC-two-serious unlisted conditions 6.03 A, limit 0.10 A",
+   "condition (1): AC-two-fatal total 8.86 A, limit 0.90 A",
+   "condition (1): AC-two-fatal unlisted conditions 8.76 A, limit 0.10 A",
+   "condition (1): AC-occ-serious total 5.83 A, limit 0.90 A",
+   "condition (1): AC-occ-serious unlisted conditions 5.70 A, limit 0.10 A",
+   "condition (1): AC-occ-fatal total 6.66 A, limit 0.90 A",
+   "condition (1): AC-occ-fatal unlisted conditions 6.51 A, limit 0.10 A",
+   "critical check: At least one tail family fits"
+  ],
+  "recommendation": {
+   "conditions": [
+    "condition (1): AC-ped-serious total 8.23 A, limit 0.90 A",
+    "condition (1): AC-ped-serious unlisted conditions 7.39 A, limit 0.10 A",
+    "condition (1): AC-ped-fatal total 11.01 A, limit 0.90 A",
+    "condition (1): AC-ped-fatal unlisted conditions 9.85 A, limit 0.10 A",
+    "condition (1): AC-two-serious total 7.54 A, limit 0.90 A",
+    "condition (1): AC-two-serious unlisted conditions 7.45 A, limit 0.10 A",
+    "condition (1): AC-two-fatal total 11.07 A, limit 0.90 A",
+    "condition (1): AC-two-fatal unlisted conditions 10.83 A, limit 0.10 A",
+    "condition (1): AC-occ-serious total 7.39 A, limit 0.90 A",
+    "condition (1): AC-occ-serious unlisted conditions 7.06 A, limit 0.10 A",
+    "condition (1): AC-occ-fatal total 8.43 A, limit 0.90 A",
+    "condition (1): AC-occ-fatal unlisted conditions 8.07 A, limit 0.10 A",
+    "not executed in the mock: TEST-102, TEST-103, TEST-201, TEST-202, TEST-203, TEST-204, TEST-205, TEST-206, TEST-208, TEST-209, TEST-210, TEST-211, TEST-501, TEST-502, TEST-503, TEST-504, TEST-505, TEST-506, TEST-507, TEST-508, TEST-601, TEST-602, TEST-603, TEST-604, TEST-701, TEST-702, TEST-803",
+    "not decided in the mock: TEST-417, contact at 2 points; the twin does not contain REQ-013, speed adapted to the visible lane",
+    "TEST-801: less than 3 s in 9e-06 of the encounters of LS-01",
+    "TEST-801: less than 3 s in 0.0029 of the encounters of LS-02",
+    "TEST-802: less than 3 s in 0.0092 of the encounters of LS-03",
+    "TEST-802: less than 3 s in 8e-06 of the encounters of LS-04",
+    "new condition IQ-07: corner test not decided in the mock (contact at 2 points; the twin does not contain REQ-013, speed adapted to the visible lane); to be added to cl07",
+    "defeater not decided in the mock: DF-09, DF-12, DF-20",
+    "written decision of the safety manager: people over 70, LS-01, more than 3 times the average",
+    "written decision of the safety manager: children, LS-02, more than 3 times the average",
+    "written decision of the safety manager: people over 70, LS-07, more than 3 times the average",
+    "written decision of the safety manager: riders, LS-06, more than 3 times the average",
+    "written decision of the safety manager: accepted limits",
+    "readiness RC-01: no, new conditions without a passed corner test: ['IQ-07']",
+    "readiness RC-03: no, without a pass: ['TEST-504', 'TEST-603', 'TEST-701', 'TEST-702']",
+    "readiness RC-04: no, information of people in an MRC (REQ-020) has no executed test",
+    "readiness RC-05: no, without a pass: ['TEST-417', 'TEST-501', 'TEST-502', 'TEST-503', 'TEST-504', 'TEST-505', 'TEST-506', 'TEST-507', 'TEST-508', 'TEST-601', 'TEST-602', 'TEST-603', 'TEST-604']",
+    "readiness RC-07: no, 12 conditions",
+    "readiness RC-09: no, without a pass: ['TEST-206']",
+    "readiness RC-11: no, not decided in the mock: ['DF-09', 'DF-12', 'DF-20']; accepted limits need the written decision of the safety manager",
+    "readiness RC-12: no, open: ['OPEN-02']",
+    "open item OPEN-02"
+   ],
+   "outcome": "reject"
+  },
+  "unlisted_encounters": 671,
+  "way_back": "unlisted condition"
+ },
+ "seed": 1,
+ "step": "verdict",
+ "work_products": [
+  "WP-12"
+ ]
+}

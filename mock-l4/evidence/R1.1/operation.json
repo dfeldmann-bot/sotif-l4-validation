@@ -1,0 +1,288 @@
+{
+ "assumptions": [
+  "the field has the rates of the drive"
+ ],
+ "attempt": 2,
+ "checks": {},
+ "counts": {},
+ "input_hashes": {
+  "credibility": "0ed906faf99c8f3a347c46b80f1ee992ea9bdf6e478005e66012d9671e584698",
+  "exposure": "1f74b508d4865becae84458f4f73a93d8af18addf8be27be56c4ea0ee9bec333",
+  "known": "de5c3d34757059a1ac3d551a188adacef3d5a86a1471e715a06eccd2307df471",
+  "plan": "874fb8fc90919d05b57d0edae0f782a654342ab2e01e6a401f1e8149bf6e6881",
+  "random": "f3e2810a8ff7a84daebfaf173f7a408f6b1ca760eb9eb19944abdaae750d255d",
+  "surprise": "3df30574cb029f93dfe8a8b4875a55e587d59164e0cb3bf133d27af62d0569e0",
+  "verdict": "a683a8178f1cb2198a255bacfe8cbd3378d928ac4eac002a9e102f033fefe4cf"
+ },
+ "labels": {
+  "result": "derived; fleet and process times synthetic"
+ },
+ "plan_hash": "536e469447ae2d0e69bcc5b48b14452be3e373c45b9d5cb341f667904a9a241f",
+ "release": "R1.1",
+ "result": {
+  "alarms_on_the_drive": [
+   {
+    "action": "Verdict is computed again with the new rate; if it fails, fewer trips in the district",
+    "hour": 656.0,
+    "kind": "statistical",
+    "spi": "SPI-06",
+    "value": 560.407,
+    "what": "LS-03"
+   },
+   {
+    "action": "Restriction level 1 for the place or weather of the finding at once; Clause 7 and the template of cl08_measures",
+    "hour": 960.0,
+    "kind": "single find",
+    "spi": "SPI-01",
+    "value": 1.0,
+    "what": "bulky_object in LS-02"
+   },
+   {
+    "action": "Restriction level 1 for the place or weather of the finding at once; Clause 7 and the template of cl08_measures",
+    "hour": 3408.0,
+    "kind": "single find",
+    "spi": "SPI-01",
+    "value": 3.0,
+    "what": "bulky_object in LS-01"
+   },
+   {
+    "action": "Restriction level 1 for the place or weather of the finding at once; Clause 7 and the template of cl08_measures",
+    "hour": 4032.0,
+    "kind": "single find",
+    "spi": "SPI-01",
+    "value": 4.0,
+    "what": "glare_on_wet_road in LS-02"
+   },
+   {
+    "action": "Restriction level 1 for the place or weather of the finding at once; Clause 7 and the template of cl08_measures",
+    "hour": 4336.0,
+    "kind": "single find",
+    "spi": "SPI-01",
+    "value": 5.0,
+    "what": "glare_on_wet_road in LS-01"
+   },
+   {
+    "action": "Restriction level 1 for the place or weather of the finding at once; Clause 7 and the template of cl08_measures",
+    "hour": 4336.0,
+    "kind": "statistical",
+    "spi": "SPI-01",
+    "value": 271.494,
+    "what": "rate above the reserve"
+   },
+   {
+    "action": "The cap does not hold: restriction level 2, unknown term computed again with the value for blind detection",
+    "hour": 25336.0,
+    "kind": "single find",
+    "spi": "SPI-13",
+    "value": 0.145792,
+    "what": "LS-01"
+   },
+   {
+    "action": "The cap does not hold: restriction level 2, unknown term computed again with the value for blind detection",
+    "hour": 287504.0,
+    "kind": "single find",
+    "spi": "SPI-13",
+    "value": 0.144961,
+    "what": "LS-02"
+   }
+  ],
+  "field_plan": {
+   "expected_serious_harms_before_reaction": {
+    "occupant": {
+     "during_the_review_at_the_reserve": 0.000613699,
+     "until_first_find": 0.00599636
+    },
+    "pedestrian": {
+     "during_the_review_at_the_reserve": 0.0012274,
+     "until_first_find": 0.0126106
+    },
+    "two_wheeler": {
+     "during_the_review_at_the_reserve": 0.0012274,
+     "until_first_find": 0.0127581
+    }
+   },
+   "fleet": {
+    "hours_per_year": 4000,
+    "vehicles": 100
+   },
+   "indicators": {
+    "SPI-01": {
+     "action": "Restriction level 1 for the place or weather of the finding at once; Clause 7 and the template of cl08_measures",
+     "alpha": 0.0166667,
+     "claims": [
+      "C-1.6"
+     ],
+     "limit": {
+      "unlisted conditions, 1/h": 8.62199e-06
+     },
+     "owner": "validation lead",
+     "rule": "every single one is examined within 7 days; e-process against the limit"
+    },
+    "SPI-02": {
+     "action": "Compare twin and field for this scenario; new credibility step if the reason is not found within 30 days",
+     "alpha": 0.005,
+     "claims": [
+      "C-1.5.2"
+     ],
+     "limit": {
+      "LS-01": 0.0015,
+      "LS-02": 0.001875,
+      "LS-03": 0.005,
+      "LS-04": 0.00075,
+      "LS-09": 0.000375
+     },
+     "owner": "simulation engineer",
+     "rule": "e-process on surprises per encounter against twice the frozen expectation"
+    },
+    "SPI-03": {
+     "action": "Restriction level 1 for the crossings concerned; Clause 7",
+     "alpha": 0.0125,
+     "claims": [
+      "C-1.5.3",
+      "C-1.3"
+     ],
+     "limit": {
+      "LS-01": 5.57573e-05,
+      "LS-02": 0.00131274,
+      "LS-03": 0.00378348,
+      "LS-04": 1.40043e-05
+     },
+     "owner": "SOTIF engineer",
+     "rule": "e-process on HB-1 per encounter against the release bound"
+    },
+    "SPI-04": {
+     "action": "Check caps and novelty monitor first, then the detector",
+     "alpha": 0.0125,
+     "claims": [
+      "C-1.5.1",
+      "C-1.4"
+     ],
+     "limit": {
+      "HB-2": 0.0110952
+     },
+     "owner": "SOTIF engineer",
+     "rule": "e-process over drives against the release bound of the rate"
+    },
+    "SPI-05": {
+     "action": "HB-3 and HB-4, restriction level 2 after the second event with the same cause; HB-7, more stop places",
+     "alpha": 0.00416667,
+     "claims": [
+      "C-1.5.1",
+      "C-1.7",
+      "C-1.8"
+     ],
+     "limit": {
+      "HB-3": 0.00221747,
+      "HB-4": 0.00215964,
+      "HB-7 (approaching vehicles)": 0.00638226
+     },
+     "owner": "SOTIF engineer",
+     "rule": "e-process over drives against the release bound of the rate"
+    },
+    "SPI-06": {
+     "action": "Verdict is computed again with the new rate; if it fails, fewer trips in the district",
+     "alpha": 0.0025,
+     "claims": [
+      "C-1.5.1"
+     ],
+     "limit": {
+      "LS-01": 1.00425,
+      "LS-02": 0.803951,
+      "LS-03": 0.302154,
+      "LS-04": 2.00651,
+      "LS-09": 4.01373
+     },
+     "owner": "test engineer",
+     "rule": "e-process over drives against the release bound of the rate"
+    },
+    "SPI-11": {
+     "action": "Lower the wet-crossing cap; tell the city which crossing it is",
+     "alpha": 0.0125,
+     "claims": [
+      "C-1.4",
+      "C-1.5.2"
+     ],
+     "limit": {
+      "LS-01": 3.91137,
+      "LS-02": 3.90125
+     },
+     "owner": "test engineer",
+     "rule": "share of wet approaches below this deceleration (5 % in the drive) is above 5 %, exact bound"
+    },
+    "SPI-13": {
+     "action": "The cap does not hold: restriction level 2, unknown term computed again with the value for blind detection",
+     "alpha": null,
+     "claims": [
+      "C-1.6"
+     ],
+     "limit": {
+      "share of the expected detection distance": 0.15
+     },
+     "owner": "validation lead",
+     "rule": "the first unlisted condition below it"
+    }
+   },
+   "labels": {
+    "error_rate": "synthetic",
+    "fleet": "synthetic",
+    "limits": "derived"
+   },
+   "not_in_the_mock_log": {
+    "SPI-07": "the mock log shows contacts, not injuries",
+    "SPI-08": "the mock logs only encounters of the rule",
+    "SPI-09": "no ODD monitor in the mock",
+    "SPI-10": "no supervision in the mock",
+    "SPI-12": "speed of the process: rehearsal only",
+    "SPI-14": "the verdict is computed again with the field rates",
+    "SPI-15": "the mock logs every road user"
+   },
+   "release": "R1.1",
+   "scope": [
+    "LS-01",
+    "LS-02",
+    "LS-03",
+    "LS-04",
+    "LS-09"
+   ],
+   "surprise_levels": {
+    "LS-01": {
+     "g": -4.96919,
+     "x9": -5.90105
+    },
+    "LS-02": {
+     "g": -4.35959,
+     "x9": -6.17581
+    },
+    "LS-03": {
+     "g": -3.82416,
+     "x9": -5.51278
+    },
+    "LS-04": {
+     "g": -4.74868,
+     "x9": -7.72523
+    },
+    "LS-09": {
+     "g": -5.75554,
+     "x9": -7.83508
+    }
+   }
+  },
+  "tests": {
+   "TEST-902": {
+    "label": "synthetic",
+    "observed": {
+     "alarm_to_decision_min": 18.507,
+     "allowed_min": 60.0,
+     "slowest_vehicle_s": 14.4022,
+     "vehicles": 100
+    },
+    "result": "passed"
+   }
+  }
+ },
+ "seed": 1,
+ "step": "operation",
+ "work_products": [
+  "WP-13"
+ ]
+}

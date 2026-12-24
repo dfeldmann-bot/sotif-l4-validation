@@ -1,0 +1,156 @@
+{
+ "decisions": [
+  {
+   "attempt": 1,
+   "list_of_findings": [],
+   "next": "R1.1",
+   "outcome": "reject",
+   "release": "R1.0",
+   "why": "Clause 8: MOD-01, MOD-02 act on LS-02"
+  },
+  {
+   "attempt": 2,
+   "list_of_findings": [
+    {
+     "description": "Pedestrian behind a bulky object that he carries or pushes (mattress, large box); RX-1 reports an unknown object, not a person [bulky_object]",
+     "first_hour": 952.0,
+     "found_in": "R1.1",
+     "index": 5,
+     "key": "bulky_object",
+     "ls": [
+      "LS-01",
+      "LS-02"
+     ],
+     "planning": {
+      "LS-01": {
+       "count": 150,
+       "mult": {
+        "9": 0.213051
+       },
+       "p_off": 0.00018749,
+       "p_on": 0.00018749,
+       "parent": null
+      },
+      "LS-02": {
+       "count": 151,
+       "mult": {
+        "9": 0.206147
+       },
+       "p_off": 0.000235839,
+       "p_on": 0.000235839,
+       "parent": null
+      }
+     }
+    },
+    {
+     "description": "Low sun or a lamp mirrored in the wet road behind the pedestrian; he stands out in no camera image until RX-1 is near [glare_on_wet_road]",
+     "first_hour": 4024.0,
+     "found_in": "R1.1",
+     "index": 6,
+     "key": "glare_on_wet_road",
+     "ls": [
+      "LS-01",
+      "LS-02"
+     ],
+     "planning": {
+      "LS-01": {
+       "count": 206,
+       "mult": {
+        "9": 0.198657
+       },
+       "p_off": 0.0,
+       "p_on": 0.00129293,
+       "parent": 1
+      },
+      "LS-02": {
+       "count": 164,
+       "mult": {
+        "9": 0.198909
+       },
+       "p_off": 0.0,
+       "p_on": 0.00127944,
+       "parent": 1
+      }
+     }
+    }
+   ],
+   "next": "R1.2",
+   "outcome": "reject",
+   "release": "R1.1",
+   "why": "Clause 7: 2 unlisted conditions join the list, with the measure of the template; Clause 8: nothing else"
+  },
+  {
+   "attempt": 3,
+   "list_of_findings": [
+    {
+     "description": "Pedestrian behind a bulky object that he carries or pushes (mattress, large box); RX-1 reports an unknown object, not a person [bulky_object]",
+     "first_hour": 952.0,
+     "found_in": "R1.1",
+     "index": 5,
+     "key": "bulky_object",
+     "ls": [
+      "LS-01",
+      "LS-02"
+     ],
+     "planning": {
+      "LS-01": {
+       "count": 150,
+       "mult": {
+        "9": 0.213051
+       },
+       "p_off": 0.00018749,
+       "p_on": 0.00018749,
+       "parent": null
+      },
+      "LS-02": {
+       "count": 151,
+       "mult": {
+        "9": 0.206147
+       },
+       "p_off": 0.000235839,
+       "p_on": 0.000235839,
+       "parent": null
+      }
+     }
+    },
+    {
+     "description": "Low sun or a lamp mirrored in the wet road behind the pedestrian; he stands out in no camera image until RX-1 is near [glare_on_wet_road]",
+     "first_hour": 4024.0,
+     "found_in": "R1.1",
+     "index": 6,
+     "key": "glare_on_wet_road",
+     "ls": [
+      "LS-01",
+      "LS-02"
+     ],
+     "planning": {
+      "LS-01": {
+       "count": 206,
+       "mult": {
+        "9": 0.198657
+       },
+       "p_off": 0.0,
+       "p_on": 0.00129293,
+       "parent": 1
+      },
+      "LS-02": {
+       "count": 164,
+       "mult": {
+        "9": 0.198909
+       },
+       "p_off": 0.0,
+       "p_on": 0.00127944,
+       "parent": 1
+      }
+     }
+    }
+   ],
+   "next": null,
+   "outcome": "conditional",
+   "release": "R1.2",
+   "why": "no attempt left: the programme ends"
+  }
+ ],
+ "mode": "full",
+ "seed": 1
+}

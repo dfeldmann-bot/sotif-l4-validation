@@ -1,0 +1,385 @@
+{
+ "assumptions": [
+  "errors of the bounds add up to at most the error rate of the attempt (union bound)"
+ ],
+ "attempt": 3,
+ "checks": {
+  "At least one tail family fits": true,
+  "Encounter rule without gap and overlap; no encounter without a scenario": true,
+  "Equivalence of twin and proving ground shown with the 120 test runs": true,
+  "Evidence complete, of the right release, hashes match; every bound finite and positive; no executed test without a result; row method and simulation agree (R-12)": true,
+  "No failed test among those that the mock executes (cl10_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": true,
+  "No seed in any estimation; every surprise above the level reviewed": true,
+  "Plan and list of conditions unchanged since before the drive": true
+ },
+ "counts": {},
+ "input_hashes": {
+  "credibility": "8cd1ad38acc24cb672cf02f06e0c5f0bd86b20d1bd914e311694797f2884fa03",
+  "exposure": "5daa6d957dbcffa232395c0eab8ce13a522dee4ff634935d76607a957f99d39b",
+  "known": "4ae3d6f056f1edbbd8b742df61715b90b064c308b9941781f8bab22b5ea41fbd",
+  "plan": "cb4500f8af8461c4d490cbf61729762669036890e4f7745fad88f1c0f4394b9f",
+  "random": "0975c24c1683213e9333fa70e537d22c1a0332fdd202989a4b713234ed347df1",
+  "surprise": "10d61cd4c2b348d12d4793aa8c28022b76cb423b93a20fc7af9ba7b414d0ac3c"
+ },
+ "labels": {
+  "result": "derived"
+ },
+ "plan_hash": "767f6f361a710e8419f9e42f23306c3a439c6ed6cd92373b3953b8e3d2574d0d",
+ "release": "R1.2",
+ "result": {
+  "attempt": 3,
+  "conditions": [
+   "TEST-101: combinations of factors with fewer than 30 rows carry 33% of q in LS-01, limit 10%"
+  ],
+  "criteria": {
+   "AC-occ-fatal": {
+    "U": 5.13591e-09,
+    "U_blind_detection": 5.21333e-09,
+    "U_point": 0.0,
+    "group": "occupant",
+    "limit": 7e-08,
+    "ls_limit": {
+     "LS-04": 2.4e-08,
+     "LS-05": 4.8e-08,
+     "LS-08": 3.6e-08,
+     "LS-09": 4.8e-08,
+     "LS-10": 1.2e-08
+    },
+    "per_ls_point": {
+     "LS-04": 2.7395e-09,
+     "LS-05": 6.83777e-10,
+     "LS-08": 4.54322e-10,
+     "LS-09": 7.25482e-09,
+     "LS-10": 5.09104e-10
+    },
+    "per_ls_upper": {
+     "LS-04": 5.59525e-09,
+     "LS-05": 9.2171e-10,
+     "LS-08": 1.26687e-09,
+     "LS-09": 1.47323e-08,
+     "LS-10": 1.24372e-09
+    },
+    "share_of_A": {
+     "LS-04": 0.0799321,
+     "LS-05": 0.0131673,
+     "LS-08": 0.0180982,
+     "LS-09": 0.210462,
+     "LS-10": 0.0177674,
+     "margin": 0.487203,
+     "reserve HB-6": 0.1,
+     "unlisted conditions": 0.0733702
+    },
+    "tier": "fatal",
+    "total_point": 1.16415e-08,
+    "total_upper": 2.88958e-08,
+    "total_upper_if_recognition_fails_with_detection": 2.88958e-08,
+    "violated_by_bounds": [],
+    "violated_by_point_estimates": []
+   },
+   "AC-occ-serious": {
+    "U": 5.13591e-08,
+    "U_blind_detection": 5.6835e-08,
+    "U_point": 0.0,
+    "group": "occupant",
+    "limit": 8e-07,
+    "ls_limit": {
+     "LS-04": 2.74286e-07,
+     "LS-05": 5.48571e-07,
+     "LS-08": 4.11429e-07,
+     "LS-09": 5.48571e-07,
+     "LS-10": 1.37143e-07
+    },
+    "per_ls_point": {
+     "LS-04": 2.31439e-08,
+     "LS-05": 7.37831e-09,
+     "LS-08": 3.79051e-09,
+     "LS-09": 7.82612e-08,
+     "LS-10": 5.53727e-09
+    },
+    "per_ls_upper": {
+     "LS-04": 5.98413e-08,
+     "LS-05": 9.83012e-09,
+     "LS-08": 1.07356e-08,
+     "LS-09": 1.70191e-07,
+     "LS-10": 1.1762e-08
+    },
+    "share_of_A": {
+     "LS-04": 0.0748017,
+     "LS-05": 0.0122876,
+     "LS-08": 0.0134195,
+     "LS-09": 0.212739,
+     "LS-10": 0.0147025,
+     "margin": 0.507851,
+     "reserve HB-6": 0.1,
+     "unlisted conditions": 0.0641989
+    },
+    "tier": "serious",
+    "total_point": 1.18111e-07,
+    "total_upper": 3.13719e-07,
+    "total_upper_if_recognition_fails_with_detection": 3.13719e-07,
+    "violated_by_bounds": [],
+    "violated_by_point_estimates": []
+   },
+   "AC-ped-fatal": {
+    "U": 1.03415e-08,
+    "U_blind_detection": 3.63892e-08,
+    "U_point": 0.0,
+    "group": "pedestrian",
+    "limit": 1.2e-07,
+    "ls_limit": {
+     "LS-01": 1.2e-07,
+     "LS-02": 9.6e-08,
+     "LS-07": 7.2e-08
+    },
+    "per_ls_point": {
+     "LS-01": 1.4246e-08,
+     "LS-02": 1.19628e-08,
+     "LS-07": 1.0718e-09
+    },
+    "per_ls_upper": {
+     "LS-01": 5.80686e-08,
+     "LS-02": 2.60632e-08,
+     "LS-07": 2.7038e-09
+    },
+    "share_of_A": {
+     "LS-01": 0.483905,
+     "LS-02": 0.217193,
+     "LS-07": 0.0225317,
+     "margin": 0.0901905,
+     "reserve HB-6": 0.1,
+     "unlisted conditions": 0.0861793
+    },
+    "tier": "fatal",
+    "total_point": 2.72805e-08,
+    "total_upper": 9.71771e-08,
+    "total_upper_if_recognition_fails_with_detection": 4.22616e-07,
+    "violated_by_bounds": [],
+    "violated_by_point_estimates": []
+   },
+   "AC-ped-serious": {
+    "U": 1.03415e-07,
+    "U_blind_detection": 3.15098e-07,
+    "U_point": 0.0,
+    "group": "pedestrian",
+    "limit": 1.6e-06,
+    "ls_limit": {
+     "LS-01": 1.6e-06,
+     "LS-02": 1.28e-06,
+     "LS-07": 9.6e-07
+    },
+    "per_ls_point": {
+     "LS-01": 1.93391e-07,
+     "LS-02": 2.18483e-07,
+     "LS-07": 2.0476e-08
+    },
+    "per_ls_upper": {
+     "LS-01": 6.08503e-07,
+     "LS-02": 3.0916e-07,
+     "LS-07": 4.79447e-08
+    },
+    "share_of_A": {
+     "LS-01": 0.380314,
+     "LS-02": 0.193225,
+     "LS-07": 0.0299654,
+     "margin": 0.23186,
+     "reserve HB-6": 0.1,
+     "unlisted conditions": 0.0646345
+    },
+    "tier": "serious",
+    "total_point": 4.3235e-07,
+    "total_upper": 1.06902e-06,
+    "total_upper_if_recognition_fails_with_detection": 4.33919e-06,
+    "violated_by_bounds": [],
+    "violated_by_point_estimates": []
+   },
+   "AC-two-fatal": {
+    "U": 9.26942e-09,
+    "U_blind_detection": 4.42972e-09,
+    "U_point": 0.0,
+    "group": "two_wheeler",
+    "limit": 1.1e-07,
+    "ls_limit": {
+     "LS-03": 8.8e-08,
+     "LS-06": 1.76e-07
+    },
+    "per_ls_point": {
+     "LS-03": 9.0952e-09,
+     "LS-06": 1.28683e-09
+    },
+    "per_ls_upper": {
+     "LS-03": 2.19546e-08,
+     "LS-06": 3.39996e-09
+    },
+    "share_of_A": {
+     "LS-03": 0.199587,
+     "LS-06": 0.0309088,
+     "margin": 0.585237,
+     "reserve HB-6": 0.1,
+     "unlisted conditions": 0.0842675
+    },
+    "tier": "fatal",
+    "total_point": 1.0382e-08,
+    "total_upper": 3.46239e-08,
+    "total_upper_if_recognition_fails_with_detection": 3.46239e-08,
+    "violated_by_bounds": [],
+    "violated_by_point_estimates": []
+   },
+   "AC-two-serious": {
+    "U": 9.26942e-08,
+    "U_blind_detection": 4.31757e-08,
+    "U_point": 0.0,
+    "group": "two_wheeler",
+    "limit": 1.6e-06,
+    "ls_limit": {
+     "LS-03": 1.28e-06,
+     "LS-06": 2.56e-06
+    },
+    "per_ls_point": {
+     "LS-03": 7.93053e-08,
+     "LS-06": 1.54585e-08
+    },
+    "per_ls_upper": {
+     "LS-03": 1.16559e-07,
+     "LS-06": 3.23264e-08
+    },
+    "share_of_A": {
+     "LS-03": 0.0728494,
+     "LS-06": 0.020204,
+     "margin": 0.749013,
+     "reserve HB-6": 0.1,
+     "unlisted conditions": 0.0579339
+    },
+    "tier": "serious",
+    "total_point": 9.47638e-08,
+    "total_upper": 2.4158e-07,
+    "total_upper_if_recognition_fails_with_detection": 2.4158e-07,
+    "violated_by_bounds": [],
+    "violated_by_point_estimates": []
+   }
+  },
+  "critical_checks": {
+   "At least one tail family fits": {
+    "detail": "every scenario has a family that fits",
+    "passed": true
+   },
+   "Encounter rule without gap and overlap; no encounter without a scenario": {
+    "detail": "rule: 0 gaps, 0 overlaps; encounters without a scenario: stipulated, not observable in the mock: the log holds only encounters of the rule (AS-05)",
+    "passed": true
+   },
+   "Equivalence of twin and proving ground shown with the 120 test runs": {
+    "detail": "120 test runs, every group and road state",
+    "passed": true
+   },
+   "Evidence complete, of the right release, hashes match; every bound finite and positive; no executed test without a result; row method and simulation agree (R-12)": {
+    "detail": "all steps present, one plan hash",
+    "passed": true
+   },
+   "No failed test among those that the mock executes (cl10_tests, in_the_mock), except TEST-801 and TEST-802, which count for the recommendation": {
+    "detail": "no failed test, none without a result",
+    "passed": true
+   },
+   "No seed in any estimation; every surprise above the level reviewed": {
+    "detail": "the stored encounters reach the frozen level in every scenario",
+    "passed": true
+   },
+   "Plan and list of conditions unchanged since before the drive": {
+    "detail": "767f6f361a710e8419f9e42f23306c3a439c6ed6cd92373b3953b8e3d2574d0d",
+    "passed": true
+   }
+  },
+  "error_rate_of_attempt": 0.02,
+  "failed_checks": [],
+  "failing_scenarios": [],
+  "named_conditions": [
+   "TEST-101: combinations of factors with fewer than 30 rows carry 33% of q in LS-01, limit 10%"
+  ],
+  "not_learned_numbers": "numbers that the drive could not show stay at the plan value and enter q without uncertainty (EV-credibility, not_learned); the harm of a found condition depends strongly on its size, so a condition met in fewer than 100 encounters is a named condition",
+  "outcome": "conditional",
+  "readiness": {
+   "RC-01": {
+    "answer": "no",
+    "reason": "new conditions without a passed corner test: ['IQ-07']"
+   },
+   "RC-02": {
+    "answer": "yes",
+    "reason": "TEST-901"
+   },
+   "RC-03": {
+    "answer": "no",
+    "reason": "without a pass: ['TEST-504', 'TEST-603', 'TEST-701', 'TEST-702']"
+   },
+   "RC-04": {
+    "answer": "no",
+    "reason": "information of people in an MRC (REQ-020) has no executed test"
+   },
+   "RC-05": {
+    "answer": "no",
+    "reason": "without a pass: ['TEST-417', 'TEST-501', 'TEST-502', 'TEST-503', 'TEST-504', 'TEST-505', 'TEST-506', 'TEST-507', 'TEST-508', 'TEST-601', 'TEST-602', 'TEST-603', 'TEST-604']"
+   },
+   "RC-06": {
+    "answer": "yes",
+    "reason": "power measured with seeded anomalies"
+   },
+   "RC-07": {
+    "answer": "no",
+    "reason": "1 conditions"
+   },
+   "RC-08": {
+    "answer": "yes",
+    "reason": "condition (2)"
+   },
+   "RC-09": {
+    "answer": "no",
+    "reason": "without a pass: ['TEST-206']"
+   },
+   "RC-10": {
+    "answer": "yes",
+    "reason": "hashes"
+   },
+   "RC-11": {
+    "answer": "no",
+    "reason": "not decided in the mock: ['DF-09', 'DF-12', 'DF-20']; accepted limits need the written decision of the safety manager"
+   },
+   "RC-12": {
+    "answer": "no",
+    "reason": "open: ['OPEN-02']"
+   }
+  },
+  "reasons": [],
+  "recommendation": {
+   "conditions": [
+    "TEST-101: combinations of factors with fewer than 30 rows carry 33% of q in LS-01, limit 10%",
+    "not executed in the mock: TEST-102, TEST-103, TEST-201, TEST-202, TEST-203, TEST-204, TEST-205, TEST-206, TEST-208, TEST-209, TEST-210, TEST-211, TEST-501, TEST-502, TEST-503, TEST-504, TEST-505, TEST-506, TEST-507, TEST-508, TEST-601, TEST-602, TEST-603, TEST-604, TEST-701, TEST-702, TEST-803",
+    "not decided in the mock: TEST-417, contact at 2 points; the twin does not contain REQ-013, speed adapted to the visible lane",
+    "TEST-801: less than 3 s in 5e-06 of the encounters of LS-01",
+    "TEST-801: less than 3 s in 0.0028 of the encounters of LS-02",
+    "TEST-802: less than 3 s in 0.0093 of the encounters of LS-03",
+    "TEST-802: less than 3 s in 1.3e-05 of the encounters of LS-04",
+    "new condition IQ-07: corner test not decided in the mock (contact at 2 points; the twin does not contain REQ-013, speed adapted to the visible lane); to be added to cl07",
+    "defeater not decided in the mock: DF-09, DF-12, DF-20",
+    "written decision of the safety manager: people over 70, LS-01, more than 3 times the average",
+    "written decision of the safety manager: children, LS-02, more than 3 times the average",
+    "written decision of the safety manager: people over 70, LS-07, more than 3 times the average",
+    "written decision of the safety manager: riders, LS-06, more than 3 times the average",
+    "written decision of the safety manager: accepted limits",
+    "readiness RC-01: no, new conditions without a passed corner test: ['IQ-07']",
+    "readiness RC-03: no, without a pass: ['TEST-504', 'TEST-603', 'TEST-701', 'TEST-702']",
+    "readiness RC-04: no, information of people in an MRC (REQ-020) has no executed test",
+    "readiness RC-05: no, without a pass: ['TEST-417', 'TEST-501', 'TEST-502', 'TEST-503', 'TEST-504', 'TEST-505', 'TEST-506', 'TEST-507', 'TEST-508', 'TEST-601', 'TEST-602', 'TEST-603', 'TEST-604']",
+    "readiness RC-07: no, 1 conditions",
+    "readiness RC-09: no, without a pass: ['TEST-206']",
+    "readiness RC-11: no, not decided in the mock: ['DF-09', 'DF-12', 'DF-20']; accepted limits need the written decision of the safety manager",
+    "readiness RC-12: no, open: ['OPEN-02']",
+    "open item OPEN-02"
+   ],
+   "outcome": "conditional"
+  },
+  "unlisted_encounters": 0,
+  "way_back": "named condition"
+ },
+ "seed": 1,
+ "step": "verdict",
+ "work_products": [
+  "WP-12"
+ ]
+}

@@ -1,0 +1,1160 @@
+{
+ "step": "links",
+ "date": "2026-12-23",
+ "identifiers": 115,
+ "without_an_answer": [],
+ "blocked": [],
+ "method": "Not made by `scorecard --links`: the machine could not send the requests. Each identifier was looked up with a web search or a page fetch; no HTTP status was observed (status null). 'answers' = a result showed the address or identifier together with the matching title. 'blocked' = not confirmed, nothing is known about the address.",
+ "sources": {
+  "iso21448": {
+   "identifier": "https://www.iso.org/standard/77490.html",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://www.iso.org/standard/77490.html",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "iso21448ed2": {
+   "identifier": "https://www.iso.org/standard/93071.html",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://www.iso.org/standard/93071.html",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "iso26262": {
+   "identifier": "https://www.iso.org/standard/68383.html",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://www.iso.org/standard/68383.html",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "isots5083": {
+   "identifier": "https://www.iso.org/standard/81920.html",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://www.iso.org/standard/81920.html",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "iso8800": {
+   "identifier": "https://www.iso.org/standard/83303.html",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://www.iso.org/standard/83303.html",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "iso34502": {
+   "identifier": "https://www.iso.org/standard/78951.html",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://www.iso.org/fr/standard/78951.html",
+   "how": "page fetched",
+   "remark": "French page of the same record"
+  },
+  "iso34503": {
+   "identifier": "https://www.iso.org/standard/78952.html",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://www.iso.org/standard/78952.html",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "iso34504": {
+   "identifier": "https://www.iso.org/standard/78953.html",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://www.iso.org/standard/78953.html",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "iso34505": {
+   "identifier": "https://www.iso.org/standard/78954.html",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://www.iso.org/es/contents/data/standard/07/89/78954.html",
+   "how": "page fetched",
+   "remark": "Spanish-site page of the same record"
+  },
+  "iso21434": {
+   "identifier": "https://globalplatform.org/wp-content/uploads/2025/12/7_ISO-SAE-2134-2nd-edition-Eaton_Krzeszewski.pdf",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://globalplatform.org/wp-content/uploads/2025/12/7_ISO-SAE-2134-2nd-edition-Eaton_Krzeszewski.pdf",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "iec61882": {
+   "identifier": "https://webstore.iec.ch/publication/24321",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://webstore.iec.ch/publication/24321",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "ul4600": {
+   "identifier": "https://www.ul.com/news/ul-4600-edition-3-updates-incorporate-autonomous-trucking",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://www.ul.com/news/ul-4600-edition-3-updates-incorporate-autonomous-trucking",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "ieee2846": {
+   "identifier": "https://standards.ieee.org/ieee/2846/10831/",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://standards.ieee.org/ieee/2846/10831/",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "saej3016": {
+   "identifier": "https://webstore.ansi.org/standards/sae/sae30162026",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://webstore.ansi.org/standards/sae/sae30162026",
+   "how": "search result",
+   "remark": ""
+  },
+  "saej3131": {
+   "identifier": "https://saemobilus.sae.org/content/j3131_202203",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://saemobilus.sae.org/content/J3131_202203",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "avsc_thresholds": {
+   "identifier": "https://saemobilus.sae.org/reports/avsc-best-practice-developing-ads-safety-performance-thresholds-based-human-driving-behavior-avsc00012202308",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://saemobilus.sae.org/reports/avsc-best-practice-developing-ads-safety-performance-thresholds-based-human-driving-behavior-avsc00012202308",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "avsc_monitoring": {
+   "identifier": "https://saemobilus.sae.org/reports/avsc-best-practice-continuous-monitoring-improvement-deployment-avsc00011202307",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://saemobilus.sae.org/reports/avsc-best-practice-continuous-monitoring-improvement-deployment-avsc00011202307",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "avsc_cse": {
+   "identifier": "https://saemobilus.sae.org/reports/avsc-best-practice-assessment-automated-driving-system-dedicated-vehicles-ads-dvs-safety-case-claims-supported-evidence-cse-avsc-d-04-2025",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://saemobilus.sae.org/reports/avsc-best-practice-assessment-automated-driving-system-dedicated-vehicles-ads-dvs-safety-case-claims-supported-evidence-cse-avsc-d-04-2025",
+   "how": "page fetched",
+   "remark": "number and date seen; the exact official title was not quoted"
+  },
+  "openscenario": {
+   "identifier": "https://www.asam.net/standards/detail/openscenario-xml/",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://www.asam.net/standards/detail/openscenario-xml/",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "openodd": {
+   "identifier": "https://www.asam.net/standards/detail/openodd/",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://asam.net/standards/detail/openodd/",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "openlabel": {
+   "identifier": "https://www.asam.net/standards/detail/openlabel/",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://www.asam.net/standards/detail/openlabel/",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "osi": {
+   "identifier": "https://github.com/OpenSimulationInterface/open-simulation-interface/releases",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://github.com/OpenSimulationInterface/open-simulation-interface/releases",
+   "how": "page fetched",
+   "remark": "release dates on the page carry no year"
+  },
+  "pas1883": {
+   "identifier": "https://store.accuristech.com/standards/bs-pas-1883-2025?product_id=2931979",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://store.accuristech.com/standards/bs-pas-1883-2025?product_id=2931979",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "vda702": {
+   "identifier": "https://webshop.vda.de/VDA/en/vda-702-062023-v2-en",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://webshop.vda.de/VDA/en/vda-702-062023-v2-en",
+   "how": "page fetched",
+   "remark": "the subject is named on the German page webshop.vda.de/VDA/de/vda-702-062023-v2"
+  },
+  "gbt43267": {
+   "identifier": "https://openstd.samr.gov.cn/bzgk/gb/newGbInfo?hcno=32C38D08CD61EFFF0817AE3DA57A1DB4",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://openstd.samr.gov.cn/bzgk/gb/newGbInfo?hcno=32C38D08CD61EFFF0817AE3DA57A1DB4",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "eu2022_1426": {
+   "identifier": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A02022R1426-20260324",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://eur-lex.europa.eu/legal-content/en/ALL/?uri=CELEX%3A02022R1426-20260324",
+   "how": "search result",
+   "remark": "same CELEX number, other view of the page"
+  },
+  "un_ads": {
+   "identifier": "https://secureautonomous.com/rules/RULE-045/",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://secureautonomous.com/rules/RULE-045/",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "un_r157": {
+   "identifier": "https://eur-lex.europa.eu/eli/reg/2021/389/oj/eng",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://eur-lex.europa.eu/eli/reg/2021/389/oj/eng",
+   "how": "search result with number and title",
+   "remark": "no result showed the address .../2025-06/R157r1e.pdf or the 2025 edition of this file; a UNECE page for UN R157 Rev.1 exists (Addendum 156)"
+  },
+  "natm": {
+   "identifier": "https://globalautoregs.com/documents/28671",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://globalautoregs.com/documents/28671",
+   "how": "search result: symbol and title in the session reports",
+   "remark": "UNECE page shows symbol ECE/TRANS/WP.29/2022/58, title and file name ECE_TRANS_WP.29_2022_58e.pdf, but not the address under /2024-02/"
+  },
+  "stvg1e": {
+   "identifier": "https://www.gesetze-im-internet.de/stvg/__1e.html",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://www.gesetze-im-internet.de/stvg/__1e.html",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "stvg1f": {
+   "identifier": "https://www.gesetze-im-internet.de/stvg/__1f.html",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://www.gesetze-im-internet.de/stvg/__1f.html",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "afgbv": {
+   "identifier": "https://www.gesetze-im-internet.de/afgbv/BJNR098610022.html",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://www.gesetze-im-internet.de/afgbv/BJNR098610022.html",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "afgbv_a1": {
+   "identifier": "https://www.gesetze-im-internet.de/afgbv/anlage_1.html",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://www.gesetze-im-internet.de/afgbv/anlage_1.html",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "uk_sosp": {
+   "identifier": "https://assets.publishing.service.gov.uk/media/6a3bf196d52550a19950f3c8/automated-vehicles-statement-of-safety-principles-consultation-web-version.PDF",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://assets.publishing.service.gov.uk/media/6a3bf196d52550a19950f3c8/automated-vehicles-statement-of-safety-principles-consultation-web-version.PDF",
+   "how": "search result",
+   "remark": ""
+  },
+  "nhtsa_av": {
+   "identifier": "https://www.federalregister.gov/documents/2026/07/31/2026-15483/av-framework-updates-and-request-for-comments-on-interim-guidance",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://www.federalregister.gov/documents/2026/07/31/2026-15483/av-framework-updates-and-request-for-comments-on-interim-guidance",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "eu_ai_act": {
+   "identifier": "https://www.euai-act.com/articles/annex-i-explained",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://www.euai-act.com/articles/annex-i-explained",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "werling2025": {
+   "identifier": "arXiv:2503.20544",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/abs/2503.20544?context=cs",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "putze2023": {
+   "identifier": "arXiv:2304.10170",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/abs/2304.10170?context=cs",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "betschinske2025": {
+   "identifier": "arXiv:2506.10363",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/html/2506.10363v1",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "kroger2025": {
+   "identifier": "https://www.sciencedirect.com/science/article/abs/pii/S3050475925001095",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://www.sciencedirect.com/science/article/abs/pii/S3050475925001095",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "klas2021": {
+   "identifier": "https://ceur-ws.org/Vol-2916/paper_9.pdf",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://ceur-ws.org/Vol-2916/paper_9.pdf",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "warg2020": {
+   "identifier": "https://warg.org/fredrik/publ/ssiv2020/QRN_Approach.pdf",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://warg.org/fredrik/publ/ssiv2020/QRN_Approach.pdf",
+   "how": "address found by web search",
+   "remark": "title and authors confirmed (es.mdu.se publication 5963 in a search result; postprint at warg.org), but no result showed the address es.mdh.se/pdf_publications/5963.pdf"
+  },
+  "olleja2024": {
+   "identifier": "arXiv:2406.09493",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/abs/2406.09493",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "kalra2016": {
+   "identifier": "https://www.rand.org/pubs/research_reports/RR1478.html",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://www.rand.org/pubs/research_reports/RR1478..html",
+   "how": "page fetched",
+   "remark": "page gives https://www.rand.org/pubs/research_reports/RR1478.html as canonical address"
+  },
+  "zhao2019cbi": {
+   "identifier": "arXiv:1908.06540",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/abs/1908.06540?context=cs",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "zhao2020update": {
+   "identifier": "arXiv:2008.09510",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/abs/2008.09510",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "bishop2021": {
+   "identifier": "arXiv:2110.10718",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/abs/2110.10718?context=cs",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "aghazadeh2026": {
+   "identifier": "arXiv:2608.03384",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/abs/2608.03384",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "salako2026": {
+   "identifier": "arXiv:2608.10025",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/pdf/2608.10025",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "muhammad2026": {
+   "identifier": "arXiv:2612.11386",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/pdf/2612.11386",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "shalev2017": {
+   "identifier": "arXiv:1708.06374",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/abs/1708.06374v6",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "koopman2026": {
+   "identifier": "https://avsafety.substack.com/p/the-testing-fallacy-validating-autonomous",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://avsafety.substack.com/p/the-testing-fallacy-validating-autonomous",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "koopman_widen2024": {
+   "identifier": "arXiv:2404.16768",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/abs/2404.16768v1",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "asljung2017": {
+   "identifier": "10.1109/TIV.2017.2768219",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://research.chalmers.se/en/publication/516388",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "anis2025": {
+   "identifier": "arXiv:2509.02871",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/abs/2509.02871v4",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "burton2023": {
+   "identifier": "https://www.york.ac.uk/media/assuring-autonomy/documents/Regulating_Safety_Complex_Systems.pdf",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://www.york.ac.uk/media/assuring-autonomy/documents/Regulating_Safety_Complex_Systems.pdf",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "graydon2016": {
+   "identifier": "https://ntrs.nasa.gov/api/citations/20160006526/downloads/20160006526.pdf",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://ntrs.nasa.gov/api/citations/20160006526/downloads/20160006526.pdf",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "bloomfield2020": {
+   "identifier": "arXiv:2004.10474",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/abs/2004.10474",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "bloomfield2022": {
+   "identifier": "arXiv:2205.04522",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/abs/2205.04522",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "favaro2023": {
+   "identifier": "arXiv:2306.01917",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/pdf/2306.01917",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "favaro2025": {
+   "identifier": "arXiv:2505.09880",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/abs/2505.09880",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "hawkins2021": {
+   "identifier": "arXiv:2102.01564",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/abs/2102.01564v1",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "czarnecki2023": {
+   "identifier": "arXiv:2312.09559",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/abs/2312.09559?context=cs",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "graubohm2023": {
+   "identifier": "arXiv:2403.06680",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/abs/2403.06680",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "ahlbrecht2025": {
+   "identifier": "10.1109/ACCESS.2025.3636728",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://api.crossref.org/works/10.1109%2FACCESS.2025.3636728",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "stpa_handbook": {
+   "identifier": "https://www.flighttestsafety.org/images/STPA_Handbook.pdf",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://www.flighttestsafety.org/images/STPA_Handbook.pdf",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "reich2026": {
+   "identifier": "https://kluedo.ub.rptu.de/frontdoor/index/index/docId/13721",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://kluedo.ub.rptu.de/frontdoor/index/index/docId/13721",
+   "how": "search result with the title; author and year read in the printed thesis",
+   "remark": "a search for the DOI returned KLUEDO document 13721 with this title, but neither the DOI string, author nor year was shown; the page could not be fetched"
+  },
+  "safari2026": {
+   "identifier": "arXiv:2609.20584",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/pdf/2609.20584",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "koopmann2022": {
+   "identifier": "arXiv:2210.15375",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/abs/2210.15375?context=cs",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "neurohr2023": {
+   "identifier": "https://elib.dlr.de/208306",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://elib.dlr.de/208306",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "adee2023": {
+   "identifier": "arXiv:2303.04037",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/pdf/2303.04037",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "xing2022": {
+   "identifier": "arXiv:2210.08724",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/pdf/2210.08724v1.pdf",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "fu2024": {
+   "identifier": "arXiv:2404.09557",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/abs/2404.09557v1",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "schildbach2025": {
+   "identifier": "arXiv:2407.21569",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/abs/2407.21569v2",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "javanmardi2026": {
+   "identifier": "arXiv:2611.39156",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/pdf/2611.39156",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "lubbe2022": {
+   "identifier": "10.55329/vfma7555",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://tsr.international/TSR/article/view/23823",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "bast518": {
+   "identifier": "https://opus4.hbz-nrw.de/opus45-bast/frontdoor/index/index/year/2012/docId/518",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://opus4.hbz-nrw.de/opus45-bast/frontdoor/index/index/year/2012/docId/518",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "wang2022": {
+   "identifier": "https://crashstats.nhtsa.dot.gov/Api/Public/Publication/813219",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://crashstats.nhtsa.dot.gov/Api/Public/Publication/813219",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "owen_mc": {
+   "identifier": "https://artowen.su.domains/mc/",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://artowen.su.domains/mc/",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "krishnamoorthy2009": {
+   "identifier": "https://userweb.ucs.louisiana.edu/~kxk4695/tol_contents.pdf",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://userweb.ucs.louisiana.edu/~kxk4695/tol_contents.pdf",
+   "how": "page fetched",
+   "remark": "title and authors seen; year 2009 not shown on the page"
+  },
+  "waudbysmith2020": {
+   "identifier": "arXiv:2010.09686",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/abs/2010.09686",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "hesterberg1995": {
+   "identifier": "https://www.stat.cmu.edu/technometrics/90-00/vol-37-02/v3702185.pdf",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://www.stat.cmu.edu/technometrics/90-00/vol-37-02/v3702185.pdf",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "zhao2016is": {
+   "identifier": "arXiv:1605.04965",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://www.arxiv.org/abs/1605.04965v2",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "aubeck2001": {
+   "identifier": "https://authors.library.caltech.edu/33070",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://authors.library.caltech.edu/33070",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "breitung2017": {
+   "identifier": "arXiv:1705.04453",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/pdf/1705.04453",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "brehier2015": {
+   "identifier": "arXiv:1505.02674",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/pdf/1505.02674",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "gyllenhammar2025": {
+   "identifier": "https://maggyl.github.io/publications/sus-severity",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://maggyl.github.io/publications/sus-severity",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "degelder2025": {
+   "identifier": "arXiv:2507.22429",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/html/2507.22429v1",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "degelder2024": {
+   "identifier": "arXiv:2409.01117",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/abs/2409.01117",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "arief2020": {
+   "identifier": "arXiv:2006.15722",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/abs/2006.15722v4",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "bengal2026": {
+   "identifier": "arXiv:2612.08027",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/pdf/2612.08027",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "chatterjee2015": {
+   "identifier": "arXiv:1511.01437",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/abs/1511.01437v3",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "vehtari2015": {
+   "identifier": "arXiv:1507.02646",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/abs/1507.02646v9",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "yeh2026": {
+   "identifier": "arXiv:2611.03117",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/pdf/2611.03117",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "demarta2005": {
+   "identifier": "https://projecteuclid.org/journals/international-statistical-review/volume-73/issue-1/The-t-Copula-and-Related-Copulas/isr/1112304815.full",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://projecteuclid.org/journals/international-statistical-review/volume-73/issue-1/The-t-Copula-and-Related-Copulas/isr/1112304815.full",
+   "how": "search result",
+   "remark": "authors from the Wiley result entry of the same article"
+  },
+  "berend2012": {
+   "identifier": "arXiv:1210.3248",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/pdf/1210.3248",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "mossel2015": {
+   "identifier": "arXiv:1503.03613",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/abs/1503.03613v1",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "good1953": {
+   "identifier": "https://gwern.net/doc/statistics/order/capture/1953-good-2.pdf",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://gwern.net/doc/statistics/order/capture/1953-good-2.pdf",
+   "how": "page fetched",
+   "remark": "new identifier; year 1953 from search result entries"
+  },
+  "chao1984": {
+   "identifier": "https://search.r-project.org/CRAN/refmans/SPECIES/html/chao1984.html",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://search.r-project.org/CRAN/refmans/SPECIES/html/chao1984.html",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "briand2000": {
+   "identifier": "https://www.simula.no/research/comprehensive-evaluation-capture-recapture-models-estimating-software-defect-content",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://www.simula.no/research/comprehensive-evaluation-capture-recapture-models-estimating-software-defect-content",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "efron1979": {
+   "identifier": "https://www.projecteuclid.org/euclid.aos/1176344552",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://projecteuclid.org:443/euclid.aos/1176344552",
+   "how": "search result",
+   "remark": "the result shows this address; the title was seen at the publisher's full page with the same Euclid number"
+  },
+  "luo2025": {
+   "identifier": "arXiv:2506.20553",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/abs/2506.20553",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "angelopoulos2023": {
+   "identifier": "arXiv:2301.09633",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/abs/2301.09633v4",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "nist_acts": {
+   "identifier": "https://csrc.nist.gov/projects/automated-combinatorial-testing-for-software",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://csrc.nist.gov/projects/automated-combinatorial-testing-for-software",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "degelder_cov2024": {
+   "identifier": "arXiv:2409.01139",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/abs/2409.01139",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "weissensteiner2023": {
+   "identifier": "10.1109/ACCESS.2023.3242127",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/pdf/2604.02198",
+   "how": "page fetched",
+   "remark": "DOI, title, authors and year from the reference list of a citing paper; publisher page not seen"
+  },
+  "glasmacher2024": {
+   "identifier": "arXiv:2404.01934",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/html/2404.01934v1",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "naegele2025": {
+   "identifier": "https://publikationen.bibliothek.kit.edu/1000191894",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://publikationen.bibliothek.kit.edu/1000191894",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "birchler2022": {
+   "identifier": "arXiv:2212.04769",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/abs/2212.04769v1",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "wald1945": {
+   "identifier": "10.1214/aoms/1177731118",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://projecteuclid.org/journals/annals-of-mathematical-statistics/volume-16/issue-2/Sequential-Tests-of-Statistical-Hypotheses/10.1214/aoms/1177731118.full",
+   "how": "search result",
+   "remark": ""
+  },
+  "lindon2024": {
+   "identifier": "arXiv:2410.09282",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/abs/2410.09282v1",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "ramdas2022": {
+   "identifier": "arXiv:2210.01948",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/abs/2210.01948v2",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "ratiu2024": {
+   "identifier": "arXiv:2410.00578",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/html/2410.00578v1",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "corso2020": {
+   "identifier": "arXiv:2005.02979",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/abs/2005.02979",
+   "how": "page fetched",
+   "remark": ""
+  },
+  "moss2023": {
+   "identifier": "arXiv:2305.02449",
+   "status": null,
+   "answers": true,
+   "blocked": false,
+   "error": "",
+   "seen": "https://arxiv.org/abs/2305.02449?context=cs",
+   "how": "page fetched",
+   "remark": ""
+  }
+ }
+}

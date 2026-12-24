@@ -1,0 +1,98 @@
+from	to	relation	why	source_id
+ISO 21448 cl.5	ISO 34503	uses	ODD taxonomy structures the functionality and ODD specification	iso34503
+ISO 21448 cl.5	ASAM OpenODD	formalised_by	Machine-readable ODD lets sim and runtime check the same boundary	openodd
+ISO 21448 cl.5	BSI PAS 1883	guided_by	Practical ODD authoring guide for 34503	pas1883
+ISO 21448 cl.5	SAE J3016	takes_terms_from	Level, DDT fallback and ODD definitions fix the L4 scope	saej3016
+ISO 21448 cl.5	AFGBV operating area (ss.7-9)	must_be_consistent_with	Engineering ODD must contain the approved Betriebsbereich	afgbv
+ISO 21448 cl.5	StVG par.1e	constrained_by	Legal behaviour requirements become specification items	stvg1e
+ISO 21448 cl.5	SAE J3131	names_elements_with	Architecture terms for allocating insufficiencies	saej3131
+ISO 21448 cl.5	ISO 26262-3 item definition	shares_input_with	One item definition serves HARA and SOTIF	iso26262
+ISO 21448 cl.6	ISO 26262-3 HARA	shares_hazards_with	Same vehicle-level hazards; different causes and risk measure	iso26262
+ISO 21448 cl.6	EU 2022/1426 Annex II 7.1.1	implements	Acceptance criteria and validation targets are required there	eu2022_1426
+ISO 21448 cl.6	UN ADS regulation	benchmarked_by	Competent and careful human driver benchmark	un_ads
+ISO 21448 cl.6	AVSC thresholds AVSC00012202308	informed_by	Human-behaviour baseline for thresholds	avsc_thresholds
+ISO 21448 cl.6	IEEE 2846	informed_by	Assumptions on other road users affect severity and avoidability	ieee2846
+ISO 21448 cl.6	VDA 702	may_reuse	Exposure situations for HARA; car-focused	vda702
+ISO 21448 cl.6	AFGBV Anlage 1 7.2	satisfies	Hazard identification and risk assessment for KBA; cites PAS 21448	afgbv_a1
+ISO 21448 cl.6	UK AV Act SoSP	cross_checked_with	Behavioural principles as hazard checklist	uk_sosp
+ISO 21448 cl.7	ISO 26262-9 safety analyses	shares_methods_with	FTA/FMEA style analyses combined with STPA-type analysis	iso26262
+ISO 21448 cl.7	ISO/PAS 8800	refined_by	AI output insufficiencies are a main insufficiency source	iso8800
+ISO 21448 cl.7	ISO/SAE 21434 TARA	exchanges_triggers_with	Spoofing and adversarial inputs can act as triggering conditions	iso21434
+ISO 21448 cl.7	ASAM OpenLABEL	tagged_with	Consistent tags for triggering conditions in data	openlabel
+ISO 21448 cl.7	ISO 26262-5/-6	bounded_by	HW faults and SW systematic faults belong to FuSa; performance limits to SOTIF	iso26262
+ISO 21448 cl.8	ISO 26262-8 change management	controlled_by	Modifications need impact analysis on both safety cases	iso26262
+ISO 21448 cl.8	StVG par.1e technical supervision	may_allocate_to	Manoeuvre release is a functional measure with its own insufficiencies	stvg1e
+ISO 21448 cl.8	ODD restriction / AFGBV approval	may_trigger_update_of	Narrowing or widening ODD affects the approved operating area	afgbv
+ISO 21448 cl.8	ISO/SAE 21434	checked_against	Modifications must not open attack paths	iso21434
+ISO 21448 cl.9	ISO/TS 5083	framed_by	ADS-level V&V strategy and post-deployment activities	isots5083
+ISO 21448 cl.9	ISO 34502	derives_scenarios_with	Hazard-based critical scenario process; highway scope	iso34502
+ISO 21448 cl.9	UNECE NATM	aligned_with	Multi-pillar evidence plan	natm
+ISO 21448 cl.9	EU 2022/1426 Annex III Part 4	must_meet	Toolchain credibility for simulation evidence	eu2022_1426
+ISO 21448 cl.9	ISO 34505	prioritises_with	Frequency, criticality, complexity ranking and coverage	iso34505
+ISO 21448 cl.10	ASAM OpenSCENARIO	executed_as	Portable concrete scenarios	openscenario
+ISO 21448 cl.10	ASAM OSI	injects_via	Sensor-model level trigger injection	osi
+ISO 21448 cl.10	AFGBV Anlage 1 (nr.10-11)	must_satisfy	At least 3 parameter sets per hazardous scenario; validated sim	afgbv_a1
+ISO 21448 cl.10	EU 2022/1426 Annex III physical tests	complemented_by	Simulation is not a substitute for physical tests	eu2022_1426
+ISO 21448 cl.10	UN R157	may_borrow_benchmarks_from	Behaviour models for some traffic scenarios; L3 motorway scope	un_r157
+ISO 21448 cl.11	ISO 34504	measures_coverage_with	Categorisation supports coverage and gap accounting	iso34504
+ISO 21448 cl.11	AFGBV Anlage 1 7.2	evidences_coverage_for	Validation drives or statistics must show scenario coverage	afgbv_a1
+ISO 21448 cl.11	UN ADS regulation road testing	contributes_to	Real-world testing finds unknown scenarios	un_ads
+ISO 21448 cl.12	UL 4600	argued_in	Goal-based safety case holds residual risk claim	ul4600
+ISO 21448 cl.12	AVSC claims-evidence AVSC-D-04-2025	assessed_with	Criteria to review claim credibility	avsc_cse
+ISO 21448 cl.12	UN ADS safety case	feeds	SOTIF release evidence forms part of the case	un_ads
+ISO 21448 cl.12	ISO 26262-2 confirmation measures	coordinated_with	Joint release with functional safety assessment	iso26262
+ISO 21448 cl.12	KBA operating permit	input_to	Manufacturer safety evidence to authority	afgbv
+ISO 21448 cl.12	SMS	approved_under	Release governance and residual risk acceptance sit in the SMS	un_ads
+ISO 21448 cl.13	SMS	operated_within	Field monitoring and risk decisions need organisational process	un_ads
+ISO 21448 cl.13	EU 2022/1426 Annex III Part 5	reports_through	Without delay, one month, annual reporting	eu2022_1426
+ISO 21448 cl.13	StVG par.1f technical supervision	receives_signals_from	Supervisor events and MRC stops are field evidence	stvg1f
+ISO 21448 cl.13	AFGBV ss.13-14	relies_on	Daily checks, 90-day inspection, cause investigation after MRC	afgbv
+ISO 21448 cl.13	Incident investigation / DSSAD	analyses_with	Recorded data identifies triggering condition after events	un_ads
+ISO 21448 cl.13	AVSC monitoring AVSC00011202307	guided_by	Confirm early risk assumptions with field data	avsc_monitoring
+ISO 21448 cl.13	ISO 26262-7	coordinated_with	Shared field monitoring, separate cause triage	iso26262
+ISO 21448 cl.13	ISO 21448 cl.7	feeds_back_to	New triggering conditions reopen analysis	iso21448
+ISO 21448 cl.13	ISO/SAE 21434 monitoring	exchanges_events_with	Tamper detection must be reported under StVG 1f	iso21434
+ISO 26262	Safety case	contributes	FuSa claim alongside SOTIF claim	iso26262
+ISO/SAE 21434	Safety case	contributes	Security assumptions underpin safety claims	iso21434
+ISO/PAS 8800	Safety case	contributes	AI element assurance sub-argument	iso8800
+ISO/PAS 8800	ISO 21448 cl.9	adds_evidence_to	Data and model V&V feed the SOTIF strategy	iso8800
+EU AI Act	ISO/PAS 8800	may_later_raise_need_for	AI requirements reach vehicles via type-approval law	eu_ai_act
+GB/T 43267-2023	ISO 21448	national_counterpart_of	China market SOTIF reference; identity degree unverified	gbt43267
+ISO 21448 cl.5	ISO 21448 cl.6	gives_specification_to	Intended behaviour, ODD and architecture are the input for hazard identification	iso21448
+ISO 21448 cl.5	ISO 21448 cl.7	gives_specification_to	Elements and known limitations are where insufficiencies are searched	iso21448
+ISO 21448 cl.6	ISO 21448 cl.7	gives_hazardous_events_to	Unacceptable behaviour sets what causes must be found	iso21448
+ISO 21448 cl.6	ISO 21448 cl.9	gives_criteria_to	Acceptance criteria are the start of validation targets	iso21448
+ISO 21448 cl.7	ISO 21448 cl.8	gives_unacceptable_conditions_to	A condition with an unacceptable response needs a measure	iso21448
+ISO 21448 cl.7	ISO 21448 cl.10	gives_triggering_conditions_to	Known conditions become test cases	iso21448
+ISO 21448 cl.8	ISO 21448 cl.5	updates_specification_in	A measure changes the specification	iso21448
+ISO 21448 cl.8	ISO 21448 cl.6	reopens	Side effects of a measure must be re-evaluated for harm	iso21448
+ISO 21448 cl.8	ISO 21448 cl.7	reopens	A measure can add new insufficiencies	iso21448
+ISO 21448 cl.9	ISO 21448 cl.10	gives_strategy_to	Test methods and pass criteria for known scenarios	iso21448
+ISO 21448 cl.9	ISO 21448 cl.11	gives_targets_to	Validation targets for unknown scenarios	iso21448
+ISO 21448 cl.10	ISO 21448 cl.12	gives_evidence_to	Results for known scenarios	iso21448
+ISO 21448 cl.11	ISO 21448 cl.12	gives_evidence_to	Residual risk from unknown scenarios	iso21448
+ISO 21448 cl.11	ISO 21448 cl.7	gives_new_scenarios_to	A discovered hazardous scenario is analysed and becomes known	iso21448
+ISO 21448 cl.12	ISO 21448 cl.13	gives_release_conditions_to	Assumptions of the release are watched in operation	iso21448
+ISO 21448 cl.13	ISO 21448 cl.8	triggers_changes_in	Field findings lead to measures	iso21448
+ISO 21448 cl.6	step:hazards	uses_route_of	Identifies with a chosen route	iso21448
+ISO 21448 cl.7	step:triggering_conditions	uses_route_of	Identifies with a chosen route	iso21448
+ISO 21448 cl.6	step:acceptance_criterion	uses_route_of	Sets the rationale of the criterion	iso21448
+ISO 21448 cl.9	step:validation_target	uses_route_of	Defines the target and its confidence	iso21448
+ISO 21448 cl.9	step:small_probability	uses_route_of	Plans how rare failures are bounded	iso21448
+ISO 21448 cl.10	step:small_probability	uses_route_of	Bounds failures in known scenarios	iso21448
+ISO 21448 cl.11	step:small_probability	uses_route_of	Bounds failures in random scenarios	iso21448
+ISO 21448 cl.10	step:known_risk_structure	uses_route_of	Adds up the risk of the known scenarios	iso21448
+ISO 21448 cl.11	step:known_risk_structure	uses_route_of	Adds the random scenarios to the same sum	iso21448
+ISO 21448 cl.9	step:dependence	uses_route_of	Fixes the parameter model	iso21448
+ISO 21448 cl.9	step:budget_split	uses_route_of	Splits the criterion before data exist	iso21448
+ISO 21448 cl.11	step:unknowns	uses_route_of	Estimates the risk of what is not listed	iso21448
+ISO 21448 cl.9	step:simulator_credibility	uses_route_of	States when simulation counts as evidence	iso21448
+ISO 21448 cl.10	step:coverage	uses_route_of	Shows what known scenarios cover	iso21448
+ISO 21448 cl.11	step:coverage	uses_route_of	Shows where the search has not been	iso21448
+ISO 21448 cl.8	step:update_carry_over	uses_route_of	Decides what to repeat after a change	iso21448
+ISO 21448 cl.13	step:update_carry_over	uses_route_of	Decides what to repeat after a field change	iso21448
+ISO 21448 cl.13	step:monitoring	uses_route_of	Chooses the alarm rule	iso21448
+ISO 21448 cl.12	step:release_argument	uses_route_of	Builds and checks the argument	iso21448
+ISO 21448	ISO 21448 second edition (working draft)	being_revised_as	Keep clause numbers and Annex C maths easy to swap	iso21448ed2
+ISO 21448 cl.13	NHTSA AV Framework	may_report_under	US conditions and authorisations for automated vehicles; no numeric criterion	nhtsa_av
+ISO 21448 cl.6	NHTSA injury curves DOT HS 813 219	takes_severity_from	Probability of injury as a function of speed change for vehicle occupants	wang2022

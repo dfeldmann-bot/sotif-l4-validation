@@ -1,0 +1,101 @@
+{
+ "step": "trace",
+ "releases": [
+  "R1.0",
+  "R1.1",
+  "R1.2"
+ ],
+ "problems": [],
+ "M1": {
+  "links_total": 772,
+  "links_resolved": 772,
+  "orphans": 0,
+  "work_products": 15,
+  "real_share": 1.0,
+  "open_items": 1,
+  "open_without_owner": [],
+  "open_not_a_condition": [],
+  "open_supporting_verdict": [],
+  "open_defeaters": [],
+  "evidence_checked": true,
+  "evidence_problems": {},
+  "definitions": true,
+  "pass": true
+ },
+ "M2": {
+  "objectives": 25,
+  "real": 24,
+  "real_share": 0.96,
+  "open": [
+   "CL-12.1a"
+  ],
+  "without_anything": [],
+  "pass": true
+ },
+ "closer_look": {
+  "release": "R1.2",
+  "rehearsed": {
+   "CL-13.1b": "The process is carried out during operation and keeps the SOTIF achieved"
+  },
+  "partly_shown": {
+   "CL-10.1b": [
+    "TEST-601",
+    "TEST-602",
+    "TEST-603",
+    "TEST-604"
+   ],
+   "CL-10.1e": [
+    "TEST-701",
+    "TEST-702"
+   ]
+  },
+  "doubts_not_decided": [
+   "DF-09",
+   "DF-12",
+   "DF-20"
+  ],
+  "of_them_under_the_verdict": [
+   "DF-12",
+   "DF-20"
+  ],
+  "tests_defined": 59,
+  "tests_not_executed": [
+   "TEST-102",
+   "TEST-103",
+   "TEST-201",
+   "TEST-202",
+   "TEST-203",
+   "TEST-204",
+   "TEST-205",
+   "TEST-206",
+   "TEST-208",
+   "TEST-209",
+   "TEST-210",
+   "TEST-211",
+   "TEST-501",
+   "TEST-502",
+   "TEST-503",
+   "TEST-504",
+   "TEST-505",
+   "TEST-506",
+   "TEST-507",
+   "TEST-508",
+   "TEST-601",
+   "TEST-602",
+   "TEST-603",
+   "TEST-604",
+   "TEST-701",
+   "TEST-702",
+   "TEST-803"
+  ],
+  "exempt_from_orphans": {
+   "interface": 1,
+   "no hazard": 1,
+   "outside the claim": 1,
+   "absent in this world (stipulated)": 18
+  },
+  "files_that_say_not_performed": {
+   "R1.0": 7
+  }
+ }
+}

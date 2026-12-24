@@ -1,0 +1,11 @@
+{
+ "date": "2026-12-23",
+ "rule": "SPEC 3, rule 7: the calibrated world is frozen before the first run of the process. A later change needs a ruling; a process result is never a reason.",
+ "sha256": {
+  "rx1/audit/world/nature.yaml": "7014766d4ff4ebf79332d60d5fc9e9ef719bc67afc4bb2cd1753fd8f355fba2a",
+  "rx1/params/twin_prior.yaml": "99694c316336c645bfdfad53cdef8b99f41643bdf86c0c04aac47b88de4aaf73",
+  "rx1/params/releases.yaml": "449de7a1b9083929fd5ddd7e2377e29a5be075fdc04aa28a10c4f8b54024b9a9",
+  "workproducts/cl06_scenarios.yaml": "5709aef54ba5ffd34836d838b0b69dce37f93f3c3898c41232f7239ac69c9708",
+  "rx1/kernels.c": "0979b49dfd5f111cbcca1b703381c9b70aadf1007ec5adcc6b65b03cba6d6467"
+ }
+}

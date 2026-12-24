@@ -1,0 +1,144 @@
+# Alternative routes per process step. executed_in: null = documented only.
+# 'rx1.audit.routes' = SPEC section 7 marks the route as executed and scored against the mock truth.
+- id: hazards
+  clause: "6.3"
+  name: Hazard identification
+  question: Which vehicle-level behaviours can cause harm?
+  routes:
+    - {id: hazop, name: HAZOP guidewords, idea: "Apply guidewords such as no, more or less to each intended behaviour.", formula: null, needs: "Behaviour specification", breaks_when: "Effects that arise between several controllers, or only after a measure, are easily missed.", sources: [iec61882, czarnecki2023], executed_in: rx1.audit.routes}
+    - {id: stpa, name: STPA, idea: "Model the control structure and look for unsafe control actions and their loss scenarios.", formula: null, needs: "Control structure", breaks_when: "A probability is needed, or the control structure is incomplete.", sources: [stpa_handbook, graubohm2023, ahlbrecht2025], executed_in: rx1.audit.routes}
+    - {id: hara_reuse, name: HARA reuse, idea: "Start from the ISO 26262 malfunctions and situations and replace the ASIL argument with SOTIF criteria.", formula: null, needs: "An existing HARA", breaks_when: "No driver can control the hazard, or the cause is not a fault.", sources: [iso26262, reich2026, putze2023], executed_in: null}
+    - {id: llm, name: LLM-assisted, idea: "A language model drafts hazards and ratings, and engineers review them.", formula: null, needs: "Item definition, expert review", breaks_when: "The draft is trusted. One benchmark reports low F1 scores for ratings.", sources: [safari2026], executed_in: null}
+- id: triggering_conditions
+  clause: "7"
+  name: Triggering condition identification
+  question: Which conditions activate a functional insufficiency?
+  routes:
+    - {id: inductive, name: Inductive list, idea: "Walk through limitation lists for sensors and algorithms against the ODD.", formula: null, needs: "Limitation catalogue, ODD", breaks_when: "The cause is a combination or is not in the catalogue.", sources: [schildbach2025, xing2022], executed_in: rx1.audit.routes}
+    - {id: deductive, name: Deductive trace, idea: "Go back from each hazardous behaviour to the insufficiency and then to the condition.", formula: null, needs: "Architecture and error model", breaks_when: "The architecture model is wrong or a causal link cannot be shown.", sources: [czarnecki2023], executed_in: null}
+    - {id: falsification, name: "Falsification search (run: uniform random)", idea: "Search the scenario parameters for failures. A failing region is a candidate condition.", formula: null, needs: "Simulator and parameter ranges", breaks_when: "The failures are simulator artefacts, or the search finds only one failure mode.", sources: [corso2020, javanmardi2026, moss2023, yeh2026], executed_in: rx1.audit.routes}
+    - {id: causal_2x2, name: "2x2 causal contrast", idea: "Switch two conditions on and off in simulation and measure each effect and their interaction.", formula: 'IC_{AB} = p_{11} - p_{10} - p_{01} + p_{00}', needs: "Simulator that can set each condition, common random numbers", breaks_when: "The simulator does not implement the condition.", sources: [koopmann2022, neurohr2023], executed_in: rx1.audit.routes}
+    - {id: data_mining, name: Data mining, idea: "Classify disengagements and events from logs, or learn a Bayesian network and look for unexplained scenes.", formula: null, needs: "Labelled field logs", breaks_when: "The condition has not yet occurred in the data.", sources: [fu2024, adee2023], executed_in: null}
+- id: acceptance_criterion
+  clause: "6.5"
+  name: Acceptance criterion
+  question: How much risk is not unreasonable?
+  routes:
+    - {id: prb, name: Positive risk balance, idea: "Allow only a fraction of the human crash rate in a matched ODD.", formula: 'A = R_{human} / k_s,\; k_s > 1', needs: "Human baseline matched on ODD and severity", breaks_when: "The baseline choice moves the number, or risk shifts between road users.", sources: [iso21448, werling2025, klas2021], executed_in: rx1.audit.routes}
+    - {id: mem, name: MEM, idea: "Add only a small fraction to the death rate people already live with.", formula: null, needs: "Population mortality, exposed group, exposure", breaks_when: "The mapping to a fleet rate rests on weak assumptions.", sources: [iso21448, klas2021], executed_in: rx1.audit.routes}
+    - {id: absolute, name: Absolute value, idea: "Take a fixed rate per hour chosen by society or a regulator.", formula: null, needs: "A societal or regulatory choice", breaks_when: "The rate is too small to test by driving, or does not fit the ODD.", sources: [kroger2025, eu2022_1426], executed_in: rx1.audit.routes}
+    - {id: gamab, name: GAMAB, idea: "Be at least as good as a comparable system that already exists.", formula: null, needs: "Comparable system with a field record", breaks_when: "No comparable system exists.", sources: [iso21448, klas2021], executed_in: null}
+    - {id: alarp, name: ALARP, idea: "Reduce risk until more effort is grossly disproportionate to the gain.", formula: null, needs: "List of options with cost and benefit", breaks_when: "A number is needed. It gives none by itself.", sources: [iso21448, klas2021], executed_in: null}
+    - {id: qrn, name: Quantitative risk norm, idea: "Set a frequency budget per consequence class and check the sum over incident types.", formula: '\sum_i f_i \pi_{is} \le A_s', needs: "Contribution fractions, incident types without gaps or overlap", breaks_when: "Incident types are not complete, or the accepted level is not set.", sources: [warg2020], executed_in: null}
+    - {id: reference_driver, name: Reference-driver preventability, idea: "In each scenario avoid every collision that a model of a careful driver would avoid.", formula: null, needs: "Driver model and scenario parameter ranges", breaks_when: "Driver models disagree with each other and with real drivers. It gives no risk level.", sources: [un_r157, olleja2024, degelder2024], executed_in: rx1.audit.routes}
+- id: validation_target
+  clause: "9"
+  name: Validation target
+  question: How much evidence shows that the criterion is met?
+  routes:
+    - {id: zero_failure, name: Zero-failure Poisson, idea: "Drive a set time with no event.", formula: '\tau = -\ln(\alpha) / R', needs: "Representative independent exposure, frozen system", breaks_when: "One event or one change voids the plan. The time can be impractical.", sources: [iso21448, kalra2016, betschinske2025], executed_in: rx1.audit.routes}
+    - {id: k_failure, name: k-failure, idea: "Plan in advance to allow k events, and drive longer.", formula: '\tau = \chi^2_{1-\alpha}(2k+2) / (2R)', needs: "Same as zero-failure, k fixed before the data", breaks_when: "k is chosen after the data were seen.", sources: [kalra2016, betschinske2025], executed_in: rx1.audit.routes}
+    - {id: sprt, name: SPRT, idea: "Check the likelihood ratio as data arrive and stop when a bound is crossed.", formula: '\Lambda = k \ln(\lambda_1/\lambda_0) - (\lambda_1 - \lambda_0) T', needs: "Two rates and error levels fixed in advance", breaks_when: "The true rate is near the two chosen rates, or the rate changes.", sources: [wald1945, betschinske2025], executed_in: rx1.audit.routes}
+    - {id: bayes, name: "Bayesian, flat prior", idea: "Update a Gamma prior on the rate with the observed events.", formula: '\lambda | k,T \sim \mathrm{Gamma}(a+k, b+T)', needs: "A prior that can be defended", breaks_when: "The prior creates the claim.", sources: [betschinske2025, werling2025], executed_in: rx1.audit.routes}
+    - {id: bayes_twin, name: "Bayesian, prior from the unchecked twin", idea: "Use the result of the simulator as the prior on the rate and update it with the events of the drive.", formula: '\lambda | k,T \sim \mathrm{Gamma}(1+k, 1/\hat\lambda_{sim}+T)', needs: "A simulator result that was checked against reality", breaks_when: "The simulator is optimistic. Its result then weighs as much as many hours without an event.", sources: [betschinske2025, werling2025], executed_in: rx1.audit.routes}
+    - {id: cbi, name: Conservative Bayesian, idea: "State only a few beliefs about the prior and take the worst prior that agrees with them.", formula: '\Pr(X \le \epsilon) = \theta', needs: "Engineering support for epsilon and theta", breaks_when: "These two cannot be justified, or the failure rate changes over time.", sources: [zhao2019cbi, bishop2021], executed_in: rx1.audit.routes}
+    - {id: c2_chain, name: "Annex C.2 chain", idea: "Turn the harm criterion into a behaviour rate with conditional probabilities of exposure, control and severity.", formula: 'R_{HB} = A_H / (P_{E|HB} P_{C|E} P_{S|C})', needs: "Justified conditional probabilities", breaks_when: "One harm has several triggers or behaviours, or exposure depends on the system.", sources: [iso21448, putze2023], executed_in: rx1.audit.routes}
+    - {id: tc_union, name: TC-wise union bound, idea: "Bound every chain of condition, behaviour and event separately, then add the bounds.", formula: 'P(H,S) \le \sum_{E,B,T} P(T) P(B|T) P(E|B,T) P(H|E,B,T) P(S|H,E,B,T)', needs: "An upper bound for every term, error level split", breaks_when: "A condition is missing, or there are too many cells to test.", sources: [putze2023], executed_in: rx1.audit.routes}
+- id: small_probability
+  clause: "10, 11"
+  name: Small failure probability
+  question: How is a very small failure probability estimated and bounded?
+  routes:
+    - {id: crude_mc, name: Crude Monte Carlo, idea: "Sample scenarios from their real distribution and count failures.", formula: 'p^U = 1 - \alpha^{1/N} \; (k = 0)', needs: "Scenario distribution, fast simulator", breaks_when: "p is so small that the run count is too large.", sources: [owen_mc, kalra2016], executed_in: rx1.audit.routes}
+    - {id: mean_shift_is, name: "Importance sampling, one design point", idea: "Sample near the failure region and weight each run by the density ratio.", formula: '\hat p = \frac{1}{N} \sum 1_F \, p/q', needs: "A guess where failures are", breaks_when: "A second failure region is missed. The estimate is then low and looks certain.", sources: [zhao2016is, owen_mc, chatterjee2015, vehtari2015], executed_in: rx1.audit.routes}
+    - {id: multi_is, name: "Importance sampling, several design points", idea: "Find all failure regions with a pilot, sample around each of them and mix in some samples from real use.", formula: 'q = a p + (1-a) \sum_j w_j q_j', needs: "A pilot that meets every failure region", breaks_when: "The pilot misses a region. The estimate is then low and looks certain.", sources: [hesterberg1995, owen_mc], executed_in: rx1.audit.routes}
+    - {id: defensive_is_clt, name: "Defensive IS, one design point, normal-theory interval", idea: "Mix some real-distribution samples into the proposal and use a normal-theory confidence interval.", formula: 'q = a p + (1-a) q_1', needs: "Mixture share a", breaks_when: "Rare hits make the weights heavy-tailed; the interval is then wrong.", sources: [hesterberg1995, owen_mc], executed_in: rx1.audit.routes}
+    - {id: defensive_is_bounded, name: "Defensive IS, one design point, bounded-weight bound", idea: "Use that weights are at most 1/a and apply a distribution-free bound.", formula: 'w \le 1/a;\; p \le 3/(a N) \text{ at zero failures}', needs: "Mixture share a, frozen proposal", breaks_when: "Cost matters. With no failures it is weaker than crude Monte Carlo.", sources: [hesterberg1995, owen_mc, bengal2026], executed_in: rx1.audit.routes}
+    - {id: defensive_is_betting, name: "Defensive IS, betting bound", idea: "Keep most samples from real use and bound the mean weight with a betting argument that holds at finite n.", formula: '\prod_i (1 + c (m - Z_i)/(1 - m)) \ge 1/\delta \Rightarrow m \text{ rejected}', needs: "Mixture share a and bets frozen before the data, a known failure region", breaks_when: "The true value is far below the limit. The price ln(2/delta)/(a n) for unseen regions stays.", sources: [waudbysmith2020, ramdas2022, hesterberg1995, owen_mc], executed_in: rx1.audit.routes}
+    - {id: stratified_is, name: "Stratified IS plus Monte Carlo", idea: "Split the space into strata and give each stratum crude or weighted samples.", formula: '\hat p = \sum_h \pi_h \hat p_h', needs: "Strata with known probabilities", breaks_when: "A failure region lies in a stratum with few samples.", sources: [owen_mc], executed_in: rx1.audit.routes}
+    - {id: subset, name: Subset simulation, idea: "Reach the rare event through a chain of less rare levels, sampled with Markov chains.", formula: 'p = \prod_i P(F_i | F_{i-1})', needs: "A score that shows how close a run is to failure", breaks_when: "The score leads away from a failure region. The bias can have either sign.", sources: [aubeck2001, breitung2017, brehier2015, gyllenhammar2025], executed_in: rx1.audit.routes}
+    - {id: evt, name: Extreme value theory, idea: "Fit a tail to a near-miss measure and extrapolate to the crash.", formula: 'P(Y > y | Y > u) = (1 + \xi (y-u)/\sigma)^{-1/\xi}', needs: "Near-miss data, a checked threat measure", breaks_when: "Crashes arise from another mechanism than near misses.", sources: [asljung2017, anis2025], executed_in: rx1.audit.routes}
+    - {id: certifiable_is, name: Certifiable deep IS, idea: "Learn an outer approximation of the failure set and sample its dominating points.", formula: null, needs: "Structure assumption such as monotonicity", breaks_when: "The assumption fails or the dimension is high.", sources: [arief2020], executed_in: null}
+- id: known_risk_structure
+  clause: "10, 11"
+  name: Structure of the known risk
+  question: From which parts is the risk of the known conditions added up?
+  routes:
+    - {id: sum_over_ls, name: Sum over scenarios, idea: "Bound rate and harm probability of every logical scenario separately and add the products per criterion.", formula: 'R_s \le \sum_k \lambda_k^U q_{k,s}^U', needs: "Scenarios without gap or overlap, error level shared by all bounds", breaks_when: "An encounter belongs to no scenario or to two, or there are so many scenarios that each has too few events.", sources: [iso21448, warg2020, putze2023], executed_in: rx1.audit.routes}
+    - {id: modular, name: Modular argument, idea: "Give every component a limit that suffices even if all others are at their worst allowed value, then add the probabilities of leaving a limit.", formula: 'P(C) \le \sum_j P(L_j)', needs: "A proof that the limits together avoid the harm, limits for all components", breaks_when: "The cause is no matter of a component limit, misses are correlated, or the components have no reserves.", sources: [iso21448, betschinske2025, shalev2017], executed_in: rx1.audit.routes}
+    - {id: tc_sum, name: Sum over triggering conditions, idea: "Bound the risk in every triggering condition and in the encounters without one, then add.", formula: 'R_s \le \sum_T \lambda_T^U q_{T,s}^U + \lambda_0^U q_{0,s}^U', needs: "Regions of all conditions and a cell for the rest", breaks_when: "Conditions occur together, or harm happens without a listed condition.", sources: [putze2023, iso21448], executed_in: rx1.audit.routes}
+- id: clause8_measures
+  clause: "8"
+  name: Measures against unreasonable risk
+  question: Which change lowers the risk, and what else does it change?
+  routes:
+    - {id: fixed_cap, name: Fixed speed cap, idea: "Drive slower wherever a listed condition is present and recognised.", formula: 'v_0 \le v_{cap} \text{ if the condition is recognised}', needs: "A condition that can be recognised or is in the map", breaks_when: "Detection fails, or nobody has listed the condition. Followers and arrival times change too.", sources: [iso21448], executed_in: rx1.audit.routes}
+    - {id: novelty_cap, name: Novelty-triggered cap, idea: "Drive slower when a monitor reports something that the simulator does not explain.", formula: null, needs: "A monitor that fails independently of the detector", breaks_when: "Monitor and detector fail together, for the same reason.", sources: [iso21448, reich2026], executed_in: rx1.audit.routes}
+    - {id: odd_restriction, name: ODD restriction, idea: "Do not drive while a condition with too much risk is present.", formula: null, needs: "A condition that can be observed before or during the trip, and a timely exit", breaks_when: "Most of the risk lies elsewhere, or the ODD is left too late.", sources: [iso21448], executed_in: rx1.audit.routes}
+    - {id: dynamic_risk, name: Dynamic risk assessment, idea: "Estimate the risk of the current situation while driving and choose speed and distance accordingly.", formula: null, needs: "A causal risk model that is valid online", breaks_when: "The model shares the blind spots of the perception that feeds it.", sources: [reich2026], executed_in: null}
+- id: dependence
+  clause: "9 (Annex C.5)"
+  name: Dependence between scenario parameters
+  question: How are joint parameter values modelled?
+  routes:
+    - {id: independent, name: Independent, idea: "Sample each parameter from its own distribution.", formula: 'f(x) = \prod_i f_i(x_i)', needs: "Marginal distributions", breaks_when: "Parameters move together, for example speed and detection distance.", sources: [iso21448, degelder2024, degelder2025], executed_in: rx1.audit.routes}
+    - {id: gaussian_copula, name: Gaussian copula, idea: "Join the marginals with a normal dependence structure and a correlation matrix.", formula: 'C(u) = \Phi_R(\Phi^{-1}(u_1), \ldots, \Phi^{-1}(u_d))', needs: "Marginals and correlations", breaks_when: "Extreme values occur together more often than under a normal model.", sources: [demarta2005], executed_in: rx1.audit.routes}
+    - {id: tail_copula, name: Tail-dependent copula, idea: "Use a t or similar copula so that extremes can occur together.", formula: 'C(u) = t_{\nu,R}(t_\nu^{-1}(u_1), \ldots, t_\nu^{-1}(u_d))', needs: "Data in the joint tail to fit the tail parameter", breaks_when: "The data cannot separate the tail models.", sources: [demarta2005], executed_in: rx1.audit.routes}
+- id: budget_split
+  clause: "6.5, 9"
+  name: Risk budget split
+  question: How is one criterion shared between scenarios?
+  routes:
+    - {id: equal_protection, name: Equal protection, idea: "Give every encounter of a road-user group the same allowed harm probability, whatever the test cost.", formula: 'b_k \propto e_k', needs: "Exposure of each operational situation", breaks_when: "Exposure estimates are wrong, or cells are too small to test.", sources: [iso21448, werling2025, kroger2025], executed_in: rx1.audit.routes}
+    - {id: proportional_human, name: Proportional to human, idea: "Give each scenario a share equal to its share of human-driver harm.", formula: 'b_k \propto h_k', needs: "Human harm rates per scenario", breaks_when: "Human data do not match the scenarios, or human weak points get large budgets.", sources: [werling2025, warg2020], executed_in: rx1.audit.routes}
+    - {id: equal_split, name: Equal split, idea: "Give every scenario the same budget.", formula: 'b_k = A / K', needs: "Only the list of scenarios", breaks_when: "Protection per encounter differs strongly between frequent and rare scenarios.", sources: [werling2025], executed_in: rx1.audit.routes}
+- id: unknowns
+  clause: "11"
+  name: Unknown scenarios
+  question: How large is the risk from conditions that are not listed?
+  routes:
+    - {id: surprise_rate, name: Reviewed surprise rate, idea: "Flag runs that the simulator did not predict, review them, and bound the rate of new causes.", formula: 'U = \lambda^U_{unl} \bar h / \underline\pi', needs: "Residual measure, review, detection power from seeded anomalies", breaks_when: "A hidden condition leaves no visible residual.", sources: [iso21448, burton2023], executed_in: rx1.audit.routes}
+    - {id: good_turing, name: "Good-Turing with a valid bound", idea: "Estimate the missing mass (unseen share) from types seen once, and add terms for a bound at stated confidence.", formula: 'U_n \le f_1/n + (1+\sqrt2) \sqrt{\ln(2/\delta)/n}', needs: "Independent draws from a fixed distribution, fixed type labels", breaks_when: "Data are autocorrelated or selected, or the target is much smaller than the bound.", sources: [good1953, berend2012, mossel2015], executed_in: rx1.audit.routes}
+    - {id: chao1, name: Chao1, idea: "Estimate the number of types from the counts seen once and twice.", formula: '\hat S = S_{obs} + f_1 (f_1 - 1) / (2 (f_2 + 1))', needs: "Independent sampling", breaks_when: "It is used as an upper bound. It is a lower estimate and says nothing about risk.", sources: [chao1984], executed_in: rx1.audit.routes}
+    - {id: capture_recapture, name: Capture-recapture, idea: "Compare the findings of two analyses and estimate how many both missed.", formula: '\hat N = n_1 n_2 / m', needs: "Independent analyses with equal chance to find each item", breaks_when: "Teams share checklists or data. The estimate is then too low.", sources: [briand2000], executed_in: rx1.audit.routes}
+- id: simulator_credibility
+  clause: "9, 10 (Annex C.1)"
+  name: Simulator credibility
+  question: How is the difference between simulator and reality covered?
+  routes:
+    - {id: naive, name: Naive, idea: "Use simulator results as if they were reality.", formula: null, needs: "A simulator", breaks_when: "The simulator has any bias.", sources: [iso21448, eu2022_1426], executed_in: rx1.audit.routes}
+    - {id: corner, name: Parameter corner, idea: "Take the worst value of each uncertain parameter at the same time.", formula: null, needs: "A range for each parameter", breaks_when: "The range does not contain the truth, the risk is not monotone in a parameter, or the model form is wrong.", sources: [iso21448], executed_in: rx1.audit.routes}
+    - {id: bootstrap, name: Parametric bootstrap, idea: "Refit parameters on resampled data and take an upper quantile of the result.", formula: null, needs: "Paired data and a parameter model", breaks_when: "The model form is wrong. Resampling cannot show that.", sources: [efron1979], executed_in: rx1.audit.routes}
+    - {id: control_variate, name: Control variate, idea: "Correct many simulator runs with a few paired real runs.", formula: '\hat\mu = \overline{F - \beta G}_n + \beta \overline{G}_k', needs: "Paired runs from the same distribution, correlated outputs", breaks_when: "Outcomes are rare binary events with few disagreements.", sources: [luo2025, angelopoulos2023], executed_in: rx1.audit.routes}
+- id: coverage
+  clause: "10, 11"
+  name: Coverage
+  question: Has the test set reached the relevant conditions?
+  routes:
+    - {id: t_wise, name: "2-wise and 3-wise ODD coverage", idea: "Test every pair or triple of ODD attribute values at least once.", formula: null, needs: "Discretised ODD attributes", breaks_when: "A failure needs more factors, a continuous value or a missing attribute. It is not a probability.", sources: [nist_acts, iso34503], executed_in: rx1.audit.routes}
+    - {id: parameter_space, name: Parameter-space coverage, idea: "Measure how much of the continuous parameter ranges the test cases fill.", formula: null, needs: "Parameter ranges and a distance measure", breaks_when: "The dimension is high, or the ranges leave out the failure region.", sources: [degelder_cov2024, weissensteiner2023], executed_in: null}
+    - {id: data_coverage, name: Data coverage, idea: "Check whether the scenario database covers the recorded driving data.", formula: null, needs: "Representative driving data", breaks_when: "A condition was never recorded, or was recorded and has no label.", sources: [degelder_cov2024, glasmacher2024], executed_in: rx1.audit.routes}
+- id: update_carry_over
+  clause: "8, 13"
+  name: Evidence after a change
+  question: What evidence stays valid after a software or ODD change?
+  routes:
+    - {id: full_reset, name: Full reset, idea: "Any change sets the evidence count back to zero.", formula: null, needs: "Time and budget to repeat", breaks_when: "Changes are frequent and the targets are long.", sources: [koopman2026, shalev2017], executed_in: rx1.audit.routes}
+    - {id: not_worse, name: "'Not worse than' prior", idea: "Old evidence counts as far as there is confidence that the new version is no worse.", formula: '\Pr(X_B \le X_A) \ge \phi', needs: "Support for the confidence value", breaks_when: "The change adds a new failure mode. The sources treat a change of use, not of software.", sources: [zhao2020update, aghazadeh2026], executed_in: rx1.audit.routes}
+    - {id: impact_analysis, name: Impact analysis, idea: "Follow the effects of the change to the scenarios and conditions it can affect, and test those again.", formula: null, needs: "Traceability from change to tests", breaks_when: "A side effect is outside the traced set, for example in learned components.", sources: [naegele2025, birchler2022, iso26262], executed_in: rx1.audit.routes}
+- id: monitoring
+  clause: "13"
+  name: Field monitoring
+  question: When do field data show that the claim is wrong?
+  routes:
+    - {id: fixed_poisson, name: Fixed Poisson test, idea: "Compare the event count with a limit at a planned time.", formula: 'P(N \ge k | R T) < \alpha', needs: "One planned analysis time", breaks_when: "The test is repeated often. False alarms then add up.", sources: [kalra2016, lindon2024], executed_in: rx1.audit.routes}
+    - {id: sprt, name: SPRT, idea: "Update the likelihood ratio between an acceptable and a bad rate and stop at a bound.", formula: '\ln \Lambda \ge \ln((1-\beta)/\alpha)', needs: "Two rates fixed in advance", breaks_when: "The rate is not constant.", sources: [wald1945], executed_in: rx1.audit.routes}
+    - {id: e_process, name: e-process, idea: "Keep an evidence value that stays valid at any stopping time and alarm at 1/alpha.", formula: 'E_T \ge 1/\alpha', needs: "A mixture or betting strategy chosen in advance", breaks_when: "Events are not reported or not reviewed. It needs more data than a fixed test.", sources: [ramdas2022, lindon2024, ratiu2024], executed_in: rx1.audit.routes}
+- id: release_argument
+  clause: "12"
+  name: Release argument
+  question: How is the release decision argued and checked?
+  routes:
+    - {id: claims_defeaters, name: Claims and evidence with defeaters, idea: "Link claims to evidence, record every doubt, and block release while a serious doubt is open.", formula: null, needs: "All work products, a defeater log", breaks_when: "Nobody looks for doubts. A tidy tree is not proof.", sources: [bloomfield2020, bloomfield2022, hawkins2021, iso21448], executed_in: rx1.audit.routes}
+    - {id: standard_review, name: "UL 4600 or AVSC review", idea: "An assessor checks the safety case against published criteria.", formula: null, needs: "Full safety case, independent assessor", breaks_when: "Passing the review is taken as a risk number.", sources: [ul4600, avsc_cse, favaro2023, favaro2025], executed_in: null}
+    - {id: dempster_shafer, name: "Dempster-Shafer confidence (counter-example only)", idea: "Combine belief values up the argument tree into one confidence number.", formula: null, needs: "Expert weights", breaks_when: "Strong evidence hides missing evidence. Published counter-examples exist.", sources: [graydon2016], executed_in: null}

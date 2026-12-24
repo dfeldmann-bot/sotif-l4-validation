@@ -1,0 +1,292 @@
+{
+ "assumptions": [
+  "harm per unlisted encounter stays below the cap (AS-02)",
+  "a review sees an unlisted condition with probability 0.95 (AS-06)",
+  "seeds are like real unlisted conditions"
+ ],
+ "attempt": 3,
+ "checks": {},
+ "counts": {
+  "unlisted": 0
+ },
+ "input_hashes": {
+  "credibility": "8cd1ad38acc24cb672cf02f06e0c5f0bd86b20d1bd914e311694797f2884fa03",
+  "exposure": "5daa6d957dbcffa232395c0eab8ce13a522dee4ff634935d76607a957f99d39b",
+  "known": "4ae3d6f056f1edbbd8b742df61715b90b064c308b9941781f8bab22b5ea41fbd",
+  "plan": "cb4500f8af8461c4d490cbf61729762669036890e4f7745fad88f1c0f4394b9f",
+  "random": "0975c24c1683213e9333fa70e537d22c1a0332fdd202989a4b713234ed347df1"
+ },
+ "labels": {
+  "result": "synthetic (drive in the mock world); harm cap and review power are ASSUMPTION"
+ },
+ "plan_hash": "767f6f361a710e8419f9e42f23306c3a439c6ed6cd92373b3953b8e3d2574d0d",
+ "release": "R1.2",
+ "result": {
+  "drives_with_unlisted": 0,
+  "every_surprise_reviewed": true,
+  "findings": [],
+  "hours": 800000.0,
+  "log_hash": {
+   "after_the_seeds": "151c57992b5fc53af9dc8b73cf0f94d6fc2425cbd876781ccdeb2482ef015dac",
+   "before_the_estimation": "151c57992b5fc53af9dc8b73cf0f94d6fc2425cbd876781ccdeb2482ef015dac"
+  },
+  "power": {
+   "LS-01, longer braking distance": {
+    "beyond_level": 183,
+    "found": 172,
+    "group": "pedestrian",
+    "lower": 0.762693,
+    "median_loss_of_margin_m": 16.8719,
+    "seeds": 200,
+    "share": 0.86
+   },
+   "LS-01, shorter detection distance": {
+    "beyond_level": 200,
+    "found": 192,
+    "group": "pedestrian",
+    "lower": 0.892153,
+    "median_loss_of_margin_m": 26.4836,
+    "seeds": 200,
+    "share": 0.96
+   },
+   "LS-02, longer braking distance": {
+    "beyond_level": 198,
+    "found": 192,
+    "group": "pedestrian",
+    "lower": 0.892153,
+    "median_loss_of_margin_m": 20.5506,
+    "seeds": 200,
+    "share": 0.96
+   },
+   "LS-02, shorter detection distance": {
+    "beyond_level": 200,
+    "found": 191,
+    "group": "pedestrian",
+    "lower": 0.884902,
+    "median_loss_of_margin_m": 23.7615,
+    "seeds": 200,
+    "share": 0.955
+   },
+   "LS-03, longer braking distance": {
+    "beyond_level": 184,
+    "found": 178,
+    "group": "two_wheeler",
+    "lower": 0.807961,
+    "median_loss_of_margin_m": 5.80089,
+    "seeds": 200,
+    "share": 0.89
+   },
+   "LS-03, shorter detection distance": {
+    "beyond_level": 200,
+    "found": 189,
+    "group": "two_wheeler",
+    "lower": 0.878371,
+    "median_loss_of_margin_m": 7.52034,
+    "seeds": 200,
+    "share": 0.945
+   },
+   "LS-04, longer braking distance": {
+    "beyond_level": 195,
+    "found": 182,
+    "group": "occupant",
+    "lower": 0.820842,
+    "median_loss_of_margin_m": 12.6233,
+    "seeds": 200,
+    "share": 0.91
+   },
+   "LS-04, shorter detection distance": {
+    "beyond_level": 200,
+    "found": 187,
+    "group": "occupant",
+    "lower": 0.853862,
+    "median_loss_of_margin_m": 14.1906,
+    "seeds": 200,
+    "share": 0.935
+   },
+   "LS-09, longer braking distance": {
+    "beyond_level": 199,
+    "found": 193,
+    "group": "occupant",
+    "lower": 0.896673,
+    "median_loss_of_margin_m": 41.7148,
+    "seeds": 200,
+    "share": 0.965
+   },
+   "LS-09, shorter detection distance": {
+    "beyond_level": 200,
+    "found": 191,
+    "group": "occupant",
+    "lower": 0.88187,
+    "median_loss_of_margin_m": 54.9149,
+    "seeds": 200,
+    "share": 0.955
+   }
+  },
+  "scenarios": {
+   "LS-01": {
+    "by_g": 5,
+    "by_x9": 472,
+    "expected_false": 600,
+    "level": {
+     "g": -4.96919,
+     "x9": -5.90105
+    },
+    "list_reaches_level": true,
+    "reviewed": 477,
+    "surprises": 477,
+    "unlisted": 0
+   },
+   "LS-02": {
+    "by_g": 5,
+    "by_x9": 366,
+    "expected_false": 600,
+    "level": {
+     "g": -4.35959,
+     "x9": -6.17581
+    },
+    "list_reaches_level": true,
+    "reviewed": 371,
+    "surprises": 371,
+    "unlisted": 0
+   },
+   "LS-03": {
+    "by_g": 2,
+    "by_x9": 20,
+    "expected_false": 600,
+    "level": {
+     "g": -3.82416,
+     "x9": -5.51278
+    },
+    "list_reaches_level": true,
+    "reviewed": 22,
+    "surprises": 22,
+    "unlisted": 0
+   },
+   "LS-04": {
+    "by_g": 4,
+    "by_x9": 17,
+    "expected_false": 600,
+    "level": {
+     "g": -4.74868,
+     "x9": -7.72523
+    },
+    "list_reaches_level": true,
+    "reviewed": 21,
+    "surprises": 21,
+    "unlisted": 0
+   },
+   "LS-09": {
+    "by_g": 0,
+    "by_x9": 40,
+    "expected_false": 600,
+    "level": {
+     "g": -5.75554,
+     "x9": -7.83508
+    },
+    "list_reaches_level": true,
+    "reviewed": 40,
+    "surprises": 40,
+    "unlisted": 0
+   }
+  },
+  "terms": {
+   "occupant, fatal": {
+    "U": 5.13591e-09,
+    "U_blind_detection": 5.21333e-09,
+    "U_blind_detection_in_A": 0.0744761,
+    "U_point": 0.0,
+    "harm_blind_detection": 0.000507537,
+    "harm_cap": 0.0005,
+    "method": "Poisson (fewer than 10 drives with events; clusters excluded by argument)",
+    "power_lower": 0.820842,
+    "power_needed_without_finds": 0.602253,
+    "rate_upper": 8.43155e-06
+   },
+   "occupant, serious": {
+    "U": 5.13591e-08,
+    "U_blind_detection": 5.6835e-08,
+    "U_blind_detection_in_A": 0.0710437,
+    "U_point": 0.0,
+    "harm_blind_detection": 0.00553309,
+    "harm_cap": 0.005,
+    "method": "Poisson (fewer than 10 drives with events; clusters excluded by argument)",
+    "power_lower": 0.820842,
+    "power_needed_without_finds": 0.526972,
+    "rate_upper": 8.43155e-06
+   },
+   "pedestrian, fatal": {
+    "U": 1.03415e-08,
+    "U_blind_detection": 3.63892e-08,
+    "U_blind_detection_in_A": 0.303243,
+    "U_point": 0.0,
+    "harm_blind_detection": 0.00351874,
+    "harm_cap": 0.001,
+    "method": "Poisson (fewer than 10 drives with events; clusters excluded by argument)",
+    "power_lower": 0.762693,
+    "power_needed_without_finds": 0.657283,
+    "rate_upper": 7.8874e-06
+   },
+   "pedestrian, serious": {
+    "U": 1.03415e-07,
+    "U_blind_detection": 3.15098e-07,
+    "U_blind_detection_in_A": 0.196936,
+    "U_point": 0.0,
+    "harm_blind_detection": 0.0304692,
+    "harm_cap": 0.01,
+    "method": "Poisson (fewer than 10 drives with events; clusters excluded by argument)",
+    "power_lower": 0.762693,
+    "power_needed_without_finds": 0.492962,
+    "rate_upper": 7.8874e-06
+   },
+   "two_wheeler, fatal": {
+    "U": 9.26942e-09,
+    "U_blind_detection": 4.42972e-09,
+    "U_blind_detection_in_A": 0.0402702,
+    "U_point": 0.0,
+    "harm_blind_detection": 0.000477886,
+    "harm_cap": 0.001,
+    "method": "Poisson (fewer than 10 drives with events; clusters excluded by argument)",
+    "power_lower": 0.807961,
+    "power_needed_without_finds": 0.680848,
+    "rate_upper": 7.48933e-06
+   },
+   "two_wheeler, serious": {
+    "U": 9.26942e-08,
+    "U_blind_detection": 4.31757e-08,
+    "U_blind_detection_in_A": 0.0269848,
+    "U_point": 0.0,
+    "harm_blind_detection": 0.00465786,
+    "harm_cap": 0.01,
+    "method": "Poisson (fewer than 10 drives with events; clusters excluded by argument)",
+    "power_lower": 0.807961,
+    "power_needed_without_finds": 0.468083,
+    "rate_upper": 7.48933e-06
+   }
+  },
+  "tests": {
+   "TEST-207": {
+    "criterion": "VT-17, at most 0.68",
+    "observed": {
+     "LS-01, longer braking distance": 0.762693,
+     "LS-01, shorter detection distance": 0.892153,
+     "LS-02, longer braking distance": 0.892153,
+     "LS-02, shorter detection distance": 0.884902,
+     "LS-03, longer braking distance": 0.807961,
+     "LS-03, shorter detection distance": 0.878371,
+     "LS-04, longer braking distance": 0.820842,
+     "LS-04, shorter detection distance": 0.853862,
+     "LS-09, longer braking distance": 0.896673,
+     "LS-09, shorter detection distance": 0.88187
+    },
+    "result": "passed"
+   }
+  },
+  "unlisted_encounters": 0
+ },
+ "seed": 1,
+ "step": "surprise",
+ "work_products": [
+  "WP-10",
+  "WP-11"
+ ]
+}

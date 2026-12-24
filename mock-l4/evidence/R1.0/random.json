@@ -1,0 +1,29 @@
+{
+ "assumptions": [
+  "only front impacts count for pedestrians and cyclists (AS-01)",
+  "the twin is right in form; three tail families are the only alternative that is looked at"
+ ],
+ "attempt": 1,
+ "checks": {},
+ "counts": {},
+ "input_hashes": {
+  "credibility": "394a2ab7084cadf7b786c3c303a7ad80d9ac982b8dd1cfec000a5195df4c7aa9",
+  "exposure": "3dde577ac4f8e0974664d07863561c2dcd83c608ae40aeb89bc8cc7b99ee0f35",
+  "known": "58bdf37e8ecc72288da2dbcbf4e2938e817d020a8efa9ffdbd316be3b549a85d",
+  "plan": "d217778528acf8e22b9a81c1d1d77801fd7634df5aa769ca317003284e48ae7a"
+ },
+ "labels": {
+  "result": "derived (twin)"
+ },
+ "plan_hash": "397e71d6fca4944bc06e65547a6490d7c3d906334ab3b1f3095683d2251177a7",
+ "release": "R1.0",
+ "result": {
+  "reason": "gate before the drive: LS-02 serious: 14.7 b, limit 3 b; LS-02 fatal: 11.9 b, limit 3 b",
+  "status": "not performed"
+ },
+ "seed": 1,
+ "step": "random",
+ "work_products": [
+  "WP-10"
+ ]
+}

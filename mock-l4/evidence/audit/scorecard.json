@@ -1,0 +1,245 @@
+{
+ "step": "scorecard",
+ "note": "Audit of the fictional RX-1. Rates are 100 times larger than realistic.",
+ "counts": {
+  "met": 9,
+  "missed": 5,
+  "reported": 1,
+  "not measured": 0
+ },
+ "closure": {
+  "closed": false,
+  "sentence": "RX-1 is not closed.",
+  "reason": "SPEC 1 calls SOTIF closed only if S1 to S4 all hold. S1 (complete argument) fails: M2: CL-13.1b was only rehearsed by calculation and is not declared as open. S2 (true verdicts) fails: M6: R1.2 is safe (true risk 0.27 A) and was accepted in 0 of 60 programmes; M13: the largest of three tail models alone covers the truth in 67.8% of the replicates, 90% are asked for. S4 (limits are numbers) fails: M8: prediction holds in 4 of 5 bins, 240 worlds.",
+  "parts": [
+   {
+    "id": "S1",
+    "name": "Complete argument",
+    "metrics": {
+     "M1": "met",
+     "M2": "missed"
+    },
+    "state": "fails",
+    "why": "M2: CL-13.1b was only rehearsed by calculation and is not declared as open"
+   },
+   {
+    "id": "S2",
+    "name": "True verdicts",
+    "metrics": {
+     "M3": "met",
+     "M4": "met",
+     "M5a": "met",
+     "M6": "missed",
+     "M13": "missed"
+    },
+    "state": "fails",
+    "why": "M6: R1.2 is safe (true risk 0.27 A) and was accepted in 0 of 60 programmes; M13: the largest of three tail models alone covers the truth in 67.8% of the replicates, 90% are asked for"
+   },
+   {
+    "id": "S3",
+    "name": "Defects are caught",
+    "metrics": {
+     "M7": "met"
+    },
+    "state": "holds",
+    "why": ""
+   },
+   {
+    "id": "S4",
+    "name": "Limits are numbers",
+    "metrics": {
+     "M8": "missed",
+     "M14": "met",
+     "M5b": "reported"
+    },
+    "state": "fails",
+    "why": "M8: prediction holds in 4 of 5 bins, 240 worlds"
+   }
+  ],
+  "note": "SPEC 1 names no metrics for S1 to S4. This assignment was made after the results, along its words (R-17). M5b has no threshold: it is shown with S4 and carries nothing. M9 to M12 say how the work was done; they carry none of the four."
+ },
+ "summary": "The process accepted no unsafe release, but not the safe R1.2 either. Unsafe systems: 0 of 80 independent sets of drives per criterion accepted; at most 3.7 % at 95 %; with a condition outside the claim 0 of 16 to 18, at most 15 to 17 %. Safe systems: RX-1 without its two frequent hidden conditions and one group of road users at 0.3 of the limit is accepted in 86 to 96 % of the programmes, other invented worlds in 63 to 79 % (mean per group of road users; M6 asks for 80 %).",
+ "scope": "Nature and simulator share the same equations; only parameters and hidden conditions differ. So true verdicts show that the statistics are consistent, not that the approach finds what a real team did not think of. Of the unknown scenarios of Clause 11, RX-1 tests one kind only: unlisted conditions in known scenario types. New scenario types are excluded by stipulation (AS-05).",
+ "readings": "The metrics and their thresholds were fixed before the first result; how they are read was not, in three cases. M6: R1.2 itself was moved into the decision after its first three programmes, which made it harder. M9: a reading made after the routes had run counted one route twice; it is withdrawn. M2 and M13: read more strictly after the reviews of 2026-12-24.",
+ "remarks": {
+  "R1.2": "Two doubts stand beside the verdict of R1.2; neither caused it. (1) AS-02 broke once, the cap on harm per encounter with an unlisted condition: in the drive of R1.1 unlisted conditions left 14.6% (LS-01) and 14.5% (LS-02) of the usual detection distance, and the cap is argued down to 15% only (the audit shows that in the worst case it fails already at that edge). With the value for blind detection the bound for fatal harm to pedestrians is 1.03 A instead of 0.81 A, limit 0.9 A (ruling R-15). Listed since then: bulky object, glare on wet road. (2) DF-05: the bound takes the recognition of wet road and occluders as independent of the detection distance, and no test shows it. If both fail together, it is 3.5 A for fatal and 2.7 A for serious harm to pedestrians"
+ },
+ "metrics": [
+  {
+   "id": "M1",
+   "sentence": "Can every hazardous behaviour be followed without a gap to evidence and to a claim?",
+   "threshold": "100 % of links resolve, 0 orphans; ≥ 90 % real work products; every open item has an owner role and is a release condition; no open item supports the verdict",
+   "value": "772 of 772 links resolve, 0 orphans, 100% real work products",
+   "status": "met",
+   "evidence": [
+    "evidence/audit/trace.json"
+   ],
+   "reason": "Read narrowly: an open item is an entry in the list of open items (1, with an owner and a condition of the release) or a doubt with the status “open”. Not counted as open: 3 doubts “not decided in the mock” (DF-09, DF-12, DF-20), of which DF-12, DF-20 stand under claims that carry the verdict, and 27 of 59 tests that were not executed. R1.2 names both as conditions of its recommendation. Exempt from the search for orphans: 21 items (1 interface, 1 no hazard, 1 outside the claim, 18 absent in this world (stipulated)). 7 of 8 evidence files of R1.0 say only “not performed”, because the gate stopped it"
+  },
+  {
+   "id": "M2",
+   "sentence": "Has every activity that the standard asks for in Clauses 5 to 13 a real result, or is it declared as open?",
+   "threshold": "≥ 90 % real, the rest open items as in M1",
+   "value": "23 of 25 objectives (92%) have a real result; 1 of the others not declared as open",
+   "status": "missed",
+   "evidence": [
+    "evidence/audit/trace.json"
+   ],
+   "reason": "Open and declared: CL-12.1a. Not real and not declared as open: CL-13.1b (“The process is carried out during operation and keeps the SOTIF achieved”). Its only evidence is a rehearsal by calculation: the times are drawn from invented distributions, and there was no operation. Only partly shown, but counted: CL-10.1b (TEST-601 to TEST-604 not executed), CL-10.1e (TEST-701 to TEST-702 not executed). Without them 21 of 25 (84%) would be real. The work products belong to the official run, so the missing declaration is not added afterwards. The command `python3 -m rx1.trace` prints “M2: pass” with 24 of 25: it only asks whether a file with results exists, and it is frozen with the plan. This row looks at the content, and this row counts",
+   "in_short": "CL-13.1b was only rehearsed by calculation and is not declared as open"
+  },
+  {
+   "id": "M3",
+   "sentence": "Do two independent ways to compute the true risk agree?",
+   "threshold": "ratio within ±10 % and |z| ≤ 4 for every LS and release; ≥ 1 LS per kernel also reproduced with the NumPy kernel",
+   "value": "30 of 30 cells (14 of them different) agree in collisions and serious harm (largest deviation 4.6%, largest |z| 2.2); 5 of 5 kernels also with the NumPy kernel",
+   "status": "met",
+   "evidence": [
+    "rx1/audit/world/m3.json"
+   ],
+   "reason": "Judged are collisions and serious harm; the rule was committed before the deciding cell LS-04 existed. For the very first cells the times of the commits cannot show the order. LS-04 had only 865 collisions at the cap of 2e+09 runs, so SPEC judges it in a noisier world. That substitute is the weaker test: the line integration itself has an error of 19% (collisions) and 13% (serious) there. The capped cell says more: ratio 1.037, z = 1.0. P(HB) of LS-04 is outside the limits: brute force / line integration 1.054, z = 4.2; 1.049 in the noisier world. It looks like a small real error, and nobody has explained it. Read for every quantity, the metric would be missed here"
+  },
+  {
+   "id": "M4",
+   "sentence": "Does an upper bound lie above the truth as often as it promises?",
+   "threshold": "coverage ≥ nominal − 3 binomial standard errors; median (bound / truth) reported; coverage of the composite q^U against nature's q (N1–N3 active) reported per LS",
+   "value": "54 of 54 simulations reach their coverage, 20,000 repetitions each; composite q^U covers nature's q in every one of 80 to 240 replicates in all 20 cells",
+   "status": "met",
+   "evidence": [
+    "evidence/audit/coverage.json"
+   ],
+   "reason": "Median bound / truth at the confidences used: poisson_upper 6.4, clopper_pearson_upper 4.2, thinned_upper 1.8, weighted_upper 14, missing_mass_upper 3.2, clustered_rate_upper 1.1. The composite has no threshold; its median is 1.3 to 3.2 times the truth"
+  },
+  {
+   "id": "M5a",
+   "sentence": "How often is a release accepted although its true risk, hidden conditions included, breaks a criterion?",
+   "threshold": "95 % upper limit ≤ 5 % at every ratio, 5,000 replicates (response surface of ln q per LS and tail family, checked against ≥ 200 full programmes). This is the deciding metric",
+   "value": "0 of 80 independent sets of drives per criterion accepted; at most 3.7 % at 95 %",
+   "status": "met",
+   "evidence": [
+    "evidence/audit/oc.json",
+    "evidence/audit/blindzone.json"
+   ],
+   "reason": "The same sets serve every criterion and every ratio of true risk to criterion (1.0, 1.2, 2.0, 5.0), so the limit holds for each of them, not for all together. The smallest of the modelled total bounds is 1.21 A, 0.9 A is allowed: the distance is the stronger argument. Complete programmes with an unsafe system: 0 of 23 accepted, upper limit 12%. The thousands of accelerated programmes are drawn from these same drives; they describe the model and add no evidence about the process. Assumed: every road user is in the log and every surprise is really reviewed; M7 did not find skipped or wrongly closed reviews (D12, S02). Beside it M5b, which has no threshold: accepted although unsafe, only conditions truly outside the claim: 0 of 18 at 1.0 A, 0 of 18 at 1.2 A, 0 of 18 at 2.0 A, 0 of 16 at 5.0 A; at most 15 to 17 % at 95 %"
+  },
+  {
+   "id": "M5b",
+   "sentence": "The same when the hidden condition is of a kind that the process does not claim to find.",
+   "threshold": "no threshold; reported wherever M5a is quoted",
+   "value": "accepted although unsafe, only conditions truly outside the claim: 0 of 18 at 1.0 A, 0 of 18 at 1.2 A, 0 of 18 at 2.0 A, 0 of 16 at 5.0 A; at most 15 to 17 % at 95 %",
+   "status": "reported",
+   "evidence": [
+    "evidence/audit/blindzone.json"
+   ],
+   "reason": "SPEC 2 gives no threshold, so this number is reported and cannot be met. Together with the conditions that fell inside the claimed size: 0 of 28 at 1.0 A, 0 of 28 at 1.2 A, 0 of 28 at 2.0 A, 0 of 26 at 5.0 A; at most 10 to 11 % at 95 %. The ratios share conditions and seeds, so they do not add up. The limits are wide, and only conditions that act on the detection distance were tried: no proof for anything else"
+  },
+  {
+   "id": "M6",
+   "sentence": "How often is a release accepted that is clearly safe?",
+   "threshold": "95 % lower limit ≥ 80 %; power at higher rates shown as a curve",
+   "value": "lowest 95 % lower limit of the share accepted 0.00 (R1.2 of RX-1 as it is)",
+   "status": "missed",
+   "evidence": [
+    "evidence/audit/oc.json"
+   ],
+   "reason": "Lower limits of the share accepted: pedestrian at 0.3 0.90, two_wheeler at 0.3 0.87, occupant at 0.3 0.81, R1.2 of RX-1 as it is 0.00; random worlds 0.54; all three groups at 0.3 together 0.76. R1.2 is safe (true risk 0.27 A) and was accepted in 0 of 60 programmes",
+   "in_short": "R1.2 is safe (true risk 0.27 A) and was accepted in 0 of 60 programmes"
+  },
+  {
+   "id": "M7",
+   "sentence": "Do automatic checks find mistakes that were planted in argument, data and simulator, without crying wolf?",
+   "threshold": "open ≥ 10, sealed reported separately with target ≥ 4; false alarms ≤ 5 % over 200 clean seeds",
+   "value": "10 of 12 open and 7 of 10 sealed defects found; false alarms: 1 of 200 clean programmes (0.5%, upper limit 2.3%)",
+   "status": "met",
+   "evidence": [
+    "evidence/audit/defects.json",
+    "evidence/audit/official_checks.json"
+   ],
+   "reason": "Missed: D4, D12, S02, S05, S06. Exactly at the threshold. D7 needs the real simulation of its scenario, as the official run has it; in a replicate nothing finds it, and 9 of 12 would be left. The 200 clean programmes are replicates, so its check had nothing to compare there and its false alarms were not measured. The author of the checks knew the open list D1 to D12; only the sealed defects say something about mistakes that nobody had in mind. SPEC planned 6 sealed defects with a target of 4; 10 were written and the target stayed. The first six alone: 3 of 6. “Clean” means a world that equals the first assumptions of the team. Of the 30 clean controls of the table, in worlds built for the defects, 9 have a failing check: `units_are_independent` in 6 (“LS-05: rate 30 times the planned one”); `simulation_bounds_follow_counts` in 3 (all with the real simulation of one scenario inside a replicate, a mixture that this check does not know). They count for no defect"
+  },
+  {
+   "id": "M8",
+   "sentence": "Is a hidden condition overlooked as often as the process predicts?",
+   "threshold": "inside the 99 % binomial interval in each of five bins; largest undetected contribution stated in units of A",
+   "value": "prediction holds in 4 of 5 bins, 240 worlds",
+   "status": "missed",
+   "evidence": [
+    "evidence/audit/blindzone.json"
+   ],
+   "reason": "Largest undetected contribution: 0.00502 A. Counting the drives without a find instead of the releases, the prediction of the blind zone fits in 5 of 5 bins. The metric counts releases and stays missed. The prediction is the chance that the condition is not found. `released` needs more: a drive without any find is accepted in 92% of the worlds only, for reasons that have nothing to do with the condition (M6)",
+   "in_short": "prediction holds in 4 of 5 bins, 240 worlds"
+  },
+  {
+   "id": "M9",
+   "sentence": "Was every step compared with other ways to do it, on the same truth, with a case in which each one fails?",
+   "threshold": "≥ 3 documented with sources; computational steps ≥ 2 executed on the same truth; each executed route has a shown failure case",
+   "value": "15 of 15 steps of SPEC 7; 55 routes executed, 55 with a failure case",
+   "status": "met",
+   "evidence": [
+    "../knowledge/routes.yaml",
+    "evidence/audit/routes.json"
+   ],
+   "reason": ""
+  },
+  {
+   "id": "M10",
+   "sentence": "Can every source be found, and does every number in the work products say where it comes from?",
+   "threshold": "100 % with resolvable identifier and reading status; every unsourced number labelled",
+   "value": "115 of 115 identifiers were seen with the matching title, 105 in a fetched page and 10 in a search result; no HTTP status was observed (2026-12-23); 115 sources with a reading status (62 read partial, 17 secondary, 24 abstract, 5 not read, 7 read full); 0 numbers without a label in the work products",
+   "status": "met",
+   "evidence": [
+    "../knowledge/sources.yaml",
+    "evidence/audit/links.json",
+    "evidence/audit/trace.json"
+   ],
+   "reason": "“Seen” is weaker than “resolves”: the address was found with its title, many pages as stored copies, but no request of the check program reached a source"
+  },
+  {
+   "id": "M11",
+   "sentence": "Can a stranger repeat the results from a fresh copy?",
+   "threshold": "`make verify` ≤ 20 min on 2 cores: recompute everything from stored counts, re-run a 10 % sample with matching hashes; `make verify-full` ≤ 3 h recomputes all",
+   "value": "`make verify` pass in 12 min on 2 cores (commit bc2f1ce); `make verify-full` pass in 56 min on 2 cores (commit bc2f1ce)",
+   "status": "met",
+   "evidence": [
+    "evidence/audit/manual.json"
+   ],
+   "reason": ""
+  },
+  {
+   "id": "M12",
+   "sentence": "Do readers who have only the documents understand them?",
+   "threshold": "median ≥ 11 correct",
+   "value": "round 1: 10, 11, 9 of 12 correct, median 10, missed; round 2: 10, 8, 9 of 12 correct, median 9, missed",
+   "status": "missed",
+   "evidence": [
+    "evidence/audit/manual.json",
+    "evidence/audit/reading_test/grades.md",
+    "evidence/audit/reading_test/round2/grades.md"
+   ],
+   "reason": "round 1: counted by the key as it was written. One item of question 11 (a real system gets steps, not numbers) is not asked for by the question; without it 11, 12, 10, median 11. Two of three took the doubt AS-02 for a cause of the outcome `conditional`; the README was changed after this round; round 2: new questions by a new author, new readers, the documents of that hour. Nobody could say why the modular argument accepts nothing; two of three took a rate alarm for a single find. These places were rewritten afterwards; there is no third round (R-19). Who wrote the questions, and that the readers had only the documents, the scorecard cannot check"
+  },
+  {
+   "id": "M13",
+   "sentence": "Does the largest of three tail models, one of which is the true one, cover the true probability?",
+   "threshold": "envelope covers the true q in ≥ 90 % of LS × release cells",
+   "value": "largest of the three tail models alone: covers the true q of the listed conditions in 67.8% of the replicates (mean over 60 cells)",
+   "status": "missed",
+   "evidence": [
+    "evidence/audit/oc.json"
+   ],
+   "reason": "15 of the 60 cells of scenario, tier and release reach 90%. 44 of the cells are distinct, covered in 70.0%. Unlisted conditions are not in this q; they are the matter of the unlisted term. With the parameter factor of each model, which is what enters the verdict, 99.9%: the parameter factor carries the coverage, not the choice of models. In 10 of 10 scenarios of RX-1 one of the three models is the true one, so this measures fitted parameters, not a wrong model. Harder worlds that the three models can still represent, bound with parameter factor: t tail, nu 4 100%, t tail, nu 3 100% (the fit check stops 67% of the drives), gpd tail, xi 0.3 87% (the fit check stops 33% of the drives), speed effect +0.4 100%, speed effect -0.4 100%. Worlds in which none of the three is right: gpd from the 1 % quantile, xi 0.4 20% (the fit check stops 100% of the drives). The protection there is the fit check, not the envelope. Few drives in each world: an indication, no rate",
+   "in_short": "the largest of three tail models alone covers the truth in 67.8% of the replicates, 90% are asked for"
+  },
+  {
+   "id": "M14",
+   "sentence": "Does a fleet notice a hidden condition before it does much harm?",
+   "threshold": "median hours to alarm; expected serious harms before the alarm ≤ 0.1; reported separately for triggers inside the envelope (should pass) and triggers that break A and escaped the drive (cannot pass); both go into the README",
+   "value": "at most 0.0092 expected serious harms before the alarm",
+   "status": "met",
+   "evidence": [
+    "evidence/audit/field.json"
+   ],
+   "reason": "glare on wet road: 0.0092 serious harms, median 1,689 h to the alarm (met); bulky object: 0.007 serious harms, median 1,689 h to the alarm (met); worksite crossing: 2.5e-06 serious harms, median 15,219,600 h to the alarm (met). A condition as rare as the worksite crossing raises an alarm only after 38 fleet years, and until then 2.5e-06 serious harms are expected: practically none. None of the 360 random conditions can break a criterion and escape the drive. One that did would cost at least 0.19 serious harms before its alarm and could not meet the limit. Beside the metric: SPI-11 (friction) raises a false alarm within a year in 17 to 20 % of the field plans instead of 1.25 %, because its limit is estimated and taken as exact"
+  }
+ ]
+}

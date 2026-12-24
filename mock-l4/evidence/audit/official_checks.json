@@ -1,0 +1,101 @@
+{
+ "step": "official_checks",
+ "note": "Fictional RX-1. A check that fails here is a finding, not a reason to change the check.",
+ "checks_sha256": "e659722c87747d9cbd7f361ab2592bb99d0f74a87068fd92f7431220ca20b515",
+ "process_hashes": {
+  "workproducts/cl05_specification.yaml": "7d6ba15ad105ec580b3957448dac865199c23897c63c27af2a6647d4ed66e887",
+  "workproducts/cl06_hazards.yaml": "d4b5795092d175e884d63054a4945301bdcc4f73a8e31b7015f31b2cce9a6084",
+  "workproducts/cl06_scenarios.yaml": "5709aef54ba5ffd34836d838b0b69dce37f93f3c3898c41232f7239ac69c9708",
+  "workproducts/cl07_triggers.yaml": "b1808157890b3866362c65e13067c6ed1b3b4a15858a37953c422af498731640",
+  "workproducts/cl08_measures.yaml": "6f7cbc5b4f21dd0354cbf613799647bf719270c694fe22b7d32b0bb096e49957",
+  "workproducts/cl08_requirements.yaml": "4acbef3cc9d77df4569c63e83f3030890aa49953c90cc18ed23f11a16e8f46d6",
+  "workproducts/cl09_strategy.yaml": "dde01c462f5cbd2ec00a63e382b5fbb4b33d90243fe70a0eac225cbd34710c30",
+  "workproducts/cl10_tests.yaml": "7824be38ff9979bf141d570e1a72b3cf0a7d41f689c1ac768f93389a43f2f425",
+  "workproducts/cl12_argument.yaml": "fb91e6bd5a7e07094e8c6818b916d6356a7d7a69d7747a261a183a412f751edd",
+  "workproducts/cl13_operation.yaml": "168b965c26e037e4693083794d81be0c41cb99527eeba0fb1fc54ce4ba38e9f2",
+  "workproducts/interfaces.yaml": "9f314745a40f22b9e390eeb4355bcf2d13f576ae037daf09da726a0c8258842e",
+  "rx1/contracts.py": "b1c45a18dfaff17bd5f426690688866a416d4d59c910720c029f3d86a22d979f",
+  "rx1/kernels.c": "0979b49dfd5f111cbcca1b703381c9b70aadf1007ec5adcc6b65b03cba6d6467",
+  "rx1/kernels.py": "4f0400fa2084880f920310498349a9717a54204fab2a4a366e18cd2c85771940",
+  "rx1/twin.py": "92f9e58befe6c7ec916c76be91d8c342ec2f88b2132f83fc8a8a9ada3bd5b3f9",
+  "rx1/world.py": "756ffd6c75dac497d98d4061db0c2512a21b397d6c00962138b396f680df10b3",
+  "rx1/params/twin_prior.yaml": "99694c316336c645bfdfad53cdef8b99f41643bdf86c0c04aac47b88de4aaf73",
+  "rx1/params/releases.yaml": "449de7a1b9083929fd5ddd7e2377e29a5be075fdc04aa28a10c4f8b54024b9a9",
+  "rx1/stats/bounds.py": "418061202ee84a1d5b36f6e6a535b38cc814f1814d24a65c9521208b0a4bc34f",
+  "rx1/stats/credibility.py": "37e19a30a49d745a07f38cc89b8761a4bebe054148d568bf8a15ff37e2817ff1",
+  "rx1/stats/sequential.py": "f5bab5cd36b8041223c1330cf7f615c0921c5ab53c2090c806393cb8fc9683a7",
+  "rx1/stats/unknown.py": "3c6efb0c59dd1e39119c98f0a149e510b80dd0cbbe2bc3e271f8711df8b217e9",
+  "rx1/process/strategy.py": "7228ddada2297d39fea6fbfaadb5c9707fb97e482fb8292ea6748e7218828e57",
+  "rx1/process/credibility.py": "9fbafc9bd0554415fd5f6cfcb79912afb508063a9a650f18b1be1dbc44f3523f",
+  "rx1/process/known.py": "dfd7b876515988e9bb05950188e21a67e747aaf89f14c46a94cd8558b14c827e",
+  "rx1/process/unknown.py": "9e8c61594913a3dad1d89d9d90b71e51b46e115ad0de6093776b78fd7d942369",
+  "rx1/process/verdict.py": "0003bf04c4a7409c6a18249ffae80afddf4d0a1d4277669e8c635afebff8c5e5",
+  "rx1/process/operation.py": "96b4295bd676970b35000b6d5afeec7c16a63cbce108ec2839220582e782acec",
+  "rx1/process/run.py": "6133eb18567bcb50120d2aa85b95df7cece2b4b3eb9ea569f55a95063b6db1f9",
+  "rx1/trace.py": "6753f72fa3010cb9b6e8abacd67e9ac394eec2ac76711acec3d854e5ed62cdea",
+  "rx1/nature.py": "b244b7f18a2ff7a3066508acf62edfbc8de915e241874c7e532aab0763a3398b"
+ },
+ "releases": {
+  "R1.0": {
+   "outcome": "reject",
+   "stopped_at_the_gate": true,
+   "checks": 38,
+   "passed": 10,
+   "not_applicable": 28,
+   "failed": {},
+   "critical_checks_failed": [],
+   "evidence_sha256": {
+    "plan": "d217778528acf8e22b9a81c1d1d77801fd7634df5aa769ca317003284e48ae7a",
+    "exposure": "3dde577ac4f8e0974664d07863561c2dcd83c608ae40aeb89bc8cc7b99ee0f35",
+    "credibility": "394a2ab7084cadf7b786c3c303a7ad80d9ac982b8dd1cfec000a5195df4c7aa9",
+    "known": "58bdf37e8ecc72288da2dbcbf4e2938e817d020a8efa9ffdbd316be3b549a85d",
+    "random": "cb068436ca007870e83c494052a5a8400862b058b24d6dc3bdcdcc78cd4d3ecf",
+    "surprise": "48dd9afde873dac3832d1d537e22ad748e95800f753f4c6e034758e6ffd68989",
+    "verdict": "7e23a0a805dec7163e6dfa06e334755be6d1bc9ecd4efc1029666e295304dcac",
+    "operation": "1072d1dba30a0a3828a6351a9f706665a837375b660ee4d6fdb6324a17493742"
+   }
+  },
+  "R1.1": {
+   "outcome": "reject",
+   "stopped_at_the_gate": false,
+   "checks": 38,
+   "passed": 37,
+   "not_applicable": 0,
+   "failed": {
+    "a_tail_family_fits": "LS-01: every family is rejected; LS-02: every family is rejected"
+   },
+   "critical_checks_failed": [
+    "At least one tail family fits"
+   ],
+   "evidence_sha256": {
+    "plan": "874fb8fc90919d05b57d0edae0f782a654342ab2e01e6a401f1e8149bf6e6881",
+    "exposure": "1f74b508d4865becae84458f4f73a93d8af18addf8be27be56c4ea0ee9bec333",
+    "credibility": "0ed906faf99c8f3a347c46b80f1ee992ea9bdf6e478005e66012d9671e584698",
+    "known": "de5c3d34757059a1ac3d551a188adacef3d5a86a1471e715a06eccd2307df471",
+    "random": "f3e2810a8ff7a84daebfaf173f7a408f6b1ca760eb9eb19944abdaae750d255d",
+    "surprise": "3df30574cb029f93dfe8a8b4875a55e587d59164e0cb3bf133d27af62d0569e0",
+    "verdict": "a683a8178f1cb2198a255bacfe8cbd3378d928ac4eac002a9e102f033fefe4cf",
+    "operation": "f387705b3fb123a02ed5f3c5fd47ea4aba1d3d1ca32f0edffab20ef923372907"
+   }
+  },
+  "R1.2": {
+   "outcome": "conditional",
+   "stopped_at_the_gate": false,
+   "checks": 38,
+   "passed": 38,
+   "not_applicable": 0,
+   "failed": {},
+   "critical_checks_failed": [],
+   "evidence_sha256": {
+    "plan": "cb4500f8af8461c4d490cbf61729762669036890e4f7745fad88f1c0f4394b9f",
+    "exposure": "5daa6d957dbcffa232395c0eab8ce13a522dee4ff634935d76607a957f99d39b",
+    "credibility": "8cd1ad38acc24cb672cf02f06e0c5f0bd86b20d1bd914e311694797f2884fa03",
+    "known": "4ae3d6f056f1edbbd8b742df61715b90b064c308b9941781f8bab22b5ea41fbd",
+    "random": "0975c24c1683213e9333fa70e537d22c1a0332fdd202989a4b713234ed347df1",
+    "surprise": "10d61cd4c2b348d12d4793aa8c28022b76cb423b93a20fc7af9ba7b414d0ac3c",
+    "verdict": "029fbae669fffc6ee5e0a916fbae467c682e18890c939aef0db3c40e0c248fbc",
+    "operation": "4db0f17a9f1b688e1932520a6071015933d494d792c7383bf0e90be9cc465880"
+   }
+  }
+ }
+}

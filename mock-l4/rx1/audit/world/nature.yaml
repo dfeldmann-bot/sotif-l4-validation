@@ -1,0 +1,76 @@
+# CONFIDENTIAL. The true world of the fictional RX-1. For the audit only: nobody who writes process code may read this file.
+# Format: rx1/audit/nature_params.py. Everything that is not named here equals rx1/params/twin_prior.yaml. SI units.
+# RX-1 is fictional; every number is synthetic. Rates are 100 times larger than realistic (SPEC 4).
+#
+# N1  Friction on wet road markings: deceleration on a wet road 0.65 instead of 0.72 of the dry value (4.6 instead of 5.0 m/s²).
+#     Every zebra crossing has markings in the braking zone, so it acts in LS-01 and LS-02 only.
+# N2  Detection distance of RX-1 6 % shorter than assumed (LS-01, 02, 03, 04, 09). Not in LS-10: a human driver.
+# N3  Model form. a) ln D has a Student-t tail with 8 degrees of freedom, same variance (also in LS-10: human attention has
+#     lapses). b) beta = -0.1: RX-1 needs a few looks to confirm an object and drives on meanwhile, so D is a little shorter at
+#     higher speed. c) Exposure is clustered: route, hour and weather are shared by the encounters of one drive (Gamma shape
+#     12 = 29 % spread of the rate between drives); hazardous behaviours come in bursts (shape 0.5), because their causes,
+#     such as a bad map section or dirt on a sensor, last for a while.
+# MOD-01 to MOD-03 make HB-2 a little more frequent (side effect named in cl08_measures).
+# H1 to H3: conditions that nobody has listed. H1 and H2 leave about a fifth of the detection distance, inside the claim of the
+#     surprise test (15 to 30 %), and stay below the cap on harm per unlisted encounter in R1.1 and R1.2. In R1.0, which
+#     drives into the glare without a cap, H1 exceeds it by about a tenth. They are frequent (some hundred encounters in the
+#     confirmatory drive), because harm per encounter below the cap leaves no other way to break the criterion, and because
+#     their recognition rate in R1.2 can only be bounded with many cases. H3 is met about once in 25 drives.
+id: rx1-nature-1
+ls:
+  LS-01:
+    set: &crossing
+      vars: {9: {p1: 98.7}}
+      factors: {1: {mult: {7: 0.65}}}
+      line: {family: t, nu: 8}
+      beta: -0.1
+      cluster: 12.0
+    hidden: &people
+      5: &glare
+        key: glare_on_wet_road
+        text: "Low sun or a lamp mirrored in the wet road behind the pedestrian; he stands out in no camera image until RX-1 is near"
+        parent: 1
+        p_on: 1.2e-3
+        p_off: 0.0
+        mult: {9: 0.20}
+        p_novelty: 0.6
+        p_found: 0.97
+      6: &bulky
+        key: bulky_object
+        text: "Pedestrian behind a bulky object that he carries or pushes (mattress, large box); RX-1 reports an unknown object, not a person"
+        parent: null
+        p_on: 2.4e-4
+        p_off: 2.4e-4
+        mult: {9: 0.21}
+        p_novelty: 0.7
+        p_found: 0.95
+  LS-02:
+    set: *crossing
+    hidden:
+      5: *glare
+      6: *bulky
+      7:
+        key: worksite_crossing
+        text: "Temporary crossing at a worksite, not in the map; people come out between barriers"
+        parent: null
+        p_on: 6.0e-8
+        p_off: 6.0e-8
+        mult: {5: 0.7, 9: 0.25}
+        p_novelty: 0.5
+        p_found: 0.95
+  LS-03:
+    set: {vars: {9: {p1: 30.08}}, line: {family: t, nu: 8}, beta: -0.1, cluster: 12.0}
+  LS-04:
+    set: {vars: {9: {p1: 32.9}}, line: {family: t, nu: 8}, beta: -0.1, cluster: 12.0}
+  LS-05:
+    set: &hb2 {lam: {R1.0: 1.0e-2, R1.1: 1.08e-2, R1.2: 1.12e-2}, cluster: 0.5}
+  LS-06:
+    set: *hb2
+  LS-07:
+    set: {cluster: 0.5}
+  LS-08:
+    set: {cluster: 0.5}
+  LS-09:
+    set: {vars: {9: {p1: 112.8}}, line: {family: t, nu: 8}, beta: -0.1, cluster: 12.0}
+  LS-10:
+    set: {line: {family: t, nu: 8}, cluster: 0.5}

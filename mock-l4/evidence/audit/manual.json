@@ -1,0 +1,41 @@
+{
+ "M11": [
+  {
+   "command": "make verify",
+   "seconds": 698,
+   "cores": 2,
+   "commit": "bc2f1ce99012682860e4ce2f0c0bb1b270014db8",
+   "result": "pass"
+  },
+  {
+   "command": "make verify-full",
+   "seconds": 3354,
+   "cores": 2,
+   "commit": "bc2f1ce99012682860e4ce2f0c0bb1b270014db8",
+   "result": "pass"
+  }
+ ],
+ "M12": {
+  "questions": 12,
+  "rounds": [
+   {
+    "correct": [
+     10,
+     11,
+     9
+    ],
+    "file": "evidence/audit/reading_test/grades.md",
+    "remark": "counted by the key as it was written. One item of question 11 (a real system gets steps, not numbers) is not asked for by the question; without it 11, 12, 10, median 11. Two of three took the doubt AS-02 for a cause of the outcome `conditional`; the README was changed after this round"
+   },
+   {
+    "correct": [
+     10,
+     8,
+     9
+    ],
+    "file": "evidence/audit/reading_test/round2/grades.md",
+    "remark": "new questions by a new author, new readers, the documents of that hour. Nobody could say why the modular argument accepts nothing; two of three took a rate alarm for a single find. These places were rewritten afterwards; there is no third round (R-19)"
+   }
+  ]
+ }
+}
