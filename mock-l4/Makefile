@@ -2,7 +2,7 @@
 PY ?= python3
 .PHONY: kernel test test-heavy programme evidence-check audit site verify verify-full clean
 kernel:            ## compile the C kernel
-	$(PY) -m rx1.kernels --build
+	$(PY) tools/build_kernel.py
 test: kernel       ## fast tests (about 2 minutes)
 	$(PY) -m pytest
 test-heavy: kernel ## all tests, including coverage and truth cross-checks

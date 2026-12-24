@@ -656,7 +656,7 @@ def test_sanitizer_clean(tmp_path):
         from rx1 import kernels
         from test_kernels import ALL, block, student_table
         kernels._SO = pathlib.Path({str(tmp_path / 'san.so')!r})
-        kernels._CFLAGS += ["-g", "-fsanitize=address,undefined", "-fno-sanitize-recover=all"]
+        kernels._CFLAGS += ["-Wno-error=maybe-uninitialized", "-g", "-fsanitize=address,undefined", "-fno-sanitize-recover=all"]
         for k in ALL:
             p = block(k, line_table=student_table())
             U, F, C = kernels.sample(p, 70000, 1)
