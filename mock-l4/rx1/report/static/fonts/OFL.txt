@@ -1,6 +1,7 @@
 Source Serif 4 and IBM Plex Sans Condensed, subsets from the fontsource packages 5.3. Both under the SIL Open Font License 1.1.
 
-Google Inc.
+IBM Plex Sans Condensed: Copyright 2019 IBM Corp. All rights reserved.
+Source Serif 4: © 2014 - 2021 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name ‘Source’.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

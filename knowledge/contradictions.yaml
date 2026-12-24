@@ -106,7 +106,7 @@
   how_rx1_treats_it: "Claims with defeaters; Dempster-Shafer appears only as a counter-example."
 - id: C16
   topic: Criterion for the unknown part
-  side_a: "ISO 21448 asks that residual risk from unknown scenarios meets the acceptance criteria with sufficient confidence."
+  side_a: "ISO 21448 asks that residual risk from unknown scenarios stays within the criteria, shown with enough confidence."
   side_b: "Burton and McDermid say the standard gives no quantitative criterion for the unknown conditions that will remain."
   sources: [iso21448, burton2023]
   consequence_for_practice: "The team must set the reserve and the method itself."

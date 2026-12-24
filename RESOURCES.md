@@ -24,7 +24,7 @@
   Maps a monitor ensemble onto SOTIF clauses 6–13; monitors as proxy evidence when 10⁻⁹/h targets are untestable. Use for: lessons 1 (motivation) and 7.
 
 ### Added 2026-10-27 (post-2022 methods; verification)
-- ISO 21448:2022(E), now used directly (licensed copy). Pinpoint pages in `report/VERIFICATION.md` (printed page = PDF page − 8).
+- ISO 21448:2022(E), used directly. Pinpoint pages in `report/VERIFICATION.md` (printed page = PDF page − 8).
 - Ramdas, Grünwald, Vovk, Shafer (2023). *Game-theoretic statistics and safe anytime-valid inference*. Statistical Science 38(4). arXiv:2210.01948. Use for: continuous field monitoring with valid error control at any stopping time.
 - Feng et al. (2023). *Dense reinforcement learning for safety validation of autonomous vehicles*. Nature 615:620–627. Use for: accelerated testing of rare events.
 - Delecki, Katz, Kochenderfer (2024). State-dependent importance sampling proposals. arXiv:2412.02154. Use for: adaptive IS in sequential scenarios.

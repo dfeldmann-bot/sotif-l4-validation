@@ -1919,8 +1919,7 @@ def cl9_3d_budget_per_logical_scenario(A_prime: float, B: float, L: float, lambd
                between campaigns, with fresh evidence. Test cost plays no part: the split decides how much
                risk is accepted, cost may only decide how evidence is produced.
     Sources    Equal-protection rule [derived in this course]; full conditioning per LS: Putze et al. 2023,
-               arXiv:2304.10170, Sec. IV-B(b) [checked]; split budgets to avoid concentrating residual
-               risk [derived in this course]; budgets add up: Warg et al. 2020, QRN, Sec. III-B [location not checked]; budgets frozen
+               arXiv:2304.10170, Sec. IV-B(b) [checked]; budgets add up: Warg et al. 2020, QRN, Sec. III-B [location not checked]; budgets frozen
                before the confirmatory campaign: Werling et al. 2025, arXiv:2503.20544, Sec. 3.3, Remark 3.7
                [location not checked]; more than one validation target can be needed for one acceptance
                criterion: ISO 21448:2022 3.33 Note 3, p. 10 [checked]. Proportional-to-human rule, equal
@@ -2078,7 +2077,7 @@ def cl9_4_validation_targets(inputs: WorkbookInputs, R_HB: float, targets: Targe
     Returns    list of ValidationTarget (id, what, value, unit, clause that evaluates it).
     Sources    Validation target, more than one can be needed: ISO 21448:2022 3.33 Note 3, p. 10 [checked];
                V&V strategy includes validation targets: 9.1 a)-b), p. 42 [checked]; 9.4 (work products)
-               [location not checked]; one validation target per scenario class [derived in this course].
+               [location not checked]; one validation target per logical scenario [choice of this course].
     """
     he = inputs.selected_he
     out = [ValidationTarget("VT-R", f"sum of upper bounds on the rate of {he.hb_id} in {he.id} stays below R_HB "
@@ -2686,10 +2685,10 @@ def _source_catalogue() -> dict[str, str]:
         "iso_c632": _src(f"{iso} C.6.3.2 Example 1, p. 156 (joint confidence)", ok),
         "dunn": _src("Dunn 1961, JASA 56:52-64 (Bonferroni)", nc),
         "garwood": _src("Garwood 1936, Biometrika 28:437-442, Sec. 4, p. 441 (Poisson limits via chi-square); Porter 2025, arXiv:2509.02852, Sec. 5 Eq. 34, Sec. 6.1 Eq. 38", ok),
-        "iso111": _src(f"{iso} 11.1, p. 50 (unknown scenarios: residual risk meets the acceptance criteria with "
-                       "sufficient confidence)", ok),
+        "iso111": _src(f"{iso} 11.1, p. 50 (unknown scenarios: what remains has to stay within the criteria, "
+                       "shown with enough confidence)", ok),
         "warg": _src("Warg et al. 2020, Quantitative Risk Norm, Sec. III-B (budgets add up)", nc),
-        "vt_per_ls": _src("one validation target per scenario class, split to avoid concentrating residual risk", dc),
+        "vt_per_ls": _src(f"one validation target per logical scenario: choice of this course; {iso} 3.33 Note 3 allows several targets", dc),
         "behav": _src("behavioural pass/fail criteria of test cases next to the statistical criteria", dc),
         "reserve_choice": _src("reserve fraction is a choice", dc),
         "rule_ep": _src("equal-protection rule a_k = A' lambda_k^U / sum_j lambda_j^U (one chain: b_k = B lambda_k^U / "

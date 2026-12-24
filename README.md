@@ -66,6 +66,8 @@ The workbooks are written by openpyxl without cached values. Excel recalculates 
 
 **All numbers in the examples are synthetic and illustrative.** The examples demonstrate the calculation chain and describe no real system. Equation corrections (ESS vs relative SE, confidence transfer) are logged in `report/VERIFICATION.md`. Splitting a risk budget by test cost was withdrawn as a recommendation on 2 November 2026. Errors found in December 2026 are listed in `knowledge/corrections.yaml` and corrected in the documents; the PDF report was rebuilt on 24 December 2026. ISO 21448 references were checked against ISO 21448:2022(E) (first edition, 2022-06; printed page numbers). ISO/TS 5083 and UL 4600 references are taken from the secondary sources named with them.
 
+Rights of others (standards, papers, fonts): [`THIRD-PARTY.md`](THIRD-PARTY.md).
+
 ## Key sources
 
 - ISO 21448:2022(E), 6.5, 9.1, 11, 13.3, Annex C (C.2.1 Formula C.1 p. 127; C.3 Formula C.7 p. 137; C.5 pp. 145–152)

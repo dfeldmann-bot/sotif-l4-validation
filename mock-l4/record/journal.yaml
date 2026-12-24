@@ -5301,3 +5301,19 @@
   sources:
     - "mock-l4/tests/test_oc.py#test_outcomes_follow_the_rules_of_the_verdict"
   links: [J-280, J-178]
+- id: J-282
+  when: "2026-12-24 14:20"
+  kind: error
+  clause: [workflow]
+  step: T12
+  title: "Own words can still copy the standard"
+  question: "Does a text infringe the copyright of a standard if it cites every clause and page?"
+  answer: "It can: a citation does not make copied sentences your own. A comparison of all texts with the standard found no copied paragraph, table or figure, but about ten sentences of the report followed its wording too closely; they were rewritten."
+  why: "The sentences came from the step that checked citations against the original. Whoever has the original open takes over its words."
+  found_by: test
+  cost_if_missed: "A claim of the publisher against a public document, and a document that explains the standard with the standard."
+  in_a_real_project: "Compare every public text by script with the standard, for identical word sequences and for sentences with mostly the same words. Read the licence of your copy before you publish parts of it or give it to an AI tool."
+  sources:
+    - "THIRD-PARTY.md"
+    - "report/sotif_residual_risk_report.tex#SOTIF deals with harm"
+  links: [J-108]

@@ -31,7 +31,7 @@ R = Σ share × HB rate × P(collision | HB) × P(injury)
 
 ## 3. SPIs
 
-ISO 21448:2022 13.3 (p. 56) already asks, for higher levels of automation, for on-board monitoring that detects functional insufficiencies before accidents occur: violations of a minimum distance, scenarios close to triggering a system reaction, unexpected take-overs and scenarios leading to a minimal risk condition. These are leading SPIs.
+ISO 21448:2022 13.3 (p. 56) already asks for this at higher levels of automation: the vehicle should notice a functional insufficiency before it causes an accident. Signs are too little distance, a system reaction that was nearly triggered, a surprising take-over, or the need for a minimal risk condition. These are leading SPIs.
 
 **UL 4600:** an SPI is *"a metric supported by evidence that uses a threshold comparison to condition a claim in a safety case"*, and *"relying solely on lagging indicators is not acceptable"* (quoted in Ratiu et al. 2024).
 

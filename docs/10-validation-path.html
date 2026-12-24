@@ -55,7 +55,7 @@ a{color:var(--link)}
 <h2><span class="n">1</span>Acceptance criterion and its decomposition</h2>
 <p>ISO 21448 decomposes the acceptance criterion of one hazardous behaviour as [1, Formula (C.1), p. 127]</p>
 <div class="eq"><div>\[ A_H \;=\; R_{HB}\cdot P_{E|HB}\cdot P_{C|E}\cdot P_{S|C} , \]</div><div class="no">(1)</div></div>
-<p>with \(R_{HB}\) the rate of the hazardous behaviour, \(P_{E|HB}\) the probability of being in an exposed scenario, \(P_{C|E}\) the probability that the hazardous behaviour is not controllable there, and \(P_{S|C}\) the probability of reaching the severity addressed by \(A_H\). By [1, C.2.1 NOTE 3], \(P_{S|C}\) may be cumulative (“severity at least at a certain degree”). We abbreviate the harm per occurrence of the hazardous behaviour as</p>
+<p>with \(R_{HB}\) the rate of the hazardous behaviour, \(P_{E|HB}\) the probability of being in an exposed scenario, \(P_{C|E}\) the share of these cases in which nobody can prevent the harm any more, and \(P_{S|C}\) the probability of reaching the severity addressed by \(A_H\). By [1, C.2.1 NOTE 3], \(P_{S|C}\) may be cumulative (“severity at least at a certain degree”). We abbreviate the harm per occurrence of the hazardous behaviour as</p>
 <div class="eq"><div>\[ P_{H|HB} \;=\; P_{E|HB}\cdot P_{C|E}\cdot P_{S|C} , \qquad A_H = R_{HB}\cdot P_{H|HB}. \]</div><div class="no">(2)</div></div>
 
 <h2><span class="n">2</span>Several hazardous behaviours share one acceptance criterion</h2>
@@ -120,7 +120,7 @@ a{color:var(--link)}
 <dt>\(A_{H,i}\)</dt><dd>share of \(A_H\) allocated to hazardous behaviour \(HB_i\) (risk budget)</dd>
 <dt>\(R_{HB,i}\)</dt><dd>tolerable rate of \(HB_i\), Formula (C.2) of [1] [h\(^{-1}\)]</dd>
 <dt>\(P_{E|HB}\)</dt><dd>probability of the exposed scenario given the hazardous behaviour [1]</dd>
-<dt>\(P_{C|E}\)</dt><dd>probability that the hazardous behaviour is not controllable in that scenario [1]</dd>
+<dt>\(P_{C|E}\)</dt><dd>share of these cases in which nobody can prevent the harm any more [1]</dd>
 <dt>\(P_{S|C}\)</dt><dd>probability of severity (at least) \(S\) given loss of control [1]</dd>
 <dt>\(P_{H|HB,i}\)</dt><dd>harm per occurrence of \(HB_i\), Eq. (3)</dd>
 <dt>\(\tau_i\)</dt><dd>validation target: driving or replay time for \(HB_i\), Formula (C.7) of [1]</dd>
