@@ -38,6 +38,8 @@ This repository starts with the finished state. Commit marks in the ledger, the 
 | `docs/11-feasibility-at-scale.html` | Feasibility of all proposed methods at L4 scale: five scaling laws, worked numbers for a large hazard analysis, verdict table (figure from `tools/gen_scaling_figs.py`) |
 | `docs/13-validation-atlas.html` | One page from vehicle strategy to sensor tests and equations |
 | `docs/14-robotaxi-crosswalk-example.html` + `tools/sotif_validation_workbook.py` | One mock hazardous event worked through from HARA to encounters, runs and hours; the script recomputes every number |
+| [`docs/15-bayesian-network-case-study.ipynb`](docs/15-bayesian-network-case-study.ipynb) (+ `.html` with folded code) | **Case study: residual risk with a Bayesian network.** Evidence for each node, simulation, four examples, 240 scenarios, monitoring, a strict check with the rules of RX-1 and a test against its known truth. Published data where it exists: injury curves, crash statistics, 297 recorded cut-ins, joint misses of camera and lidar. Each number carries a source mark. `tools/bn_case_study.py` repeats and checks it |
+| `docs/16-risk-simulation-explained.html` | Interactive page: one encounter step by step, then thousands, importance sampling, uncertainty (open in a browser) |
 | `docs/12-literature-review.md` | Full-text analyses of 2023–2026 literature on acceptance criteria, validation targets, rare-event and injury-risk estimation |
 | `docs/01-scenario-based-risk.md` | From scenario evaluations to residual risk: estimator, importance weights, relation to validation targets, parameterisation, sources of each conditional probability |
 | `docs/02-field-data-and-spis.md` | What to collect in field testing, statistics to compute, leading/lagging SPIs with an example SPI register |
@@ -57,6 +59,8 @@ python3 build_workbook.py                                                     # 
 python3 build_ub_example.py                                                   # needs numpy, openpyxl
 python3 build_docs_html.py                                                    # docs/*.html, needs numpy, matplotlib
 python3 check_equations.py                                                    # numeric equation checks
+python3 bn_case_study.py check                                                # runs docs/15 again and compares all numbers; needs jupyter (nbconvert, ipykernel)
+python3 bn_case_study.py rx1                                                  # docs/15 against the kernels of RX-1; needs nbformat, scipy, matplotlib, pyyaml
 python3 gen_report_figs.py && (cd ../report && xelatex sotif_residual_risk_report.tex)
 ```
 
@@ -64,7 +68,7 @@ The workbooks are written by openpyxl without cached values. Excel recalculates 
 
 ## Important
 
-**All numbers in the examples are synthetic and illustrative.** The examples demonstrate the calculation chain and describe no real system. Equation corrections (ESS vs relative SE, confidence transfer) are logged in `report/VERIFICATION.md`. Splitting a risk budget by test cost was withdrawn as a recommendation on 2 November 2026. Errors found in December 2026 are listed in `knowledge/corrections.yaml` and corrected in the documents; the PDF report was rebuilt on 24 December 2026. ISO 21448 is named as a whole, without places. ISO/TS 5083 and UL 4600 references are taken from the secondary sources named with them.
+**All numbers in the examples are synthetic and illustrative**, except the published data in docs/15, which are marked there. The examples demonstrate the calculation chain and describe no real system. Equation corrections (ESS vs relative SE, confidence transfer) are logged in `report/VERIFICATION.md`. Splitting a risk budget by test cost was withdrawn as a recommendation on 2 November 2026. Errors found in December 2026 are listed in `knowledge/corrections.yaml` and corrected in the documents; the PDF report was rebuilt on 24 December 2026. ISO 21448 is named as a whole, without places. ISO/TS 5083 and UL 4600 references are taken from the secondary sources named with them.
 
 Rights of others (standards, papers, fonts): [`THIRD-PARTY.md`](THIRD-PARTY.md).
 

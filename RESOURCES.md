@@ -32,6 +32,14 @@
 - Berend & Kontorovich. *On the concentration of the missing mass*. arXiv:1210.3248. Use for: upper bound on the probability of unseen scenario types.
 - Glasmacher et al., completeness argumentation for scenario catalogues; de Gelder et al. (2024), scenario coverage metrics; ASAM OpenLABEL 1.0; ISO 34504:2024 scenario tags. Use for: doc 07.
 
+### Added 2026-12-29 (Bayesian network case study, docs/15)
+- Werling, Faller, Betz, Straub (2025), arXiv:2503.20544, Sec. 3 and 6. Bayesian network for one hazard scenario, evidence for each node, simulation. Use for: docs/15, lessons 4 to 7. Ex. 6.13 prints 1/1002 as about 1.0e-4; correct is 1.0e-3.
+- de Gelder et al. (2021). [Risk Quantification for Automated Driving Systems in Real-World Driving Scenarios](https://doi.org/10.1109/ACCESS.2021.3136585), with [recorded scenarios](https://github.com/ErwindeGelder/ScenarioRiskQuantification) (MIT License). Use for: real cut-ins, mostly above 60 km/h.
+- Cao, Jaber, Yuan, Abdelmoniem (2026). [Mining Cross-Modal Perception Gaps in Autonomous Driving](https://arxiv.org/abs/2610.16906). arXiv:2610.16906. Use for: how often camera and lidar miss the same object. Research software, single images.
+- Lubbe, Wu, Jeppsson (2022). [Safe speeds](https://doi.org/10.55329/vfma7555). Use for: injury curve for pedestrians.
+- [Unfallverhütungsbericht Straßenverkehr 2022/2023](https://dserver.bundestag.de/btd/20/149/2014950.pdf). Use for: share of MAIS 3+ in the seriously injured, 21 to 24 %.
+- Blossey, Faller (2024). [Explainable Statistical Evaluation of an Automated Driving System Functionality](https://safe-intelligence.fraunhofer.de/en/articles/safetronic-2024-explainable-statistical-evaluation-of-an-ads-functionality), web article. Use for: human reference per hour on German motorways.
+
 ### Added 2026-10-30 (risk budget split, validation targets, rare-event methods)
 Full-text analyses with section numbers and key figures: `docs/12-literature-review.md`. Feasibility at L4 scale: `docs/11-feasibility-at-scale.html`.
 Budget split and validation targets:

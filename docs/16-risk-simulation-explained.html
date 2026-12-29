@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>16 · Risk simulation explained</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#f2f4f5);--y:#ffd84a;--on:#101418;--sl:light-dark(#5a6672,#a3afba);--ln:light-dark(#d9dee2,#323b44);--soft:light-dark(#f3f5f6,#1a2026);--red:light-dark(#d1321c,#ff7a62);--blue:light-dark(#1f66c9,#7fb2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 12px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(24px,3.4vw,34px);line-height:1.1;margin:0 0 10px;font-weight:800;letter-spacing:-.01em}
+p,li{max-width:68ch}p{margin:0 0 12px}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(16px,calc((100vw - 1080px)/2))}
+.soft{background:var(--soft)}.yel{background:var(--y);color:var(--on)}
+button{font:700 16px Manrope,system-ui,sans-serif;min-height:44px;padding:8px 18px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:6px;cursor:pointer;margin:0 8px 8px 0}
+button.o{background:transparent;color:var(--ink)}button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+label{display:grid;grid-template-columns:minmax(0,1fr) auto;font-weight:600;gap:0 10px;margin-bottom:10px}label input{grid-column:1/-1;width:100%;height:32px;accent-color:var(--blue)}label b{font-variant-numeric:tabular-nums}
+svg{display:block;width:100%;overflow:visible}svg text{font:600 13px Manrope,system-ui,sans-serif;fill:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 36px}@media(max-width:680px){.two{grid-template-columns:minmax(0,1fr)}}
+.big{font-size:clamp(28px,4.4vw,44px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;display:block}
+small{font-size:14px;color:var(--sl)}.yel small{color:var(--on)}
+ol.s{list-style:none;margin:16px 0 0;padding:0}ol.s li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;border-top:1px solid var(--ln);padding:9px 0;max-width:none}ol.s b{font-variant-numeric:tabular-nums;text-align:right}ol.s small{grid-column:1/-1}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px}dt{font-weight:800}dd{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<section class="band">
+<h1>How the simulation finds the risk</h1>
+<p>A vehicle stands partly in our lane. The simulation asks one question many times: does our vehicle stop in time? First, look at one encounter. Change the values or take random ones.</p>
+<svg id="road" height="190" role="img" aria-label="Our vehicle approaches a stopped vehicle"></svg>
+<div class="two" style="margin-top:14px"><div>
+<label>Our speed <b id="ov"></b><input id="v" type="range" min="3" max="16.7" step="0.1" value="15.5"></label>
+<label>Camera sees it at <b id="o0"></b><input id="d0" type="range" min="0" max="60" step="1" value="21"></label>
+<label>Lidar sees it at <b id="o1"></b><input id="d1" type="range" min="0" max="60" step="1" value="24"></label>
+<label>Radar sees it at <b id="o2"></b><input id="d2" type="range" min="0" max="60" step="1" value="19"></label>
+<button id="rnd">Random encounter</button><button id="bad" class="o">Random collision</button>
+<p><small>A detection distance of 0 is a miss: the sensor does not see the vehicle.</small></p>
+</div><ol class="s" id="steps" style="margin-top:0"></ol></div>
+</section>
+<section class="band yel"><div class="two"><div><h2>One encounter gives one number</h2><p>The number is the probability of a severe injury in this encounter. It is zero if our vehicle stops. The risk is the <b>mean value</b> of all encounters.</p></div>
+<div><span class="big" id="one"></span><small>probability of a severe injury in the encounter above</small></div></div></section>
+<section class="band">
+<h2>Many encounters: normal traffic or dangerous traffic?</h2>
+<p>Each click simulates 20,000 random encounters. The two methods have the same goal. Compare how fast they find the correct value (dashed line).</p>
+<button id="run">Simulate 20,000 more</button><button id="r10" class="o">10 times</button><button id="clr" class="o">Start again</button>
+<svg id="conv" height="270" role="img" aria-label="Estimated risk as a function of the number of encounters"></svg>
+<div class="two" style="margin-top:12px"><div><b style="color:var(--blue)">Method 1: normal traffic</b><span class="big" id="n1"></span><small id="t1"></small><p>Almost all encounters are harmless. The few collisions decide the result. Thus the value jumps.</p></div>
+<div><b style="color:var(--red)">Method 2: importance sampling</b><span class="big" id="n2"></span><small id="t2"></small><p>The simulation takes high speeds more frequently than reality. Each encounter gets a smaller <b>weight</b>. The mean value stays correct, but more collisions give more information.</p></div></div>
+<p>If you count the collisions of method 2 without weights, you get <b id="wr"></b> of the correct value. Thus a number of critical test cases is not a risk.</p>
+</section>
+<section class="band soft">
+<h2>From the mean value to the decision</h2>
+<div class="two"><div><p>The simulation gives the injury probability for one encounter. Multiply it by the number of encounters per hour. Compare the result with the budget.</p>
+<label>Speed limit in this scenario <b id="oc"></b><input id="cap" type="range" min="10" max="16.5" step="0.5" value="16.5"></label></div>
+<ol class="s" style="margin-top:0"><li>Injury probability for one encounter<b id="x1"></b></li><li>Encounters per hour (one in 50 hours)<b>0.02</b></li><li>Severe injuries per hour<b id="x2"></b></li><li>Budget for this scenario<b>3.0e-8</b></li><li><span id="vd"></span><b id="x3"></b></li></ol></div>
+</section>
+<section class="band">
+<h2>What if our data are wrong?</h2>
+<p>The speeds, distances and misses come from a limited number of measurements. Thus a second loop repeats the full simulation with other possible values. Each bar shows how frequently a result occurs. For the decision, use the <b>95 % upper value</b>, not the best value.</p>
+<label style="max-width:520px">Test track runs for the sensors <b id="om"></b><input id="m" type="range" min="50" max="2000" step="50" value="100"></label>
+<svg id="hist" height="230" role="img" aria-label="Distribution of the possible risk values"></svg>
+<p id="ht"></p>
+</section>
+<section class="band soft">
+<h2>What the simulation cannot tell you</h2>
+<dl><dt>Wrong input</dt><dd>If the speed distribution is wrong, the result is wrong. More runs do not help.</dd>
+<dt>Missing arrow</dt><dd>If rain also makes the brakes weaker, but the model does not contain this, the risk is too low.</dd>
+<dt>Joint misses</dt><dd>The model on this page uses independent sensors. Real sensors frequently miss the same difficult object.</dd>
+<dt>Unknown scenario</dt><dd>A situation that nobody put into the model does not occur in the simulation. Only driving can find it.</dd></dl>
+<p style="margin-top:20px"><small>This page uses a smaller version of the case study model. The injury curves come from US crash data (NHTSA DOT HS 813 219). Method, scenario rate and budget follow the example of Werling et al. 2025 (arXiv:2503.20544). Speeds, detection distances and miss rates are invented. The risk on this page is approximately half of the value in the notebook, because the small model does not contain all relations between the parameters.</small></p>
+</section>
+<script>
+{
+const $=i=>document.getElementById(i),A=7,T=.5,M=1,LAM=.02,BUD=3e-8,MPH=.44704,B=[3.95,4.0,3.9],G=[-.05,-.05,-.052],S=[.17,.14,.16],PF=[.001,.002,.003],DEEP=.16,VM=16.7;
+let spare=null;const N=()=>{if(spare!==null){const s=spare;spare=null;return s}let u=0;while(!u)u=Math.random();const r=Math.sqrt(-2*Math.log(u)),a=6.28318530718*Math.random();spare=r*Math.sin(a);return r*Math.cos(a)};
+const crv=(a,b)=>{const f=x=>1/(1+Math.exp(-(a+b*x))),z=f(0);return x=>(f(x)-z)/(1-z)},host=crv(-6.9774,.162/MPH),tgt=crv(-8.0329,.1793/MPH);
+const inj=(v,m=1500)=>{const h=host(v*m/(2000+m)),t=tgt(v*2000/(2000+m));return v>0?h+t-h*t:0},safe=v=>v*v/(2*A)+v*T+M,mid=(a,b,c)=>Math.max(Math.min(a,b),Math.min(Math.max(a,b),c));
+const crash=(v,d,e=0)=>{const s=safe(v),m=mid(Math.min(s,d[0]),Math.min(s,d[1]),Math.min(s,d[2])),b=m-v*T-e;return{s,m,b,vc:b<=0?v:Math.sqrt(Math.max(0,v*v-2*A*b))}};
+// speed: the skewed distribution of the case study (GEV); the function works only up to 60 km/h
+const phi=z=>{const t=1/(1+.2316419*Math.abs(z)),q=.3989422804*Math.exp(-z*z/2)*t*(.31938153+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return z>0?1-q:q};
+const spd=(z,k=1)=>Math.min(VM,Math.max(.5,5.3*k+2.6*k*(1-Math.pow(-Math.log(Math.max(1e-12,phi(z))),.1))/.1)),dist=(v,b=B,s=S,p=PF)=>b.map((x,i)=>Math.random()<p[i]?0:Math.exp(x+.075+G[i]*v+s[i]*N()));
+const fmt=x=>x===0?'0':x.toExponential(1).replace('e-','e-');
+// one encounter
+const css=n=>`var(--${n})`;
+function road(){const v=+$('v').value,d=[0,1,2].map(i=>+$('d'+i).value),r=crash(v,d),W=$('road').clientWidth||700,far=62,X=m=>W-86-(W-110)*m/far,cy=112;
+ $('ov').textContent=v.toFixed(1)+' m/s ('+Math.round(v*3.6)+' km/h)';[0,1,2].forEach(i=>$('o'+i).textContent=d[i]?d[i]+' m':'miss');
+ const car=(x,c,y=cy)=>`<g transform="translate(${x},${y})"><path d="M0 14V4q0-4 5-5l9-10q2-3 6-3h16q4 0 7 3l9 9 12 3q5 1 5 6v7z" fill="${c}"/><path d="M17-1l7-8h8v8zM36-1v-8q3 0 5 2l6 6z" fill="${css('bg')}" opacity=".85"/><circle cx="16" cy="14" r="7" fill="#22282e"/><circle cx="54" cy="14" r="7" fill="#22282e"/><circle cx="16" cy="14" r="3" fill="#aab4bd"/><circle cx="54" cy="14" r="3" fill="#aab4bd"/></g>`;
+ const brake=Math.max(0,Math.min(far,r.m)),st=Math.max(0,r.b),stop=r.vc>0?0:r.b-v*v/(2*A);
+ let h=`<rect x="0" y="${cy+14}" width="${W}" height="30" fill="${css('soft')}"/><path d="M0 ${cy+29}H${W}" stroke="${css('sl')}" stroke-width="2" stroke-dasharray="18 14"/>`;
+ h+=`<rect x="${X(brake)}" y="${cy+15}" width="${Math.max(0,X(st)-X(brake))}" height="13" fill="${css('ln')}"/><rect x="${X(st)}" y="${cy+15}" width="${Math.max(0,X(Math.max(0,stop))-X(st))}" height="13" fill="#ffd84a"/>`;
+ h+=car(W-78,r.vc>0?css('red'):css('sl'));h+=car(Math.max(0,X(brake)-70),css('blue'));
+ [['Camera',d[0]],['Lidar',d[1]],['Radar',d[2]]].forEach(([n,x],i)=>{const y=16+i*21;if(x){h+=`<path d="M${X(Math.min(far,x))} ${y}H${W-86}" stroke="${css('blue')}" stroke-width="5" stroke-linecap="round" opacity="${x>=r.m?1:.45}"/>`;h+=`<text x="${Math.max(2,X(Math.min(far,x))-10)}" y="${y+5}" text-anchor="${X(Math.min(far,x))>60?'end':'start'}">${n}</text>`}else h+=`<text x="${W-96}" y="${y+5}" text-anchor="end" style="fill:${css('red')}">${n}: miss</text>`});
+ h+=`<text x="${W-6}" y="${cy-22}" text-anchor="end" style="fill:${r.vc>0?css('red'):css('ink')}">${r.vc>0?'Collision with '+r.vc.toFixed(1)+' m/s':'Stops '+Math.max(0,stop).toFixed(1)+' m before'}</text><text x="0" y="${cy+66}">Grey: reaction. Yellow: braking.</text>`;
+ $('road').innerHTML=h;const p=inj(r.vc);
+ $('steps').innerHTML=[['Necessary distance',r.s.toFixed(1)+' m','braking distance + reaction + 1 m margin'],['2-out-of-3 vote',r.m.toFixed(1)+' m','the middle value of the three sensors, but not more than the necessary distance'],['Start of braking',r.b>0?r.b.toFixed(1)+' m':'too late','0.5 s reaction time later'],['Collision speed',r.vc>0?r.vc.toFixed(1)+' m/s':'0, it stops','from the speed and the remaining distance'],['Severe injury',r.vc>0?(p*100).toFixed(p<.001?3:2)+' %':'0 %','from the injury curves of real crashes']].map(x=>`<li><span>${x[0]}</span><b>${x[1]}</b><small>${x[2]}</small></li>`).join('');
+ $('one').textContent=p?(p*100).toFixed(p<.001?3:2)+' %':'0 %'}
+const set=(v,d)=>{$('v').value=v;d.forEach((x,i)=>$('d'+i).value=Math.min(60,x));road()};
+$('rnd').onclick=()=>{const v=Math.max(3,spd(N()));set(v,dist(v))};
+$('bad').onclick=()=>{for(let i=0;i<4e5;i++){const v=spd(N()+(i%2?1.5:0)),d=dist(v,B,S,i%2?PF:[.1,.1,.1]);if(v>3&&crash(v,d.map(Math.round)).vc>0){set(v,d);return}}};
+['v','d0','d1','d2'].forEach(i=>$(i).oninput=road);
+// estimates: all miss patterns are drawn at random, as in reality
+const sim=(n,shift,cap=99,b=B,s=S,p=PF,sh=1)=>{let a=0,q=0,h=0,raw=0;for(let i=0;i<n;i++){if(!shift&&Math.random()>DEEP)continue;const z=N()+(shift&&Math.random()<.6?shift:0),w=shift?DEEP/(.4+.6*Math.exp(shift*z-shift*shift/2)):1,v=Math.min(cap,spd(z,sh));let ok=safe(v)<14&&b===B;let d;if(ok){d=p.map(x=>Math.random()<x?0:99)}else d=dist(v,b,s,p);const c=crash(v,d,.25*N()).vc;if(c>0){const y=inj(c,Math.random()<.28?12000:1500);a+=y*w;q+=y*y*w*w;h++;raw+=y*DEEP}}return{a,q,h,n,raw}};
+let TRUE=0,R1=[],R2=[],s1,s2;
+const reset=()=>{s1={a:0,q:0,h:0,n:0,raw:0};s2={a:0,q:0,h:0,n:0,raw:0};R1=[];R2=[]};
+const add=(s,t)=>{for(const k in s)s[k]+=t[k]};
+const step=()=>{add(s1,sim(20000,0));add(s2,sim(20000,2.4));R1.push([s1.n,s1.a/s1.n]);R2.push([s2.n,s2.a/s2.n])};
+function conv(){const W=$('conv').clientWidth||700,H=270,l=58,b=H-34,mx=Math.max(2.6*TRUE,...R1.slice(2).map(x=>x[1]*1.1)),nx=Math.max(200000,s1.n),X=n=>l+(W-l-12)*n/nx,Y=y=>b-(b-14)*Math.min(1,y/mx);
+ let h='';for(let i=0;i<=2;i++){const y=mx*i/2;h+=`<path d="M${l} ${Y(y)}H${W-12}" stroke="${css('ln')}"/><text x="${l-8}" y="${Y(y)+4}" text-anchor="end">${i?fmt(y):'0'}</text>`}
+ h+=`<path d="M${l} ${Y(TRUE)}H${W-12}" stroke="${css('ink')}" stroke-width="2" stroke-dasharray="6 5"/><text x="${W-12}" y="${Y(TRUE)-8}" text-anchor="end">correct value</text>`;
+ [[R1,'blue'],[R2,'red']].forEach(([R,c])=>{if(R.length)h+=`<path d="M${R.map(p=>X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('L')}" fill="none" stroke="${css(c)}" stroke-width="3" stroke-linejoin="round"/><circle cx="${X(R.at(-1)[0])}" cy="${Y(R.at(-1)[1])}" r="5" fill="${css(c)}"/>`});
+ h+=`<text x="${l}" y="${H-8}">0</text><text x="${W-12}" y="${H-8}" text-anchor="end">${nx.toLocaleString('en')} encounters</text>`;$('conv').innerHTML=h;
+ [[s1,'1'],[s2,'2']].forEach(([s,i])=>{const m=s.a/s.n,e=1.96*Math.sqrt(Math.max(0,s.q/s.n-m*m)/s.n);$('n'+i).textContent=fmt(m)+' ± '+fmt(e);$('t'+i).textContent=s.h.toLocaleString('en')+' collisions in '+s.n.toLocaleString('en')+' encounters'});
+ $('wr').textContent=Math.round(s2.raw/s2.n/TRUE)+' times'}
+$('run').onclick=()=>{step();conv()};$('r10').onclick=()=>{for(let i=0;i<10;i++)step();conv()};$('clr').onclick=()=>{reset();step();conv()};
+// decision
+function dec(){const c=+$('cap').value,r=sim(250000,2.4,c),p=r.a/r.n,x=p*LAM;$('oc').textContent=c.toFixed(1)+' m/s ('+Math.round(c*3.6)+' km/h)';$('x1').textContent=fmt(p);$('x2').textContent=fmt(x);const f=x/BUD;$('x3').textContent=f>=1?f.toFixed(1)+' ×':Math.round(f*100)+' %';$('vd').textContent=f>=1?'Too high: part of the budget':'Meets the budget: part of the budget';$('x3').style.color=f>=1?css('red'):css('ink')}
+$('cap').oninput=()=>{$('oc').textContent=(+$('cap').value).toFixed(1)+' m/s';clearTimeout(dec.t);dec.t=setTimeout(dec,120)};
+// parameter uncertainty
+const bin=(n,p)=>{let k=0;for(let i=0;i<n;i++)if(Math.random()<p)k++;return k};
+const gam=k=>{let s=0;for(let i=0;i<k;i++)s-=Math.log(1-Math.random());return s};
+function hist(){const m=+$('m').value;$('om').textContent=m;const v=[];for(let r=0;r<160;r++){const b=B.map((x,i)=>x+S[i]*N()*3.2/Math.sqrt(m)),s=S.map(x=>x*(1+N()/Math.sqrt(2*m))),p=PF.map(x=>{const a=gam(Math.round(x*m)+1),c=m+1;return Math.min(.5,a/(a+c))}),q=sim(9000,2.4,14.5,b,s,p,1+.02*N());v.push(q.a/q.n*LAM)}
+ v.sort((a,b)=>a-b);const up=v[Math.floor(.95*v.length)],md=v[80],W=$('hist').clientWidth||700,H=230,b0=H-34,lo=-9,hi=-6,K=24,c=Array(K).fill(0);v.forEach(x=>c[Math.max(0,Math.min(K-1,Math.floor((Math.log10(x)-lo)/(hi-lo)*K)))]++);
+ const X=x=>12+(W-24)*Math.max(0,Math.min(1,(Math.log10(x)-lo)/(hi-lo))),top=Math.max(...c),bw=(W-24)/K;let h='';
+ c.forEach((n,i)=>{const x=10**(lo+(i+.5)*(hi-lo)/K);h+=`<rect x="${12+i*bw+1}" y="${b0-(b0-46)*n/top}" width="${bw-2}" height="${(b0-46)*n/top}" fill="${x>BUD?css('red'):css('blue')}"/>`});
+ h+=`<path d="M12 ${b0}H${W-12}" stroke="${css('ink')}"/><path d="M${X(BUD)} 22V${b0}" stroke="${css('ink')}" stroke-width="2"/><text x="${X(BUD)+(X(BUD)>W*.6?-6:6)}" y="16" text-anchor="${X(BUD)>W*.6?'end':'start'}">budget 3e-8</text><path d="M${X(up)} 42V${b0}" stroke="${css('ink')}" stroke-width="2" stroke-dasharray="5 4"/><text x="${X(up)+(X(up)>W*.6?-6:6)}" y="38" text-anchor="${X(up)>W*.6?'end':'start'}">95 % upper value</text>`;
+ ['1e-9','1e-8','1e-7','1e-6'].forEach((t,i)=>h+=`<text x="${12+(W-24)*i/3}" y="${H-10}" text-anchor="${i?i==3?'end':'middle':'start'}">${t}</text>`);$('hist').innerHTML=h;
+ $('ht').textContent=`Speed limit 14.5 m/s, ${m} track runs. Middle value ${fmt(md)}, upper value ${fmt(up)} severe injuries per hour. ${up<BUD?'The upper value meets the budget.':md<BUD?'The middle value meets the budget, but the upper value does not. More test runs make the distribution narrower.':'The budget is not met.'}`}
+$('m').oninput=()=>{$('om').textContent=$('m').value;clearTimeout(hist.t);hist.t=setTimeout(hist,150)};
+road();{const r=sim(3e6,2.4);TRUE=r.a/r.n}reset();for(let i=0;i<4;i++)step();conv();dec();hist();
+const ro=new ResizeObserver(()=>{road();conv()});ro.observe($('conv'));
+}
+</script></body></html>
